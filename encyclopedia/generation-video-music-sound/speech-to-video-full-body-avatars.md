@@ -66,8 +66,9 @@ Nothing under about 5B matches the 14B models for full-body motion; the 1.3B opt
 - **What it does:** Sparse-frame audio-to-video dubbing with unlimited length.
 - **Good at:** Long talking videos, body motion follows speech.
 - **Weak at:** Heavy for 24 GB without quant.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for a working Hugging Face demo they could duplicate, since local runs need large resources. Others ask whether ComfyUI workflows exist for video-to-video or image-to-talking tasks, and the brief replies do not describe a working setup.
 - **Links:** [Hugging Face](https://huggingface.co/MeiGen-AI/InfiniteTalk)
+- **Discussion:** [1](https://huggingface.co/MeiGen-AI/InfiniteTalk/discussions/7) · [2](https://huggingface.co/MeiGen-AI/InfiniteTalk/discussions/1)
 - **Popularity:** 249 Hugging Face likes · 231,426 recent downloads · licence on record: apache-2.0
 
 ### LongCat-Video-Avatar (quantized)
@@ -77,9 +78,10 @@ Nothing under about 5B matches the 14B models for full-body motion; the 1.3B opt
 - **What it does:** Avatar extension of LongCat-Video with GGUF ports.
 - **Good at:** Long avatar clips.
 - **Weak at:** Footprint estimated.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for a ComfyUI workflow, and one says that finding a basic test workflow was frustrating. Several commenters say the model needs about 64 GB or more of VRAM and ask whether Apple Silicon machines are practical. Another asks for the model to be extended beyond talking heads to general human actions.
 - **Links:** [Hugging Face](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5)
 - **Family** (as declared on Hugging Face): quantized from [LongCat-Video](../generation-video-music-sound/text-to-video.md#longcat-video)
+- **Discussion:** [1](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5/discussions/3) · [2](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5/discussions/2) · [3](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5/discussions/4)
 - **Popularity:** 896 Hugging Face likes · 2,904 recent downloads · licence on record: mit
 
 ### LongCat-Video-Avatar 1.6
@@ -132,9 +134,10 @@ Nothing under about 5B matches the 14B models for full-body motion; the 1.3B opt
 - **What it does:** Audio-driven video from image plus speech.
 - **Good at:** Expressive cinematic characters.
 - **Weak at:** Slow.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users share workflows built around the GGUF loaders, including one that sets the video length from the audio length.
 - **Links:** [Hugging Face](https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Wan2.2-S2V-14B](../generation-video-music-sound/talking-head-video.md#wan22-s2v-14b)
+- **Discussion:** [1](https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/discussions/2)
 - **Popularity:** 89 Hugging Face likes · 87,495 recent downloads · licence on record: apache-2.0
 
 ### Wan2.2-S2V-14B

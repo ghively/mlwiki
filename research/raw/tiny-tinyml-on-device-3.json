@@ -143,7 +143,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-03",
      "status": "maintained",
      "does": "Python package for reading wearable IMU files and running ready-made algorithms for gait, sit-to-stand, sleep and activity.",
      "good_at": "Clinically oriented, interpretable algorithms with file readers for Axivity and GeneActiv.",
@@ -193,7 +193,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-04",
      "status": "maintained",
      "does": "A PyTorch and fastai library of time-series deep-learning models (InceptionTime, ROCKET variants, transformers, PatchTST) for classification, regression and forecasting.",
      "good_at": "Fast experiments with many architectures on sensor windows using one API.",
@@ -365,7 +365,7 @@
       "mcu"
      ],
      "licence": "ST proprietary freeware desktop tool (closed source, generates a static library)",
-     "released": "unknown",
+     "released": "2020-02",
      "status": "active",
      "does": "Desktop AutoML tool that benchmarks many small classical and neural models on your sensor data and emits a compact library for an STM32 or other MCU, with anomaly detection, classification and regression modes.",
      "good_at": "Very small generated libraries and no-code workflow for vibration, motion and current signals.",
@@ -571,29 +571,6 @@
       "https://github.com/STMicroelectronics/stm32ai-modelzoo-services/issues/29"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "mmFall (4D mmWave radar + variational RNN autoencoder)",
-     "org": "radar-lab (research)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "no licence file detected",
-     "released": "2020",
-     "status": "stale",
-     "does": "Treats a fall as an anomaly in radar point-cloud motion: a hybrid variational RNN autoencoder scores how unlike normal movement the current body motion is.",
-     "good_at": "Trains on normal motion only, which avoids collecting scarce real fall data.",
-     "weak_at": "Research code last updated in 2022 and tied to a specific TI radar.",
-     "people_say": "No forum threads read; the repo is mainly a paper companion.",
-     "links": {
-      "repo": "https://github.com/radar-lab/mmfall",
-      "paper": "https://arxiv.org/abs/2003.02386"
-     },
-     "community_links": []
     },
     {
      "name": "MMWave radar multi-human tracking and fall detection",
@@ -997,28 +974,6 @@
      "community_links": []
     },
     {
-     "name": "TI IWR6843 gesture TinyML projects",
-     "org": "community (gigwegbe)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "cpu",
-      "mcu"
-     ],
-     "licence": "LGPL-2.1 (tinyml repo) and MIT (companion IWR6843 repo)",
-     "released": "2022",
-     "status": "stale",
-     "does": "Data collection scripts and models for gesture recognition on a Texas Instruments mmWave radar, aimed at running small models on microcontrollers.",
-     "good_at": "Shows a full TI radar to TinyML flow including firmware flashing.",
-     "weak_at": "Needs TI mmWave SDK 2.01 and a specific board; stale since early 2023.",
-     "people_say": "No community discussion found.",
-     "links": {
-      "repo": "https://github.com/gigwegbe/gesture-recognition-with-mmwave-radar-tinyml"
-     },
-     "community_links": []
-    },
-    {
      "name": "OpenRadar (PreSense)",
      "org": "PreSense team",
      "kind": "library",
@@ -1245,30 +1200,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "STgram-MFN",
-     "org": "community (liuyoude)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "no licence file detected",
-     "released": "2022",
-     "status": "stale",
-     "does": "Anomalous sound detection that fuses spectral and temporal-gram features and uses a MobileFaceNet to classify machine IDs for self-supervised training on DCASE 2020 data.",
-     "good_at": "A popular, simple stable baseline for the 2020 challenge.",
-     "weak_at": "Last updated 2023, no licence, config tied to the 2020 machine IDs.",
-     "people_say": "GitHub issues are mostly about setting the number of ID classes and dataset layout, which is typical of research code.",
-     "links": {
-      "repo": "https://github.com/liuyoude/STgram-MFN"
-     },
-     "community_links": [
-      "https://github.com/liuyoude/STgram-MFN/issues/8"
-     ]
-    },
-    {
      "name": "Noisy-ArcMix / TASTgram-MFN",
      "org": "KAIST (soonhyeon)",
      "kind": "neural-model",
@@ -1481,12 +1412,18 @@
      "does": "General-purpose outlier detectors trained on 'normal' feature vectors (spectral bands, RMS, crest factor); PyOD 3 bundles dozens of algorithms and now ships agentic helpers.",
      "good_at": "Strong baseline for vibration features on a cheap gateway; trivial to run and explain.",
      "weak_at": "Needs sensible features; not directly an MCU deployment.",
-     "people_say": "No forum threads read this pass.",
+     "people_say": "Users ask how to interpret the -1 and 1 labels from scikit-learn's Isolation Forest and how to tune it. Others ask whether training data must be outlier-free, and one reports that GridSearchCV fails because the estimator has no score method. One thread asks how to convert threshold arrays to float32 in a fitted tree.",
      "links": {
       "repo": "https://github.com/yzhao062/pyod",
       "home": "https://github.com/scikit-learn/scikit-learn"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/45955186",
+      "https://stackoverflow.com/questions/43063031",
+      "https://stackoverflow.com/questions/58186702",
+      "https://stackoverflow.com/questions/41111084"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "emlearn outlier detection on microcontrollers",
@@ -1878,11 +1815,14 @@
      "does": "Cascaded U-Net upscaler for anime images and video with several denoise strengths and 2x, 3x and 4x scales.",
      "good_at": "Fast anime upscaling with tunable denoise.",
      "weak_at": "Aimed at anime only; repo quiet since August 2023.",
-     "people_say": "No forum threads read this pass.",
+     "people_say": "One commenter, who used the anime upscalers in a video tool, says realcugan-ncnn-vulkan has given them pretty great results.",
      "links": {
       "repo": "https://github.com/bilibili/ailab"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32633251"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Anime4K",
@@ -2216,11 +2156,14 @@
      "does": "The open-source PyTorch toolbox on which SPAN, ESRGAN, EDSR and many community upscalers are trained.",
      "good_at": "The common training base for small SR networks.",
      "weak_at": "Last commit May 2024.",
-     "people_say": "No threads read.",
+     "people_say": "One commenter reports that installing BasicSR with pip on Windows under Anaconda failed with a metadata-generation error.",
      "links": {
       "repo": "https://github.com/XPixelGroup/BasicSR"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33732634"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SwinIR",
@@ -2810,11 +2753,14 @@
      "does": "Open translation and multilingual LLM for translation-related tasks such as post-editing, with GGUF builds.",
      "good_at": "Strong translation-focused fine-tune that fits a 16 GB machine when quantised.",
      "weak_at": "Non-commercial and share-alike licence.",
-     "people_say": "No threads read.",
+     "people_say": "One thread praises the open translation-focused model and says small LLMs often underperform on targets other than English or Chinese. A later post reports promising first results on a long passage.",
      "links": {
       "hf": "https://huggingface.co/Unbabel/Tower-Plus-9B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Unbabel/Tower-Plus-9B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Seed-X-PPO-7B",
@@ -2833,11 +2779,17 @@
      "does": "7B multilingual translation model tuned with reinforcement learning, with GGUF builds.",
      "good_at": "High interest (hundreds of likes) as a dedicated translator.",
      "weak_at": "Custom licence terms.",
-     "people_say": "No thread read.",
+     "people_say": "Several threads report vLLM compatibility trouble, including PyTorch version conflicts and a BeamSearchParams error on a recent vLLM release. Other threads say that long inputs produce only a short output and that chain-of-thought output cannot be switched off through the prompt; the maintainers advise keeping inputs near 1k tokens. One thread asks which data the model was trained on.",
      "links": {
       "hf": "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/20",
+      "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/17",
+      "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/10",
+      "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/8"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SalamandraTA-7B",
@@ -2856,11 +2808,14 @@
      "does": "A 7B translation specialist for Iberian and European languages with GGUF builds.",
      "good_at": "Strong for Catalan, Spanish, Portuguese and other Iberian languages.",
      "weak_at": "GPL-3.0 copyleft; small user base.",
-     "people_say": "No threads read.",
+     "people_say": "One thread reports that the model repeats the user's messages when run in LM Studio and GPT4All. The maintainers say it was tested with Transformers and vLLM and suspect the chat template in the local app; a later reply says LM Studio on macOS gave correct results.",
      "links": {
       "hf": "https://huggingface.co/BSC-LT/salamandraTA-7B-instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/BSC-LT/salamandraTA-7B-instruct/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma Translator (offline voice translator appliance)",
@@ -3147,11 +3102,15 @@
      "does": "An open machine-learning compiler that generates optimised code for many targets, including microcontroller deployment paths.",
      "good_at": "Compiler-level optimisation and many backends.",
      "weak_at": "Steeper learning curve; I could not confirm the current status of the microcontroller-specific docs.",
-     "people_say": "No forum threads read this pass.",
+     "people_say": "Commenters describe ML compilers such as Apache TVM as taking a trained model's graph and generating specialised kernels, which one says can beat generic PyTorch or TensorFlow kernels with relative ease.",
      "links": {
       "repo": "https://github.com/apache/tvm"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44145235",
+      "https://news.ycombinator.com/item?id=44151956"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "IREE",
@@ -3171,12 +3130,15 @@
      "does": "An MLIR-based compiler and runtime that lowers models to a unified IR from datacenter to mobile and embedded targets.",
      "good_at": "Modern compiler architecture and very active development.",
      "weak_at": "Embedded paths are less documented than TFLM.",
-     "people_say": "No threads read.",
+     "people_say": "One commenter reports building a Lean 4 framework that compiles to StableHLO MLIR and runs on GPU through IREE.",
      "links": {
       "repo": "https://github.com/iree-org/iree",
       "home": "https://iree.dev/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48088624"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MCUNet and TinyEngine",
@@ -3309,11 +3271,14 @@
      "does": "An ONNX-to-C compiler that emits a single C file with compile-time allocated buffers and no library dependency beyond the standard maths library.",
      "good_at": "Dependency-free C that any toolchain can compile.",
      "weak_at": "Float-oriented; floating-point hardware recommended.",
-     "people_say": "No threads read.",
+     "people_say": "One commenter recommends onnx2c as a route for targeting ONNX models on microcontrollers.",
      "links": {
       "repo": "https://github.com/kraiskil/onnx2c"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43895634"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Z-Ant",

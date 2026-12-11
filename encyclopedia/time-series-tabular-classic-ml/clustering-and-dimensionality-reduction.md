@@ -122,7 +122,9 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** The Leiden algorithm for clustering graphs and neighbour networks, widely used for single-cell and network data.
 - **Good at:** High-quality graph clusters at scale.
 - **Weak at:** GPL licence; needs a graph, not raw features.
+- **What people say:** One thread asks why Leiden fails to find clusters on the iris dataset, while the documented example on a graph works.
 - **Links:** [Repo](https://github.com/vtraag/leidenalg)
+- **Discussion:** [1](https://stackoverflow.com/questions/76270413)
 - **Popularity:** 803 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/vtraag/leidenalg/issues/35) · [2](https://github.com/vtraag/leidenalg/pull/46)
 
@@ -160,8 +162,9 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Projects data onto directions of maximum variance; randomized and incremental variants handle big matrices, and TruncatedSVD works on sparse text matrices.
 - **Good at:** Fast, deterministic compression and denoising; the usual first step before UMAP or clustering.
 - **Weak at:** Linear only; the first components may not reveal cluster structure.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which Python implementation of PCA to use for high-dimensional data, with one thread asking whether NumPy or SciPy provide a ready-made version beyond SVD. Another asks how to identify which original features matter after PCA, since components mix the inputs.
 - **Links:** [Repo](https://github.com/scikit-learn/scikit-learn)
+- **Discussion:** [1](https://stackoverflow.com/questions/1730600) · [2](https://stackoverflow.com/questions/50796024)
 - **Popularity:** 68,451 GitHub stars · licence on record: BSD-3-Clause
 
 ### PHATE
@@ -219,9 +222,11 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Dimensionality reduction using triplet constraints to keep global structure better than t-SNE.
 - **Good at:** Global structure preservation on large data.
 - **Weak at:** Less used than UMAP.
+- **What people say:** One commenter says TriMap does quite well in comparisons, while PaCMAP is faster, and points to a paper comparing UMAP, t-SNE, PaCMAP and TriMap.
 - **Links:** [Repo](https://github.com/eamid/trimap)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40281532)
 - **Popularity:** 341 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://github.com/eamid/trimap/issues/9) · [2](https://news.ycombinator.com/item?id=40281532)
+- **Discussions that name it:** [1](https://github.com/eamid/trimap/issues/9)
 
 ### tslearn (DTW k-means)
 
@@ -230,7 +235,9 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Clusters time series with dynamic time warping and soft-DTW so shifted shapes still match.
 - **Good at:** Shape-based clustering of short time series.
 - **Weak at:** Quadratic cost with series length.
+- **What people say:** One thread asks how to cluster series of different lengths with DTW k-means and whether zero-padding is an appropriate fix.
 - **Links:** [Repo](https://github.com/tslearn-team/tslearn)
+- **Discussion:** [1](https://stackoverflow.com/questions/56478455)
 - **Popularity:** 3,197 GitHub stars · licence on record: BSD-2-Clause
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Depending on the use case, tslearn supports different tasks: classification, clustering and regression.” [source](https://github.com/tslearn-team/tslearn)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39344409) · [2](https://news.ycombinator.com/item?id=36434135) · [3](https://news.ycombinator.com/item?id=36433346) · [4](https://news.ycombinator.com/item?id=28156353) · [5](https://github.com/tslearn-team/tslearn/pull/116)

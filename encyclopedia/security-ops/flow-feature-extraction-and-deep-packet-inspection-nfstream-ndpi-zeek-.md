@@ -141,8 +141,9 @@ No single agreed feature definition across CICFlowMeter forks, NFStream and othe
 - **What it does:** Java bi-flow generator and analyser (formerly ISCXFlowMeter) that produced the feature CSVs behind CIC-IDS2017 and related datasets.
 - **Good at:** Reproduces the features of many published IDS datasets.
 - **Weak at:** Java, jnetpcap and Gradle build; 12 open pull requests; feature definitions are not stable across forks, so results are hard to compare.
-- **Research note (no link, unverified):** Has 719 stars and 305 forks, showing many people keep their own variants.
+- **What people say:** Users report build and setup trouble: a Gradle build fails because the jnetpcap 1.4.1 dependency cannot be found, and a Ubuntu beginner cannot run the Python cicflowmeter package. Others ask how to read the output CSV in real time, and one reports that a correlation matrix fails because text columns such as the flow ID are not numeric.
 - **Links:** [Repo](https://github.com/ahlashkari/CICFlowMeter)
+- **Discussion:** [1](https://stackoverflow.com/questions/61939324) · [2](https://stackoverflow.com/questions/75538820) · [3](https://stackoverflow.com/questions/73354125) · [4](https://stackoverflow.com/questions/71636025)
 - **Popularity:** 719 GitHub stars
 - **Discussions that name it:** [1](https://github.com/ahlashkari/CICFlowMeter/issues/10) · [2](https://github.com/ahlashkari/CICFlowMeter/issues/13) · [3](https://github.com/ahlashkari/CICFlowMeter/issues/139) · [4](https://github.com/ahlashkari/CICFlowMeter/issues/92)
 

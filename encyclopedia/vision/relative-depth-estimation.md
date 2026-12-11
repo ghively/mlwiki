@@ -30,7 +30,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 | [Marigold depth v1.1](#marigold-depth-v11) | neural-model | 6 GB | ≤16 GB | nvidia, apple, amd | OpenRAIL++ (LCM v1.0 variant is Apache-2.0) | maintained |
 | [Marigold V2](#marigold-v2) | neural-model | 17 GB | 32 GB class | nvidia | Apache-2.0 (adapters; base model has its own licence) | active |
 | [On-device Depth Anything ports (Core ML, Qualcomm AI Hub, LiteRT, ONNX)](#on-device-depth-anything-ports-core-ml-qualcomm-ai-hub-litert-onnx) | neural-model | 0.3 GB | ≤16 GB | apple, phone, npu, browser, cpu | Apache-2.0 / MIT (per port) | active |
-| [Pixel-Perfect Depth](#pixel-perfect-depth) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Pixel-Perfect Depth](#pixel-perfect-depth) | neural-model | 2.4 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [TIPSv2 DPT heads](#tipsv2-dpt-heads) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [Video Depth Anything](#video-depth-anything) | neural-model | 3 GB | ≤16 GB | nvidia, apple | Apache-2.0 (Small), CC-BY-NC-4.0 (Large) | maintained |
 | [Depth Anything V1](#depth-anything-v1) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 (small), CC-BY-NC (large) | superseded |
@@ -188,7 +188,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 
 ### Pixel-Perfect Depth
 
-**neural-model** · by academic (Xu et al.) · 500M params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-09 · maintained
+**neural-model** · by academic (Xu et al.) · 500M params · needs about 2.4 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-09 · maintained
 
 - **What it does:** Pixel-space diffusion transformer that avoids VAE artefacts and produces flying-pixel-free depth, with metric point clouds produced via MoGe.
 - **Good at:** Clean object boundaries and point clouds without edge smear.
@@ -228,8 +228,9 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** First Depth Anything model trained on a large pseudo-labelled corpus.
 - **Good at:** Still embedded in many tools and Xenova browser builds.
 - **Weak at:** Superseded by V2 and DA3.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that the depth output looks inverted, with close objects having higher values, and ask how to scale it to metric depth. Another reports that Transformers did not recognise the depth_anything architecture until a source install was used.
 - **Links:** [Hugging Face](https://huggingface.co/LiheYoung/depth-anything-small-hf) · [Repo](https://github.com/LiheYoung/Depth-Anything)
+- **Discussion:** [1](https://huggingface.co/LiheYoung/depth-anything-small-hf/discussions/2) · [2](https://huggingface.co/LiheYoung/depth-anything-small-hf/discussions/3)
 - **Popularity:** 8,262 GitHub stars · 36 Hugging Face likes · 14,597 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “You can use the raw model for tasks like zero-shot depth estimation.” [source](https://huggingface.co/LiheYoung/depth-anything-small-hf)
 
@@ -240,8 +241,9 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** ViT-based dense prediction architecture that also underlies many later depth heads.
 - **Good at:** Reference implementation in transformers; still the head design in many modern models.
 - **Weak at:** Superseded for depth quality.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report a ValueError when passing grayscale images to the feature extractor, with one workaround that stacks the channel three times. Others ask whether the model predicts absolute depth, and one reports a pipeline loading error and a warning about uninitialised weights.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/dpt-large) · [Repo](https://github.com/isl-org/DPT)
+- **Discussion:** [1](https://huggingface.co/Intel/dpt-large/discussions/1) · [2](https://huggingface.co/Intel/dpt-large/discussions/5) · [3](https://huggingface.co/Intel/dpt-large/discussions/12) · [4](https://huggingface.co/Intel/dpt-large/discussions/9)
 - **Popularity:** 2,325 GitHub stars · 208 Hugging Face likes · 26,012 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “DPT uses the Vision Transformer (ViT) as backbone and adds a neck + head on top for monocular depth estimation.” [source](https://huggingface.co/Intel/dpt-large)
 

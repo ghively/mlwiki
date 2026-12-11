@@ -1,6 +1,6 @@
 # Exercise pose and rep counting
 
-*Family: [Long-tail domains](README.md) · 16 entries · maturity: mature · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 15 entries · maturity: mature · researched 2026-12-02*
 
 Finds body joints in a camera feed and turns joint angles over time into counted repetitions and form feedback.
 
@@ -30,7 +30,6 @@ No maintained open learned rep counter or exercise form classifier that works ou
 | [Ultralytics YOLO pose (YOLO11 and YOLO26) with AIGym rep counting](#ultralytics-yolo-pose-yolo11-and-yolo26-with-aigym-rep-counting) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, phone, npu | AGPL-3.0 (commercial licence sold separately) | active |
 | [ViTPose and ViTPose++](#vitpose-and-vitpose) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | maintained |
 | [DWPose](#dwpose) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
-| [OpenPifPaf](#openpifpaf) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | AGPL-3.0-or-later (commercial terms offered separately) | stale |
 | [OpenPose](#openpose) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | academic non-commercial licence (commercial licence sold separately) | superseded |
 | [RepDetect (Android rep counter on MediaPipe)](#repdetect-android-rep-counter-on-mediapipe) | tool-app | 0.1 GB | ≤16 GB | phone | Apache-2.0 | stale |
 | [RepNet (class-agnostic repetition counting)](#repnet-class-agnostic-repetition-counting) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 for the google-research colab; PyTorch port has no declared licence | stale |
@@ -190,17 +189,6 @@ No maintained open learned rep counter or exercise form classifier that works ou
 - **Research note (no link, unverified):** Used mostly inside image-generation workflows rather than fitness projects.
 - **Links:** [Repo](https://github.com/IDEA-Research/DWPose)
 - **Popularity:** 2,875 GitHub stars · licence on record: Apache-2.0
-
-### OpenPifPaf
-
-**neural-model** · by VITA lab, EPFL (Sven Kreiss) · small (ResNet / ShuffleNet backbones) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: AGPL-3.0-or-later (commercial terms offered separately) · released 2019-02 · stale
-
-- **What it does:** Bottom-up pose estimator that predicts body, foot and animal keypoints with part-association fields, built for crowded scenes.
-- **Good at:** Many people in one frame without a person detector.
-- **Weak at:** No push since 2024-08; AGPL licence; outclassed in speed by RTMO and YOLO pose.
-- **Research note (no link, unverified):** Still cited in research and some sports tools but rarely chosen for new fitness apps.
-- **Links:** [Repo](https://github.com/openpifpaf/openpifpaf)
-- **Popularity:** 1,265 GitHub stars
 
 ### OpenPose
 

@@ -87,11 +87,14 @@
      "does": "General multilingual instruction model, often used for translation prompts.",
      "good_at": "Multilingual rewriting and translation.",
      "weak_at": "Not translation-specific; superseded by Gemma 4.",
-     "people_say": "no thread read",
+     "people_say": "One commenter, looking at hosted prices, argues that this model leads the cheapest end of the market on price against quality, a segment they see as overlooked.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-3-27b-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47618653"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 31B-it (Q4_K_M)",
@@ -111,11 +114,17 @@
      "does": "Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.",
      "good_at": "Long context, multilingual text, image input, strong instruction following.",
      "weak_at": "Needs 20+ GB with context; slower than MoE options.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48560960",
+      "https://news.ycombinator.com/item?id=49100850",
+      "https://news.ycombinator.com/item?id=48727874",
+      "https://news.ycombinator.com/item?id=49527182"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -146,11 +155,18 @@
      "does": "MoE instruction LLM with long native context; 18.6 GB Q4_K_M file.",
      "good_at": "Fast long-document reading and summarising.",
      "weak_at": "Older than Qwen3.5; no vision.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48566516",
+      "https://news.ycombinator.com/item?id=47370701",
+      "https://news.ycombinator.com/item?id=46537097",
+      "https://news.ycombinator.com/item?id=46526698",
+      "https://news.ycombinator.com/item?id=46522661"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 26B-A4B-it (UD-Q4_K_M)",
@@ -170,11 +186,15 @@
      "does": "MoE multimodal instruction model; only ~4B parameters active per token, so fast for its size.",
      "good_at": "Speed on 32 GB machines, long documents, multilingual text.",
      "weak_at": "All 26B of weights must still fit in memory.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 26B-A4B as a daily driver on a 16 GB RTX 4080, where its mixture-of-experts speed and a quantized KV cache keep a 32k context usable. On a small RISC-V board, one reports only a few tokens per second, though faster than dense models of the same family, at low power.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50337615",
+      "https://news.ycombinator.com/item?id=49151178"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-35B-A3B (Q4_K_M)",
@@ -194,11 +214,14 @@
      "does": "MoE LLM with about 3B active parameters; 22 GB Q4_K_M file.",
      "good_at": "Fast generation on unified memory, long documents.",
      "weak_at": "Leaves little headroom on 32 GB with long context.",
-     "people_say": "no thread read",
+     "people_say": "One commenter finds it fast and reliable for routine copy-and-paste style coding tasks, and suggests it could be a good base for a fine-tune.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49483277"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 31B-it (Q4_K_M)",
@@ -218,11 +241,17 @@
      "does": "Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.",
      "good_at": "Long context, multilingual text, image input, strong instruction following.",
      "weak_at": "Needs 20+ GB with context; slower than MoE options.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48560960",
+      "https://news.ycombinator.com/item?id=49100850",
+      "https://news.ycombinator.com/item?id=48727874",
+      "https://news.ycombinator.com/item?id=49527182"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -253,11 +282,15 @@
      "does": "Dense general LLM; 16.7 GB Q4_K_M file plus context.",
      "good_at": "Reasoning, instruction following, multilingual text.",
      "weak_at": "Slower per token than the A3B MoE variants.",
-     "people_say": "no thread read",
+     "people_say": "One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50789820",
+      "https://news.ycombinator.com/item?id=50755787"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-32B (Q4_K_M)",
@@ -277,11 +310,14 @@
      "does": "Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.",
      "good_at": "Step-by-step explanations, rubric-style judging, reasoning.",
      "weak_at": "Slow on Apple Silicon versus MoE; thinking mode costs tokens.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -313,11 +349,17 @@
      "does": "Multimodal safety classifier that labels prompts and replies against a hazard taxonomy.",
      "good_at": "Moderating text and images against a configurable policy.",
      "weak_at": "Policy is adult-oriented, not tuned for children; heavy next to 1-4B filters.",
-     "people_say": "no thread read",
+     "people_say": "Several threads report errors running Llama Guard 4 with vLLM and with transformers, including a ZeroDivisionError and a TypeError in the cache code, and one thread says a specific preview build of transformers got the example running. Users ask how to apply custom safety categories, since the category-passing method used with the earlier Llama Guard 3 appears to no longer work as expected. One thread asks whether it can classify image-only inputs, and maintainers say it is not meant for that.",
      "links": {
       "hf": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/14",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/17",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/21",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/15"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -345,11 +387,15 @@
      "does": "Long-form speech synthesis with multiple speakers in one pass.",
      "good_at": "Podcast-style or chaptered narration with consistent voices.",
      "weak_at": "Heavy for its output; the original Microsoft release was restricted, so rely on mirrors; CUDA-centric.",
-     "people_say": "no thread read",
+     "people_say": "Users ask whether this release is the same as an earlier version, and a reply says it is the same model. A thread reports background noise and music artifacts in generated speech, including with custom voices, and one reply says raising the CFG value sometimes helps.",
      "links": {
       "hf": "https://huggingface.co/vibevoice/VibeVoice-7B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/vibevoice/VibeVoice-7B/discussions/2",
+      "https://huggingface.co/vibevoice/VibeVoice-7B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -404,11 +450,15 @@
      "does": "MoE vision-language model; 18.6 GB Q4_K_M file.",
      "good_at": "Faster image understanding than the dense 32B.",
      "weak_at": "Less accurate than the dense 32B on fine detail.",
-     "people_say": "no thread read",
+     "people_say": "One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46130801",
+      "https://news.ycombinator.com/item?id=46008969"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -463,11 +513,15 @@
      "does": "MoE vision-language model; 18.6 GB Q4_K_M file.",
      "good_at": "Faster image understanding than the dense 32B.",
      "weak_at": "Less accurate than the dense 32B on fine detail.",
-     "people_say": "no thread read",
+     "people_say": "One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46130801",
+      "https://news.ycombinator.com/item?id=46008969"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -533,11 +587,14 @@
      "does": "Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.",
      "good_at": "Step-by-step explanations, rubric-style judging, reasoning.",
      "weak_at": "Slow on Apple Silicon versus MoE; thinking mode costs tokens.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-27B (Q4_K_M)",
@@ -557,11 +614,15 @@
      "does": "Dense general LLM; 16.7 GB Q4_K_M file plus context.",
      "good_at": "Reasoning, instruction following, multilingual text.",
      "weak_at": "Slower per token than the A3B MoE variants.",
-     "people_say": "no thread read",
+     "people_say": "One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50789820",
+      "https://news.ycombinator.com/item?id=50755787"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 31B-it (Q4_K_M)",
@@ -581,11 +642,17 @@
      "does": "Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.",
      "good_at": "Long context, multilingual text, image input, strong instruction following.",
      "weak_at": "Needs 20+ GB with context; slower than MoE options.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48560960",
+      "https://news.ycombinator.com/item?id=49100850",
+      "https://news.ycombinator.com/item?id=48727874",
+      "https://news.ycombinator.com/item?id=49527182"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -616,11 +683,14 @@
      "does": "Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.",
      "good_at": "Step-by-step explanations, rubric-style judging, reasoning.",
      "weak_at": "Slow on Apple Silicon versus MoE; thinking mode costs tokens.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-27B (Q4_K_M)",
@@ -640,11 +710,15 @@
      "does": "Dense general LLM; 16.7 GB Q4_K_M file plus context.",
      "good_at": "Reasoning, instruction following, multilingual text.",
      "weak_at": "Slower per token than the A3B MoE variants.",
-     "people_say": "no thread read",
+     "people_say": "One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50789820",
+      "https://news.ycombinator.com/item?id=50755787"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

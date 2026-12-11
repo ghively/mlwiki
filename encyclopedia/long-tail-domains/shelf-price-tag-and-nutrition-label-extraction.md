@@ -176,7 +176,7 @@ Nutrition extraction still leans on OCR plus a non-commercial LayoutLM model; no
 - **Weak at:** Hallucinated digits without fine-tuning; no shared test set
 - **Research note (no link, unverified):** OFF's own work suggests fine-tuning is needed for reliable barcode and price reading.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) · [Home](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)
-- **Family** (as declared on Hugging Face): others here built on it: [Zero-To-CAD-Qwen3-VL-2B](../long-tail-domains/text-to-cad.md#zero-to-cad-qwen3-vl-2b), [FireRed-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#firered-ocr), [InternVLA-A1-3B](../robotics-games-simulation/robot-vision-language-action-policies.md#internvla-a1-3b), [Qwen3-VL-Embedding (2B)](../vision/video-embeddings-and-video-text-retrieval.md#qwen3-vl-embedding-2b), [Qwen3-VL-Reranker-2B](../retrieval-embeddings/rerankers.md#qwen3-vl-reranker-2b), [Qwen3-VL-2B NABirds LoRA (vision-language fine-tune)](../science-bio-medical/bird-photo-classification.md#qwen3-vl-2b-nabirds-lora-vision-language-fine-tune) and 2 more
+- **Family** (as declared on Hugging Face): others here built on it: [Zero-To-CAD-Qwen3-VL-2B](../long-tail-domains/text-to-cad.md#zero-to-cad-qwen3-vl-2b), [FireRed-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#firered-ocr), [InternVLA-A1-3B](../robotics-games-simulation/robot-vision-language-action-policies.md#internvla-a1-3b), [Qwen3-VL-Embedding (2B / 8B)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#qwen3-vl-embedding-2b--8b), [Qwen3-VL-Reranker-2B](../retrieval-embeddings/rerankers.md#qwen3-vl-reranker-2b), [Qwen3-VL-2B NABirds LoRA (vision-language fine-tune)](../science-bio-medical/bird-photo-classification.md#qwen3-vl-2b-nabirds-lora-vision-language-fine-tune) and 2 more
 - **Popularity:** 508 Hugging Face likes · 1,054,943 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-VL-30B-A3B-Instruct (Q4_K_M)
@@ -186,10 +186,11 @@ Nutrition extraction still leans on OCR plus a non-commercial LayoutLM model; no
 - **What it does:** MoE vision-language model; 18.6 GB Q4_K_M file.
 - **Good at:** Faster image understanding than the dense 32B.
 - **Weak at:** Less accurate than the dense 32B on fine detail.
+- **What people say:** One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 
 ### Qwen3-VL-32B-Instruct (Q4_K_M)
 

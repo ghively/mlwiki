@@ -158,8 +158,9 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Segmentation toolkit and model zoo with lightweight real-time networks, human-segmentation models and export to Paddle Lite and ONNX.
 - **Good at:** Mobile and edge deployment, big zoo with permissive licence, strong in China-region toolchains.
 - **Weak at:** Paddle framework is less common in Western stacks; fewer English community write-ups.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a 'Target out of upper bound' error when training on custom data, though the bundled data works, and attributes it to the custom data's format.
 - **Links:** [Repo](https://github.com/PaddlePaddle/PaddleSeg)
+- **Discussion:** [1](https://stackoverflow.com/questions/72418877)
 - **Popularity:** 9,419 GitHub stars · licence on record: Apache-2.0
 
 ### PIDNet

@@ -1,6 +1,6 @@
 # Receipt and invoice extraction to JSON
 
-*Family: [Documents & text](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-02*
 
 Reads a receipt, invoice or similar form (image, PDF or OCR text) and returns the fields you care about, such as vendor, date, totals and line items, as structured JSON.
 
@@ -31,7 +31,6 @@ Open models still struggle with variable-length lists of line items, multi-page 
 | [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](#qwen3-vl-30b-a3b-instruct-q4_k_m) | neural-model | 20 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | active |
 | [Qwen3-VL-32B-Instruct (Q4_K_M)](#qwen3-vl-32b-instruct-q4_k_m) | neural-model | 22 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | active |
 | [Small VLM receipt-to-JSON fine-tunes (Qwen3-VL, LFM2-VL, Qwen3.5)](#small-vlm-receipt-to-json-fine-tunes-qwen3-vl-lfm2-vl-qwen35) | neural-model | 1 GB | ≤16 GB | nvidia, apple, cpu | mostly Apache-2.0 | active |
-| [Donut invoice and receipt fine-tunes](#donut-invoice-and-receipt-fine-tunes) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | MIT (CORD v2 and katanaml); Apache-2.0 (mychen76); to-be invoices fine-tune is non-commercial | superseded |
 | [LayoutLMv3 invoice and receipt token classifiers](#layoutlmv3-invoice-and-receipt-token-classifiers) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0 (non-commercial) | superseded |
 | [NuExtract 1.5 and tiny (text-only)](#nuextract-15-and-tiny-text-only) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | MIT | superseded |
 
@@ -181,10 +180,11 @@ Open models still struggle with variable-length lists of line items, multi-page 
 - **What it does:** MoE vision-language model; only 3B parameters active so it reads pages much faster than a dense 32B at similar memory.
 - **Good at:** Fast page-to-Markdown and table extraction on 24 GB cards or 32 GB Macs.
 - **Weak at:** Less accurate than the dense 32B on hard layouts.
+- **What people say:** One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 
 ### Qwen3-VL-32B-Instruct (Q4_K_M)
 
@@ -210,19 +210,6 @@ Open models still struggle with variable-length lists of line items, multi-page 
 - **Family** (as declared on Hugging Face): quantized from [sabaridsnfuji/Japanese-Receipt-VL-3B-JSON](https://huggingface.co/sabaridsnfuji/Japanese-Receipt-VL-3B-JSON)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50225563)
 - **Popularity:** 2 Hugging Face likes · 433 recent downloads · licence on record: apache-2.0
-
-### Donut invoice and receipt fine-tunes
-
-**neural-model** · by NAVER CLOVA plus community (katanaml, mychen76) · about 200M params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT (CORD v2 and katanaml); Apache-2.0 (mychen76); to-be invoices fine-tune is non-commercial · released 2022-07 · superseded
-
-- **What it does:** OCR-free encoder-decoder that reads a receipt or invoice image and generates JSON directly; fine-tuned releases for CORD receipts and invoices circulate on the Hub.
-- **Good at:** Small, trainable on your own invoices, no OCR step.
-- **Weak at:** Resolution limits on dense invoices; community fine-tunes vary in quality and licence.
-- **What people say:** HN practitioners say Donut works better than Nougat for invoices and records but that both fail sometimes, so an LLM check is added.
-- **Links:** [Hugging Face](https://huggingface.co/naver-clova-ix/donut-base-finetuned-cord-v2) · [Repo](https://github.com/clovaai/donut)
-- **Discussion:** [1](https://news.ycombinator.com/item?id=41203306)
-- **Popularity:** 6,923 GitHub stars · 122 Hugging Face likes · 2,987 recent downloads · licence on record: mit
-- **How it works, from the project's page** (picked by a model, not rewritten): “Donut consists of a vision encoder (Swin Transformer) and a text decoder (BART).” [source](https://huggingface.co/naver-clova-ix/donut-base-finetuned-cord-v2)
 
 ### LayoutLMv3 invoice and receipt token classifiers
 

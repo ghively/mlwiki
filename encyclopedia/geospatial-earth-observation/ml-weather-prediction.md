@@ -1,6 +1,6 @@
 # ML weather prediction
 
-*Family: [Geospatial & earth observation](README.md) · 29 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Geospatial & earth observation](README.md) · 31 entries · maturity: moving-fast · researched 2026-12-10*
 
 Neural networks that forecast global or regional weather (or short-term rain) from today's atmospheric state, in seconds to minutes on one GPU instead of hours on a supercomputer.
 
@@ -19,15 +19,17 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [Aardvark Weather](#aardvark-weather) | neural-model | ? | ? | nvidia | CC0-1.0 | maintained |
-| [ACE2 (Ai2 Climate Emulator)](#ace2-ai2-climate-emulator) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
+| [ACE2 (Ai2 Climate Emulator)](#ace2-ai2-climate-emulator) | neural-model | 2.2 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Anemoi (anemoi-core and anemoi-inference)](#anemoi-anemoi-core-and-anemoi-inference) | library | ? | ? | nvidia, cpu | Apache-2.0 | active |
 | [Aurora (small pretrained checkpoint)](#aurora-small-pretrained-checkpoint) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT on the Hub; the GitHub repo points to a LICENSE.txt and asks commercial users to contact Microsoft | active |
-| [CorrDiff](#corrdiff) | neural-model | ? | ? | nvidia | OpenMDW-1.1 on the era5-hrrr checkpoint | active |
+| [CorrDiff](#corrdiff) | neural-model | 3.3 GB | ≤16 GB | nvidia | OpenMDW-1.1 on the era5-hrrr checkpoint | active |
 | [Earth2Studio](#earth2studio) | library | ? | ? | nvidia | Apache-2.0 (individual checkpoints have their own terms) | active |
-| [ECMWF AIFS ENS v2](#ecmwf-aifs-ens-v2) | neural-model | ? | ? | nvidia | CC-BY-4.0 | active |
-| [ECMWF AIFS Single v2](#ecmwf-aifs-single-v2) | neural-model | ? | ? | nvidia | CC-BY-4.0 | active |
+| [earthkit-data](#earthkit-data) | library | ? | ? | cpu | unknown | active |
+| [earthkit-transforms](#earthkit-transforms) | library | ? | ? | cpu | unknown | active |
+| [ECMWF AIFS ENS v2](#ecmwf-aifs-ens-v2) | neural-model | 3.1 GB | ≤16 GB | nvidia | CC-BY-4.0 | active |
+| [ECMWF AIFS Single v2](#ecmwf-aifs-single-v2) | neural-model | 1.2 GB | ≤16 GB | nvidia | CC-BY-4.0 | active |
 | [Faster-WeatherNext](#faster-weathernext) | tool-app | 8 GB | ≤16 GB | nvidia | Apache-2.0 (downloads the CC BY 4.0 weights without redistributing them) | active |
-| [FourCastNet 3 (and Makani)](#fourcastnet-3-and-makani) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
+| [FourCastNet 3 (and Makani)](#fourcastnet-3-and-makani) | neural-model | 3.4 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [FuXi (and FuXi-2.1)](#fuxi-and-fuxi-21) | neural-model | ? | ? | nvidia, cpu | not stated on the repo page; check before use | maintained |
 | [GenCast (WeatherNext Gen)](#gencast-weathernext-gen) | neural-model | ? | ? | nvidia | Apache-2.0 code; weights CC BY 4.0 since 6 August 2026 | maintained |
 | [GraphCast and GraphCast_small](#graphcast-and-graphcast_small) | neural-model | 16 GB | ≤16 GB | nvidia | Apache-2.0 code; weights CC BY 4.0 since 6 August 2026 (earlier terms were non-commercial) | maintained |
@@ -42,9 +44,9 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 | [wradlib](#wradlib) | library | 1 GB | ≤16 GB | cpu | MIT-style (GitHub lists it as other; read the LICENSE file) | active |
 | [ai-models (ECMWF-lab)](#ai-models-ecmwf-lab) | library | ? | ? | nvidia, cpu | Apache-2.0 (model weights have their own, sometimes non-commercial, terms) | superseded |
 | [ArchesWeather](#archesweather) | neural-model | ? | ? | nvidia | BSD (Hub card tag) | superseded |
-| [ClimaX](#climax) | neural-model | ? | ? | nvidia | MIT | superseded |
+| [ClimaX](#climax) | neural-model | 0.5 GB | ≤16 GB | nvidia | MIT | superseded |
 | [DGMR (deep generative model of radar) PyTorch port](#dgmr-deep-generative-model-of-radar-pytorch-port) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | stale |
-| [ECMWF AIFS Single v1.1](#ecmwf-aifs-single-v11) | neural-model | ? | ? | nvidia | CC-BY-4.0 | superseded |
+| [ECMWF AIFS Single v1.1](#ecmwf-aifs-single-v11) | neural-model | 1.2 GB | ≤16 GB | nvidia | CC-BY-4.0 | superseded |
 | [FengWu](#fengwu) | neural-model | ? | ? | nvidia | no licence file shown on the GitHub repo | stale |
 | [Pangu-Weather](#pangu-weather) | neural-model | ? | ? | nvidia, cpu | CC BY-NC-SA 4.0 (commercial use forbidden) | stale |
 
@@ -63,7 +65,7 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 
 ### ACE2 (Ai2 Climate Emulator)
 
-**neural-model** · by Allen Institute for AI · n/a (spherical Fourier neural operator) params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2024-11 · active
+**neural-model** · by Allen Institute for AI · n/a (spherical Fourier neural operator) params · needs about 2.2 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2024-11 · active
 
 - **What it does:** Fast ML emulator of the atmosphere that runs weather to multi-decade climate rollouts; ERA5-trained and SHiELD-trained checkpoints plus the fme training package.
 - **Good at:** Stable long rollouts that conserve quantities; open weights, code and forcing data under Apache-2.0.
@@ -76,7 +78,7 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 
 ### Anemoi (anemoi-core and anemoi-inference)
 
-**library** · by ECMWF and European met services · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 · released unknown · active
+**library** · by ECMWF and European met services · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 · released 2024-07 · active
 
 - **What it does:** The open toolkit behind AIFS: build datasets, graphs, train and run data-driven weather models; anemoi-inference runs published checkpoints from a YAML file.
 - **Good at:** The supported route to run AIFS; modular; growing set of national models.
@@ -101,7 +103,7 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 
 ### CorrDiff
 
-**neural-model** · by NVIDIA · diffusion downscaling checkpoints (sizes not read) params · memory need unknown · runs on nvidia · licence: OpenMDW-1.1 on the era5-hrrr checkpoint · released 2026-09 · active
+**neural-model** · by NVIDIA · diffusion downscaling checkpoints (sizes not read) params · needs about 3.3 GB of memory (estimate) · runs on nvidia · licence: OpenMDW-1.1 on the era5-hrrr checkpoint · released 2026-09 · active
 
 - **What it does:** Generative downscaling from coarse ERA5-scale fields to kilometre-scale regional weather (ERA5 to HRRR, COSMO and CMIP6 variants on the Hub).
 - **Good at:** Local-scale detail for regional users; open checkpoints.
@@ -113,7 +115,7 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 
 ### Earth2Studio
 
-**library** · by NVIDIA · memory need unknown · runs on nvidia · licence: Apache-2.0 (individual checkpoints have their own terms) · released unknown · active
+**library** · by NVIDIA · memory need unknown · runs on nvidia · licence: Apache-2.0 (individual checkpoints have their own terms) · released 2024-05 · active
 
 - **What it does:** Framework with a zoo of prognostic, diagnostic and data-assimilation models behind one API for running AI weather and climate models.
 - **Good at:** One interface across many models; includes data fetchers.
@@ -124,21 +126,42 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 - **Popularity:** 1,273 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46772016) · [2](https://github.com/NVIDIA/earth2studio/pull/723) · [3](https://github.com/NVIDIA/earth2studio/pull/733) · [4](https://github.com/NVIDIA/earth2studio/pull/1257) · [5](https://github.com/NVIDIA/earth2studio/pull/730) · [6](https://github.com/NVIDIA/earth2studio/pull/912)
 
+### earthkit-data
+
+**library** · by ECMWF · memory need unknown · runs on cpu · licence: unknown · released 2026-06 · active
+
+- **What it does:** A Python library that gives one interface to read, convert and handle geospatial and meteorological data in many file formats. It is part of the earthkit family that ECMWF launched as version 1.0.
+- **Good at:** Uniform access to gridded weather and climate data in several formats, as its package summary describes.
+- **Weak at:** It is a data layer only and does not run any forecast model.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/ecmwf/earthkit-data/) · [Home](https://earthkit-data.readthedocs.io/)
+
+### earthkit-transforms
+
+**library** · by ECMWF · memory need unknown · runs on cpu · licence: unknown · released 2026-06 · active
+
+- **What it does:** A Python library of aggregation, analysis and transformation tools for meteorological and climate data on arbitrary dimensions. Version 1.0.0 is part of the earthkit 1.0 release.
+- **Good at:** Aggregations and climatology calculations on gridded data, with a stable interface promised across the 1.x series.
+- **Weak at:** It only transforms data and needs a separate data library to read and write files.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://earthkit-transforms.readthedocs.io/en/stable/release-notes/version_1.0_updates.html)
+
 ### ECMWF AIFS ENS v2
 
-**neural-model** · by ECMWF · 2.55 GB checkpoint (CRPS-trained ensemble model) params · memory need unknown · runs on nvidia · licence: CC-BY-4.0 · released 2026-01 · active
+**neural-model** · by ECMWF · 2.55 GB checkpoint (CRPS-trained ensemble model) params · needs about 3.1 GB of memory (estimate) · runs on nvidia · licence: CC-BY-4.0 · released 2026-01 · active
 
 - **What it does:** ECMWF's operational AI ensemble: many perturbed forecast members for probabilistic outputs, trained with a CRPS loss.
 - **Good at:** Native probabilistic forecasts with open weights.
 - **Weak at:** Larger than the single-run model; hardware requirement unpublished on the card.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that AIFS ENS 2.0 fails with the ERA5 complete reanalysis dataset while v1.0 worked, and the maintainer attributes it to checkpoint metadata that sets a default stream, advising that the stream be set in the input configuration.
 - **Links:** [Hugging Face](https://huggingface.co/ecmwf/aifs-ens-2.0)
+- **Discussion:** [1](https://huggingface.co/ecmwf/aifs-ens-2.0/discussions/1)
 - **Popularity:** 8 Hugging Face likes · 3,844 recent downloads · licence on record: cc-by-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The AIFS is ECMWF's Artificial Intelligence Forecasting System.” “It is run operationally by ECMWF, generating a 51-member 15-day (6-hourly) global forecast four times per day.” “AIFS ENS v2 is based on a graph neural network (GNN) encoder and decoder, and a sliding window transformer processor.” [source](https://huggingface.co/ecmwf/aifs-ens-2.0)
 
 ### ECMWF AIFS Single v2
 
-**neural-model** · by ECMWF · graph neural network encoder/decoder with a sliding-window transformer processor (994 MB checkpoint) params · memory need unknown · runs on nvidia · licence: CC-BY-4.0 · released 2026-01 · active
+**neural-model** · by ECMWF · graph neural network encoder/decoder with a sliding-window transformer processor (994 MB checkpoint) params · needs about 1.2 GB of memory (estimate) · runs on nvidia · licence: CC-BY-4.0 · released 2026-01 · active
 
 - **What it does:** ECMWF's operational data-driven global forecast: one 15-day, 6-hourly run four times a day, now with 11 wave variables, snow and 10 hPa levels. The checkpoint is open and runs with anemoi-inference; the forecast outputs are also free on ECMWF open data.
 - **Good at:** Official open weights from a national weather centre; wave and snow outputs; the same model also served through third-party APIs.
@@ -165,7 +188,7 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 
 ### FourCastNet 3 (and Makani)
 
-**neural-model** · by NVIDIA · 2.84 GB checkpoint; spherical convolutional architecture params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-11 · active
+**neural-model** · by NVIDIA · 2.84 GB checkpoint; spherical convolutional architecture params · needs about 3.4 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-11 · active
 
 - **What it does:** Probabilistic global ensemble forecasting with a purely convolutional spherical network, up to 60-day rollouts; NVIDIA says a 60-day 0.25 degree forecast takes under 4 minutes on a single GPU. Makani is the training library.
 - **Good at:** Very fast ensemble generation; Apache-2.0 checkpoint on the Hub.
@@ -325,7 +348,7 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 
 ### ai-models (ECMWF-lab)
 
-**library** · by ECMWF-lab · n/a (runs Pangu-Weather, FourCastNet, FourCastNetV2, GraphCast) params · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 (model weights have their own, sometimes non-commercial, terms) · released unknown · superseded
+**library** · by ECMWF-lab · n/a (runs Pangu-Weather, FourCastNet, FourCastNetV2, GraphCast) params · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 (model weights have their own, sometimes non-commercial, terms) · released 2023-05 · superseded
 
 - **What it does:** Command-line runner that feeds ECMWF data to several AI weather models and handles the output; a 10-day forecast takes minutes on a GPU or hours on a CPU.
 - **Good at:** Historical one-command runs of the first generation of AI models.
@@ -348,7 +371,7 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 
 ### ClimaX
 
-**neural-model** · by Microsoft Research and UCLA · not stated on the repo page params · memory need unknown · runs on nvidia · licence: MIT · released 2023 · superseded
+**neural-model** · by Microsoft Research and UCLA · not stated on the repo page params · needs about 0.5 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2023 · superseded
 
 - **What it does:** An early weather-and-climate foundation model fine-tunable for forecasting, downscaling and projection.
 - **Good at:** Historical reference for foundation-model weather work.
@@ -364,13 +387,14 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 - **What it does:** Precipitation nowcasting (next 90 minutes of radar) with a generative model that samples several plausible futures; weights on the Hub are trained only on the sample dataset.
 - **Good at:** Open reimplementation with data on the Hub (UK radar and US MRMS).
 - **Weak at:** Pretrained weights are sample-trained, not full-scale; the full UK dataset is about 1 TB; last Hub update 2022.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a TypeError when calling from_pretrained, caused by a missing use_auth_token argument in the hub mixin, and the reporter says a local edit to the hub mixin fixed it.
 - **Links:** [Hugging Face](https://huggingface.co/openclimatefix/dgmr) · [Repo](https://github.com/openclimatefix/skillful_nowcasting)
+- **Discussion:** [1](https://huggingface.co/openclimatefix/dgmr/discussions/1)
 - **Popularity:** 301 GitHub stars · 1 Hugging Face likes · 2,304 recent downloads · licence on record: mit
 
 ### ECMWF AIFS Single v1.1
 
-**neural-model** · by ECMWF · similar GNN-transformer, earlier training data params · memory need unknown · runs on nvidia · licence: CC-BY-4.0 · released 2025-07 · superseded
+**neural-model** · by ECMWF · similar GNN-transformer, earlier training data params · needs about 1.2 GB of memory (estimate) · runs on nvidia · licence: CC-BY-4.0 · released 2025-07 · superseded
 
 - **What it does:** The previous operational AIFS Single release, replaced on 12 May 2026 by v2.
 - **Good at:** Still documented with the Colab notebook many people started from.
@@ -399,8 +423,9 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 - **What it does:** The 3D Earth-specific transformer that first matched traditional forecasts; released as ONNX files that run on CPU or GPU through onnxruntime.
 - **Good at:** Easy ONNX route; the ECMWF ai-models runner supports it.
 - **Weak at:** Non-commercial; wants ERA5 or ECMWF initial fields in a specific format; accuracy drops slightly with ECMWF initial conditions; RAM needs not stated.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter describes Pangu-Weather as essentially a vision transformer with little explicit physics, and finds such simple approaches surprisingly accurate. A developer of an alternative says that Pangu-Weather and similar models need ERA5 data and more than 80GB of GPU memory for inference.
 - **Links:** [Repo](https://github.com/198808xc/Pangu-Weather)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41139121) · [2](https://news.ycombinator.com/item?id=46655420)
 - **Popularity:** 1,403 GitHub stars
 
 ## Where to watch

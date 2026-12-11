@@ -37,7 +37,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 | [tasksource NLI models (ModernBERT-large-nli, UltraBERT-150M-nli, deberta-v3 tasksource-nli)](#tasksource-nli-models-modernbert-large-nli-ultrabert-150m-nli-deberta-v3-tasksource-nli) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [THX-02](#thx-02) | neural-model | 9 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [vLLM Semantic Router d3 decision models (d3-edge, d3-lite, d3-nano, d3-mini)](#vllm-semantic-router-d3-decision-models-d3-edge-d3-lite-d3-nano-d3-mini) | neural-model | 0.9 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
-| [zeroshot-choice-400m](#zeroshot-choice-400m) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (training data carries mixed CC licences; check) | early |
+| [zeroshot-choice-400m](#zeroshot-choice-400m) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (training data carries mixed CC licences; check) | active |
 | [bart-large-mnli](#bart-large-mnli) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | superseded |
 | [Early HF zero-shot checkpoints (joeddav xlm-roberta-large-xnli, typeform distilbert-mnli, valhalla distilbart-mnli)](#early-hf-zero-shot-checkpoints-joeddav-xlm-roberta-large-xnli-typeform-distilbert-mnli-valhalla-distilbart-mnli) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia | MIT (xlm-roberta-large-xnli); others not declared on the card | superseded |
 | [fastText supervised classifier](#fasttext-supervised-classifier) | library | 0.1 GB | ≤16 GB | cpu, mcu, phone | MIT | stale |
@@ -90,7 +90,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **Weak at:** Zero-shot label similarity is noisier than NLI or label-conditioned models; frozen embeddings cap accuracy on subtle tasks.
 - **What people say:** A 2026 zero-shot benchmark paper found embedding models give the best balance of accuracy and speed, and a Polish few-shot study used this exact recipe as a baseline next to SetFit.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) · [Repo](https://github.com/huggingface/sentence-transformers) · [Paper](https://arxiv.org/pdf/2603.11991)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base); others here built on it: [Octen-Embedding-0.6B / 4B / 8B](../retrieval-embeddings/text-embeddings.md#octen-embedding-06b--4b--8b), [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skill-venus-embedding-06b)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base); others here built on it: [Octen-Embedding-0.6B / 4B / 8B](../retrieval-embeddings/text-embeddings.md#octen-embedding-06b--4b--8b), [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/text-embeddings.md#skill-venus-embedding-06b)
 - **Discussion:** [1](https://arxiv.org/pdf/2404.17832)
 - **Popularity:** 19,334 GitHub stars · 1,304 Hugging Face likes · 5,503,110 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/huggingface/sentence-transformers/issues/75) · [2](https://github.com/huggingface/sentence-transformers/issues/695)
@@ -284,7 +284,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 
 ### zeroshot-choice-400m
 
-**neural-model** · by kavoye · 396M params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 (training data carries mixed CC licences; check) · released 2026-11 · early
+**neural-model** · by kavoye · 396M params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 (training data carries mixed CC licences; check) · released 2026-11 · active
 
 - **What it does:** An Ettin/ModernBERT reranker-based encoder that picks among options you supply (labels, yes/no, actions, multiple choice), scoring all options in one pass independent of order.
 - **Good at:** One pass for many options; handles yes/no and action selection as well as labels.

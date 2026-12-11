@@ -1,6 +1,6 @@
 # Z
 
-54 entries. [All letters](../INDEX.md) · [families](../README.md)
+64 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Z-Ant](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#z-ant) — Microcontroller model compilers and quantisers
 - [Z-Image (base)](../generation-image-3d-animation/text-to-image-general.md#z-image-base) — Text-to-image (general)
@@ -18,10 +18,14 @@
 - [Zamba](../science-bio-medical/camera-trap-wildlife-detection.md#zamba) — Camera-trap wildlife detection
 - [ZBar](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zbar) — Barcode, QR code and machine-readable-zone reading
 - [zbar-wasm](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zbar-wasm) — Barcode, QR code and machine-readable-zone reading
+- [Zed](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#zed) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [Zed editor edit prediction](../mid-size-single-job-llms/next-edit-prediction.md#zed-editor-edit-prediction) — Next-edit prediction
+- [Zeek](../security-ops/network-and-runtime-intrusion-detection.md#zeek) — Network and runtime intrusion detection
 - [Zeek](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#zeek) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
 - [Zeek](../security-ops/network-intrusion-detection-signatures-and-ml.md#zeek) — Network intrusion detection (signatures and ML)
+- [zembed-1](../retrieval-embeddings/text-embeddings.md#zembed-1) — Text embeddings
 - [Zemberek-NLP](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#zemberek-nlp) — Morphological analysers and language-specific tokenisers
+- [ZenML](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#zenml) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Zenodo](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#zenodo) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
 - [zEpid](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#zepid) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [zerank-1-small / zerank-2](../retrieval-embeddings/rerankers.md#zerank-1-small--zerank-2) — Rerankers
@@ -42,14 +46,20 @@
 - [Zingg](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#zingg) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
 - [ZIPA](../speech-audio/phoneme-recognition-pronunciation-assessment-and-phonetic-analysis.md#zipa) — Phoneme recognition, pronunciation assessment and phonetic analysis
 - [ZipSplat](../vision/multi-view-3d-reconstruction.md#zipsplat) — Multi-view 3D reconstruction
+- [ZITADEL](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#zitadel) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [ZoeDepth](../vision/metric-depth-estimation.md#zoedepth) — Metric depth estimation
-- [Zoekt](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#zoekt) — Classic keyword search ranking (BM25)
 - [Zoekt](../retrieval-embeddings/code-embeddings-and-code-search.md#zoekt) — Code embeddings and code search
+- [Zoekt](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#zoekt) — Classic keyword search ranking (BM25)
 - [ZoneMinder](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#zoneminder) — Motion and background-subtraction detection
+- [ZoneMinder](../ecosystems-hubs-catalogs/open-source-nvr-hubs-scrypted.md#zoneminder) — Open-source NVR hubs (Scrypted)
 - [Zonos v0.1](../speech-audio/voice-cloning-and-expressive-speech.md#zonos-v01) — Voice cloning and expressive speech
 - [ZONOS3-Mini](../speech-audio/voice-cloning-and-expressive-speech.md#zonos3-mini) — Voice cloning and expressive speech
+- [ZONOS3-Mini](../tiny-tinyml-on-device/tiny-text-to-speech.md#zonos3-mini) — Tiny text-to-speech
 - [Zoobot](../science-bio-medical/galaxy-morphology.md#zoobot) — Galaxy morphology
+- [zotero-mcp (kujenga)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#zotero-mcp-kujenga) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
+- [zotero-mcp-local](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#zotero-mcp-local) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [ZTC-Judge (4B, 9B, 27B probes on Qwen3.5)](../agents-safety/judges-and-reward-models.md#ztc-judge-4b-9b-27b-probes-on-qwen35) — Judges and reward models
+- [zvec](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#zvec) — Vector indexes and local vector databases
 - [ZXing (Java)](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zxing-java) — Barcode, QR code and machine-readable-zone reading
 - [zxing-cpp](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zxing-cpp) — Barcode, QR code and machine-readable-zone reading
 - [zxing-cpp and ZBar (barcode and QR readers)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#zxing-cpp-and-zbar-barcode-and-qr-readers) — Classic feature detection and image processing (OpenCV)

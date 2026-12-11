@@ -1,6 +1,6 @@
 # Text normalisation, inverse text normalisation and truecasing
 
-*Family: [Speech & audio](README.md) · 11 entries · maturity: mature · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
 
 Turns written text into speakable words before TTS (normalisation), turns ASR output like twenty twenty six into 2026 (inverse normalisation), and restores capitalisation and punctuation.
 
@@ -26,7 +26,6 @@ No open learned ITN model that handles many languages and code-switching; the ma
 | [pynini and OpenGrm](#pynini-and-opengrm) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
 | [WeTextProcessing](#wetextprocessing) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | active |
 | [Moses truecaser](#moses-truecaser) | classical-method | 0.1 GB | ≤16 GB | cpu | LGPL-2.1 | stale |
-| [recasepunc](#recasepunc) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | stale |
 | [Sparrowhawk](#sparrowhawk) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | superseded |
 | [truecase (Python)](#truecase-python) | classical-method | 50 MB | ≤16 GB | cpu | Apache-2.0 | stale |
 
@@ -130,19 +129,6 @@ No open learned ITN model that handles many languages and code-switching; the ma
 - **Research note (no link, unverified):** Still used inside old MT toolchains.
 - **Links:** [Repo](https://github.com/moses-smt/mosesdecoder)
 - **Popularity:** 1,625 GitHub stars · licence on record: LGPL-2.1
-
-### recasepunc
-
-**neural-model** · by community (benob) · BERT-sized params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: BSD-3-Clause · released 2021-09 · stale
-
-- **What it does:** Transformer tagger that recases and repunctuates ASR transcripts for a few languages.
-- **Good at:** Pairs with Kaldi and Vosk pipelines that output lower-case text.
-- **Weak at:** Few languages; last updated 2024.
-- **Research note (no link, unverified):** Used alongside Vosk-style outputs.
-- **Links:** [Repo](https://github.com/benob/recasepunc)
-- **Popularity:** 142 GitHub stars · licence on record: BSD-3-Clause
-- **How it works, from the project's page** (picked by a model, not rewritten): “This system converts a sequence of lowercase tokens without punctuation to a sequence of cased tokens with punctuation.” [source](https://github.com/benob/recasepunc)
-- **Discussions that name it:** [1](https://github.com/benob/recasepunc/issues/20) · [2](https://github.com/benob/recasepunc/issues/6) · [3](https://github.com/benob/recasepunc/issues/5) · [4](https://github.com/benob/recasepunc/issues/4)
 
 ### Sparrowhawk
 

@@ -1,0 +1,415 @@
+{
+ "chunk": "new-agent-memory",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Gives LLM agents persistent memory across sessions by storing, summarising, linking and retrieving past interactions and facts, and by managing what is placed in the model context window.",
+   "uses": [
+    "Long-term recall of user preferences and facts across chat sessions",
+    "Keeping a long-running agent within a fixed context window by paging and summarising",
+    "Building a temporal knowledge graph of facts that change over time",
+    "Extracting and updating user profiles from conversations",
+    "Running background memory consolidation while the agent is idle"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Agent memory has moved from research prototypes to packaged libraries and servers in about two years. Letta, which grew out of the MemGPT paper, runs as a stateful agent server and can use local model servers such as Ollama. Cognee and Zep Graphiti both build knowledge graphs from text, and Cognee's official documentation describes a fully local setup with Ollama for generation and embeddings. mem0 and Memobase focus on extracting user facts and profiles from chats and expose them through an API. LangMem offers memory tools for LangGraph-style agents, while A-MEM and MIRIX are research systems whose code is published alongside papers. The field changes quickly: several projects renamed, split or added hosted tiers during 2025 and 2026, so version and licence checks have to be redone at each use.",
+   "gap": "Most libraries default to a hosted LLM or hosted embedding API, and local operation has to be configured by hand. Graphiti's default path calls OpenAI-style APIs, and its Ollama route comes from a community package rather than the main project. Licence statements are inconsistent across package indexes and repositories, and several entries here could not be confirmed from the project licence file. Evaluation claims in papers are self-reported and differ between sources, so no ranking is given. Memory quality depends heavily on the model that does extraction; small local models often fail at graph extraction or structured output.",
+   "watch": [
+    "Letta release notes",
+    "mem0 changelog",
+    "Graphiti releases",
+    "Cognee releases",
+    "LangMem releases",
+    "A-MEM paper revisions"
+   ],
+   "entries": [
+    {
+     "name": "Letta (formerly MemGPT)",
+     "org": "Letta",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not confirmed (check the project LICENSE file)",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Stateful agent framework and server that gives an agent editable core memory, archival memory and recall of its message history, with tools for the agent to manage its own memory.",
+     "good_at": "Persistent agents that remember across sessions and manage their own context window; a documented local mode and Ollama provider integration.",
+     "weak_at": "Setup has changed across versions (the memgpt command and the letta command differ), and the agent runtime is heavier than a plain memory library.",
+     "people_say": "One commenter, from the Letta team, says the platform now supports Anthropic's memory tool and works well. Another finds Letta-style memory complementary to other tools, though an agent can get confused about which store to use. A third is evaluating a fork of a personal-assistant bot by Letta and expects to move their own agent to it.",
+     "links": {
+      "home": "https://docs.letta.com",
+      "paper": "https://arxiv.org/abs/2310.08560",
+      "pypi": "https://pypi.org/project/letta/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45431327",
+      "https://news.ycombinator.com/item?id=46297734",
+      "https://news.ycombinator.com/item?id=46829777"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "mem0",
+     "org": "mem0ai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not confirmed (a search listing says Apache-2.0; the PyPI record shows no licence field)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Memory layer that extracts facts from conversations, stores them in a vector store and optionally a graph store, and returns relevant memories on later queries.",
+     "good_at": "Simple add and search API for user memories, with a self-hosted open-source option documented by the project.",
+     "weak_at": "Graph features need LLMs with solid tool-calling; the official docs were not confirmed to cover Ollama, and third-party wrappers fill that gap.",
+     "people_say": "One commenter, who built a competing memory tool, reports it leaked less context than Mem0 in a head-to-head test. Another finds memory systems, Mem0 included, hard to use because models tend to over-generalize when writing memories.",
+     "links": {
+      "home": "https://docs.mem0.ai",
+      "pypi": "https://pypi.org/project/mem0ai/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50592014",
+      "https://news.ycombinator.com/item?id=50408349"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Graphiti",
+     "org": "Zep",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (from secondary listings; the project LICENSE file was not opened)",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Temporal knowledge graph library that builds an evolving graph of entities and facts from episodes of text, keeping validity times on each fact.",
+     "good_at": "Facts that change over time, with history kept rather than overwritten; the underlying paper describes the temporal design.",
+     "weak_at": "Default configuration calls hosted LLM and embedding APIs; a local Ollama route exists only through a community package, so it needs manual configuration.",
+     "people_say": "One commenter describes building agent memory with Graphiti and FalkorDB, and comparing markdown-first with graph-first approaches. Another analyses Graphiti as the richest-structured option among several memory tools, with bi-temporal edges and contradiction detection. A third runs it in a homegrown setup.",
+     "links": {
+      "home": "https://help.getzep.com/graphiti/graphiti/overview",
+      "paper": "https://arxiv.org/abs/2501.13956",
+      "pypi": "https://pypi.org/project/graphiti-core/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49710039",
+      "https://news.ycombinator.com/item?id=47064586",
+      "https://news.ycombinator.com/item?id=47576124"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Cognee",
+     "org": "topoteretes",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (PyPI classifier)",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Builds a semantic knowledge graph and vector index from documents and conversations, then answers queries by combining graph and vector retrieval.",
+     "good_at": "Official local guide for running generation and embeddings through Ollama with no API key; works with a local embedding model.",
+     "weak_at": "The docs warn that results depend heavily on the chosen local model, and some models produce compounding errors during graph construction; the API names changed between versions.",
+     "people_say": "One commenter reports that in a test of a dozen memory systems used by coding agents, Cognee was among the most accurate and cheaper to run than a wiki-style baseline, but was the slowest tested. A competing tool's creator argues that Cognee, like other memory systems, sends text to an LLM for extraction, which gets costly at scale.",
+     "links": {
+      "home": "https://docs.cognee.ai/guides/local-ollama",
+      "pypi": "https://pypi.org/project/cognee/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49753998",
+      "https://news.ycombinator.com/item?id=47143873"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "LangMem",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Prebuilt utilities for memory management: tools for an agent to write and search semantic and episodic memories, extraction of user profiles, and background memory processing.",
+     "good_at": "Fits agents built with the LangGraph ecosystem and separates hot-path memory writes from background consolidation.",
+     "weak_at": "Tied to the LangChain stack; the local-model path was not confirmed from the docs read, so it depends on which chat model the user wires in.",
+     "people_say": "One commenter, who built a TypeScript memory library, says it avoids the Python-heavy overhead of LangMem.",
+     "links": {
+      "home": "https://langchain-ai.github.io/langmem/",
+      "pypi": "https://pypi.org/project/langmem/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47856945"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "A-MEM",
+     "org": "agiresearch (paper by Xu, Liang, Mei, Gao, Tan and Zhang)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not confirmed",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Research memory system in which each new memory becomes a linked note, and new notes can update older notes, following a Zettelkasten-style organisation.",
+     "good_at": "Self-organising memory without predefined storage schema; the method is clearly described in the paper.",
+     "weak_at": "Research code rather than a packaged library; licence and model-compatibility details were not confirmed from the repository, which could not be opened here.",
+     "people_say": "",
+     "links": {
+      "home": "https://arxiv.org/abs/2502.12110",
+      "paper": "https://arxiv.org/abs/2502.12110"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MemOS",
+     "org": "MemTensor",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (PyPI record for the MemoryOS package)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Memory operating system for LLMs that treats plaintext, activation and parametric memory as schedulable resources behind one API.",
+     "good_at": "Broad scope covering several memory types, with the project stating compatibility with Ollama and Hugging Face models.",
+     "weak_at": "Wide scope makes it heavier to adopt; the performance claims in the paper are self-reported and were not independently checked.",
+     "people_say": "",
+     "links": {
+      "home": "https://memos.openmem.net",
+      "paper": "https://arxiv.org/abs/2507.03724",
+      "pypi": "https://pypi.org/project/MemoryOS/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Memobase",
+     "org": "memodb-io",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (PyPI record)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Backend for per-user memory that keeps a structured profile and an event timeline for each user, updated from batched chat buffers.",
+     "good_at": "Per-user profile and timeline design, with a client library and a self-hostable server.",
+     "weak_at": "Server-side setup is needed; local model support for profile extraction was not confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/memobase/",
+      "pypi": "https://pypi.org/project/memobase/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MIRIX",
+     "org": "Mirix-AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (PyPI client record)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Multi-agent memory system with six memory types and a manager agent per type, plus a chat agent for querying the stored memories.",
+     "good_at": "Explicit split of memory into core, episodic, semantic, procedural, resource and knowledge-vault stores.",
+     "weak_at": "Several agents means several model calls per memory update; local-model operation was not confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.mirix.io",
+      "paper": "https://arxiv.org/abs/2507.07957",
+      "pypi": "https://pypi.org/project/mirix/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Second Me",
+     "org": "Mindverse",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (from a search listing; the project LICENSE file was not opened)",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Personal memory system that builds a model of a user's knowledge and style from their data, run as a local app.",
+     "good_at": "Designed to run on the user's own machine with local model deployment; the paper describes the memory design.",
+     "weak_at": "Some features are described as being integrated into the open-source code gradually, so the public code may lag the paper; hardware needs were not confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://arxiv.org/abs/2503.08102",
+      "paper": "https://arxiv.org/abs/2503.08102"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Memoripy",
+     "org": "caspianmoon",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI classifier)",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Context-aware memory manager with short-term and long-term memory stores for interactive applications.",
+     "good_at": "Small, MIT-licensed library whose package description names both OpenAI and Ollama APIs.",
+     "weak_at": "Last PyPI release is from late 2024, so compatibility with current Python and model servers is uncertain.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/memoripy/",
+      "pypi": "https://pypi.org/project/memoripy/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Memary",
+     "org": "kingjulio8238",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI classifier)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Long-term memory layer for autonomous agents, storing past interactions and entity relations for later retrieval.",
+     "good_at": "Simple MIT-licensed design aimed at agents that accumulate knowledge over time.",
+     "weak_at": "Last PyPI release is from May 2024 and no local-model integration was confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/memary/",
+      "pypi": "https://pypi.org/project/memary/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sleep-time compute",
+     "org": "Letta and UC Berkeley researchers",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "n/a (method described in a paper)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Technique in which an agent reasons over its stored context while idle, so less reasoning is needed at query time.",
+     "good_at": "Lowers per-query compute when user queries are predictable from stored context; Letta ships it as sleep-time agents.",
+     "weak_at": "Benefit depends on how predictable queries are; secondary write-ups give differing figures, so the paper should be read directly.",
+     "people_say": "One commenter finds the idea interesting and credits Letta with pushing the space forward. Another says sleep-time compute architectures are changing the problem.",
+     "links": {
+      "home": "https://arxiv.org/abs/2504.13171",
+      "paper": "https://arxiv.org/abs/2504.13171"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44510568",
+      "https://news.ycombinator.com/item?id=46258290"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Rolling summary buffer and recursive summarisation",
+     "org": "classical technique (MemGPT paper describes recursive summaries)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "n/a (technique)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Keeps the newest messages verbatim and replaces older turns with a running summary so the conversation fits a fixed context window.",
+     "good_at": "Simple, model-agnostic and cheap; works with any local chat model.",
+     "weak_at": "Lossy: details dropped from the summary cannot be recovered, and summary quality depends on the model.",
+     "people_say": "",
+     "links": {
+      "home": "https://arxiv.org/abs/2310.08560",
+      "paper": "https://arxiv.org/abs/2310.08560"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Retrieval over chat history (RAG for memory)",
+     "org": "classical technique (Lewis et al. retrieval-augmented generation)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "n/a (technique)",
+     "released": "2020",
+     "status": "active",
+     "does": "Stores past messages or notes as chunks with embeddings and retrieves the most similar ones into the prompt when needed.",
+     "good_at": "Scales to large histories and works with any local embedding model served by Ollama or llama.cpp.",
+     "weak_at": "Retrieval misses facts that are phrased differently or spread across many chunks, and it does not update stored facts on its own.",
+     "people_say": "",
+     "links": {
+      "home": "https://arxiv.org/abs/2005.11401",
+      "paper": "https://arxiv.org/abs/2005.11401"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

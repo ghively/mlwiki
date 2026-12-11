@@ -18,17 +18,17 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [CubePart](#cubepart) | neural-model | ? | ? | nvidia | OpenRAIL | active |
-| [HoloPart](#holopart) | neural-model | ? | ? | nvidia | MIT | maintained |
-| [Hunyuan3D-Part (P3-SAM and X-Part)](#hunyuan3d-part-p3-sam-and-x-part) | neural-model | ? | ? | nvidia | not stated on the HF card (repo licence listed as other) | maintained |
-| [MeshAxiom-Base](#meshaxiom-base) | neural-model | ? | ? | nvidia, amd | code Apache-2.0; no separate public licence for the weights; DINOv3 tensors under Meta's licence | active |
-| [MeshCoder](#meshcoder) | neural-model | ? | ? | nvidia | CC-BY-NC-SA-4.0 (HF card); repo lists MIT | maintained |
-| [OmniPart](#omnipart) | neural-model | ? | ? | nvidia | MIT | maintained |
+| [CubePart](#cubepart) | neural-model | 11.9 GB | ≤16 GB | nvidia | OpenRAIL | active |
+| [HoloPart](#holopart) | neural-model | 3.9 GB | ≤16 GB | nvidia | MIT | maintained |
+| [Hunyuan3D-Part (P3-SAM and X-Part)](#hunyuan3d-part-p3-sam-and-x-part) | neural-model | 11.4 GB | ≤16 GB | nvidia | not stated on the HF card (repo licence listed as other) | maintained |
+| [MeshAxiom-Base](#meshaxiom-base) | neural-model | 25.3 GB | 32 GB class | nvidia, amd | code Apache-2.0; no separate public licence for the weights; DINOv3 tensors under Meta's licence | active |
+| [MeshCoder](#meshcoder) | neural-model | 7.9 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0 (HF card); repo lists MIT | maintained |
+| [OmniPart](#omnipart) | neural-model | 3.6 GB | ≤16 GB | nvidia | MIT | maintained |
 | [PartCrafter](#partcrafter) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | maintained |
-| [PartField](#partfield) | neural-model | ? | ? | nvidia | see repo (listed as other) | maintained |
+| [PartField](#partfield) | neural-model | 1.5 GB | ≤16 GB | nvidia | see repo (listed as other) | maintained |
 | [PartPacker](#partpacker) | neural-model | 12 GB | ≤16 GB | nvidia | NVIDIA Non-Commercial licence | maintained |
 | [SATO (Strips as Tokens)](#sato-strips-as-tokens) | neural-model | ? | ? | nvidia | GPL-3.0 (code) | active |
-| [BPT (Blocked and Patchified Tokenization)](#bpt-blocked-and-patchified-tokenization) | neural-model | ? | ? | nvidia | MIT (HF weights card); repo licence unspecified | stale |
+| [BPT (Blocked and Patchified Tokenization)](#bpt-blocked-and-patchified-tokenization) | neural-model | 2 GB | ≤16 GB | nvidia | MIT (HF weights card); repo licence unspecified | stale |
 | [Instant Meshes](#instant-meshes) | classical-method | 1 GB | ≤16 GB | cpu | BSD-style (GitHub lists NOASSERTION) | stale |
 | [MeshAnything (V1)](#meshanything-v1) | neural-model | 8 GB | ≤16 GB | nvidia | unspecified on card (repo NOASSERTION) | superseded |
 | [MeshAnything V2](#meshanything-v2) | neural-model | 8 GB | ≤16 GB | nvidia | MIT (HF card; GitHub licence field is unspecified) | stale |
@@ -38,7 +38,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 
 ### CubePart
 
-**neural-model** · by Roblox · multi-part DiT plus VAE (size not stated) params · memory need unknown · runs on nvidia · licence: OpenRAIL · released 2026-05 · active
+**neural-model** · by Roblox · multi-part DiT plus VAE (size not stated) params · needs about 11.9 GB of memory (estimate) · runs on nvidia · licence: OpenRAIL · released 2026-05 · active
 
 - **What it does:** Open-vocabulary, part-controllable text-to-3D: from a global prompt and a user-defined parts schema it generates meshes that assemble into one object while respecting the schema.
 - **Good at:** Text-driven generation where you decide which parts exist.
@@ -52,7 +52,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 
 ### HoloPart
 
-**neural-model** · by VAST-AI Research · 1.6B params · memory need unknown · runs on nvidia · licence: MIT · released 2025-04 · maintained
+**neural-model** · by VAST-AI Research · 1.6B params · needs about 3.9 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-04 · maintained
 
 - **What it does:** Generative 3D part amodal segmentation: given a mesh and a face mask, it completes each segmented part into a full closed part including hidden interior surfaces.
 - **Good at:** Decomposing an existing shape into complete, editable parts.
@@ -65,7 +65,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 
 ### Hunyuan3D-Part (P3-SAM and X-Part)
 
-**neural-model** · by Tencent · X-Part model 6.6 GB; P3-SAM 0.45 GB params · memory need unknown · runs on nvidia · licence: not stated on the HF card (repo licence listed as other) · released 2025-09 · maintained
+**neural-model** · by Tencent · X-Part model 6.6 GB; P3-SAM 0.45 GB params · needs about 11.4 GB of memory (estimate) · runs on nvidia · licence: not stated on the HF card (repo licence listed as other) · released 2025-09 · maintained
 
 - **What it does:** A two-step pipeline: P3-SAM segments any mesh into semantic parts and bounding boxes, then a light version of X-Part generates complete, structure-coherent parts.
 - **Good at:** Part segmentation that handles any input mesh; best input for X-Part is a scanned or AI-generated mesh.
@@ -79,7 +79,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 
 ### MeshAxiom-Base
 
-**neural-model** · by AlayaLab · unknown (vertex and topology diffusion checkpoints) params · memory need unknown · runs on nvidia, amd · licence: code Apache-2.0; no separate public licence for the weights; DINOv3 tensors under Meta's licence · released 2026-10 · active
+**neural-model** · by AlayaLab · unknown (vertex and topology diffusion checkpoints) params · needs about 25.3 GB of memory (estimate) · runs on nvidia, amd · licence: code Apache-2.0; no separate public licence for the weights; DINOv3 tensors under Meta's licence · released 2026-10 · active
 
 - **What it does:** Generates a triangle mesh from one image and a target face count by placing vertices on a sparse octree and predicting which vertices form each triangle; records a manifest with face counts and boundary-edge reports.
 - **Good at:** Controllable face budgets (for example 4K to 8K triangles) and geometry reports; has a sequential low-VRAM mode for ROCm.
@@ -91,20 +91,22 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 
 ### MeshCoder
 
-**neural-model** · by InternRobotics · LLM-based (size not verified) params · memory need unknown · runs on nvidia · licence: CC-BY-NC-SA-4.0 (HF card); repo lists MIT · released 2025-11 · maintained
+**neural-model** · by InternRobotics · LLM-based (size not verified) params · needs about 7.9 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-SA-4.0 (HF card); repo lists MIT · released 2025-11 · maintained
 
 - **What it does:** Generates structured, editable Blender-style code from a point cloud so an object is returned as parts with parameters; a 2026 follow-up (MegaParts) scales this to part-aware objects with up to 300 parts.
 - **Good at:** Editable, structured part code rather than frozen triangles.
 - **Weak at:** Licence conflict between repo and HF card; needs point-cloud input.
+- **What people say:** One commenter who works on CAD AI reports that MeshCoder seems to work mainly on shapes close to its training data, and that the current projects lack enough training to handle arbitrary models.
 - **Links:** [Hugging Face](https://huggingface.co/InternRobotics/MeshCoder) · [Repo](https://github.com/InternRobotics/MeshCoder)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48177431)
 - **Popularity:** 551 GitHub stars · 17 Hugging Face likes · 53 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MeshCoder is a framework that converts 3D point clouds into editable Blender Python scripts, enabling programmatic reconstruction and editing of complex human-made objects.” [source](https://github.com/InternRobotics/MeshCoder)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “However, the model is unable to faithfully reconstruct some samples when the point cloud distribution is markedly deviant from that of its training data.” [source](https://github.com/InternRobotics/MeshCoder)
-- **Discussions that name it:** [1](https://github.com/Sage-PhysicalAI/MeshCoder/issues/4) · [2](https://github.com/Sage-PhysicalAI/MeshCoder/issues/6) · [3](https://github.com/Sage-PhysicalAI/MeshCoder/issues/3) · [4](https://github.com/Sage-PhysicalAI/MeshCoder/issues/2) · [5](https://news.ycombinator.com/item?id=48177431)
+- **Discussions that name it:** [1](https://github.com/Sage-PhysicalAI/MeshCoder/issues/4) · [2](https://github.com/Sage-PhysicalAI/MeshCoder/issues/6) · [3](https://github.com/Sage-PhysicalAI/MeshCoder/issues/3) · [4](https://github.com/Sage-PhysicalAI/MeshCoder/issues/2)
 
 ### OmniPart
 
-**neural-model** · by HKU MMLab · unknown params · memory need unknown · runs on nvidia · licence: MIT · released 2025-07 · maintained
+**neural-model** · by HKU MMLab · unknown params · needs about 3.6 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-07 · maintained
 
 - **What it does:** Part-aware 3D generation that decouples semantic planning from structural cohesion, with an interactive demo and released training code (SIGGRAPH Asia 2025).
 - **Good at:** MIT licence and training code and data pipeline release.
@@ -131,7 +133,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 
 ### PartField
 
-**neural-model** · by NVIDIA / Toronto · unknown params · memory need unknown · runs on nvidia · licence: see repo (listed as other) · released 2025 · maintained
+**neural-model** · by NVIDIA / Toronto · unknown params · needs about 1.5 GB of memory (estimate) · runs on nvidia · licence: see repo (listed as other) · released 2025 · maintained
 
 - **What it does:** A feed-forward model that predicts a part-based feature field for any 3D shape; clustering the features gives a quality part decomposition quickly.
 - **Good at:** Fast part segmentation of meshes and point clouds.
@@ -168,7 +170,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 
 ### BPT (Blocked and Patchified Tokenization)
 
-**neural-model** · by Tencent Hunyuan · unknown params · memory need unknown · runs on nvidia · licence: MIT (HF weights card); repo licence unspecified · released 2024-11 · stale
+**neural-model** · by Tencent Hunyuan · unknown params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: MIT (HF weights card); repo licence unspecified · released 2024-11 · stale
 
 - **What it does:** Compressive mesh tokenization that lets an autoregressive model emit much denser artist-style meshes (CVPR 2025).
 - **Good at:** Higher-density point-cloud-conditioned meshes than earlier tokenizers.

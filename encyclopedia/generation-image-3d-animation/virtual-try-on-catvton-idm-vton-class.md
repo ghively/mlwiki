@@ -20,11 +20,11 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 |---|---|---|---|---|---|---|
 | [CatVTON (and CatVTON-MaskFree)](#catvton-and-catvton-maskfree) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [FASHN VTON v1.5](#fashn-vton-v15) | neural-model | 8 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
-| [FastFit](#fastfit) | neural-model | ? | ? | nvidia | FastFit Non-Commercial License (commercial use needs a request to LavieAI) | maintained |
+| [FastFit](#fastfit) | neural-model | 2 GB | ≤16 GB | nvidia | FastFit Non-Commercial License (commercial use needs a request to LavieAI) | maintained |
 | [FLUX.2 klein try-on LoRAs (fal 9B, xocialize 4B)](#flux2-klein-try-on-loras-fal-9b-xocialize-4b) | neural-model | ? | ? | nvidia | Apache-2.0 for both LoRAs; the 4B base is Apache-2.0, check the 9B base terms separately | active |
-| [Mobile-VTON](#mobile-vton) | neural-model | ? | ? | phone | CC-BY-NC-SA-4.0 (non-commercial) | active |
+| [Mobile-VTON](#mobile-vton) | neural-model | 4.5 GB | ≤16 GB | phone | CC-BY-NC-SA-4.0 (non-commercial) | active |
 | [CatVTON-FLUX](#catvton-flux) | neural-model | 10 GB | ≤16 GB | nvidia, apple | CC-BY-NC-2.0 on the fine-tune plus the FLUX.1-dev non-commercial licence | stale |
-| [FitDiT](#fitdit) | neural-model | ? | ? | nvidia | CC-BY-NC-SA-4.0, gated behind a non-commercial agreement | stale |
+| [FitDiT](#fitdit) | neural-model | 10.5 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0, gated behind a non-commercial agreement | stale |
 | [IDM-VTON](#idm-vton) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0 (non-commercial) | stale |
 | [Leffa](#leffa) | neural-model | ? | ? | nvidia | MIT (code and weights as labelled; training data terms are asked about in issues) | stale |
 | [OOTDiffusion](#ootdiffusion) | neural-model | ? | ? | nvidia | CC-BY-NC-SA-4.0 (non-commercial) | stale |
@@ -62,7 +62,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 
 ### FastFit
 
-**neural-model** · by Zheng Chong et al., supported by LavieAI · SD1.5 inpainting based (exact total not stated) params · memory need unknown · runs on nvidia · licence: FastFit Non-Commercial License (commercial use needs a request to LavieAI) · released 2025-07 · maintained
+**neural-model** · by Zheng Chong et al., supported by LavieAI · SD1.5 inpainting based (exact total not stated) params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: FastFit Non-Commercial License (commercial use needs a request to LavieAI) · released 2025-07 · maintained
 
 - **What it does:** Multi-reference try-on: dress one person in several items (tops, bottoms, dresses, shoes, bags) at once, with a reference KV cache so garment features are computed once and reused across denoising steps. Comes with the 28K-sample DressCode-MR dataset and a ComfyUI workflow.
 - **Good at:** Several garments and accessories in one pass; the cache makes repeated outfits cheaper.
@@ -89,7 +89,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 
 ### Mobile-VTON
 
-**neural-model** · by TML Lab authors (tmllab) · n/a (not stated in the abstract or card) params · memory need unknown · runs on phone · licence: CC-BY-NC-SA-4.0 (non-commercial) · released 2026-03 · active
+**neural-model** · by TML Lab authors (tmllab) · n/a (not stated in the abstract or card) params · needs about 4.5 GB of memory (estimate) · runs on phone · licence: CC-BY-NC-SA-4.0 (non-commercial) · released 2026-03 · active
 
 - **What it does:** A distilled teacher-student try-on pipeline (TeacherNet, GarmentNet, TryonNet) that the authors say runs fully offline on commodity phones so personal photos never leave the device, at 1024x768.
 - **Good at:** The only entry here aimed at on-device use; privacy-preserving by design.
@@ -116,7 +116,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 
 ### FitDiT
 
-**neural-model** · by Boyuan Jiang et al. (commercial route via Tencent Cloud) · DiT-based (size not stated on card) params · memory need unknown · runs on nvidia · licence: CC-BY-NC-SA-4.0, gated behind a non-commercial agreement · released 2024-12 · stale
+**neural-model** · by Boyuan Jiang et al. (commercial route via Tencent Cloud) · DiT-based (size not stated on card) params · needs about 10.5 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-SA-4.0, gated behind a non-commercial agreement · released 2024-12 · stale
 
 - **What it does:** Diffusion-Transformer try-on that emphasises garment texture and size-aware fitting; the demo is two-step (generate a mask you can edit, then try on). Offers bf16, fp16, offload and aggressive-offload modes to trade speed against memory.
 - **Good at:** Garment texture and pattern fidelity, size-aware fitting, and an editable mask step; a ComfyUI version was announced in 2025-01.

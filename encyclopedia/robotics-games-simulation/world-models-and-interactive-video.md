@@ -1,6 +1,6 @@
 # World models and interactive video
 
-*Family: [Robotics, games & simulation](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Robotics, games & simulation](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-10*
 
 Neural simulators that generate the next frames of a world conditioned on your keyboard, mouse or controller inputs, so you can move through something that is rendered by a network instead of a game engine.
 
@@ -27,6 +27,7 @@ Only a few interactive world models run at usable frame rates in 16 GB (Waypoint
 | [Matrix-Game 4.0](#matrix-game-40) | neural-model | 16 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Matrix-Game-3.0 (base model, bf16, text encoder offloaded)](#matrix-game-30-base-model-bf16-text-encoder-offloaded) | neural-model | 26 GB | 32 GB class | nvidia | MIT (per Matrix-Game-2.0 card; check 3.0 card) | active |
 | [Self-Forcing](#self-forcing) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
+| [Seoul World Model](#seoul-world-model) | neural-model | 4.9 GB | ≤16 GB | nvidia | cc-by-nc-4.0 (weights; NVIDIA open model licence files are included in the repository) | active |
 | [TD-MPC2](#td-mpc2) | neural-model | 2 GB | ≤16 GB | nvidia | MIT | maintained |
 | [V-JEPA 2](#v-jepa-2) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | MIT (ViT-L); Apache-2.0 (ViT-g) | active |
 | [Waypoint-1.5 (1B and 1B-360P)](#waypoint-15-1b-and-1b-360p) | neural-model | 16 GB | ≤16 GB | nvidia, apple | Apache-2.0 (weights); the Biome desktop client is GPL-3.0 | active |
@@ -144,6 +145,16 @@ Only a few interactive world models run at usable frame rates in 16 GB (Waypoint
 - **Links:** [Hugging Face](https://huggingface.co/gdhe17/Self-Forcing)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44384024)
 - **Popularity:** 131 Hugging Face likes · 29,380 recent downloads · licence on record: apache-2.0
+
+### Seoul World Model
+
+**neural-model** · by NAVER AI (naver-ai) · 2B (fine-tuned from a Cosmos video base) params · needs about 4.9 GB of memory (estimate) · runs on nvidia · licence: cc-by-nc-4.0 (weights; NVIDIA open model licence files are included in the repository) · released 2026-10 · active
+
+- **What it does:** An autoregressive world model fine-tuned from a Cosmos video base that renders street-level video of Seoul from coordinates, camera actions and a text prompt. It conditions on nearby street-view images retrieved from a reference database.
+- **Good at:** Camera-controlled rendering along real city routes, with the retrieval step supplying location-specific appearance.
+- **Weak at:** Non-commercial licence; the generation pipeline needs the Cosmos-based code and a CUDA GPU with more memory than the weights alone.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/naver-ai/seoul-world-model) · [Paper](https://arxiv.org/abs/2603.15583) · [Home](https://seoul-world-model.github.io/)
 
 ### TD-MPC2
 

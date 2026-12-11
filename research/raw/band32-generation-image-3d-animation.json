@@ -26,12 +26,19 @@
      "does": "12B rectified-flow text-to-image transformer, full bf16 weights (23.8 GB GGUF F16 equivalent). Footprint is the diffusion transformer only; text encoder and VAE add several GB, so offload the encoder after prompt encoding on a 24 GB card.",
      "good_at": "Prompt adherence, anatomy and the largest LoRA/ControlNet ecosystem of any open image model.",
      "weak_at": "Non-commercial licence; Q8 (12.7 GB) is nearly as good if memory is tight.",
-     "people_say": "no thread read",
+     "people_say": "Commenters praise its prompt adherence, saying it still beats some newer local models on that point and gives striking results. One describes using it as the base generator in a multi-stage headshot pipeline with a custom LoRA, while another reports that in their own side-by-side comparison the stock model scored poorly.",
      "links": {
       "hf": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
       "repo": "https://huggingface.co/city96/FLUX.1-dev-gguf"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46960973",
+      "https://news.ycombinator.com/item?id=46178934",
+      "https://news.ycombinator.com/item?id=45713847",
+      "https://news.ycombinator.com/item?id=47021167",
+      "https://news.ycombinator.com/item?id=48127133"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FLUX.1-Krea-dev (bf16)",
@@ -49,11 +56,14 @@
      "does": "Opinionated FLUX.1-dev variant tuned for a less glossy, more photographic look; same 12B size and bf16 footprint.",
      "good_at": "Photographic realism with less over-polished look.",
      "weak_at": "Same non-commercial licence; same memory as FLUX.1-dev.",
-     "people_say": "no thread read",
+     "people_say": "One commenter reports hitting a gated-repository access error when trying to download this model and needing to authenticate before it would load.",
      "links": {
       "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44758552"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen-Image (Q8_0 GGUF)",
@@ -72,12 +82,15 @@
      "does": "20.4B MMDiT image model with Qwen2.5-VL text encoder; Q8_0 GGUF transformer is 21.8 GB (Q6_K 16.8 GB, Q4_K_M 13.1 GB). Text encoder adds more unless offloaded.",
      "good_at": "Complex prompts and accurate in-image text, Chinese and English.",
      "weak_at": "Heavy: bf16 is ~41 GB; Q8 plus encoder needs offloading on 24 GB.",
-     "people_say": "no thread read",
+     "people_say": "One commenter argues that for image generation the gap between open models such as Qwen-Image and proprietary ones is small, and that fine-tuning and careful prompting can bring results close to proprietary image models.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen-Image",
       "repo": "https://huggingface.co/QuantStack/Qwen-Image-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50754224"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "HiDream-I1-Full (Q8_0 GGUF)",
@@ -95,12 +108,18 @@
      "does": "17B sparse-MoE diffusion transformer; Q8_0 GGUF is 18.7 GB (bf16 34 GB). Uses several text encoders including a Llama, which add memory.",
      "good_at": "MIT-licensed, strong prompt following and style range.",
      "weak_at": "Many large text encoders; slower than FLUX.1-dev at equal size.",
-     "people_say": "no thread read",
+     "people_say": "Users ask whether the model is censored, and maintainers say the training data was filtered and that users must follow the license terms. Some ask for a version without the Llama 3.1 text encoder under a permissive license, and maintainers say there is no short-term plan to replace it. Speed complaints about the hosted demo get a reply that queue time and low-end hardware explain much of the delay.",
      "links": {
       "hf": "https://huggingface.co/HiDream-ai/HiDream-I1-Full",
       "repo": "https://huggingface.co/city96/HiDream-I1-Full-gguf"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/2",
+      "https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/7",
+      "https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/8",
+      "https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/21"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FLUX.2 [dev] (Q4_K_M GGUF)",
@@ -118,12 +137,19 @@
      "does": "32B transformer with a large Mistral text encoder; Unsloth Q4_K_M transformer is 20.0 GB (Q5_K_M 23.9 GB, Q6_K 27.4 GB, bf16 64 GB). Encoder must be quantised or offloaded.",
      "good_at": "Highest-fidelity open FLUX with built-in multi-reference editing.",
      "weak_at": "Barely fits 32 GB with the encoder; non-commercial licence.",
-     "people_say": "no thread read",
+     "people_say": "One commenter who runs an image-model comparison site says it trails proprietary models on prompt adherence. Others say it needed a lot of GPU memory and ran slowly at launch, that its licence was a common complaint, and that it was overshadowed by Z-Image Turbo. Some report it runs on a 16 GB MacBook through Draw Things with little effort.",
      "links": {
       "hf": "https://huggingface.co/black-forest-labs/FLUX.2-dev",
       "repo": "https://huggingface.co/unsloth/FLUX.2-dev-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49038190",
+      "https://news.ycombinator.com/item?id=49038315",
+      "https://news.ycombinator.com/item?id=48998203",
+      "https://news.ycombinator.com/item?id=48350304",
+      "https://news.ycombinator.com/item?id=46371297"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -154,11 +180,15 @@
      "does": "In-context instruction image editing on the 12B FLUX transformer, bf16 ~24 GB.",
      "good_at": "Consistent character and object edits by text instruction.",
      "weak_at": "Non-commercial; Q8 halves memory.",
-     "people_say": "no thread read",
+     "people_say": "One commenter describes it as gaining traction quickly and inspiring many derivatives on Hugging Face. Another points to its non-commercial licence as a drawback.",
      "links": {
       "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44507671",
+      "https://news.ycombinator.com/item?id=44388441"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FLUX.1-Fill-dev (bf16)",
@@ -176,11 +206,17 @@
      "does": "Inpainting and outpainting model on the 12B FLUX transformer.",
      "good_at": "Clean mask inpainting and outpainting.",
      "weak_at": "Non-commercial; single-task.",
-     "people_say": "no thread read",
+     "people_say": "Users ask how to train LoRAs or fine-tune the fill model, and one reply reports a community trainer working on a consumer GPU, while another reports blurrier inpainting from a home-made training script. Requests for LoRA extracts and GGUF quants recur. One thread reports a state_dict loading error that was fixed by updating ComfyUI.",
      "links": {
       "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/26",
+      "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/31",
+      "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/2",
+      "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen-Image-Edit-2509 (Q8_0 GGUF)",
@@ -199,12 +235,15 @@
      "does": "20B editing model with multi-image input; Q8_0 GGUF 21.8 GB (Q4_K_M 13.1 GB).",
      "good_at": "Text-preserving edits and multi-image composition.",
      "weak_at": "Large; needs text encoder offload on 24 GB.",
-     "people_say": "no thread read",
+     "people_say": "One commenter uses this model to restore old film photographs and is very pleased with the results.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen-Image-Edit-2509",
       "repo": "https://huggingface.co/QuantStack/Qwen-Image-Edit-2509-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50235546"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen-Image-Edit-2511 (Q8 equivalent)",
@@ -223,11 +262,15 @@
      "does": "Later 20B Qwen edit release, same architecture as 2509; Q8 footprint inferred from identical parameter count (no GGUF repo checked).",
      "good_at": "Improved consistency over 2509.",
      "weak_at": "GGUF availability not verified here.",
-     "people_say": "no thread read",
+     "people_say": "One commenter describes it as a decent image model with a different niche from Z-Image. Another uses it as a refinement pass after other image models.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49023998",
+      "https://news.ycombinator.com/item?id=46728858"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "HiDream-E1.1 (Q8-class)",
@@ -265,11 +308,17 @@
      "does": "Unified multimodal model that understands, generates and edits images; 14.7B total params means ~29 GB at bf16, so use an 8-bit or compressed build to land under 28 GB (not verified here).",
      "good_at": "One model for chat, generation and editing.",
      "weak_at": "bf16 just exceeds the band; quantised builds not verified.",
-     "people_say": "no thread read",
+     "people_say": "Users ask for a smaller 1.5B variant for development, and maintainers say it is not planned because it was not well optimized. Several threads ask for a GGUF version and a hosted demo, and one user says the official hosted demo lacked features. One thread claims the model is malware with no supporting evidence, and commenters ask for proof.",
      "links": {
       "hf": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/1",
+      "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/21",
+      "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/5",
+      "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -298,11 +347,15 @@
      "does": "Decomposes an image into multiple RGBA layers for layer-wise editing; 20.4B params, Q8 footprint inferred from Qwen-Image GGUF sizes.",
      "good_at": "Layered, independently editable outputs.",
      "weak_at": "Large; GGUF builds not verified here.",
-     "people_say": "no thread read",
+     "people_say": "Commenters mainly describe it as a tool for splitting one image into transparent RGBA layers for editing. One comment links a product built on it.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen-Image-Layered"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47177583",
+      "https://news.ycombinator.com/item?id=46367440"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -364,14 +417,18 @@
      "does": "Image-to-3D flow-matching transformer on sparse O-Voxel latents producing PBR textured meshes up to 1536^3; README requires an NVIDIA GPU with at least 24 GB, Linux only.",
      "good_at": "Arbitrary topology and PBR materials with transparency.",
      "weak_at": "CUDA/Linux only; small holes in raw meshes.",
-     "people_say": "no thread read",
+     "people_say": "Users report ComfyUI errors about an invalid repo id, and one thread traces it to mixing a community TRELLIS.2 build with the Microsoft release, which was resolved. Some threads mention partial downloads that were fixed by downloading the files manually. One thread reports internal parallel faces in the generated GLB meshes, and the poster says they found a solution.",
      "links": {
       "hf": "https://huggingface.co/microsoft/TRELLIS.2-4B",
       "repo": "https://github.com/microsoft/TRELLIS.2",
       "paper": "https://arxiv.org/abs/2512.14692",
       "home": "https://microsoft.github.io/TRELLIS.2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/microsoft/TRELLIS.2-4B/discussions/11",
+      "https://huggingface.co/microsoft/TRELLIS.2-4B/discussions/12"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -404,11 +461,18 @@
      "does": "MoE chat model; Unsloth Q4_K_M GGUF is 18.6 GB. Usable as a prompt rewriter in front of an image generator.",
      "good_at": "Fast (3B active) prompt expansion.",
      "weak_at": "Cannot co-reside with a 20B image model on 32 GB.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48566516",
+      "https://news.ycombinator.com/item?id=47370701",
+      "https://news.ycombinator.com/item?id=46537097",
+      "https://news.ycombinator.com/item?id=46526698",
+      "https://news.ycombinator.com/item?id=46522661"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

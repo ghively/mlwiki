@@ -1,0 +1,340 @@
+{
+ "chunk": "new-mcp-registries",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Covers how MCP servers are published, found, packaged and launched: metadata registries, single-file local bundles, container catalogs, and the launch commands clients use to start a local server.",
+   "uses": [
+    "Publishing a server so clients and aggregators can discover its name, version and install instructions",
+    "Shipping a local stdio server as a one-click .mcpb install for Claude Desktop",
+    "Running third-party MCP servers in isolated containers from a curated catalog",
+    "Launching a Node or Python MCP server from a client config with npx or uvx",
+    "Finding servers through community lists and directories before installing them"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The official MCP Registry is a metadata service, not an artifact host: a server.json names a package in npm, PyPI, NuGet, crates.io or another supported registry, or a public remote URL, and the registry checks ownership through a per-package marker or a namespace login. It is documented as being in preview, so breaking changes and data resets are possible. MCP Bundles (.mcpb, formerly DXT) are zip archives holding a stdio server and a manifest.json, which Claude Desktop installs in one click; the format moved into the MCP project in November 2025 and the mcpb CLI packs them. Docker's MCP Catalog ships servers as signed, versioned container images with SBOM metadata and runs them through the MCP Toolkit, mixing local containers with remote OAuth-based services. For local launch, most client configs still call npx -y PACKAGE or uvx PACKAGE as command and args. Community lists and directories remain the main way people discover servers, and their curation and submission rules vary.",
+   "gap": "No single registry is authoritative in practice: the official registry is in preview, Docker's catalog is partly Beta and includes SaaS remote servers, and directories have uneven curation. Licence traps: the Docker catalog mixes local containers with hosted SaaS connectors, so a local-only filter is needed; registry entries point to packages whose licences are set by each author; directory services such as Glama and Smithery are hosted and their own terms apply. Signing and provenance are only uniform inside Docker's catalog; the official registry's ownership check proves namespace control, not that a package is safe. Checked on 2026-12-10: the Claude plugin directory no longer accepts MCPB submissions, per Anthropic's docs.",
+   "watch": [
+    "https://modelcontextprotocol.io/registry/about",
+    "https://modelcontextprotocol.io/registry/quickstart",
+    "https://blog.modelcontextprotocol.io/",
+    "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
+    "https://claude.com/docs/connectors/building/mcpb.md"
+   ],
+   "entries": [
+    {
+     "name": "Official MCP Registry",
+     "org": "Model Context Protocol project (contributors include Anthropic, GitHub, PulseMCP and Microsoft per the registry docs)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not verified (source repository on GitHub, not reachable from this session)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Central metadata registry for publicly accessible MCP servers. Publishers submit a server.json describing the server name, version, packages or remote endpoints, and environment variables; clients and aggregators query it through a REST API.",
+     "good_at": "Namespace control via GitHub login or DNS, per-package ownership checks for npm, PyPI, NuGet, Cargo and other types, and a standard server.json schema.",
+     "weak_at": "Preview status with possible resets; the registry stores metadata only, so artifacts must be published elsewhere first; the remote-URL ownership check is not performed.",
+     "people_say": "One commenter built an index that screens each new server version from the official registry for enterprise use. Another says the registry is essentially a flat list with no verification or attestation metadata.",
+     "links": {
+      "home": "https://modelcontextprotocol.io/registry/about",
+      "repo": "https://github.com/modelcontextprotocol/registry"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48885595",
+      "https://news.ycombinator.com/item?id=47677209"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "mcp-publisher CLI",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "not verified (source repository on GitHub, not reachable from this session)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Command-line tool for the official MCP Registry: mcp-publisher init writes a server.json template, mcp-publisher login github authenticates, and mcp-publisher publish submits the metadata.",
+     "good_at": "Scaffolding server.json from a project and a single publish step; installable by Homebrew or a release binary.",
+     "weak_at": "Needs the package to be published to its registry first (for example npm) and an mcpName or mcp-name marker in the package; the quickstart is written for TypeScript npm packages.",
+     "people_say": "",
+     "links": {
+      "home": "https://modelcontextprotocol.io/registry/quickstart",
+      "repo": "https://github.com/modelcontextprotocol/registry"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP Bundles (.mcpb) and the mcpb CLI",
+     "org": "Model Context Protocol project (format adopted from Anthropic's DXT, November 2025)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT for the @anthropic-ai/mcpb npm package (npm metadata); format specification licence not checked",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Packages a local stdio MCP server and a manifest.json into one .mcpb zip that Claude Desktop installs with one click, bundling its own Node runtime. The mcpb CLI runs init, validate, pack and unpack.",
+     "good_at": "One-click install for non-developers, access to local files and internal networks without cloud hosting, no OAuth needed for local-only servers.",
+     "weak_at": "Desktop-only installs (Claude Desktop); the Claude directory no longer takes MCPB submissions, so distribution is by file or through a plugin; each bundle must be tested per platform.",
+     "people_say": "",
+     "links": {
+      "home": "https://claude.com/docs/connectors/building/mcpb.md",
+      "paper": "https://blog.modelcontextprotocol.io/posts/2025-11-20-adopting-mcpb/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Docker MCP Catalog",
+     "org": "Docker",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "mixed: catalog metadata and each server carry their own licence; Docker Desktop terms apply (not checked here)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Curated collection of MCP servers packaged as Docker images and distributed through Docker Hub. Docker builds and signs its local servers; partner and remote servers are listed too.",
+     "good_at": "Isolated containers with versioned images and SBOM metadata; 300+ servers according to Docker's docs; a custom-catalog option lets teams restrict which servers are available.",
+     "weak_at": "Still Beta according to Docker's docs; the catalog includes hosted SaaS connectors, which fall outside a local-only filter; the default container memory limit is 2 GB.",
+     "people_say": "One commenter says they use Docker MCP Catalog as a single MCP server that gives access to many tools.",
+     "links": {
+      "home": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/catalog/",
+      "hf": "https://hub.docker.com/mcp"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44185978"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Docker MCP Toolkit and Gateway (Dynamic MCP)",
+     "org": "Docker",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "mixed; Docker Desktop terms apply (not checked here)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop management layer for containerised MCP servers: profiles group servers, and a gateway connects them to clients such as Claude and Cursor. Dynamic MCP lets an agent search the catalog and enable servers during a conversation.",
+     "good_at": "Keeps server configuration out of each client's config file; search-and-enable on demand reduces how many tools are loaded at once.",
+     "weak_at": "Tied to Docker Desktop; dynamic discovery depends on the catalog contents; governance of the gateway's own auth is not covered in the pages read.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/dynamic-mcp/",
+      "hf": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "npx (npm launcher)",
+     "org": "npm, Inc.",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Artistic-2.0 (npm CLI package metadata)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Runs an npm package binary without a manual install; client configs commonly use command npx with args -y and the package name to launch a local MCP server.",
+     "good_at": "Zero-setup launch of most npm-published servers; -y avoids interactive prompts.",
+     "weak_at": "Downloads on first run, so pinned versions and offline use need extra steps; spawn ENOENT errors appear when Node is not on the client's PATH.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.npmjs.com/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "uv and uvx (Python launcher)",
+     "org": "Astral",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "not stated in PyPI metadata; check the project page",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Python package and project manager; uvx runs a PyPI package in an isolated environment, which is how client configs commonly launch Python MCP servers.",
+     "good_at": "Isolated, fast environments per tool without manual venv setup; works with the PyPI package names that servers publish.",
+     "weak_at": "Client PATH issues are common (spawn uvx ENOENT); the launcher does not verify package signatures beyond the index.",
+     "people_say": "Commenters describe uv and uvx as major improvements for distributing and running Python tools, and uvx runs Python CLIs without touching the system Python. One commenter notes a drawback: by default uv builds an isolated environment per project and re-downloads large dependencies such as PyTorch on each clone, which they find annoying.",
+     "links": {
+      "home": "https://pypi.org/project/uv/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46090631",
+      "https://news.ycombinator.com/item?id=45036556",
+      "https://news.ycombinator.com/item?id=41498163"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Smithery (registry, CLI and hosting)",
+     "org": "Smithery",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not stated in npm metadata for @smithery/cli; hosted service terms apply",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Hosted MCP server directory with a CLI to search servers, add them to a client, and publish a server URL. Hosting and deployment are offered as services.",
+     "good_at": "Single command to add a server to Claude or Cursor; large searchable index.",
+     "weak_at": "Service dependency: the CLI and search need the hosted registry; older install syntax appears in third-party guides and may be out of date; hosted tokens need review before use; deployment-hosting details were not verified.",
+     "people_say": "",
+     "links": {
+      "home": "https://smithery.ai",
+      "repo": "https://github.com/smithery-ai/cli"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Glama MCP directory",
+     "org": "Glama",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not applicable (hosted directory service)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Searchable directory of open-source and remote MCP servers with per-server pages, and an API for directory data.",
+     "good_at": "Broad coverage and per-server checks reported by third-party comparisons (scans for licence, known vulnerabilities and maintenance).",
+     "weak_at": "Hosted service; scoring criteria are not documented in the pages read; listing counts differ across sources and were not verified directly.",
+     "people_say": "",
+     "links": {
+      "home": "https://glama.ai/mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp.so directory",
+     "org": "mcp.so (independent)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not applicable (hosted directory)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Community directory of MCP servers with per-server pages, including mirrored listings of community lists such as awesome-mcp-servers.",
+     "good_at": "Quick browsing of many servers in one place.",
+     "weak_at": "Independent curation; listings are not verified by the registry; ownership and licence must be checked on each source repository.",
+     "people_say": "",
+     "links": {
+      "home": "https://mcp.so"
+     },
+     "community_links": []
+    },
+    {
+     "name": "awesome-mcp-servers",
+     "org": "punkpeye (community list)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not verified (source repository on GitHub, not reachable from this session)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Community-curated Markdown list of MCP server implementations, grouped by category, that points to each server's own repository.",
+     "good_at": "Broad coverage of experimental and production servers; a common first stop for discovery.",
+     "weak_at": "A list, not a registry: no install metadata, no ownership or signing checks; entries can be stale. Recent maintenance was not checked directly.",
+     "people_say": "A commenter says the list gets 10-20 pull requests a day for remote servers, which prompted a separate list just for remote servers. Another, promoting a rating service, calls the list basically just links, with no ratings or quality context.",
+     "links": {
+      "repo": "https://github.com/punkpeye/awesome-mcp-servers",
+      "home": "https://mcp.so/server/awesome-mcp-servers/punkpeye"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49611201",
+      "https://news.ycombinator.com/item?id=46916522"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Claude plugins (packaging local MCP servers)",
+     "org": "Anthropic",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "not applicable (platform documentation)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Anthropic's plugin format for distributing skills, commands and MCP servers together; Anthropic's MCPB docs say a local server can reach the plugin directory this way.",
+     "good_at": "Distribution through the Claude plugin directory instead of a standalone bundle file.",
+     "weak_at": "Tied to the Claude ecosystem; plugin contents and review rules were not checked in detail.",
+     "people_say": "",
+     "links": {
+      "home": "https://claude.com/docs/plugins/overview.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "server.json schema (MCP Registry)",
+     "org": "Model Context Protocol project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not verified",
+     "released": "unknown",
+     "status": "active",
+     "does": "The JSON Schema that defines the metadata format for MCP registry entries, including name, packages, remotes, transport and environment-variable fields.",
+     "good_at": "Validates metadata before publishing; a single format for both package-based and remote-only servers.",
+     "weak_at": "Schema version is tied to dated paths (for example 2025-12-11), and the registry notes its API is unstable; the schema's licence was not checked.",
+     "people_say": "",
+     "links": {
+      "home": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "paper": "https://modelcontextprotocol.io/registry/package-types.md"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

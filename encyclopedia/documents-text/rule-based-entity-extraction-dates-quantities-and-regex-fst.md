@@ -119,6 +119,7 @@ No actively maintained, easy-to-install, multilingual successor to Duckling; Pyt
 - **Good at:** Mixing rules with part-of-speech and dictionary lookups; combining with statistical NER.
 - **Weak at:** Not a normaliser: you write the value conversion yourself.
 - **Research note (no link, unverified):** Common complement to Duckling or dateparser in spaCy stacks.
+- **Links:** [Home](https://spacy.io/usage/rule-based-matching)
 
 ### Yauaa (User-Agent Analyzer)
 

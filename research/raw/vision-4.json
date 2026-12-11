@@ -308,28 +308,6 @@
      "community_links": []
     },
     {
-     "name": "Bumble Private Detector",
-     "org": "Bumble",
-     "kind": "neural-model",
-     "params": "unknown (EfficientNetV2-class)",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-10",
-     "status": "stale",
-     "does": "TensorFlow SavedModel trained to detect lewd images, released by the dating company that built it for unsolicited-photo blurring.",
-     "good_at": "Production-origin model with a permissive licence.",
-     "weak_at": "Repo untouched since late 2023; TensorFlow only; trained for a dating-app context.",
-     "people_say": "No recent community threads found.",
-     "links": {
-      "repo": "https://github.com/bumble-tech/private-detector"
-     },
-     "community_links": []
-    },
-    {
      "name": "LAION CLIP-based NSFW Detector",
      "org": "LAION",
      "kind": "neural-model",
@@ -824,11 +802,14 @@
      "does": "Anime upscaler from bilibili's AI lab with selectable denoise levels, widely bundled in video tools.",
      "good_at": "Clean anime and cartoon upscaling with adjustable denoise.",
      "weak_at": "Anime-focused; the repo has not been updated since August 2023.",
-     "people_say": "Shipped inside Waifu2x-Extension-GUI and Video2X rather than discussed on its own.",
+     "people_say": "One commenter, who used the anime upscalers in a video tool, says realcugan-ncnn-vulkan has given them pretty great results.",
      "links": {
       "repo": "https://github.com/bilibili/ailab"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32633251"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Anime4K",
@@ -1045,13 +1026,15 @@
       "apple"
      ],
      "licence": "proprietary, paid (runs locally)",
-     "released": "unknown",
+     "released": "2019-02",
      "status": "active",
      "does": "Commercial local desktop upscaling and restoration suite; included because open-source users compare everything against it.",
      "good_at": "Polished UI and, per users, the best consistency on video.",
      "weak_at": "Paid and closed; not part of the open catalogue beyond reference.",
      "people_say": "Repeatedly named on Hacker News as the quality bar open tools are measured against, particularly for video.",
-     "links": {},
+     "links": {
+      "home": "https://www.topazlabs.com/gigapixel-ai"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=39887931"
      ]
@@ -1212,30 +1195,6 @@
      ]
     },
     {
-     "name": "RestoreFormer / RestoreFormer++",
-     "org": "Wenzhe Zhou et al.",
-     "kind": "neural-model",
-     "params": "tens of millions",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "Transformer that uses cross-attention between degraded features and a learned face dictionary; ++ adds a multi-scale dictionary. MLX, OpenVINO, CoreML and web ports exist.",
-     "good_at": "Permissive licence and strong in its own evaluation; ports to Apple and Intel runtimes.",
-     "weak_at": "Later comparison papers note it can introduce obvious artefacts under heavy degradation; repos untouched since 2024.",
-     "people_say": "Offered as an alternative face model in FaceFusion/ComfyUI chains; no substantial forum threads found.",
-     "links": {
-      "repo": "https://github.com/wzhouxiff/RestoreFormerPlusPlus",
-      "paper": "https://arxiv.org/pdf/2201.06374"
-     },
-     "community_links": []
-    },
-    {
      "name": "GPEN",
      "org": "Alibaba DAMO Academy (Yang Tao et al.)",
      "kind": "neural-model",
@@ -1262,33 +1221,11 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "VQFR",
-     "org": "Tencent ARC",
-     "kind": "neural-model",
-     "params": "tens of millions",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "see repo (no machine-readable licence)",
-     "released": "2022-05",
-     "status": "stale",
-     "does": "Vector-quantised dictionary face restorer (ECCV 2022 oral) that keeps more high-frequency detail than GFPGAN.",
-     "good_at": "Sharper detail than earlier GAN-prior models on mild degradation.",
-     "weak_at": "Artefacts under heavy degradation per later comparisons; not updated since December 2022.",
-     "people_say": "No substantial community threads found.",
-     "links": {
-      "repo": "https://github.com/TencentARC/VQFR"
-     },
-     "community_links": []
-    },
-    {
      "name": "PMRF (Posterior-Mean Rectified Flow)",
      "org": "Guy Ohayon et al.",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.2,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -1311,7 +1248,7 @@
      "org": "XPixelGroup / Xinqi Lin et al.",
      "kind": "neural-model",
      "params": "SD 2.1-sized UNet plus restoration modules",
-     "footprint_gb": null,
+     "footprint_gb": 16.8,
      "runs_on": [
       "nvidia"
      ],
@@ -1776,11 +1713,16 @@
      "does": "Self-hosted network video recorder with real-time object detection and motion zones; events such as person, car or package are the practical 'action' layer for many home setups, with optional generative descriptions.",
      "good_at": "Turns camera streams into timed events locally, with accelerator support; huge community.",
      "weak_at": "Detects objects and motion, not fine-grained actions; you add pose or a VLM for that.",
-     "people_say": "38k GitHub stars and active daily (last push December 2026); the usual starting point for local camera analytics.",
+     "people_say": "Commenters use Frigate for home camera object detection on a range of hardware. One says Docker on macOS keeps Frigate from reaching the Apple Neural Engine and GPU, leaving CPU use high. Another uses an older Coral TPU, which they call more efficient but less flexible than a GPU, and a third says Frigate can share an Intel Arc GPU with other workloads.",
      "links": {
       "repo": "https://github.com/blakeblackshear/frigate"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48357319",
+      "https://news.ycombinator.com/item?id=47621084",
+      "https://news.ycombinator.com/item?id=48587925"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Frame differencing and optical flow (OpenCV)",
@@ -2237,15 +2179,21 @@
      ],
      "licence": "Apache-2.0",
      "released": "2025-06",
-     "status": "maintained",
+     "status": "superseded",
      "does": "Video-centric 8B VLM from a short-video company, tuned for video comprehension.",
      "good_at": "Short-video content understanding.",
      "weak_at": "Preview release; custom code.",
-     "people_say": "No substantial community threads read.",
+     "people_say": "Users request GGUF and mmproj files, and one reply notes llama.cpp does not support the model yet, with vLLM support being integrated. Other threads ask for release of the base or ViT weights and report unsatisfactory Screenspot results, with the team saying the GUI tasks were not specifically optimised. One thread reports the technical report link in the model card is broken.",
      "links": {
       "hf": "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/1",
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/6",
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/4",
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LLaVA-Video / LLaVA-NeXT-Video (7B)",
@@ -2382,12 +2330,17 @@
      "does": "Mixture-of-experts vision-language model that activates only about 3B parameters per token; tagged for video, long context and screen agents.",
      "good_at": "Fast generation for its quality because few parameters are active; long context; MIT licence.",
      "weak_at": "All 16B weights must be in memory, so quantised it needs around 10 GB; custom code.",
-     "people_say": "A WebGPU GGUF demo space exists, showing people run it in-browser; no forum thread read.",
+     "people_say": "One thread reports a KeyError for the 'eager' attention option, which the maintainers fixed on the main branch. Users ask how to prompt the model for grounding output, one reports that it returned boxes rather than points, and another reports that evaluation results differ from the official ones, with many outputs in Chinese even for English inputs.",
      "links": {
       "hf": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
       "paper": "https://arxiv.org/abs/2504.07491"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/5",
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/1",
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/32"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "InternVideo2.5 Chat (8B)",
@@ -2541,7 +2494,7 @@
      "org": "arthuryeti",
      "kind": "neural-model",
      "params": "unknown (object detector)",
-     "footprint_gb": null,
+     "footprint_gb": 0.1,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -3143,7 +3096,7 @@
      "org": "Tencent ARC",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 13.2,
      "runs_on": [
       "nvidia",
       "amd",
@@ -3302,7 +3255,7 @@
      "org": "Stability AI",
      "kind": "neural-model",
      "params": "1.0B (SF3D) / 2.0B (SPAR3D)",
-     "footprint_gb": null,
+     "footprint_gb": 4.8,
      "runs_on": [
       "nvidia",
       "apple"
@@ -3327,7 +3280,7 @@
      "org": "StepFun",
      "kind": "neural-model",
      "params": "unknown (separate geometry and texture models)",
-     "footprint_gb": null,
+     "footprint_gb": 13.0,
      "runs_on": [
       "nvidia"
      ],
@@ -3351,7 +3304,7 @@
      "org": "Tencent ARC",
      "kind": "neural-model",
      "params": "unknown (multi-view diffusion plus reconstruction model)",
-     "footprint_gb": null,
+     "footprint_gb": 3.9,
      "runs_on": [
       "nvidia"
      ],
@@ -3397,7 +3350,7 @@
      "org": "ashawkey / xxlong0",
      "kind": "neural-model",
      "params": "0.4B (LGM) / about 1B (Wonder3D)",
-     "footprint_gb": null,
+     "footprint_gb": 2.0,
      "runs_on": [
       "nvidia"
      ],

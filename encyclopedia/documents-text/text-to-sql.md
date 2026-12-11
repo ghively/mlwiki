@@ -69,7 +69,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **Weak at:** Trained on a narrow task format (one or two tables); the headline comparison is the company's own.
 - **Research note (no link, unverified):** Small download counts; part of a wider trend of per-task distilled small models.
 - **Links:** [Hugging Face](https://huggingface.co/distil-labs/distil-qwen3-4b-text2sql)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 13 Hugging Face likes · 42 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A fine-tuned Qwen3-4B model for converting natural language questions into SQL queries.” [source](https://huggingface.co/distil-labs/distil-qwen3-4b-text2sql)
 
@@ -154,10 +154,12 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** MoE code model that also writes SQL and regex/spreadsheet formulas.
 - **Good at:** Fast SQL, regex and formula generation.
 - **Weak at:** General-purpose coder, not SQL-specialised.
+- **What people say:** One commenter calls Qwen3-Coder-30B-A3B an outdated non-reasoning model that newer models from the same family beat at a smaller size. Others use it as a coding agent: one plans to keep running it under llama-server, and another pairs it with a planner model under vLLM and OpenCode.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-Coder-30B-A3B-Instruct](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen3-coder-30b-a3b-instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50181243) · [2](https://news.ycombinator.com/item?id=50178271) · [3](https://news.ycombinator.com/item?id=48522459)
 - **Popularity:** 1,214 Hugging Face likes · 1,225,804 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50181243) · [2](https://news.ycombinator.com/item?id=50178271) · [3](https://news.ycombinator.com/item?id=49918498) · [4](https://news.ycombinator.com/item?id=48522459)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49918498)
 
 ### Qwen3.5 small models as fine-tune targets (0.8B, 2B, 4B)
 
@@ -243,8 +245,9 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** 7B multi-dialect SQL model from the Chat2DB database client project.
 - **Good at:** Multi-dialect training for MySQL, PostgreSQL and similar.
 - **Weak at:** No updates since 2024.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the sample code needed several fixes before it ran: a stray blank line caused a syntax error, the pipeline call needed a pad_token_id argument, and the example's table schema had to be edited before it generated SQL. A commenter also criticizes the sample code as rushed, and a later reply reports success after the changes.
 - **Links:** [Hugging Face](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B)
+- **Discussion:** [1](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B/discussions/1)
 - **Popularity:** 56 Hugging Face likes · 62 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Chat2DB-GLM is a part of the open-source project Chat2DB, aimed at providing an efficient way to convert natural language queries into structured SQL statements.” [source](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Although the model can provide basic conversion capabilities for other SQL dialects, inaccuracies may occur when dealing with special functions of specific dialects (such as date functions, string functions, etc.).” [source](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B)

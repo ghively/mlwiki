@@ -1,6 +1,6 @@
 # Lip reading
 
-*Family: [Speech & audio](README.md) · 9 entries · maturity: research-only · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 8 entries · maturity: research-only · researched 2026-12-02*
 
 Recognises what someone says from video of their mouth alone (visual speech recognition), or combines it with audio to stay accurate in noise (audio-visual speech recognition).
 
@@ -26,7 +26,6 @@ No small, permissively licensed lip-reading model works on in-the-wild conversat
 | [AV-HuBERT and MuAViC ports](#av-hubert-and-muavic-ports) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | repo licence not auto-detected; ports show no licence tag | stale |
 | [Lip2Wav](#lip2wav) | neural-model | 2 GB | ≤16 GB | nvidia | MIT | stale |
 | [LipNet (Keras)](#lipnet-keras) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | MIT | superseded |
-| [Visual Speech Recognition for Multiple Languages](#visual-speech-recognition-for-multiple-languages) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | not auto-detected; check the repo's licence section | stale |
 
 ## Entries
 
@@ -128,18 +127,6 @@ No small, permissively licensed lip-reading model works on in-the-wild conversat
 - **Links:** [Repo](https://github.com/rizkiarm/LipNet)
 - **Popularity:** 690 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/rizkiarm/LipNet/issues/7) · [2](https://github.com/rizkiarm/LipNet/issues/77) · [3](https://github.com/rizkiarm/LipNet/issues/86) · [4](https://github.com/rizkiarm/LipNet/issues/1)
-
-### Visual Speech Recognition for Multiple Languages
-
-**neural-model** · by Imperial College London (mpc001) · Conformer-based params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: not auto-detected; check the repo's licence section · released 2021-10 · stale
-
-- **What it does:** Predecessor of Auto-AVSR with lip-reading models for several languages and datasets and a lip-landmark based pipeline.
-- **Good at:** Multi-language VSR baselines.
-- **Weak at:** Superseded by Auto-AVSR; last updated 2023.
-- **Research note (no link, unverified):** Chaplin and other apps pull model files from this lineage.
-- **Links:** [Repo](https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages) · [Paper](https://arxiv.org/abs/2202.13084)
-- **Popularity:** 492 GitHub stars
-- **Discussions that name it:** [1](https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/3) · [2](https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/22) · [3](https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/36) · [4](https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/13) · [5](https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/5)
 
 ## Where to watch
 

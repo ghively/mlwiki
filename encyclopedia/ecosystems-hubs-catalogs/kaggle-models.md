@@ -143,7 +143,7 @@ The catalog is thin for non-Google small specialist models; discoverability by t
 
 ### SpeciesNet
 
-**neural-model** · by Google · EfficientNet V2 M (about 230 MB) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released unknown · active
+**neural-model** · by Google · EfficientNet V2 M (about 230 MB) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-03 · active
 
 - **What it does:** A species classifier for motion-triggered wildlife camera-trap images, with Keras and PyTorch variations (v4.0.0 to v4.0.2).
 - **Good at:** Triage of camera-trap photos by species on a modest machine.

@@ -154,8 +154,9 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** Labels documents High, Medium or Low quality, trained on about 23,000 human-annotated Common Crawl samples judged on accuracy, clarity, coherence, grammar, depth and usefulness.
 - **Good at:** Human-labelled (not LLM-labelled) quality annotations with a permissive licence.
 - **Weak at:** The card admits it is poor at recognising the High class, and that annotators disagree; no language list.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a DLL load error (fbgemm.dll) on Windows when running the example, which the reporter says was resolved with a PyTorch forum fix.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/quality-classifier-deberta)
+- **Discussion:** [1](https://huggingface.co/nvidia/quality-classifier-deberta/discussions/2)
 - **Popularity:** 78 Hugging Face likes · 4,970 recent downloads · licence on record: apache-2.0
 
 ### QuRater-1.3B (QuRating)
@@ -178,8 +179,9 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** Scores English text as High, Mid or Low textbook-like quality (0-2 score), inspired by the Textbooks Are All You Need idea; the card says it processes over 2,000 examples a second on CPU.
 - **Good at:** Fast on-the-fly filtering.
 - **Weak at:** Downstream validation is thin on the card and the author flags it as not tested on instruction data.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports very low scores for short sentences while long repeated text scores high, and a maintainer asks for examples and suggests document length may correlate with score. Other questions ask for a quantized .ftz build, which a reply says was released, and whether Chinese text is supported, which a maintainer says is planned but not yet available.
 - **Links:** [Hugging Face](https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2)
+- **Discussion:** [1](https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2/discussions/3) · [2](https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2/discussions/1) · [3](https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2/discussions/2)
 - **Popularity:** 29 Hugging Face likes · 1,473 recent downloads · licence on record: mit
 
 ### TextDescriptives
@@ -227,7 +229,9 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** Python readability formulas (Flesch, Flesch-Kincaid, Gunning Fog, Coleman-Liau, Dale-Chall, ARI, SMOG, Spache, Linsear Write) behind a simple object API. Based on the repo description; README not read.
 - **Good at:** Small and simple.
 - **Weak at:** Last commit in 2024; English only.
+- **What people say:** One Stack Overflow question reports a name collision when py-readability-metrics and readability-lxml are installed together, because both provide a module named readability and the second import overrides the first.
 - **Links:** [Repo](https://github.com/cdimascio/py-readability-metrics)
+- **Discussion:** [1](https://stackoverflow.com/questions/77719871)
 - **Popularity:** 410 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=21190755) · [2](https://github.com/cdimascio/py-readability-metrics/issues/17) · [3](https://github.com/cdimascio/py-readability-metrics/issues/4)
 

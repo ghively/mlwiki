@@ -1,6 +1,6 @@
 # Visual question answering (classic)
 
-*Family: [Vision](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 8 entries · maturity: mature · researched 2026-12-02*
 
 Answer a short question about an image with a word or short phrase, using models trained on VQA-style datasets rather than chat.
 
@@ -23,8 +23,6 @@ Nothing new is built as a standalone classic VQA model; a trustworthy small mode
 | [BLIP VQA (base, capfilt-large)](#blip-vqa-base-capfilt-large) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | BSD-3-Clause | stale |
 | [BLIP-2 (OPT-2.7B, Flan-T5-XL)](#blip-2-opt-27b-flan-t5-xl) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | MIT | superseded |
 | [DePlot](#deplot) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
-| [GIT base VQAv2 / TextVQA](#git-base-vqav2--textvqa) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [LXMERT / VisualBERT VQA heads](#lxmert--visualbert-vqa-heads) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 / not clearly stated on the Hub | superseded |
 | [Pix2Struct (DocVQA, ChartQA, screen QA)](#pix2struct-docvqa-chartqa-screen-qa) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [UForm-Gen2 (DPO and Qwen-0.5B)](#uform-gen2-dpo-and-qwen-05b) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | stale |
 | [ViLT B/32 finetuned on VQAv2](#vilt-b32-finetuned-on-vqav2) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 | stale |
@@ -53,7 +51,7 @@ Nothing new is built as a standalone classic VQA model; a trustworthy small mode
 - **Weak at:** Counting and fine spatial relations are still unreliable.
 - **What people say:** Used in Show HN offline document-AI apps on phones.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-2B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-2B-Base](https://huggingface.co/Qwen/Qwen3.5-2B-Base); others here built on it: [RynnBrain 1.1 (2B / 9B)](../vision/video-question-answering-small-video-llms.md#rynnbrain-11-2b--9b), [GameScaling and GameDojo (THUSI-Lab)](../robotics-games-simulation/game-playing-and-npc-agents.md#gamescaling-and-gamedojo-thusi-lab), [FRIDA-Embeddings-V2-2B](../retrieval-embeddings/language-specific-retrieval-models.md#frida-embeddings-v2-2b), [BrailleQwen-2B](../long-tail-domains/braille-ocr.md#brailleqwen-2b), [MiniCPM-OCR Jev](../documents-text/document-ocr-and-parsing-small-vlms.md#minicpm-ocr-jev)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-2B-Base](https://huggingface.co/Qwen/Qwen3.5-2B-Base); others here built on it: [RynnBrain 1.1 (2B and 9B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#rynnbrain-11-2b-and-9b), [GameScaling and GameDojo (THUSI-Lab)](../robotics-games-simulation/game-playing-and-npc-agents.md#gamescaling-and-gamedojo-thusi-lab), [FRIDA-Embeddings-V2-2B](../retrieval-embeddings/language-specific-retrieval-models.md#frida-embeddings-v2-2b), [BrailleQwen-2B](../long-tail-domains/braille-ocr.md#brailleqwen-2b), [MiniCPM-OCR Jev](../documents-text/document-ocr-and-parsing-small-vlms.md#minicpm-ocr-jev)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47219208)
 - **Popularity:** 500 Hugging Face likes · 4,854,633 recent downloads · licence on record: apache-2.0
 
@@ -92,28 +90,6 @@ Nothing new is built as a standalone classic VQA model; a trustworthy small mode
 - **Popularity:** 327 Hugging Face likes · 31,635 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “We decompose the challenge of visual language reasoning into two steps: (1) plot-to-text translation, and (2) reasoning over the translated text.” [source](https://huggingface.co/google/deplot)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47215684) · [2](https://news.ycombinator.com/item?id=42654796)
-
-### GIT base VQAv2 / TextVQA
-
-**neural-model** · by Microsoft · 0.18B params · needs about 0.8 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2022-12 · stale
-
-- **What it does:** Generative image-to-text transformer fine-tuned on VQAv2 and TextVQA.
-- **Good at:** Tiny MIT-licensed VQA.
-- **Weak at:** Old, low download counts, little support.
-- **Research note (no link, unverified):** Rarely discussed now.
-- **Links:** [Hugging Face](https://huggingface.co/microsoft/git-base-vqav2)
-- **Popularity:** 22 Hugging Face likes · 541 recent downloads · licence on record: mit
-
-### LXMERT / VisualBERT VQA heads
-
-**neural-model** · by UNC / UCLA (research) · 0.1-0.2B params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 / not clearly stated on the Hub · released 2019 · superseded
-
-- **What it does:** Region-feature (Faster R-CNN) based VQA transformers from the pre-CLIP era.
-- **Good at:** Historic baselines only.
-- **Weak at:** Need an external detector for region features; essentially unused.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/uclanlp/visualbert-vqa)
-- **Popularity:** 4 Hugging Face likes · 154 recent downloads
 
 ### Pix2Struct (DocVQA, ChartQA, screen QA)
 

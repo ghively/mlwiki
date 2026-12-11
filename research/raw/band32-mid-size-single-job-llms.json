@@ -28,12 +28,16 @@
      "does": "Dense 27B multimodal-capable chat and coding model with tool calling; Q4_K_M GGUF is 16.7 GB before context.",
      "good_at": "General agentic coding, tool use, long documents, runs on a 24 GB GPU with a modest context.",
      "weak_at": "Dense, so slower per token than the A3B MoE siblings; Q6_K (22.5 GB) needs a 32 GB machine.",
-     "people_say": "no thread read",
+     "people_say": "One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3.5-27B",
       "gguf": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50789820",
+      "https://news.ycombinator.com/item?id=50755787"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.6-27B (Q4_K_M)",
@@ -53,12 +57,17 @@
      "does": "Newer dense 27B in the Qwen3.6 line; Q4_K_M GGUF is 16.8 GB, with an MTP variant for speculative decoding.",
      "good_at": "Agentic coding and reasoning at 24 GB, successor to Qwen3.5-27B.",
      "weak_at": "Same dense-speed tradeoff; context memory adds 1-3 GB.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report that Qwen3.6-27B slows on long contexts but speeds up on code when n-gram speculation is enabled. One says the successor Qwen3.8-27B is a large step up and good enough to be a daily driver, while another doubts that 3.6 can replace a hosted model for them.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3.6-27B",
       "gguf": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50134730",
+      "https://news.ycombinator.com/item?id=49902883",
+      "https://news.ycombinator.com/item?id=49898703"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-35B-A3B (Q4_K_M)",
@@ -78,12 +87,15 @@
      "does": "MoE with about 3B active parameters; Q4_K_M GGUF is 22.0 GB.",
      "good_at": "Fast token generation for its size, good for agent loops on a 32 GB Mac.",
      "weak_at": "All 35B weights must fit in memory even though few are active; tight on 24 GB GPUs without offload.",
-     "people_say": "no thread read",
+     "people_say": "One commenter finds it fast and reliable for routine copy-and-paste style coding tasks, and suggests it could be a good base for a fine-tune.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
       "gguf": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49483277"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.6-35B-A3B (UD-Q4_K_M)",
@@ -103,12 +115,18 @@
      "does": "MoE in the Qwen3.6 line; the Unsloth MTP GGUF Q4 is 22.7 GB.",
      "good_at": "Coding agents and long tool loops with speculative-decoding speedups.",
      "weak_at": "Needs about 24-25 GB with context; IQ4_XS (18.2 GB) is the squeeze option for 24 GB cards.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report that Qwen3.6-35B-A3B runs at a good speed on modest hardware, including a 48 GB MacBook, a 16 GB laptop GPU and an 8 GB desktop GPU with ample system RAM. One uses it for speaker attribution and grammar in an audiobook narration app, and another says speculative decoding makes it very fast on Apple silicon.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
       "gguf": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50783297",
+      "https://news.ycombinator.com/item?id=50757521",
+      "https://news.ycombinator.com/item?id=50635894",
+      "https://news.ycombinator.com/item?id=50604786"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 31B-it (Q4_K_M)",
@@ -128,12 +146,18 @@
      "does": "Dense 31B instruction model with vision input; Q4_K_M GGUF is 18.3 GB.",
      "good_at": "Strong general chat, coding and multilingual work in the 32 GB class.",
      "weak_at": "Dense and slower than the 26B-A4B MoE; Q6_K is 25.2 GB.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-4-31B-it",
       "gguf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48560960",
+      "https://news.ycombinator.com/item?id=49100850",
+      "https://news.ycombinator.com/item?id=48727874",
+      "https://news.ycombinator.com/item?id=49527182"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 26B-A4B-it (UD-Q4_K_M)",
@@ -153,12 +177,16 @@
      "does": "MoE Gemma 4 with about 4B active parameters; UD-Q4_K_M GGUF is 16.9 GB, Q6_K 23.2 GB.",
      "good_at": "Fast local agent and chat model that fits 24 GB GPUs.",
      "weak_at": "Q4 sits just above 16 GB so it does not fit 16 GB cards.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 26B-A4B as a daily driver on a 16 GB RTX 4080, where its mixture-of-experts speed and a quantized KV cache keep a 32k context usable. On a small RISC-V board, one reports only a few tokens per second, though faster than dense models of the same family, at low power.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-4-26B-A4B-it",
       "gguf": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50337615",
+      "https://news.ycombinator.com/item?id=49151178"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLM-4.7-Flash (Q4_K_M)",
@@ -178,12 +206,16 @@
      "does": "MoE coding and agent model; full Q4_K_M GGUF is 18.3 GB (a REAP-pruned 23B build is listed separately).",
      "good_at": "Agentic coding and tool use at 3B active parameters.",
      "weak_at": "Unpruned weights need more than a 16 GB card.",
-     "people_say": "no thread read",
+     "people_say": "One commenter ran their own laptop action tests and found GLM-4.7-Flash scored lowest of three small local models, behind Gemma 4 26B and a 9B Qwen model. Another says it works on their hardware.",
      "links": {
       "hf": "https://huggingface.co/zai-org/GLM-4.7-Flash",
       "gguf": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50088324",
+      "https://news.ycombinator.com/item?id=50220064"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Seed-OSS-36B-Instruct (Q4_K_M)",
@@ -203,12 +235,18 @@
      "does": "Dense 36B instruct model with a configurable thinking budget; Q4_K_M GGUF is 21.8 GB.",
      "good_at": "Long-context reasoning and coding with a controllable reasoning length.",
      "weak_at": "Largest dense model in this band; leaves little room on 24 GB GPUs.",
-     "people_say": "no thread read",
+     "people_say": "Users ask why the chat template mixes Chinese and English comments and whether a line is intended, and replies say it is intentional. A vLLM startup error about a missing kernel operator is reported, and a workaround removes an environment variable. Others ask about the training lineage, and a reply says the instruct model was trained on the base model.",
      "links": {
       "hf": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct",
       "gguf": "https://huggingface.co/unsloth/Seed-OSS-36B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/8",
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/17",
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/4",
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/27"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)",
@@ -228,12 +266,19 @@
      "does": "Non-thinking MoE instruct model; Q4_K_M GGUF is 18.6 GB.",
      "good_at": "Fast general and coding chat; the long-standing default 24 GB MoE.",
      "weak_at": "Older than the Qwen3.5/3.6 lines.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
       "gguf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48566516",
+      "https://news.ycombinator.com/item?id=47370701",
+      "https://news.ycombinator.com/item?id=46537097",
+      "https://news.ycombinator.com/item?id=46526698",
+      "https://news.ycombinator.com/item?id=46522661"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Nemotron-3-Nano-30B-A3B (UD-Q4_K_XL)",
@@ -253,12 +298,16 @@
      "does": "Hybrid Mamba-Transformer MoE; Unsloth UD-Q4_K_XL GGUF is 22.8 GB, Q4_K_M 24.6 GB, IQ4_XS 18.2 GB.",
      "good_at": "Reasoning and agent work with long context at 3B active parameters.",
      "weak_at": "Quants are larger than a typical 30B Q4; licence is NVIDIA's own, not Apache.",
-     "people_say": "no thread read",
+     "people_say": "Commenters call it a very impressive local model that handles tool calling well and works with llama.cpp and coding front ends such as Roo Code. Another finds it extremely fast on good hardware and quite smart, with long context at reasonable accuracy.",
      "links": {
       "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
       "gguf": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46832562",
+      "https://news.ycombinator.com/item?id=46306133"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLM-4-32B-0414 (Q4_K_M)",
@@ -278,12 +327,18 @@
      "does": "Dense 32B chat and code model; Q4_K_M GGUF is 19.7 GB.",
      "good_at": "Code generation and function calling in an MIT licence.",
      "weak_at": "Superseded by GLM-4.7 and Qwen3.5 for agent work.",
-     "people_say": "no thread read",
+     "people_say": "Users praise its coding and creative writing, and one reports strong meeting-minute summaries in Portuguese. Threads report stray Chinese characters and ask for better multilingual support, and one disputes a SimpleQA score that used retrieval. Users ask for GPTQ or AWQ builds, and replies point to GGUF with llama.cpp and a community GPTQ.",
      "links": {
       "hf": "https://huggingface.co/zai-org/GLM-4-32B-0414",
       "gguf": "https://huggingface.co/unsloth/GLM-4-32B-0414-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/zai-org/GLM-4-32B-0414/discussions/3",
+      "https://huggingface.co/zai-org/GLM-4-32B-0414/discussions/11",
+      "https://huggingface.co/zai-org/GLM-4-32B-0414/discussions/12",
+      "https://huggingface.co/zai-org/GLM-4-32B-0414/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-32B (Q4_K_M)",
@@ -303,11 +358,14 @@
      "does": "Dense 32B with switchable thinking mode; Q4_K_M GGUF is 19.8 GB.",
      "good_at": "Reliable general reasoning and coding baseline at 24 GB.",
      "weak_at": "Dense and slower than A3B MoE; older than Qwen3.5.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen2.5-Coder-32B-Instruct (Q4_K_M)",
@@ -327,12 +385,18 @@
      "does": "Code-specialist dense 32B; Q4_K_M is about 20 GB (files are split on the official GGUF repo).",
      "good_at": "Code generation, repair and explanation; still a common 24 GB coding baseline.",
      "weak_at": "Older and has no native agent tool training compared with 2026 models.",
-     "people_say": "no thread read",
+     "people_say": "One commenter reports it works fine on a simple code-reading prompt at Q4, and another used it as the model behind a small agent-framework project. A CPU-only test found token generation limited by memory bandwidth, and one commenter lists it near the bottom of a coding leaderboard.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
       "gguf": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44176505",
+      "https://news.ycombinator.com/item?id=44049332",
+      "https://news.ycombinator.com/item?id=42981916",
+      "https://news.ycombinator.com/item?id=43604919"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -365,11 +429,14 @@
      "does": "FIM-trained 32B coder; use the base or instruct variant with FIM tokens; Q4_K_M is about 20 GB.",
      "good_at": "Highest-quality local FIM completion in the Qwen2.5-Coder family.",
      "weak_at": "Too slow and large for keystroke-latency completion on most machines.",
-     "people_say": "no thread read",
+     "people_say": "One commenter got useful assisted coding from it in 2024 and says it beat writing every line by hand, though they would no longer bother with it given newer models.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50804915"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -400,11 +467,15 @@
      "does": "RL-trained 32B reasoning model; Q4_K_M is about 20 GB.",
      "good_at": "Long chain-of-thought math and logic.",
      "weak_at": "Very long outputs; superseded by Qwen3 and Qwen3.5 thinking modes.",
-     "people_say": "no thread read",
+     "people_say": "Commenters describe it as prone to endless reasoning loops, which one says took a lot of tweaking to curb. Another was surprised by how well its thinking phase kept it on track when role-playing an assigned persona.",
      "links": {
       "hf": "https://huggingface.co/Qwen/QwQ-32B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49204374",
+      "https://news.ycombinator.com/item?id=44837088"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "DeepSeek-R1-Distill-Qwen-32B (Q4_K_M)",
@@ -424,12 +495,16 @@
      "does": "Qwen2.5-32B distilled from R1 reasoning traces; Q4_K_M GGUF is 19.9 GB.",
      "good_at": "Math and reasoning at 24 GB.",
      "weak_at": "Verbose reasoning; older than 2026 models.",
-     "people_say": "no thread read",
+     "people_say": "One commenter found the responses of a Gemma 3 27B build better than those from this distill, and its image recognition stronger than expected. Another says the distilled 32B version is good enough to run on older GPUs with most of the performance.",
      "links": {
       "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
       "gguf": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43743810",
+      "https://news.ycombinator.com/item?id=43539939"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenMath-Nemotron-32B (Q4_K_M)",
@@ -474,12 +549,15 @@
      "does": "RL-trained 32B reasoner for math and code; Q4_K_M GGUF is 19.9 GB.",
      "good_at": "Math and code reasoning.",
      "weak_at": "Long outputs; older RL recipe.",
-     "people_say": "no thread read",
+     "people_say": "One commenter calls the vendor's claimed math and coding results impressive, if true, and notes that the data selection and training code were released in full.",
      "links": {
       "hf": "https://huggingface.co/Skywork/Skywork-OR1-32B",
       "gguf": "https://huggingface.co/bartowski/Skywork_Skywork-OR1-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43673908"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Olmo-3.1-32B-Think (Q4_K_M)",
@@ -499,12 +577,15 @@
      "does": "Fully open 32B thinking model with open data and training recipe; Q4_K_M GGUF is 19.5 GB.",
      "good_at": "Transparent reasoning model for research and math.",
      "weak_at": "Behind Qwen3.5-class models on practical coding.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks why the chat template omits the opening thinking tag when earlier assistant turns are included, and a maintainer reply says the behaviour is intentional.",
      "links": {
       "hf": "https://huggingface.co/allenai/Olmo-3.1-32B-Think",
       "gguf": "https://huggingface.co/unsloth/Olmo-3.1-32B-Think-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/allenai/Olmo-3.1-32B-Think/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-30B-A3B-Thinking-2507 (Q4_K_M)",
@@ -524,12 +605,18 @@
      "does": "Thinking-only MoE; Q4_K_M GGUF is 18.6 GB.",
      "good_at": "Fast chain-of-thought reasoning thanks to 3B active parameters.",
      "weak_at": "Always thinks, so short answers cost extra tokens.",
-     "people_say": "no thread read",
+     "people_say": "A DeepSpeed ZeRO-3 training run hangs at the first step with this MoE model, and one user reports it was solved with a code snippet. With vLLM 0.10.0, reasoning text appears in the content field instead of reasoning_content. One thread reports the model breaks into repeated output after it admits an error in a conversation, and another asks for a hybrid version.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507",
       "gguf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/9",
+      "https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/2",
+      "https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/7",
+      "https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/8"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -560,12 +647,18 @@
      "does": "Qwen2.5-Coder-32B fine-tuned on CodeForces-CoTs; Q4_K_M GGUF is 19.9 GB.",
      "good_at": "Competitive programming with long reasoning.",
      "weak_at": "Narrow focus; verbose.",
-     "people_say": "no thread read",
+     "people_say": "Users ask for recommended sampling parameters for code generation, and a reply points to the generation config file. A special-token question gets a reply that stop strings can be used instead. Earlier problems with an upload in float32 instead of bfloat16 and missing inference-endpoint tags were fixed by the maintainers.",
      "links": {
       "hf": "https://huggingface.co/open-r1/OlympicCoder-32B",
       "gguf": "https://huggingface.co/bartowski/open-r1_OlympicCoder-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/open-r1/OlympicCoder-32B/discussions/5",
+      "https://huggingface.co/open-r1/OlympicCoder-32B/discussions/9",
+      "https://huggingface.co/open-r1/OlympicCoder-32B/discussions/8",
+      "https://huggingface.co/open-r1/OlympicCoder-32B/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenCodeReasoning-Nemotron-1.1-32B (Q4_K_M)",
@@ -621,12 +714,15 @@
      "does": "Lean 4 whole-proof generator with self-correction; Q4_K_M GGUF is 19.8 GB.",
      "good_at": "Formal proofs of competition-style statements.",
      "weak_at": "Needs a Lean checker loop; not a general chat model.",
-     "people_say": "no thread read",
+     "people_say": "One commenter says this model, which is built on Qwen3-32B, works extremely well for Lean proofs. The same commenter tried further fine-tuning it on Agda with a small, rough dataset and found it fairly successful.",
      "links": {
       "hf": "https://huggingface.co/Goedel-LM/Goedel-Prover-V2-32B",
       "gguf": "https://huggingface.co/mradermacher/Goedel-Prover-V2-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44675803"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "BFS-Prover-V2-32B (Q4_K_M)",
@@ -732,12 +828,18 @@
      "does": "Medical multimodal LLM on Qwen2.5-VL covering imaging and text QA; Q4_K_M GGUF is 19.9 GB.",
      "good_at": "Medical VQA and report generation.",
      "weak_at": "Research use only; larger than most local medical models.",
-     "people_say": "no thread read",
+     "people_say": "Users reported missing preprocessor and vocabulary files, which the maintainers uploaded. Users ask for fine-tuning or SFT scripts, and replies point to LLaMA-Factory since the model is Qwen2.5-VL based. One thread reports the 32B model failing to load with a safetensors header error, and another asks why the smaller model scores higher on report generation, which the maintainers say was surprising to them.",
      "links": {
       "hf": "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B",
       "gguf": "https://huggingface.co/mradermacher/Lingshu-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/2",
+      "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/1",
+      "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/5",
+      "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "II-Medical-32B-Preview (Q4_K_M)",
@@ -865,12 +967,16 @@
      "does": "Quantisation-aware-trained 27B; the bartowski Q4_K_M GGUF is 16.5 GB.",
      "good_at": "Fluent prose and multilingual writing; basis for many finetunes.",
      "weak_at": "Replaced by Gemma 4 in 2026.",
-     "people_say": "no thread read",
+     "people_say": "One commenter likes it for README generation. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-3-27b-it",
       "gguf": "https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45778011",
+      "https://news.ycombinator.com/item?id=45775449"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "magnum-v4-27b (Q4_K_M)",
@@ -890,12 +996,15 @@
      "does": "Gemma 2 27B fine-tune aimed at Claude-like prose; Q4_K_M GGUF is 16.6 GB.",
      "good_at": "Roleplay and story writing.",
      "weak_at": "Older base model.",
-     "people_say": "no thread read",
+     "people_say": "One thread praises the model for unusual characters and situations and says lowering the temperature helps.",
      "links": {
       "hf": "https://huggingface.co/anthracite-org/magnum-v4-27b",
       "gguf": "https://huggingface.co/bartowski/magnum-v4-27b-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/anthracite-org/magnum-v4-27b/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Skyfall-36B-v2 (Q4_K_M)",
@@ -951,11 +1060,18 @@
      "does": "MoE with 262k-token native context; Q4_K_M GGUF is 18.6 GB.",
      "good_at": "Long documents at fast speed.",
      "weak_at": "Real context past 32k needs several extra GB for KV cache.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48566516",
+      "https://news.ycombinator.com/item?id=47370701",
+      "https://news.ycombinator.com/item?id=46537097",
+      "https://news.ycombinator.com/item?id=46526698",
+      "https://news.ycombinator.com/item?id=46522661"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Nemotron-3-Nano-30B-A3B (UD-Q4_K_XL)",
@@ -975,12 +1091,16 @@
      "does": "Hybrid Mamba MoE designed for long context; UD-Q4_K_XL GGUF is 22.8 GB.",
      "good_at": "Long context with low KV growth from Mamba layers.",
      "weak_at": "Larger quant footprint than comparable MoEs.",
-     "people_say": "no thread read",
+     "people_say": "Commenters call it a very impressive local model that handles tool calling well and works with llama.cpp and coding front ends such as Roo Code. Another finds it extremely fast on good hardware and quite smart, with long context at reasonable accuracy.",
      "links": {
       "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
       "gguf": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46832562",
+      "https://news.ycombinator.com/item?id=46306133"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Seed-OSS-36B-Instruct (Q4_K_M)",
@@ -1000,11 +1120,17 @@
      "does": "Dense 36B model advertised with very long native context; Q4_K_M GGUF is 21.8 GB.",
      "good_at": "Long-context reasoning with a thinking budget.",
      "weak_at": "Leaves little room for KV cache on 24 GB.",
-     "people_say": "no thread read",
+     "people_say": "Users ask why the chat template mixes Chinese and English comments and whether a line is intended, and replies say it is intentional. A vLLM startup error about a missing kernel operator is reported, and a workaround removes an environment variable. Others ask about the training lineage, and a reply says the instruct model was trained on the base model.",
      "links": {
       "hf": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/8",
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/17",
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/4",
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/27"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -1085,12 +1211,15 @@
      "does": "Korean, English and Spanish 32B reasoning/chat; Q4_K_M GGUF is 19.3 GB.",
      "good_at": "Korean language work with a hybrid reasoning mode.",
      "weak_at": "Restrictive licence.",
-     "people_say": "no thread read",
+     "people_say": "One thread reports that on long outputs the model sometimes collapses into repeating a single token. Maintainers ask for the input and output needed to reproduce it.",
      "links": {
       "hf": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0.1-32B",
       "gguf": "https://huggingface.co/bartowski/LGAI-EXAONE_EXAONE-4.0.1-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0.1-32B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 31B-it (Q4_K_M)",
@@ -1110,11 +1239,17 @@
      "does": "Multilingual dense Gemma 4; Q4_K_M GGUF is 18.3 GB.",
      "good_at": "Broad language coverage.",
      "weak_at": "Slower than the 26B-A4B MoE.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-4-31B-it"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48560960",
+      "https://news.ycombinator.com/item?id=49100850",
+      "https://news.ycombinator.com/item?id=48727874",
+      "https://news.ycombinator.com/item?id=49527182"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -1145,12 +1280,17 @@
      "does": "Refusal-direction-ablated Qwen3.5 27B; Q4_K_M GGUF is 16.5 GB.",
      "good_at": "Removes most refusals while keeping the base model's skills.",
      "weak_at": "Abliteration can reduce quality slightly.",
-     "people_say": "no thread read",
+     "people_say": "Several threads report that the abliterated model still refuses many prompts, and one user measured a high refusal rate on a public set of harmful prompts. Maintainers say the ablation only partly worked on cases outside their dataset. Users ask for smaller versions, and one thread points to a community tool for measuring refusal rates.",
      "links": {
       "hf": "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-27B-abliterated",
       "gguf": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-27B-abliterated-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-27B-abliterated/discussions/2",
+      "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-27B-abliterated/discussions/1",
+      "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-27B-abliterated/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "gemma-4-31B-it uncensored heretic (Q4_K_M)",
@@ -1170,11 +1310,17 @@
      "does": "Heretic-processed Gemma 4 31B; Q4_K_M GGUF is 18.7 GB.",
      "good_at": "Uncensored chat on a 32 GB machine.",
      "weak_at": "Community conversion; quality varies.",
-     "people_say": "no thread read",
+     "people_say": "Users praise the model for roleplay, and a comment notes that a QAT variant performs worse for that. One user reports that the newest upload gives problems and asks for the previous version, and a request for an NVFP4 build recurs. A question about whether the MTP layer is intact gets a reply describing a change in the uploads.",
      "links": {
       "hf": "https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF/discussions/11",
+      "https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF/discussions/5",
+      "https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF/discussions/7",
+      "https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Huihui-Qwen3.6-35B-A3B-abliterated (MTP GGUF)",
@@ -1248,7 +1394,7 @@
     "Image question answering",
     "GUI and chart understanding"
    ],
-   "maturity": "Mature at 30B, with several families.",
+   "maturity": "mature",
    "state_of_play": "Qwen3-VL 32B and 30B-A3B are the in-band vision-language models with official GGUF; Gemma 4 31B and Qwen3.5/3.6 also take image input.",
    "entries": [
     {
@@ -1293,11 +1439,15 @@
      "does": "MoE vision-language model; official Q4_K_M GGUF is 18.6 GB.",
      "good_at": "Fast image-and-text chat on a 24 GB GPU.",
      "weak_at": "Vision projector adds memory.",
-     "people_say": "no thread read",
+     "people_say": "One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46130801",
+      "https://news.ycombinator.com/item?id=46008969"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

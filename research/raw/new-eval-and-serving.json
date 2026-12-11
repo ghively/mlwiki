@@ -1,0 +1,753 @@
+{
+ "chunk": "new-eval-and-serving",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Runs fixed test sets or custom checks against a model or an application and reports what happened, so a change can be compared with a previous run.",
+   "uses": [
+    "Checking a local language model against a standard task list before swapping it in",
+    "Running a multimodal test suite on a vision-language checkpoint",
+    "Scoring a local retrieval pipeline for faithfulness with a local judge model",
+    "Regression tests for prompts that run in continuous integration",
+    "Comparing two quantized versions of one model on the same tasks"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Language-model harnesses such as lm-evaluation-harness, lighteval and OpenCompass cover large task catalogues and run against local checkpoints or a local serving backend. Multimodal evaluation has its own group, led by lmms-eval and VLMEvalKit. Application-level tools (promptfoo, DeepEval, Ragas, TruLens) test prompts and retrieval pipelines, often with a language model as judge. Inspect AI covers multi-step and agent-style runs with sandboxed tools. Local use usually means pointing the runner at a server that exposes an OpenAI-style API, or loading the checkpoint directly with transformers. Several projects changed their command sets in 2025 and 2026, and some have slowed their release cadence.",
+   "gap": "Results from different harnesses only compare when prompts, few-shot settings and answer parsing match, which is often not the case. Judge-based metrics depend on a judge model that is reliable; small local judges are weak judges. Some task suites need gated datasets or hosted APIs. Licences differ inside multimodal harnesses (lmms-eval) and dataset licences are separate from tool licences. Little guidance exists for evaluating a classic model and a neural model with one tool.",
+   "watch": [
+    "https://pypi.org/project/lm_eval/",
+    "https://huggingface.co/docs/lighteval/index",
+    "https://inspect.aisi.org.uk/",
+    "https://opencompass.readthedocs.io/",
+    "https://docs.ragas.io",
+    "https://deepeval.com",
+    "https://www.promptfoo.dev/docs/",
+    "https://arxiv.org/abs/2407.11691"
+   ],
+   "entries": [
+    {
+     "name": "lm-evaluation-harness",
+     "org": "EleutherAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-09",
+     "status": "active",
+     "does": "Command-line harness that runs a large catalogue of language-model tasks from one config, against local Hugging Face-format checkpoints or a local serving backend, and writes per-task results.",
+     "good_at": "Very large task catalogue; reproducible YAML task configs; widely used as a common reference runner.",
+     "weak_at": "Setup for many tasks needs care; results depend on prompt templates and few-shot settings, so runs only compare when configs match; some tasks download large or gated datasets.",
+     "people_say": "One commenter says it measures output quality, which speed tools such as llama-bench do not, but that it is not built around local runtimes such as Ollama. Others use it to score local or served models, often alongside vLLM.",
+     "links": {
+      "repo": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "home": "https://pypi.org/project/lm_eval/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49166309",
+      "https://news.ycombinator.com/item?id=48912824",
+      "https://news.ycombinator.com/item?id=47433883",
+      "https://news.ycombinator.com/item?id=39986471"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "lighteval",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Hugging Face evaluation toolkit with a command-line entry point that runs tasks over local transformers models, vLLM, or hosted endpoints.",
+     "good_at": "Close fit with the Hugging Face Hub and datasets; supports custom task definitions.",
+     "weak_at": "The command set and backend list have changed between versions; the latest PyPI release is from late 2025, so check the repository for current activity.",
+     "people_say": "One Stack Overflow question reports errors when running a custom-task evaluation with lighteval on Windows, with the same failure on Python 3.10 and 3.11.",
+     "links": {
+      "home": "https://huggingface.co/docs/lighteval/index",
+      "repo": "https://github.com/huggingface/lighteval",
+      "hf": "https://huggingface.co/docs/lighteval/index"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/79681038"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Inspect AI",
+     "org": "UK AI Security Institute",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Python framework for writing evaluations as tasks built from a dataset, solver steps and scorers, run from a command line with a browsable log viewer; supports tool use and multi-step agent-style runs.",
+     "good_at": "Agent-style and multi-turn evaluations; sandboxed tool execution; detailed run logs; a plugin model for local model servers.",
+     "weak_at": "Heavier to learn than single-task runners; writing custom tasks needs Python; sandboxed tools may need a container runtime.",
+     "people_say": "",
+     "links": {
+      "home": "https://inspect.aisi.org.uk/",
+      "repo": "https://github.com/UKGovernmentBEIS/inspect_ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCompass",
+     "org": "OpenCompass team (Shanghai AI Laboratory)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-09",
+     "status": "active",
+     "does": "Evaluation platform that runs many language and multimodal datasets from one configuration, including judge-model and subjective-evaluation paths, with optional vLLM or LMDeploy acceleration.",
+     "good_at": "Broad dataset coverage; multimodal and judge-based evaluation in one toolkit; documented ways to add models and datasets.",
+     "weak_at": "Large install with many dependencies; configuration system takes time to learn; documentation is split across Chinese and English pages.",
+     "people_say": "",
+     "links": {
+      "home": "https://opencompass.readthedocs.io/",
+      "repo": "https://github.com/open-compass/opencompass",
+      "pypi": "https://pypi.org/project/opencompass/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ragas",
+     "org": "Ragas project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-05",
+     "status": "active",
+     "does": "Metrics and test-set generation for retrieval-augmented generation pipelines, such as faithfulness and context relevance, usually computed with an LLM used as judge.",
+     "good_at": "Focused on RAG and agent pipelines; metrics can use a local judge model served over an OpenAI-compatible API.",
+     "weak_at": "Metric results depend on the judge model; judge calls are slow on modest local hardware; the API changed across 0.x releases.",
+     "people_say": "Users ask whether Ragas can run without an OpenAI key, since the default evaluation asks for one, and how to use local models instead. One thread reports a ModuleNotFoundError for ragas.metrics.critique after the import path changed.",
+     "links": {
+      "home": "https://docs.ragas.io",
+      "pypi": "https://pypi.org/project/ragas/"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/77940468",
+      "https://stackoverflow.com/questions/79512981"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "DeepEval",
+     "org": "Confident AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Test-style LLM evaluation framework that runs metrics such as answer relevance, hallucination and tool-use checks inside a pytest-like workflow, with a local judge option.",
+     "good_at": "Fits unit-test and continuous-integration workflows; many prebuilt metrics; can run against a local judge endpoint.",
+     "weak_at": "Some features are designed around a companion hosted service, which is optional; metric quality depends on the judge model used locally.",
+     "people_say": "One question asks how to run DeepEval with free or local models. The reporter says a local Llama 3.1 8B model returns invalid JSON on many questions, and that a hosted free tier hits rate limits because DeepEval makes several calls per question.",
+     "links": {
+      "home": "https://deepeval.com",
+      "pypi": "https://pypi.org/project/deepeval/"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/79939816"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "promptfoo",
+     "org": "promptfoo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "active",
+     "does": "Config-driven command-line tool that compares prompts, models and outputs with assertions and LLM-based graders, and runs red-team style scans; also cross-listed under safety testing.",
+     "good_at": "Config files that fit continuous integration; side-by-side comparisons; works with local model endpoints that speak the OpenAI API format.",
+     "weak_at": "Needs a Node.js toolchain; complex reasoning checks need custom graders; first public release date not verified.",
+     "people_say": "One Stack Overflow question asks how to keep literal double curly braces in a prompt from being replaced by promptfoo's template variables.",
+     "links": {
+      "home": "https://www.promptfoo.dev",
+      "docs": "https://www.promptfoo.dev/docs/",
+      "npm": "https://registry.npmjs.org/promptfoo"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/79599765"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "lmms-eval",
+     "org": "LMMs-Lab (EvolvingLMMs-Lab)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT for the core pipeline; Apache-2.0 for multimodal tasks and models (per an older LICENSE file; check the current one)",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Evaluation harness for multimodal models that handle images, video and audio, organised like lm-evaluation-harness with many multimodal task definitions.",
+     "good_at": "Wide multimodal task coverage; runs local open vision-language checkpoints; familiar config style for people who use lm-evaluation-harness.",
+     "weak_at": "Licence is split across parts of the code; many tasks need large dataset downloads; setup differs per task.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.lmms-lab.com/",
+      "repo": "https://github.com/EvolvingLMMs-Lab/lmms-eval",
+      "pypi": "https://pypi.org/project/lmms-eval/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VLMEvalKit",
+     "org": "OpenCompass team",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (per secondary listings of the repository)",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Toolkit that runs vision-language models over many image and video benchmarks from one entry point, using generation-based answers with optional answer extraction by a language model.",
+     "good_at": "Large model and task coverage; new models are added as configuration entries; handles data preparation and distributed inference.",
+     "weak_at": "Installation and dataset downloads are heavy; some tasks need a judge model that has to be set up separately.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2407.11691",
+      "repo": "https://github.com/open-compass/VLMEvalKit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "HELM (Holistic Evaluation of Language Models)",
+     "org": "Stanford CRFM",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-11",
+     "status": "active",
+     "does": "Framework that runs scenarios across several aspects of model behaviour, such as accuracy, robustness and fairness, and writes a comparison report.",
+     "good_at": "Multi-metric view of one model; reproducible run specifications; can run locally against Hugging Face models.",
+     "weak_at": "Heavy per full run; many scenarios are large; less suited to quick iterative checks than single-task runners.",
+     "people_say": "",
+     "links": {
+      "home": "https://crfm.stanford.edu/helm/",
+      "pypi": "https://pypi.org/project/crfm-helm/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TruLens",
+     "org": "TruEra",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2020-12",
+     "status": "active",
+     "does": "Library that traces LLM application calls and evaluates them with feedback functions such as groundedness and answer relevance, viewed in a local dashboard.",
+     "good_at": "Local dashboard for traces and feedback; instrumentation for common app frameworks; feedback functions can use a local judge.",
+     "weak_at": "Overlaps with Phoenix and DeepEval; many integrations are optional extras; first release date not verified.",
+     "people_say": "One Stack Overflow question reports that importing trulens_eval fails with a Pydantic error, while the llama-index part of the same tutorial code works.",
+     "links": {
+      "home": "https://trulens.org/getting_started/",
+      "pypi": "https://pypi.org/project/trulens/"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/78113462"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Arize Phoenix",
+     "org": "Arize AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Elastic-2.0 (source-available)",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Local app for tracing LLM and agent runs over OpenTelemetry and running evaluation templates on the collected traces.",
+     "good_at": "Runs as a local web app with a trace and dataset UI; OpenTelemetry-based collection; evaluation templates can use a local judge.",
+     "weak_at": "Elastic licence restricts offering it as a managed service; judge-based evaluations still need a capable model.",
+     "people_say": "",
+     "links": {
+      "home": "https://arize.com/docs/phoenix/",
+      "pypi": "https://pypi.org/project/arize-phoenix/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Evidently",
+     "org": "Evidently AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-11",
+     "status": "active",
+     "does": "Library and local dashboards for data drift, data quality and model performance reports on tabular and text data, covering both classic and neural models.",
+     "good_at": "Classic ML monitoring (tabular drift, classification and regression quality) as well as LLM output checks; reports can be exported as HTML.",
+     "weak_at": "API changed between major versions; dashboards need the local service running.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/evidently/",
+      "repo": "https://github.com/evidentlyai/evidently"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EvalScope",
+     "org": "ModelScope community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (per secondary listings; primary LICENSE not fetched)",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Evaluation and benchmarking framework for language and some multimodal models, with built-in dataset suites and report generation.",
+     "good_at": "Broad built-in suite list; one command to run and report; works with local checkpoints.",
+     "weak_at": "Licence confirmed only from secondary sources; part of the documentation is in Chinese.",
+     "people_say": "",
+     "links": {
+      "docs": "https://evalscope.readthedocs.io/",
+      "pypi": "https://pypi.org/project/evalscope/"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Wraps a trained model in a network service with request handling, batching, versioning and a container or deployment path.",
+   "uses": [
+    "Exposing a scikit-learn or XGBoost model as an HTTP API inside a small container",
+    "Serving several local models behind one GPU server with dynamic batching",
+    "Scaling a Python inference pipeline across a few GPUs",
+    "Deploying models to a Kubernetes cluster with canary traffic splits",
+    "Wrapping a single image or speech model as a local demo API"
+   ],
+   "maturity": "mature",
+   "state_of_play": "For classic models, the common picks are BentoML, the built-in server in MLflow and MLServer. For several models on one NVIDIA GPU server, Triton is the usual choice, while Ray Serve suits Python-native scaling over a cluster. LitServe and plain FastAPI apps cover single-model services with little overhead. KServe is the Kubernetes-level option. Some older servers are archived or stale: TorchServe is archived, and MLServer has had no PyPI release since late 2025. Cog packages a model as a container for demos, and Gradio serves quick browser demos. Large language model text serving is handled by dedicated inference engines and sits outside this category.",
+   "gap": "Little consolidated guidance exists for a single-machine setup; most documentation assumes Kubernetes or a cloud. Licence traps: Seldon Core is under the Business Source License 1.1, and Triton's enterprise support is sold separately. TorchServe no longer has active fixes. Batching and GPU-sharing settings are hard to tune without a load test.",
+   "watch": [
+    "https://kserve.github.io/website/docs/intro",
+    "https://docs.nvidia.com/deeplearning/triton-inference-server/",
+    "https://lightning.ai/docs/litserve",
+    "https://docs.pytorch.org/serve/",
+    "https://www.tensorflow.org/tfx/guide/serving",
+    "https://mlflow.org/docs/latest/ml/deployment/deploy-model-locally/",
+    "https://pypi.org/project/bentoml/"
+   ],
+   "entries": [
+    {
+     "name": "BentoML",
+     "org": "BentoML",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-01",
+     "status": "active",
+     "does": "Python framework that wraps a model and its pre- and post-processing into an HTTP service, then packages it as a container or deployable bundle.",
+     "good_at": "Short path from a classic model or Python function to an HTTP endpoint; request batching; container packaging; works with scikit-learn, PyTorch and others.",
+     "weak_at": "Built bundles can be large; the commercial cloud offering is separate and not needed for local use.",
+     "people_say": "Users ask how BentoML compares with KServe and Seldon for model serving. Other questions report a ModuleNotFoundError when running a BentoML project from a terminal, pip install failures on Windows where an installed module is reported missing, and a 'RunnerMethod' object is not callable error when calling a runner from a service.",
+     "links": {
+      "home": "https://pypi.org/project/bentoml/",
+      "repo": "https://github.com/bentoml/bentoml"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/74232893",
+      "https://stackoverflow.com/questions/74180540",
+      "https://stackoverflow.com/questions/62680281",
+      "https://stackoverflow.com/questions/74549909"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "NVIDIA Triton Inference Server",
+     "org": "NVIDIA",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020-09",
+     "status": "active",
+     "does": "Model server that loads models from several frameworks (TensorRT, PyTorch, ONNX, OpenVINO, Python, RAPIDS FIL) and serves them over HTTP and gRPC with batching and concurrent model instances.",
+     "good_at": "Multi-model, multi-framework serving on one box; dynamic batching; strong on NVIDIA GPUs; mature in production settings.",
+     "weak_at": "Configuration is heavy for one small model; best value is on NVIDIA hardware; production support is sold separately through NVIDIA AI Enterprise.",
+     "people_say": "One commenter says deploying a model to it was tough, with documentation and config files taking hours, and built a CLI to automate the glue code. Another wrote a guide to scaling it on Kubernetes with GPU metrics, saying complete tutorials were hard to find. A third sees it as a possible production option, especially for its C++ API.",
+     "links": {
+      "home": "https://docs.nvidia.com/deeplearning/triton-inference-server/",
+      "pypi": "https://pypi.org/project/tritonclient/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40871899",
+      "https://news.ycombinator.com/item?id=46181152",
+      "https://news.ycombinator.com/item?id=39782940"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Ray Serve",
+     "org": "Anyscale (Ray project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-06",
+     "status": "active",
+     "does": "Serving library built on the Ray distributed runtime for online inference, with autoscaling, model composition and request batching across machines.",
+     "good_at": "Scales a Python inference app over several GPUs or machines; composes multiple models into one service; supports response streaming.",
+     "weak_at": "Needs the Ray runtime and cluster concepts; heavier than a single-process server for one small model.",
+     "people_say": "One commenter describes running many models in parallel on Ray in production on KubeRay, using custom resource isolation so batch work does not starve inference replicas. Another suggests running vLLM on top of it with KubeRay.",
+     "links": {
+      "home": "https://ray.io",
+      "pypi": "https://pypi.org/project/ray/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47153228",
+      "https://news.ycombinator.com/item?id=48101330"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "LitServe",
+     "org": "Lightning AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "active",
+     "does": "Lightweight Python server in which each model is one class with setup and prediction steps, providing batching, streaming and multi-worker GPU handling.",
+     "good_at": "Small code footprint; batching and streaming; suits both classic and neural models.",
+     "weak_at": "Smaller ecosystem than Triton or Ray Serve; many 0.x releases, so the interface is still moving.",
+     "people_say": "Commenters point to a tutorial showing how to deploy Llama models with it, including on Apple GPUs.",
+     "links": {
+      "docs": "https://lightning.ai/docs/litserve",
+      "pypi": "https://pypi.org/project/litserve/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41657116",
+      "https://news.ycombinator.com/item?id=41657105"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "KServe",
+     "org": "KServe project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-09",
+     "status": "active",
+     "does": "Kubernetes custom-resource platform that deploys models behind an InferenceService with autoscaling, traffic splitting for canary rollouts and pluggable serving runtimes.",
+     "good_at": "Common standard for model deployment on Kubernetes; canary and traffic-split control; many runtimes.",
+     "weak_at": "Needs a Kubernetes cluster; not a fit for a single workstation; many components to operate.",
+     "people_say": "One commenter says KServe is broader than LLM-only serving, and that llm-d, an LLM-focused alternative, suits only very large setups. Another would rather have a system manage models centrally, with KServe or something else.",
+     "links": {
+      "home": "https://kserve.github.io/website/",
+      "pypi": "https://pypi.org/project/kserve/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44042496",
+      "https://news.ycombinator.com/item?id=47936045"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "MLServer",
+     "org": "Seldon",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-12",
+     "status": "stale",
+     "does": "Inference server for scikit-learn, XGBoost, LightGBM and custom Python models that speaks the Open Inference Protocol over REST and gRPC.",
+     "good_at": "Classic-ML focus; Open Inference Protocol; used as a backend by KServe and MLflow.",
+     "weak_at": "Latest PyPI release is from December 2025; reports of corporate changes at its maintainer in 2026 come only from secondary sites and were not confirmed, so check upstream before relying on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.seldon.ai/mlserver",
+      "pypi": "https://pypi.org/project/mlserver/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Seldon Core",
+     "org": "Seldon",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Business Source License 1.1 (source-available)",
+     "released": "2018-12",
+     "status": "maintained",
+     "does": "Kubernetes platform for deploying models and inference graphs, with a Python wrapper that exposes a model as a microservice.",
+     "good_at": "Inference graphs of several steps; Kubernetes-native deployment; integrates with the Open Inference Protocol.",
+     "weak_at": "Kubernetes required; the Business Source License limits some commercial uses without a licence; not a fit for one workstation.",
+     "people_say": "One commenter notes that Seldon Core's license changed from Apache 2.0 to a Business Source License.",
+     "links": {
+      "home": "https://docs.seldon.ai",
+      "site": "https://seldon.io"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39089970"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "TorchServe",
+     "org": "PyTorch",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-04",
+     "status": "stale",
+     "does": "Model server for PyTorch models with REST and gRPC endpoints, model archive packaging and multi-worker handling.",
+     "good_at": "Familiar to PyTorch teams; packages TorchScript and eager models as archives.",
+     "weak_at": "Repository archived in August 2025 and the docs carry a limited-maintenance notice; last PyPI release is from September 2024; avoid for new deployments.",
+     "people_say": "One commenter reports that TorchServe was the older, JVM-based option and that a Triton-based setup was nicer. Others list it among practical serving choices for multiple adapters on one LLM backbone, and one team says it uses TorchServe in production to serve embedding models.",
+     "links": {
+      "home": "https://docs.pytorch.org/serve/",
+      "pypi": "https://pypi.org/project/torchserve/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43406645",
+      "https://news.ycombinator.com/item?id=41741118",
+      "https://news.ycombinator.com/item?id=37133794"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "TensorFlow Serving",
+     "org": "TensorFlow project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-08",
+     "status": "maintained",
+     "does": "Model server for TensorFlow SavedModel models with gRPC and REST APIs and model version management.",
+     "good_at": "Mature for TensorFlow; versioned models can be swapped without restarting; gRPC and REST interfaces.",
+     "weak_at": "Mainly for TensorFlow models; other frameworks need conversion; container-first in practice.",
+     "people_say": "Commenters are split. One praises TensorFlow Serving as nice because it is tightly integrated with TensorFlow, but warns that this couples the serving stack to TensorFlow. Another calls it hard to control and reports heavy tuning needed to match PyTorch serving performance.",
+     "links": {
+      "home": "https://www.tensorflow.org/tfx/guide/serving",
+      "pypi": "https://pypi.org/project/tensorflow-serving-api/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34400771",
+      "https://news.ycombinator.com/item?id=33291290",
+      "https://news.ycombinator.com/item?id=41704546"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "MLflow model serving (mlflow models serve)",
+     "org": "MLflow project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-06",
+     "status": "active",
+     "does": "Command that serves a logged or registered MLflow model as a local REST server with an /invocations endpoint, built on FastAPI.",
+     "good_at": "Serves any MLflow model flavour from the same artifact used for tracking; quick local test of a model.",
+     "weak_at": "The local server is meant for development; production use usually needs a container or another host; environment handling matters.",
+     "people_say": "",
+     "links": {
+      "home": "https://mlflow.org/docs/latest/ml/deployment/deploy-model-locally/",
+      "pypi": "https://pypi.org/project/mlflow/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cog",
+     "org": "Replicate",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-06",
+     "status": "active",
+     "does": "Packages a model and a Python predictor into a Docker container with a standard HTTP prediction API, so the same image runs locally or on a GPU host.",
+     "good_at": "Reproducible containers; local prediction test with one command; simple predictor class per model.",
+     "weak_at": "Needs Docker; the predictor interface has changed between releases, so check the version in use.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/cog/",
+      "repo": "https://github.com/replicate/cog"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gradio",
+     "org": "Hugging Face",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-02",
+     "status": "active",
+     "does": "Python library that wraps a model function in a web interface and an API endpoint, for demos and internal tools.",
+     "good_at": "Fastest route to a browser demo with an automatic API; runs in notebooks; built on FastAPI.",
+     "weak_at": "UI-first; not designed for high-throughput production serving; custom front ends need more work.",
+     "people_say": "One question asks how to build a fuller login system with access and refresh tokens on Gradio, since its built-in authentication is limited.",
+     "links": {
+      "home": "https://www.gradio.app/docs",
+      "repo": "https://github.com/gradio-app/gradio"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/77082602"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "FastAPI",
+     "org": "FastAPI project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2018-12",
+     "status": "active",
+     "does": "Python web framework for typed HTTP APIs; a small FastAPI app is the usual base for hand-written model endpoints.",
+     "good_at": "Automatic request validation and interactive API docs; async handling; widely known.",
+     "weak_at": "Not a model server: no batching, model loading or GPU scheduling, so those must be built by hand.",
+     "people_say": "Users ask why uvicorn reports 'Could not import module' for their app file, why POST requests with a plain parameter return 422 errors, how to return an image response, and why a synchronous endpoint that sleeps blocks other requests from parallel browser tabs.",
+     "links": {
+      "home": "https://fastapi.tiangolo.com/",
+      "repo": "https://github.com/fastapi/fastapi"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/60819376",
+      "https://stackoverflow.com/questions/59929028",
+      "https://stackoverflow.com/questions/55873174",
+      "https://stackoverflow.com/questions/71516140"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

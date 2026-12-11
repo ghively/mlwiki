@@ -130,9 +130,10 @@ No open video upscaler that matches paid tools on temporal consistency; no stand
 - **What it does:** One-step diffusion upscaler that enhances an image at its own size or upscales it x2 and x4, redrawing lost detail such as skin, hair, fur, foliage and fabric. A pruned and distilled version of kandinskylab's model, with 12 of 20 attention heads and half the feed-forward width kept in every block, plus an int8 build.
 - **Good at:** Uses less GPU memory and runs faster than the official model while keeping similar fidelity and fine detail at x1, x2 and x4. Int8 build fits GPUs with 8 to 12 GB VRAM. Comes with ComfyUI nodes for PyTorch and Apple MLX.
 - **Weak at:** Pruned blocks do not load in standard ComfyUI loaders, so it needs the custom nodes provided. Fidelity is within 0.3 dB of the official model rather than identical.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users find it slower than expected at larger output sizes and hope for a native ComfyUI implementation for speed. Others mention a Rust inference engine that supports the model, and a community video-upscaling node built on it.
 - **Links:** [Hugging Face](https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Kandinsky ImageSR 2.0 (and Prune-2.7B)](../generation-image-3d-animation/image-editing-and-inpainting.md#kandinsky-imagesr-20-and-prune-27b)
+- **Discussion:** [1](https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B/discussions/2) · [2](https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B/discussions/4) · [3](https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B/discussions/5)
 - **Popularity:** 40 Hugging Face likes · 8,091 recent downloads · licence on record: mit
 
 ### OpenCV dnn_superres (EDSR / ESPCN / FSRCNN / LapSRN)
@@ -193,9 +194,10 @@ No open video upscaler that matches paid tools on temporal consistency; no stand
 - **What it does:** Diffusion super-resolution; 16.5 GB fp16 transformer (measured).
 - **Good at:** Photo and video upscaling.
 - **Weak at:** Slow; invents detail.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that the ComfyUI SeedVR2 nodes stopped working after a ComfyUI update, and a maintainer points to the native ComfyUI implementation. One thread reports the DiT loader re-downloads a model file that is already present, and another reports misaligned enlargements on certain images.
 - **Links:** [Hugging Face](https://huggingface.co/numz/SeedVR2_comfyUI)
 - **Family** (as declared on Hugging Face): fine-tuned from [SeedVR2 (3B and 7B)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#seedvr2-3b-and-7b)
+- **Discussion:** [1](https://huggingface.co/numz/SeedVR2_comfyUI/discussions/6) · [2](https://huggingface.co/numz/SeedVR2_comfyUI/discussions/3) · [3](https://huggingface.co/numz/SeedVR2_comfyUI/discussions/2)
 - **Popularity:** 340 Hugging Face likes · 700,313 recent downloads · licence on record: apache-2.0
 
 ### SPAN (Swift Parameter-free Attention Network)
@@ -237,12 +239,13 @@ No open video upscaler that matches paid tools on temporal consistency; no stand
 
 ### Topaz Gigapixel / Photo / Video
 
-**tool-app** · by Topaz Labs · n/a (proprietary) params · needs about 4 GB of memory (estimate) · runs on nvidia, amd, apple · licence: proprietary, paid (runs locally) · released unknown · active
+**tool-app** · by Topaz Labs · n/a (proprietary) params · needs about 4 GB of memory (estimate) · runs on nvidia, amd, apple · licence: proprietary, paid (runs locally) · released 2019-02 · active
 
 - **What it does:** Commercial local desktop upscaling and restoration suite; included because open-source users compare everything against it.
 - **Good at:** Polished UI and, per users, the best consistency on video.
 - **Weak at:** Paid and closed; not part of the open catalogue beyond reference.
 - **What people say:** Repeatedly named on Hacker News as the quality bar open tools are measured against, particularly for video.
+- **Links:** [Home](https://www.topazlabs.com/gigapixel-ai)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=39887931)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=36424013)
 
@@ -329,8 +332,9 @@ No open video upscaler that matches paid tools on temporal consistency; no stand
 - **What it does:** Anime upscaler from bilibili's AI lab with selectable denoise levels, widely bundled in video tools.
 - **Good at:** Clean anime and cartoon upscaling with adjustable denoise.
 - **Weak at:** Anime-focused; the repo has not been updated since August 2023.
-- **Research note (no link, unverified):** Shipped inside Waifu2x-Extension-GUI and Video2X rather than discussed on its own.
+- **What people say:** One commenter, who used the anime upscalers in a video tool, says realcugan-ncnn-vulkan has given them pretty great results.
 - **Links:** [Repo](https://github.com/bilibili/ailab)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=32633251)
 - **Popularity:** 5,881 GitHub stars
 
 ### Stable Diffusion x4 Upscaler

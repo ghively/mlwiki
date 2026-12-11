@@ -208,11 +208,17 @@
      "does": "Compact MIT-licensed instruct model aimed at reasoning and instruction following.",
      "good_at": "Short-document summaries and extraction on CPU or small GPUs.",
      "weak_at": "Older than the 2026 families; weaker on multilingual input.",
-     "people_say": "No substantial summarization-specific community discussion was found in this pass.",
+     "people_say": "Several threads report load failures tied to the rope scaling config, including a ValueError in Hugging Face Inference Endpoints, and one reports a similar error in llama.cpp. Others report an ImportError for LossKwargs with some transformers versions, and a SageMaker TGI deployment failing its health check.",
      "links": {
       "hf": "https://huggingface.co/microsoft/Phi-4-mini-instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/1",
+      "https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/22",
+      "https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/39",
+      "https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/30"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LFM2.5-1.2B-Instruct (and LFM2.5-350M / 230M)",
@@ -435,35 +441,17 @@
      "does": "AllenAI's 16K-token LED fine-tuned on BookSum; AllenAI also published LED checkpoints for arXiv and PubMed.",
      "good_at": "Long-input abstractive summaries where a long-context seq2seq is wanted.",
      "weak_at": "Heavier than LongT5-base and superseded by LLMs with longer context.",
-     "people_say": "No recent discussion found.",
+     "people_say": "Users ask about the hardware needed to run it, and one reports out-of-memory errors when partitioning training across four V100 GPUs with DeepSpeed. Another reports that summaries of financial reports get key numbers wrong after fine-tuning, and asks for workarounds.",
      "links": {
       "hf": "https://huggingface.co/pszemraj/led-large-book-summary",
       "paper": "https://arxiv.org/abs/2004.05150"
      },
-     "community_links": []
-    },
-    {
-     "name": "BigBird-Pegasus (arXiv, PubMed)",
-     "org": "Google",
-     "kind": "neural-model",
-     "params": "576M",
-     "footprint_gb": 1.3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
+     "community_links": [
+      "https://huggingface.co/pszemraj/led-large-book-summary/discussions/1",
+      "https://huggingface.co/pszemraj/led-large-book-summary/discussions/20",
+      "https://huggingface.co/pszemraj/led-large-book-summary/discussions/19"
      ],
-     "licence": "Apache-2.0",
-     "released": "2021",
-     "status": "stale",
-     "does": "Sparse-attention PEGASUS fine-tuned on scientific papers, handling inputs of a few thousand tokens.",
-     "good_at": "Abstract-style summaries of scientific papers.",
-     "weak_at": "Domain-limited to arXiv/PubMed style and no longer maintained.",
-     "people_say": "No recent discussion found.",
-     "links": {
-      "hf": "https://huggingface.co/google/bigbird-pegasus-large-arxiv",
-      "paper": "https://arxiv.org/abs/2007.14062"
-     },
-     "community_links": []
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "mT5 multilingual XL-Sum",
@@ -505,11 +493,17 @@
      "does": "BART-large tuned on dialogue and meeting-style data; sibling checkpoints combine SAMSum, DialogSum and AMI.",
      "good_at": "Short dialogue and meeting-chat summaries on CPU.",
      "weak_at": "Short context, no speaker or action-item structure, outclassed by LFM2-Transcript and 4B+ LLMs.",
-     "people_say": "No recent discussion found.",
+     "people_say": "Several threads report a token-length error on inputs longer than the model's 1024-token limit, including one where the same text works in the hosted inference API. Users also ask how to lengthen summaries, and a reply says the output length would need retraining.",
      "links": {
       "hf": "https://huggingface.co/knkarthick/MEETING_SUMMARY"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/12",
+      "https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/6",
+      "https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/9",
+      "https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "bart-large-cnn-samsum",
@@ -528,11 +522,16 @@
      "does": "BART-large-CNN further tuned on the SAMSum chat-summary dataset; a standard example in Hugging Face and SageMaker tutorials.",
      "good_at": "Messenger-style conversation summaries.",
      "weak_at": "Short chat only; not meant for long documents.",
-     "people_say": "No recent discussion found.",
+     "people_say": "Users report a truncated final sentence when a max length is set, and an 'index out of range' error on large inputs. Others ask how to load the model offline behind a firewall, which a reply answers by saving the repository to a local directory.",
      "links": {
       "hf": "https://huggingface.co/philschmid/bart-large-cnn-samsum"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/philschmid/bart-large-cnn-samsum/discussions/8",
+      "https://huggingface.co/philschmid/bart-large-cnn-samsum/discussions/12",
+      "https://huggingface.co/philschmid/bart-large-cnn-samsum/discussions/5"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Falconsai text_summarization (T5-small)",
@@ -627,11 +626,14 @@
      "does": "BERT-based extractive summarizers (PreSumm for training, bert-extractive-summarizer as an easy wrapper that clusters sentence embeddings).",
      "good_at": "Embedding-aware sentence selection that keeps source wording.",
      "weak_at": "Both repos have had no meaningful updates since 2023-2024; small LLMs have taken over.",
-     "people_say": "No recent discussion found.",
+     "people_say": "One commenter says a publisher's team integrated BertSum into an internal summarisation library and described it as state of the art at the time.",
      "links": {
       "repo": "https://github.com/dmmiller612/bert-extractive-summarizer"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22256256"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "textsum",
@@ -1029,28 +1031,6 @@
      "community_links": []
     },
     {
-     "name": "Keep it Simple (KiS)",
-     "org": "Laban et al.",
-     "kind": "neural-model",
-     "params": "about 124M (GPT-2)",
-     "footprint_gb": 0.7,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021",
-     "status": "stale",
-     "does": "Unsupervised paragraph-level simplification trained with reinforcement learning against fluency, simplicity and salience rewards; code, data and models released.",
-     "good_at": "Paragraph-level simplification without parallel data, and a clean example of reward-based training that the 2026 verifier-driven work echoes.",
-     "weak_at": "GPT-2 scale and 2021 recipe; no updates since 2023.",
-     "people_say": "No recent community discussion found.",
-     "links": {
-      "repo": "https://github.com/tingofurro/keep_it_simple"
-     },
-     "community_links": []
-    },
-    {
      "name": "long-t5-tglobal-base-sci-simplify",
      "org": "pszemraj (community)",
      "kind": "neural-model",
@@ -1096,29 +1076,6 @@
      },
      "community_links": [],
      "voices_checked": "2026-12-03"
-    },
-    {
-     "name": "t5-small / bart-large text-simplification fine-tunes",
-     "org": "community (mrm8488, eilamc14)",
-     "kind": "neural-model",
-     "params": "60M-406M",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "browser"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "Small T5 and BART checkpoints fine-tuned on WikiLarge/Turk-style sentence simplification; there are also Portuguese and Chinese variants.",
-     "good_at": "Tiny CPU-only baselines for sentence-level simplification experiments.",
-     "weak_at": "Sentence-level, Wikipedia-style data; low download counts and no maintenance.",
-     "people_say": "Used as quick baselines only.",
-     "links": {
-      "hf": "https://huggingface.co/mrm8488/t5-small-finetuned-text-simplification"
-     },
-     "community_links": []
     },
     {
      "name": "Small instruct LLM plus readability gate (recipe)",
@@ -1360,50 +1317,6 @@
      "links": {
       "hf": "https://huggingface.co/microsoft/tapex-large-finetuned-wtq",
       "repo": "https://github.com/microsoft/Table-Pretraining"
-     },
-     "community_links": []
-    },
-    {
-     "name": "OmniTab",
-     "org": "NeuLab (CMU)",
-     "kind": "neural-model",
-     "params": "406M",
-     "footprint_gb": 0.9,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Not stated on the Hub card",
-     "released": "2022",
-     "status": "stale",
-     "does": "BART-large pre-trained on both natural and synthetic table QA data to work with few labelled examples; checkpoints for WTQ and WikiSQL.",
-     "good_at": "Few-shot table QA research baselines.",
-     "weak_at": "Low adoption and no updates since 2022.",
-     "people_say": "No community discussion found.",
-     "links": {
-      "hf": "https://huggingface.co/neulab/omnitab-large-finetuned-wtq"
-     },
-     "community_links": []
-    },
-    {
-     "name": "TaBERT",
-     "org": "Meta AI / CMU",
-     "kind": "neural-model",
-     "params": "about 110M-340M",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Not machine-detected (research, archived)",
-     "released": "2020",
-     "status": "superseded",
-     "does": "BERT jointly pre-trained on text and table rows to produce table-aware representations for semantic parsing.",
-     "good_at": "Historical encoder for text-to-SQL parsers.",
-     "weak_at": "Archived since 2021; not an end-to-end QA model.",
-     "people_say": "No recent discussion found.",
-     "links": {
-      "repo": "https://github.com/facebookresearch/TaBERT"
      },
      "community_links": []
     },
@@ -1944,11 +1857,14 @@
      "does": "DeBERTa-v3 fine-tuned on SQuAD 2.0, deepset's most accurate English reader.",
      "good_at": "Best extractive accuracy in the deepset line when GPU or fast CPU is available.",
      "weak_at": "Slower; DeBERTa fine-tunes can be touchy about hyperparameters.",
-     "people_say": "No community discussion found.",
+     "people_say": "One thread asks what score threshold to use for no answer, and the thread shows no reply to it.",
      "links": {
       "hf": "https://huggingface.co/deepset/deberta-v3-large-squad2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/deepset/deberta-v3-large-squad2/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "xlm-roberta-base-squad2 (and large)",
@@ -1967,11 +1883,15 @@
      "does": "Multilingual extractive reader fine-tuned on English SQuAD 2.0 that transfers zero-shot to other languages.",
      "good_at": "Non-English extractive QA when no local-language SQuAD model exists.",
      "weak_at": "Transfer quality varies by language; large variant is heavier.",
-     "people_say": "No community discussion found.",
+     "people_say": "Users ask whether the model is case sensitive, and a reply points to do_lower_case being false in the tokenizer config. Another asks which German data was used, and the authors say it was fine-tuned on English SQuAD 2.0 and evaluated on German.",
      "links": {
       "hf": "https://huggingface.co/deepset/xlm-roberta-base-squad2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/deepset/xlm-roberta-base-squad2/discussions/3",
+      "https://huggingface.co/deepset/xlm-roberta-base-squad2/discussions/6"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "mdeberta-v3-base-squad2",
@@ -2104,11 +2024,14 @@
      "does": "Encoder pre-trained with recurring-span selection so it needs very few labelled QA examples to become a reader.",
      "good_at": "Building a reader for a new domain from a handful of labelled examples.",
      "weak_at": "Research checkpoint with minimal maintenance.",
-     "people_say": "No community discussion found.",
+     "people_say": "One thread asks why the tokenizer orders the question and context differently from the paper, and a reply explains the default tokenization.",
      "links": {
       "hf": "https://huggingface.co/tau/splinter-base-qass"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tau/splinter-base-qass/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "VerbatimRAG extractor (verbatim-rag-modern-bert-v2, acl-verbatim-modernbert)",
@@ -2561,11 +2484,14 @@
      "does": "Parameter-shared BERT variant that is tiny on disk but not proportionally cheaper to run.",
      "good_at": "Small checkpoint size for constrained downloads.",
      "weak_at": "Compute is not smaller than BERT-base; largely replaced by DistilBERT/MiniLM.",
-     "people_say": "No recent discussion found.",
+     "people_say": "One thread asks why the model is small on disk but not proportionally cheaper to run, and a reply explains that its layer groups reuse parameters across repeated layers.",
      "links": {
       "hf": "https://huggingface.co/albert/albert-base-v2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/albert/albert-base-v2/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ELECTRA (small, base, large) and MobileBERT",
@@ -4379,7 +4305,7 @@
      ],
      "licence": "MIT",
      "released": "2026-12",
-     "status": "early",
+     "status": "active",
      "does": "ModernBERT sentence-level evidence extractor for RAG: it encodes the question with each retrieved passage once and keeps or drops each sentence, trained with reinforcement learning against a frozen reader model.",
      "good_at": "Compressing top-20 retrieved passages in one pass per passage with a subset of the original sentences (extractive, so nothing is invented).",
      "weak_at": "English only so far; 512 tokens per question-passage pair; paper (AAAI 2027) is not yet on arXiv and training needs four GPUs.",
@@ -4402,7 +4328,7 @@
      ],
      "licence": "CC-BY-SA-3.0",
      "released": "2025-10",
-     "status": "early",
+     "status": "active",
      "does": "A T5-small summariser fine-tuned on Dolly-15k to rewrite prompts shorter (abstractive compression), with a demo Space and GGUF builds.",
      "good_at": "Cheap CPU-only prompt shortening for short instructions.",
      "weak_at": "Abstractive, so it can drop or alter facts; trained on a small instruction dataset and licensed share-alike from Dolly.",

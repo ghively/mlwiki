@@ -53,6 +53,7 @@ No open phishing-email model looks at headers, links, attachments and sender rep
 - **Good at:** Catches spoofed brands and bulk sources that no text-only model can see.
 - **Weak at:** Cannot judge message content; a properly authenticated sender can still send scams, as one HN thread on forged-looking mail shows.
 - **What people say:** A practitioner HN thread notes that failing authentication does not trigger abuse feedback loops while user spam reports do.
+- **Links:** [Home](https://dmarc.org/overview/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=31591393)
 
 ### bert-finetuned-phishing

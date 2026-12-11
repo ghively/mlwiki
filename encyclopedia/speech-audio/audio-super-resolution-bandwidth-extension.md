@@ -1,6 +1,6 @@
 # Audio super-resolution (bandwidth extension)
 
-*Family: [Speech & audio](README.md) · 10 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 9 entries · maturity: moving-fast · researched 2026-12-02*
 
 Reconstructs the missing high frequencies of low-sample-rate or lossy audio (for example 8-16 kHz speech or MP3 music) and outputs fuller 44.1 or 48 kHz sound.
 
@@ -26,7 +26,6 @@ No open music-quality bandwidth extension that is both fast and trained on clear
 | [LavaSR (v2)](#lavasr-v2) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 | active |
 | [Polyphase / sinc resampling (SoX, libsoxr, FFmpeg aresample)](#polyphase--sinc-resampling-sox-libsoxr-ffmpeg-aresample) | classical-method | 10 MB | ≤16 GB | cpu, phone | GPL-2.0-or-later (SoX); LGPL (libsoxr, FFmpeg) | maintained |
 | [FLowHigh](#flowhigh) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | stale |
-| [NU-Wave 2](#nu-wave-2) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | BSD-3-Clause | stale |
 | [Resemble Enhance (enhancer stage)](#resemble-enhance-enhancer-stage) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 
 ## Entries
@@ -118,6 +117,7 @@ No open music-quality bandwidth extension that is both fast and trained on clear
 - **Good at:** Lossless-faithful, instant, no GPU; the right choice when you only need a different sample rate.
 - **Weak at:** Cannot restore bandwidth that was never recorded; neural methods are needed for that.
 - **Research note (no link, unverified):** Used as the sanity baseline in super-resolution papers and workflows.
+- **Links:** [Home](https://ffmpeg.org/)
 
 ### FLowHigh
 
@@ -130,18 +130,6 @@ No open music-quality bandwidth extension that is both fast and trained on clear
 - **Links:** [Hugging Face](https://huggingface.co/ResembleAI/FlowHigh) · [Repo](https://github.com/resemble-ai/flowhigh)
 - **Popularity:** 35 GitHub stars · 3 Hugging Face likes · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “FLowHigh_indep_adaptive_400k : This is the main model from our paper, an audio super-resolution model designed to reconstruct low-resolution audio into high-resolution audio at 48 kHz.” “FLowHigh_basic_400k : This model adopts conditional probability path based on basic flow-matching and is also an audio super-resolution model that reconstructs low-resolution audio into high-resolution audio at 48 kHz.” [source](https://github.com/resemble-ai/flowhigh)
-
-### NU-Wave 2
-
-**neural-model** · by MINDs Lab (maum-ai) · small params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: BSD-3-Clause · released 2022 · stale
-
-- **What it does:** Diffusion neural upsampler for various input rates up to 48 kHz using bandwidth-conditioned layers.
-- **Good at:** Small and clean research implementation.
-- **Weak at:** Slower than GAN approaches; idle since 2023; surpassed by newer models.
-- **Research note (no link, unverified):** Mainly cited as a baseline in newer super-resolution papers.
-- **Links:** [Repo](https://github.com/maum-ai/nuwave2)
-- **Popularity:** 316 GitHub stars · licence on record: BSD-3-Clause
-- **Discussions that name it:** [1](https://github.com/maum-ai/nuwave2/issues/18) · [2](https://github.com/maum-ai/nuwave2/issues/6) · [3](https://github.com/maum-ai/nuwave2/issues/4)
 
 ### Resemble Enhance (enhancer stage)
 

@@ -30,7 +30,7 @@ No open simultaneous speech-to-speech translator that covers non-European source
 | [Voxtral Mini 3B](#voxtral-mini-3b) | neural-model | 9.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [Voxtral Small 24B (8-bit)](#voxtral-small-24b-8-bit) | neural-model | 26 GB | 32 GB class | nvidia, apple | Apache-2.0 | active |
 | [Whisper translate-to-English task](#whisper-translate-to-english-task) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | MIT | active |
-| [SeamlessStreaming](#seamlessstreaming) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 (non-commercial) | stale |
+| [SeamlessStreaming](#seamlessstreaming) | neural-model | 9.6 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (non-commercial) | stale |
 
 ## Entries
 
@@ -171,10 +171,12 @@ No open simultaneous speech-to-speech translator that covers non-European source
 - **What it does:** Speech-understanding LLM: transcription, translation and audio question answering, with function calling from voice.
 - **Good at:** Long audio context, many languages, Apache-2.0.
 - **Weak at:** bf16 is ~48 GB; 8-bit is ~26 GB (estimate); a 4-bit quant is under 16 GB and falls in the core tier.
+- **What people say:** Commenters note that the 24B build needs a lot of GPU memory at full precision, far more than the small 3B model.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Voxtral-Small-24B-2507)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-Small-24B-Base-2501](https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44575140) · [2](https://news.ycombinator.com/item?id=44573897)
 - **Popularity:** 550 Hugging Face likes · 6,823 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44575140) · [2](https://news.ycombinator.com/item?id=44574396) · [3](https://news.ycombinator.com/item?id=44573897) · [4](https://news.ycombinator.com/item?id=44573882)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44574396) · [2](https://news.ycombinator.com/item?id=44573882)
 
 ### Whisper translate-to-English task
 
@@ -191,7 +193,7 @@ No open simultaneous speech-to-speech translator that covers non-European source
 
 ### SeamlessStreaming
 
-**neural-model** · by Meta AI · memory need unknown · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2023-11 · stale
+**neural-model** · by Meta AI · needs about 9.6 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2023-11 · stale
 
 - **What it does:** Simultaneous speech-to-text and speech-to-speech translation that starts emitting output before the speaker has finished.
 - **Good at:** Early open example of streaming translation with an explicit latency policy; many source languages.

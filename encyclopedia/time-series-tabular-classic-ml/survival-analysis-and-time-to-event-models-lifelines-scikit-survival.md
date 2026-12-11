@@ -140,8 +140,9 @@ Competing risks, scalable forests on millions of rows, and a maintained neural s
 - **What it does:** A survival library with a single PyPI release in April 2019 that bundled linear, tree and neural survival models.
 - **Good at:** Was a broad single-package option; now mainly seen in older tutorials.
 - **Weak at:** No release since 2019; dependencies are old, so use lifelines, scikit-survival or pycox.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to get point predictions, such as expected survival times, from a Cox model, since predict_survival returns survival curves, and how to interpret its output array. One thread reports an installation error on macOS whose compiler output includes Python C API deprecation notes.
 - **Links:** [Home](https://pypi.org/project/pysurvival/)
+- **Discussion:** [1](https://stackoverflow.com/questions/67120861) · [2](https://stackoverflow.com/questions/65589991) · [3](https://stackoverflow.com/questions/77016718)
 
 ### XGBSE (XGBoost Survival Embeddings)
 

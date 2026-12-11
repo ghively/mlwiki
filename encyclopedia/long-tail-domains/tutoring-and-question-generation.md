@@ -1,6 +1,6 @@
 # Tutoring and question generation
 
-*Family: [Long-tail domains](README.md) · 16 entries · maturity: early · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 15 entries · maturity: early · researched 2026-12-02*
 
 Makes a model teach by asking guiding questions, writes quiz questions and flashcards from text, and schedules reviews so learners remember.
 
@@ -33,7 +33,6 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 | [TutorRL-7B and TutorRL-7B-think](#tutorrl-7b-and-tutorrl-7b-think) | neural-model | 5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 on the Hugging Face card; the code repo LICENSE appears to be CC-BY-4.0, so check before commercial use | maintained |
 | [MQAG and distractor models (potsawee T5-large, BART, T5 distractors)](#mqag-and-distractor-models-potsawee-t5-large-bart-t5-distractors) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [SocraticLM](#socraticlm) | neural-model | 5 GB | ≤16 GB | nvidia, apple | custom licence (listed as other; main repo is gated with automatic approval) | stale |
-| [T5 question generation (valhalla, patil-suraj, iarfmoose, mrm8488)](#t5-question-generation-valhalla-patil-suraj-iarfmoose-mrm8488) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT (valhalla and the question_generation repo); others Apache-2.0 or unstated | stale |
 
 ## Entries
 
@@ -71,9 +70,10 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.
 - **Good at:** Long context, multilingual text, image input, strong instruction following.
 - **Weak at:** Needs 20+ GB with context; slower than MoE options.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48560960) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874) · [4](https://news.ycombinator.com/item?id=49527182)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
 
 ### Gemma-4 E4B tutor fine-tune (WintsWorks)
@@ -111,7 +111,7 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **Weak at:** Needs the prompts from the Sherpa code repository and an SGLang or similar LoRA-capable server.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/SALT-NLP/PedagogicalRL-Qwen3-8B) · [Repo](https://github.com/SALT-NLP/Sherpa)
-- **Family** (as declared on Hugging Face): adapter on [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): adapter on [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 13 GitHub stars · 61 recent downloads · licence on record: apache-2.0
 
 ### pyBKT
@@ -160,8 +160,10 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.
 - **Good at:** Step-by-step explanations, rubric-style judging, reasoning.
 - **Weak at:** Slow on Apple Silicon versus MoE; thinking mode costs tokens.
+- **What people say:** One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-32B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3)
 - **Popularity:** 104 Hugging Face likes · 60,856 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50449829) · [2](https://news.ycombinator.com/item?id=50110478)
 
@@ -185,8 +187,10 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** Dense general LLM; 16.7 GB Q4_K_M file plus context.
 - **Good at:** Reasoning, instruction following, multilingual text.
 - **Weak at:** Slower per token than the A3B MoE variants.
+- **What people say:** One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50789820) · [2](https://news.ycombinator.com/item?id=50755787)
 - **Popularity:** 508 Hugging Face likes · 460,084 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50343478) · [2](https://news.ycombinator.com/item?id=49165158)
 
@@ -226,18 +230,6 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **Research note (no link, unverified):** Small adoption; hobbyist adapters and GGUFs exist.
 - **Links:** [Hugging Face](https://huggingface.co/CogBase-USTC/SocraticLM)
 - **Popularity:** 16 Hugging Face likes · 43 recent downloads · licence on record: other
-
-### T5 question generation (valhalla, patil-suraj, iarfmoose, mrm8488)
-
-**neural-model** · by community · 60M (small) to 220M (base) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: MIT (valhalla and the question_generation repo); others Apache-2.0 or unstated · released 2020 · stale
-
-- **What it does:** Fine-tuned T5 models that extract answer spans and write questions from a passage (answer-aware and end-to-end), the classic cheap quiz generators.
-- **Good at:** CPU-only generation of simple factual questions from a paragraph.
-- **Weak at:** Factual short questions only, brittle pipelines and English; fine-tuned on SQuAD so distractors and higher-order questions are not covered.
-- **What people say:** The pipeline repo's most discussed issues are crashes when the extracted answer text no longer matches the sentence because of whitespace or encoding changes, a fragility many users hit.
-- **Links:** [Hugging Face](https://huggingface.co/valhalla/t5-base-qg-hl) · [Repo](https://github.com/patil-suraj/question_generation)
-- **Discussion:** [1](https://github.com/patil-suraj/question_generation/issues/11) · [2](https://github.com/patil-suraj/question_generation/issues/78)
-- **Popularity:** 1,138 GitHub stars · 12 Hugging Face likes · 495 recent downloads · licence on record: mit
 
 ## Where to watch
 

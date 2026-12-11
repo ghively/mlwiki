@@ -1,0 +1,827 @@
+{
+ "chunk": "new-mlops-tracking",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Records the parameters, metrics, code versions and output files of each training run, stores trained models in a registry, and in some tools chains the steps of a workflow into a repeatable pipeline.",
+   "uses": [
+    "Compare loss curves and settings across many local fine-tuning runs in one dashboard",
+    "Register a chosen checkpoint with a version and a stage label before handing it to a serving tool",
+    "Run a data preparation, training and evaluation chain as one pipeline that reruns only the changed steps",
+    "Log runs offline on a laptop and sync them to a self-hosted server later",
+    "Keep a record of which dataset version and code commit produced a given model file"
+   ],
+   "maturity": "mature",
+   "state_of_play": "MLflow is the most widely deployed open-source option: it covers run tracking, a model registry and model packaging, and it runs as a plain Python package with a local file or SQLite store. ClearML and Aim cover the same tracking core with different emphases. ClearML adds pipelines, dataset management and remote execution, and its default server runs several services. Aim is a lighter self-hosted tracker built around fast search and comparison of large run sets. ZenML, Metaflow and Kedro are pipeline frameworks that sit next to a tracker: ZenML plugs into several trackers, including Trackio, and Kedro structures project code as a pipeline of nodes. General orchestrators such as Dagster and Prefect, and Kubeflow Pipelines on Kubernetes, are also used for ML pipelines, while TensorBoard, Trackio and Sacred remain simple options for small projects.",
+   "gap": "A self-hosted registry with multi-user access control, approvals and lineage is harder to set up than a single-user tracker, and most servers need a database and object storage. Several popular tools have a free client but a server that is not open source: the self-hosted Weights and Biases server is proprietary and needs a licence key. Licences can differ between a project's SDK and its server, so read the LICENSE file of each server repository before deploying it. Sacred and Guild AI have seen little recent release activity.",
+   "watch": [
+    "https://mlflow.org/docs/latest",
+    "https://pypi.org/project/mlflow/",
+    "https://docs.zenml.io",
+    "https://docs.metaflow.org",
+    "https://docs.kedro.org",
+    "https://clear.ml/docs",
+    "https://aimstack.io",
+    "https://huggingface.co/docs/trackio/index"
+   ],
+   "entries": [
+    {
+     "name": "MLflow",
+     "org": "Databricks (MLflow project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-06",
+     "status": "active",
+     "does": "Logs runs, parameters and artifacts, keeps a model registry with versions, and starts a local web UI from the command line.",
+     "good_at": "Broad framework coverage, a local file or SQLite store, and a registry with model versions.",
+     "weak_at": "Pipeline orchestration and dataset versioning are left to other tools, and the default setup suits one user.",
+     "people_say": "",
+     "links": {
+      "home": "https://mlflow.org/docs/latest",
+      "repo": "https://github.com/mlflow/mlflow"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Aim",
+     "org": "AimStack",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-10",
+     "status": "stale",
+     "does": "Self-hosted tracker with a web UI for searching and comparing large numbers of runs and their metrics.",
+     "good_at": "Fast search and comparison over large sets of tracked runs.",
+     "weak_at": "Sources describe it mainly as a tracker, with no registry or pipeline features; the latest PyPI release in the index is from 2025-06.",
+     "people_say": "",
+     "links": {
+      "home": "https://aimstack.io",
+      "repo": "https://github.com/aimhubio/aim"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ClearML",
+     "org": "ClearML (allegroai)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-12",
+     "status": "active",
+     "does": "Experiment manager whose server also handles pipelines, dataset versions and remote job execution.",
+     "good_at": "Broad coverage in one open-source stack, with a community edition that can be self-hosted.",
+     "weak_at": "The default server runs several services, including a database and a search index, so it is heavier than a single-file tracker.",
+     "people_say": "Users ask whether ClearML can run experiments against a server on the local machine, and how to see datasets in the web UI of a self-deployed server. One thread reports an import error from flask_restx inside a remote build environment.",
+     "links": {
+      "home": "https://clear.ml/docs",
+      "repo": "https://github.com/clearml/clearml"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/65509754",
+      "https://stackoverflow.com/questions/66640850",
+      "https://stackoverflow.com/questions/73337927"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "ZenML",
+     "org": "ZenML GmbH",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-02",
+     "status": "active",
+     "does": "Pipeline framework that wraps Python steps and connects them to trackers, registries and orchestrators through a stack configuration.",
+     "good_at": "Swapping an experiment tracker or orchestrator without rewriting pipeline code; runs locally by default.",
+     "weak_at": "Needs learning its stack and artifact concepts before the setup feels simple.",
+     "people_say": "Users ask how to see a ZenML pipeline as an Airflow DAG, and one thread reports an empty Airflow UI after conversion. Others report MLflow integration trouble, including a 'Remote end closed connection' error when registering an MLflow experiment tracker.",
+     "links": {
+      "home": "https://docs.zenml.io",
+      "repo": "https://github.com/zenml-io/zenml"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/69959750",
+      "https://stackoverflow.com/questions/77622527"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Metaflow",
+     "org": "Netflix",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-12",
+     "status": "active",
+     "does": "Python library for writing workflows as flows of steps, with versioned data artifacts that run on a laptop and can scale out to a cluster.",
+     "good_at": "Simple Python API, artifacts stored per run, and resuming from a failed step.",
+     "weak_at": "Scaling beyond one machine needs a deployment configured for a cluster; it is not a model registry on its own.",
+     "people_say": "One thread reports a pandas ModuleNotFoundError when reading a DataFrame artifact back from Metaflow. Other questions ask how to build nested branches and how Metaflow differs from Apache Airflow.",
+     "links": {
+      "home": "https://docs.metaflow.org",
+      "repo": "https://github.com/Netflix/metaflow"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/75953279",
+      "https://stackoverflow.com/questions/67333103",
+      "https://stackoverflow.com/questions/70569957"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Kedro",
+     "org": "Kedro project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-05",
+     "status": "active",
+     "does": "Framework for structuring data science code as a pipeline of nodes, with a data catalog that maps datasets to files.",
+     "good_at": "Project structure and reproducible pipelines that run on a laptop with plain files.",
+     "weak_at": "Not a tracking server; experiment comparison depends on plugins or a companion tool.",
+     "people_say": "One commenter, from a game studio's ML platform team, says Kedro is a core tool there, valued for standardizing ML pipeline development, easy plugin extension, sharing pipeline components across projects, and its data catalog.",
+     "links": {
+      "home": "https://docs.kedro.org",
+      "repo": "https://github.com/kedro-org/kedro"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30042442"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "TensorBoard",
+     "org": "Google (TensorFlow team)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-02",
+     "status": "active",
+     "does": "Local web dashboard that plots scalars, images, histograms and graphs from log files written by training code.",
+     "good_at": "Reads log files from disk, so a single machine needs no server.",
+     "weak_at": "Comparison across many runs is basic, and there is no model registry.",
+     "people_say": "Commenters find TensorBoard dated: one says it seems to be on life support and has been extending their own log reader with Claude. Another, the author of a competing tracker, says that past a few hundred experiments the limit is structure for managing many runs, not speed.",
+     "links": {
+      "home": "https://www.tensorflow.org/tensorboard",
+      "repo": "https://github.com/tensorflow/tensorboard"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50214501",
+      "https://news.ycombinator.com/item?id=47076503"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Weights & Biases client (wandb)",
+     "org": "Weights & Biases",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT for the client; the self-hosted server is proprietary and needs a licence key",
+     "released": "2017-03",
+     "status": "active",
+     "does": "Python client that logs runs to Weights & Biases; by default it sends them to the vendor's hosted service.",
+     "good_at": "Mature dashboards, sweeps and artifact tracking when used with the hosted service.",
+     "weak_at": "The server side is not open source, so a team that wants to host it must accept a licence key and the vendor's terms.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.wandb.ai",
+      "repo": "https://github.com/wandb/wandb"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Trackio",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Local-first tracker that keeps runs in a SQLite file and shows them in a Gradio dashboard, with an API that mirrors wandb.init and wandb.log.",
+     "good_at": "Runs without an account; logs can sync to a Hugging Face Space or a self-hosted server.",
+     "weak_at": "Newer and smaller than MLflow, and described by its makers as a beta at launch.",
+     "people_say": "",
+     "links": {
+      "home": "https://huggingface.co/docs/trackio/index",
+      "repo": "https://github.com/gradio-app/trackio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sacred",
+     "org": "IDSIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2014-09",
+     "status": "stale",
+     "does": "Python library that records the configuration, metrics and artifacts of a run and stores them through pluggable observers.",
+     "good_at": "Simple decorator-based capture of configuration.",
+     "weak_at": "Little recent release activity; the latest PyPI release is from 2024-11.",
+     "people_say": "One commenter, replying to a discussion of paid tracking services, recommends Sacred as a helpful open-source tool for organizing experiments, mentioning the SacredBoard frontend.",
+     "links": {
+      "home": "https://pypi.org/project/sacred/",
+      "repo": "https://github.com/IDSIA/sacred"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=16766811"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Guild AI",
+     "org": "Guild AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-10",
+     "status": "stale",
+     "does": "Command-line toolkit that tracks runs of training scripts, compares them and runs hyperparameter searches.",
+     "good_at": "Works with existing scripts through a command wrapper.",
+     "weak_at": "The latest PyPI release is from 2023-02, so current maintenance is unclear.",
+     "people_say": "",
+     "links": {
+      "home": "https://guild.ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Polyaxon",
+     "org": "Polyaxon",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-10",
+     "status": "active",
+     "does": "Platform for scheduling experiments, builds and pipelines on a Kubernetes cluster, with tracking of their results.",
+     "good_at": "Multi-user scheduling on a shared cluster.",
+     "weak_at": "Designed around Kubernetes, so a one-machine setup is heavy compared with a Python tracker.",
+     "people_say": "One commenter contrasts it with Pachyderm, describing Polyaxon as the tool that makes it easy to schedule parallel training runs on a Kubernetes cluster.",
+     "links": {
+      "home": "https://polyaxon.com",
+      "repo": "https://github.com/polyaxon/polyaxon"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=17277276"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Kubeflow Pipelines (single node via kind)",
+     "org": "Kubeflow project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Pipeline system that runs ML workflow steps as containers on Kubernetes, with a web UI for run history.",
+     "good_at": "Container-based steps and a UI for run history.",
+     "weak_at": "Needs a Kubernetes cluster; the documented single-machine route is a kind cluster, which adds setup work and resource use.",
+     "people_say": "One commenter found Kubeflow Pipelines worse than plain Argo, citing poor documentation for its Python DSL and some operations that are hard to express. They say vanilla Argo with RBAC works well.",
+     "links": {
+      "home": "https://www.kubeflow.org/docs/started/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27468154"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Dagster",
+     "org": "Dagster Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-06",
+     "status": "active",
+     "does": "Orchestrator that models pipelines as software-defined assets, with a local development UI.",
+     "good_at": "Asset lineage and a local UI for building and inspecting pipelines.",
+     "weak_at": "A general data orchestrator rather than an ML tracker; a separate tracker is still needed to compare experiments.",
+     "people_say": "Users ask how to run the same solids with many configurations, how to start schedules automatically instead of switching them on in the UI, and how to cache early pipeline steps across runs. One thread asks how to fan out a solid over each element of a list.",
+     "links": {
+      "home": "https://docs.dagster.io",
+      "repo": "https://github.com/dagster-io/dagster"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/61330816",
+      "https://stackoverflow.com/questions/68993825",
+      "https://stackoverflow.com/questions/59265886",
+      "https://stackoverflow.com/questions/66601150"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Prefect",
+     "org": "Prefect Technologies",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-03",
+     "status": "active",
+     "does": "Python workflow orchestrator in which plain functions become tasks and flows, with a local server for run history.",
+     "good_at": "Adds retries and scheduling to a Python function with little code.",
+     "weak_at": "A general orchestrator rather than an ML tracker; experiment comparison is left to another tool.",
+     "people_say": "One commenter, who previously used Temporal and now uses Prefect, says both are similar for durable and traced runs, but Prefect seems tailored to AI use cases.",
+     "links": {
+      "home": "https://docs.prefect.io",
+      "repo": "https://github.com/PrefectHQ/prefect"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45252103"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "MLRun",
+     "org": "MLRun project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-08",
+     "status": "active",
+     "does": "Open-source MLOps framework that runs functions and pipelines and records their artifacts.",
+     "good_at": "Covers tracking, pipelines and feature handling in one package.",
+     "weak_at": "Its broad scope makes the first setup heavier than a single-purpose tracker.",
+     "people_say": "One thread reports that Poetry fails to install PyYAML in a project that pins mlrun 1.4.1, on macOS.",
+     "links": {
+      "home": "https://docs.mlrun.org",
+      "repo": "https://github.com/mlrun/mlrun"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/77828411"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ]
+  },
+  {
+   "name": "ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Turns Python code into an interactive web page or app, so a model or a data analysis can be used from a browser without writing front-end code.",
+   "uses": [
+    "Wrap a local speech or image model in an upload-and-result web page for a small team",
+    "Build a dashboard of experiment results that refreshes from files on disk",
+    "Give a classifier a simple demo page that others on the network can open",
+    "Write a reactive analysis notebook that also runs as an app",
+    "Build a multi-page internal tool with forms, tables and charts in pure Python"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Python developers have several mature open-source options for putting a browser front end around a model. Gradio is aimed at ML demos: a function with typed inputs and outputs becomes a web page, backed by a large set of ready-made components. Streamlit reruns the script on each interaction and suits dashboards and data apps. Panel and Voila connect to the Jupyter and HoloViz ecosystems, and marimo turns the notebook itself into a reactive app stored as plain Python. NiceGUI, Dash, Reflex, Solara, Mesop and Taipy cover more application-like interfaces, and Chainlit is built for chat front ends around language models. By default most of these run the model inside the same Python process, so the web layer and the model compete for memory on one machine.",
+   "gap": "Ready-made components cover common inputs and outputs well, but custom layouts, authentication and multi-user state need more code in most of these frameworks. Scripts that reload on each interaction need caching around long model loads. Most projects here use permissive licences, but licence terms differ by project, so check each one before deploying a hosted service.",
+   "watch": [
+    "https://www.gradio.app/docs",
+    "https://docs.streamlit.io",
+    "https://panel.holoviz.org",
+    "https://marimo.io",
+    "https://nicegui.io/documentation",
+    "https://pypi.org/project/gradio/",
+    "https://pypi.org/project/streamlit/"
+   ],
+   "entries": [
+    {
+     "name": "Gradio",
+     "org": "Gradio team (Hugging Face)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-02",
+     "status": "active",
+     "does": "Turns a Python function into a web interface with typed inputs and outputs, with components for images, audio, video and chat.",
+     "good_at": "Fast ML demos from a single function, with a large set of prebuilt input and output components.",
+     "weak_at": "Custom layouts take more work than in lower-level frameworks, and the layout system has a learning curve.",
+     "people_say": "One question asks how to build a fuller login system with access and refresh tokens on Gradio, since its built-in authentication is limited.",
+     "links": {
+      "home": "https://www.gradio.app/docs",
+      "repo": "https://github.com/gradio-app/gradio"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/77082602"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Streamlit",
+     "org": "Streamlit project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-03",
+     "status": "active",
+     "does": "Runs a Python script from top to bottom in the browser and reruns it when a widget changes, which suits dashboards and data apps.",
+     "good_at": "Charts, tables and forms with little code, and a large set of community components.",
+     "weak_at": "The rerun model makes long-running state and custom interactivity awkward, and heavy model loads need caching.",
+     "people_say": "Users ask how to run or debug a Streamlit app from an IDE, and how to launch it from inside a Python script rather than the command line. One thread reports a Streamlit Cloud error about an unsupported sqlite3 version when using chromadb.",
+     "links": {
+      "home": "https://docs.streamlit.io",
+      "repo": "https://github.com/streamlit/streamlit"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/60172282",
+      "https://stackoverflow.com/questions/62760929",
+      "https://stackoverflow.com/questions/76958817"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Panel",
+     "org": "HoloViz",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "BSD",
+     "released": "2018-08",
+     "status": "active",
+     "does": "Builds dashboards and apps from Python objects and works both inside Jupyter notebooks and as standalone apps.",
+     "good_at": "Works with several plotting libraries and with Jupyter notebooks.",
+     "weak_at": "A smaller community than Streamlit or Gradio, and styling takes time to learn the component model.",
+     "people_say": "",
+     "links": {
+      "home": "https://panel.holoviz.org",
+      "repo": "https://github.com/holoviz/panel"
+     },
+     "community_links": []
+    },
+    {
+     "name": "marimo",
+     "org": "marimo team",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-01",
+     "status": "active",
+     "does": "Reactive Python notebook that stores each notebook as a plain .py file and can also be served as an app.",
+     "good_at": "Cells rerun when the cells they depend on change, and the plain-file format works well with version control.",
+     "weak_at": "Its model differs from Jupyter, so existing notebooks need conversion to its format.",
+     "people_say": "Users ask how to make a self-contained marimo notebook that installs its dependencies with uv, and how to show a DataFrame index in cell output. One thread reports the kernel dying when a large Polars lazy join is collected, and another reports marimo using the global Python instead of a uv environment.",
+     "links": {
+      "home": "https://marimo.io",
+      "repo": "https://github.com/marimo-team/marimo"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/79584914",
+      "https://stackoverflow.com/questions/79714763",
+      "https://stackoverflow.com/questions/79712728",
+      "https://stackoverflow.com/questions/79670668"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "NiceGUI",
+     "org": "Zauberzeug",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2021-05",
+     "status": "active",
+     "does": "Builds web user interfaces in Python with an event-driven model on top of FastAPI and a browser-side component library.",
+     "good_at": "Custom application layouts and real-time updates from Python code.",
+     "weak_at": "Less data-app tooling than Streamlit, and more wiring is needed for chart and table workflows.",
+     "people_say": "Users ask how to set theme colors and add a global stylesheet, and how to refresh page content after a file upload. One thread asks how to package NiceGUI for a Yocto Kirkstone build, where its FastAPI dependency needs recipes.",
+     "links": {
+      "home": "https://nicegui.io/documentation",
+      "repo": "https://github.com/zauberzeug/nicegui"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/75269412",
+      "https://stackoverflow.com/questions/77043716",
+      "https://stackoverflow.com/questions/75760488",
+      "https://stackoverflow.com/questions/78229001"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Mesop",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Python framework from Google for building UIs for internal tools and AI apps from a tree of Python components.",
+     "good_at": "A component model that keeps the whole UI in Python.",
+     "weak_at": "A smaller ecosystem and fewer examples than Streamlit or Gradio.",
+     "people_say": "Users report import and routing errors with Mesop samples: a 'path not registered' error for a page, and 'No module named mesop.labs' after a pip install. One thread asks how to package Mesop in a Nix flake.",
+     "links": {
+      "home": "https://mesop-dev.github.io/mesop",
+      "repo": "https://github.com/mesop-dev/mesop"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/78595983",
+      "https://stackoverflow.com/questions/78621547",
+      "https://stackoverflow.com/questions/78622201"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Shiny for Python",
+     "org": "Posit",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-07",
+     "status": "active",
+     "does": "Python port of the reactive model of R Shiny, for building data apps from reactive inputs and outputs.",
+     "good_at": "A reactive programming model familiar to R Shiny users.",
+     "weak_at": "Fewer third-party examples than Streamlit or Gradio.",
+     "people_say": "One commenter welcomed the 1.0 release and says Shiny's ease of use suits newcomers. Another notes it compiles to WebAssembly, so apps can be deployed standalone.",
+     "links": {
+      "home": "https://shiny.posit.co/py/",
+      "repo": "https://github.com/posit-dev/py-shiny"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41045712",
+      "https://news.ycombinator.com/item?id=41109104"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Voila",
+     "org": "Project Jupyter (voila-dashboards)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "BSD",
+     "released": "2018-08",
+     "status": "maintained",
+     "does": "Serves a Jupyter notebook as a standalone web app with its code hidden.",
+     "good_at": "Turns existing notebooks into dashboards without rewriting them.",
+     "weak_at": "Interactivity is limited to what Jupyter widgets provide.",
+     "people_say": "",
+     "links": {
+      "home": "https://voila.readthedocs.io",
+      "repo": "https://github.com/voila-dashboards/voila"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Chainlit",
+     "org": "Chainlit",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Python framework for chat interfaces around language model and agent code, with streamed messages and visible steps.",
+     "good_at": "Quick chat front end for a local model endpoint, such as an OpenAI-compatible local server.",
+     "weak_at": "Built around chat; not a general dashboard tool.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.chainlit.io",
+      "repo": "https://github.com/Chainlit/chainlit"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Reflex",
+     "org": "Reflex (reflex-dev)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Full-stack Python framework for web apps, with Python-defined components and state.",
+     "good_at": "Covers both front end and back end in Python for multi-page apps.",
+     "weak_at": "Heavier than single-file tools, and a multi-page app needs more project structure.",
+     "people_say": "",
+     "links": {
+      "home": "https://reflex.dev/docs/getting-started/introduction",
+      "repo": "https://github.com/reflex-dev/reflex"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dash",
+     "org": "Plotly",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2017-06",
+     "status": "active",
+     "does": "Builds analytical web apps around Plotly charts, with callbacks that connect inputs to outputs.",
+     "good_at": "A mature fit for interactive chart dashboards.",
+     "weak_at": "Callback wiring becomes complex in large apps.",
+     "people_say": "",
+     "links": {
+      "home": "https://dash.plotly.com",
+      "repo": "https://github.com/plotly/dash"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Solara",
+     "org": "Widgetti",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2022-04",
+     "status": "active",
+     "does": "Builds reactive web apps from Jupyter-style widgets, running in notebooks or as standalone apps.",
+     "good_at": "A path from a notebook to a standalone app with reactive state.",
+     "weak_at": "A smaller community than Streamlit or Gradio.",
+     "people_say": "",
+     "links": {
+      "home": "https://solara.dev",
+      "repo": "https://github.com/widgetti/solara"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Taipy",
+     "org": "Avaiga",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-04",
+     "status": "maintained",
+     "does": "Python framework for data apps, with built-in concepts for scenarios and data pipelines for business analytics.",
+     "good_at": "Scenario and pipeline concepts are built into the app framework.",
+     "weak_at": "A heavier concept model than needed for a simple demo.",
+     "people_say": "One thread reports a 'Not a valid function' error with a Taipy GUI callback that loads an Excel file. Another asks how to connect a Taipy Core data node to SQLite.",
+     "links": {
+      "home": "https://docs.taipy.io",
+      "repo": "https://github.com/Avaiga/taipy"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/78745491",
+      "https://stackoverflow.com/questions/75648899"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

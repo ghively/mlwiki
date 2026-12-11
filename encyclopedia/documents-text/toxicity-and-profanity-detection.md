@@ -1,6 +1,6 @@
 # Toxicity and profanity detection
 
-*Family: [Documents & text](README.md) · 22 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 23 entries · maturity: mature · researched 2026-12-02*
 
 Classifies text as toxic, hateful, obscene or threatening (neural classifiers) or matches profane words (word lists and fast matchers), to moderate comments, chats and LLM inputs and outputs.
 
@@ -22,11 +22,12 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 | [cointegrated rubert-tiny-toxicity](#cointegrated-rubert-tiny-toxicity) | neural-model | 50 MB | ≤16 GB | cpu, phone, browser | MIT | maintained |
 | [Detoxify (toxic-bert, unbiased-toxic-roberta, multilingual)](#detoxify-toxic-bert-unbiased-toxic-roberta-multilingual) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
 | [GLiGuard-300M](#gliguard-300m) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
+| [gpt-oss-safeguard-20b](#gpt-oss-safeguard-20b) | neural-model | 25.1 GB | 32 GB class | nvidia, apple | Apache-2.0 | active |
 | [Horizon-Labs multilingual-toxicity (small and base)](#horizon-labs-multilingual-toxicity-small-and-base) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
 | [IBM Granite Guardian 3.2 3B-A800M](#ibm-granite-guardian-32-3b-a800m) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [IBM granite-guardian-hap-125m](#ibm-granite-guardian-hap-125m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [IBM granite-guardian-hap-38m](#ibm-granite-guardian-hap-38m) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
-| [Japanese toxicity classifiers (tsubu-ai ModernBERT-ja 70m and 130m, japan-opendata ja-toxicity-guard)](#japanese-toxicity-classifiers-tsubu-ai-modernbert-ja-70m-and-130m-japan-opendata-ja-toxicity-guard) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata) | early |
+| [Japanese toxicity classifiers (tsubu-ai ModernBERT-ja 70m and 130m, japan-opendata ja-toxicity-guard)](#japanese-toxicity-classifiers-tsubu-ai-modernbert-ja-70m-and-130m-japan-opendata-ja-toxicity-guard) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata) | active |
 | [KoalaAI Text-Moderation](#koalaai-text-moderation) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | OpenRAIL | maintained |
 | [LDNOOBW and Surge profanity word lists](#ldnoobw-and-surge-profanity-word-lists) | classical-method | 10 MB | ≤16 GB | cpu, mcu, browser | CC-BY-4.0 (LDNOOBW) | maintained |
 | [Llama Guard 3 1B and ShieldGemma 2B](#llama-guard-3-1b-and-shieldgemma-2b) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple, phone | Llama 3.2 licence (gated) and Gemma terms (gated) | maintained |
@@ -34,7 +35,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 | [Qwen3Guard (Gen 0.6B, 4B and Stream 0.6B)](#qwen3guard-gen-06b-4b-and-stream-06b) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple, amd | Apache-2.0 | active |
 | [Roblox voice-safety-classifier (v1 to v3)](#roblox-voice-safety-classifier-v1-to-v3) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 (v3) | active |
 | [s-nlp roberta_toxicity_classifier and textdetox classifiers](#s-nlp-roberta_toxicity_classifier-and-textdetox-classifiers) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | OpenRAIL++ (use restrictions apply) | maintained |
-| [Tamarillo toxicity-safety-guard (tiny-en, small, base)](#tamarillo-toxicity-safety-guard-tiny-en-small-base) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | early |
+| [Tamarillo toxicity-safety-guard (tiny-en, small, base)](#tamarillo-toxicity-safety-guard-tiny-en-small-base) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [unitary multilingual-toxic-xlm-roberta and citizenlab multilingual DistilBERT](#unitary-multilingual-toxic-xlm-roberta-and-citizenlab-multilingual-distilbert) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (unitary); CitizenLab undeclared on the Hub | maintained |
 | [better_profanity](#better_profanity) | library | 50 MB | ≤16 GB | cpu | MIT | stale |
 | [Hate-speech and offensive-language classifiers (facebook, cardiffnlp, HateXplain, ToxiGen)](#hate-speech-and-offensive-language-classifiers-facebook-cardiffnlp-hatexplain-toxigen) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | varies: Apache-2.0 for HateXplain, others undeclared | stale |
@@ -97,6 +98,19 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The released checkpoint, fastino/gliguard-LLMGuardrails-300M, is a 0.3B-parameter model designed for fast local inference.” [source](https://huggingface.co/fastino/gliguard-LLMGuardrails-300M)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “This model is a classifier, not a replacement for a full safety policy.” “The model may still miss subtle, contextual, multilingual, or highly novel attack patterns.” [source](https://huggingface.co/fastino/gliguard-LLMGuardrails-300M)
 
+### gpt-oss-safeguard-20b
+
+**neural-model** · by OpenAI · 21B total, 3.6B active params · needs about 25.1 GB of memory (estimate) · runs on nvidia, apple · licence: Apache-2.0 · released 2025-09 · active
+
+- **What it does:** Safety reasoning model built on gpt-oss that classifies text against a written policy supplied in the prompt. It returns its reasoning along with the decision.
+- **Good at:** Custom policies without retraining, so one model can cover different moderation rules. Reasoning effort can be set to low, medium or high.
+- **Weak at:** Generation-based, so it is slower than a small encoder classifier. It only works with the harmony response format, and its reasoning output is meant for developers and safety practitioners.
+- **What people say:** One commenter says they use it for some tasks, and expects it could see wide use given its low price.
+- **Links:** [Hugging Face](https://huggingface.co/openai/gpt-oss-safeguard-20b) · [Paper](https://arxiv.org/abs/2508.10925)
+- **Family** (as declared on Hugging Face): fine-tuned from [gpt-oss-20b as a local agent model](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#gpt-oss-20b-as-a-local-agent-model)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49819683)
+- **Popularity:** 284 Hugging Face likes · 49,316 recent downloads · licence on record: apache-2.0
+
 ### Horizon-Labs multilingual-toxicity (small and base)
 
 **neural-model** · by Horizon Labs · 141M and 310M (mmBERT) params · needs about 0.6 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: Apache-2.0 · released 2026-10 · active
@@ -149,7 +163,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 
 ### Japanese toxicity classifiers (tsubu-ai ModernBERT-ja 70m and 130m, japan-opendata ja-toxicity-guard)
 
-**neural-model** · by community · 70M to 130M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata) · released 2026-11 · early
+**neural-model** · by community · 70M to 130M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata) · released 2026-11 · active
 
 - **What it does:** Fresh Japanese-language toxicity encoders fine-tuned from ModernBERT-ja and Tohoku BERT.
 - **Good at:** Fills a gap for Japanese moderation on CPU.
@@ -247,7 +261,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 
 ### Tamarillo toxicity-safety-guard (tiny-en, small, base)
 
-**neural-model** · by Tamarillo (community) · ~140M (small, on mmBERT-small) params · needs about 0.6 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · early
+**neural-model** · by Tamarillo (community) · ~140M (small, on mmBERT-small) params · needs about 0.6 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · active
 
 - **What it does:** Toxicity and safety classifiers in three sizes; the small one is built on the multilingual mmBERT-small encoder.
 - **Good at:** Size ladder lets you pick CPU-friendly speed.
@@ -275,7 +289,9 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Fast Python profanity censoring with leetspeak and unicode variant handling from a word list.
 - **Good at:** Predictable word-list behaviour and masking.
 - **Weak at:** List-based false positives (the Scunthorpe problem); last push 2024-05.
+- **What people say:** Users ask for faster alternatives when checking very large datasets, since per-row checking took days on a million-row frame. Others ask how to change the library's internals, such as the replacement function, by monkeypatching it. One Discord bot thread reports an error when the library is used in an auto-moderation cog.
 - **Links:** [Repo](https://github.com/snguyenthanh/better_profanity)
+- **Discussion:** [1](https://stackoverflow.com/questions/73630207) · [2](https://stackoverflow.com/questions/75221569) · [3](https://stackoverflow.com/questions/68795507)
 - **Popularity:** 235 GitHub stars · licence on record: MIT
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Any word in wordlist that have non-space separators cannot be recognised, such as s & m, and therefore, it won't be filtered out.” [source](https://github.com/snguyenthanh/better_profanity)
 - **Discussions that name it:** [1](https://github.com/snguyenthanh/better_profanity/issues/19) · [2](https://github.com/snguyenthanh/better_profanity/issues/50)
@@ -298,9 +314,10 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Classifiers trained on real user-to-LLM chats (ToxicChat) rather than comments, aimed at moderating prompts.
 - **Good at:** Prompt-style toxicity and jailbreak-adjacent text, with open licences.
 - **Weak at:** Small download counts; narrower than guard models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the model card rendered incorrectly, and the maintainers say a later pull request fixed it.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/toxic-prompt-roberta)
 - **Family** (as declared on Hugging Face): quantized from [RoBERTa (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#roberta-base-large)
+- **Discussion:** [1](https://huggingface.co/Intel/toxic-prompt-roberta/discussions/3)
 - **Popularity:** 12 Hugging Face likes · 179 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Toxic Prompt RoBERTa 1.0 is a text classification model that can be used as a guardrail to protect against toxic prompts and responses in conversational AI systems.” [source](https://huggingface.co/Intel/toxic-prompt-roberta)
 

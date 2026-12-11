@@ -1,6 +1,6 @@
 # Visual anonymisation and redaction
 
-*Family: [Vision](README.md) · 13 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 12 entries · maturity: mature · researched 2026-12-02*
 
 Finds faces, licence plates and on-screen personal data (names, emails, IDs in screenshots) in images and video and blurs, masks or removes them.
 
@@ -29,7 +29,6 @@ No benchmarked, high-recall open pipeline for screenshot PII redaction that goes
 | [YuNet (OpenCV Zoo)](#yunet-opencv-zoo) | neural-model | 50 MB | ≤16 GB | cpu, phone, browser, mcu | MIT | active |
 | [Haar and HOG classical face detectors (OpenCV, dlib)](#haar-and-hog-classical-face-detectors-opencv-dlib) | classical-method | 10 MB | ≤16 GB | cpu, mcu, phone | Apache-2.0 (OpenCV); BSL-1.0 (dlib) | superseded |
 | [RetinaFace (Pytorch_Retinaface)](#retinaface-pytorch_retinaface) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia | MIT code (training data terms apply) | stale |
-| [understand.ai anonymizer](#understandai-anonymizer) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | superseded |
 | [YOLOv8-face / YOLO5Face](#yolov8-face--yolo5face) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple | GPL-3.0 (repos); Ultralytics base is AGPL-3.0 | stale |
 
 ## Entries
@@ -167,17 +166,6 @@ No benchmarked, high-recall open pipeline for screenshot PII redaction that goes
 - **Research note (no link, unverified):** Common default in older blur and recognition pipelines.
 - **Links:** [Repo](https://github.com/biubug6/Pytorch_Retinaface)
 - **Popularity:** 2,978 GitHub stars · licence on record: MIT
-
-### understand.ai anonymizer
-
-**neural-model** · by understand.ai · two segmentation-style networks params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2019 · superseded
-
-- **What it does:** Archived tool that obfuscated faces and licence plates in street-scene images using two detection models.
-- **Good at:** A reference design for plate and face blurring on driving data.
-- **Weak at:** Archived and unmaintained since 2022.
-- **Research note (no link, unverified):** Still found in older dataset-release pipelines; newer work uses YuNet, SCRFD or EgoBlur.
-- **Links:** [Repo](https://github.com/understand-ai/anonymizer)
-- **Popularity:** 275 GitHub stars · licence on record: Apache-2.0
 
 ### YOLOv8-face / YOLO5Face
 

@@ -1,6 +1,6 @@
 # Tiny language models (100-600M)
 
-*Family: [Tiny, TinyML & on-device](README.md) · 33 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 35 entries · maturity: moving-fast · researched 2026-12-10*
 
 Small decoder-only text generators (roughly 100M to 600M parameters, a few hundred MB or less quantized) meant to be fine-tuned for one narrow job or to run on phones, Raspberry Pis and browsers.
 
@@ -34,7 +34,8 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 | [LFM2.5-350M](#lfm25-350m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, npu | LFM Open License v1.0 (custom; free below a US$10M annual-revenue threshold, separate terms above it) | active |
 | [Llama 3.2 1B Instruct](#llama-32-1b-instruct) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Llama 3.2 Community Licence (custom; gated) | maintained |
 | [MobileLLM-R1 360M / 950M](#mobilellm-r1-360m--950m) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, phone | FAIR Noncommercial Research License (gated; manual approval) | maintained |
-| [nanochat d32](#nanochat-d32) | neural-model | ? | ? | nvidia, apple, cpu, browser | MIT | maintained |
+| [nanochat d32](#nanochat-d32) | neural-model | 8.7 GB | ≤16 GB | nvidia, apple, cpu, browser | MIT | maintained |
+| [nanowhale-100m](#nanowhale-100m) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Pleias-RAG-350M](#pleias-rag-350m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Qwen3-0.6B](#qwen3-06b) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | active |
 | [Qwen3-1.7B](#qwen3-17b) | neural-model | 1.1 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | active |
@@ -42,6 +43,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 | [RWKV-7 'Goose' G1 0.1B / 0.4B](#rwkv-7-goose-g1-01b--04b) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | active |
 | [SmolLM2 135M / 360M](#smollm2-135m--360m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | maintained |
 | [SmolLM2-1.7B-Instruct](#smollm2-17b-instruct) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | maintained |
+| [Supra2-100M-Instruct](#supra2-100m-instruct) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [AMD-Llama-135m](#amd-llama-135m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, amd | Apache-2.0 | stale |
 | [GPT-2 small (124M)](#gpt-2-small-124m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple, phone, browser | MIT | stale |
 | [h2o-danube3-500m-chat](#h2o-danube3-500m-chat) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 | stale |
@@ -85,9 +87,10 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** The smallest member of the first Falcon-H1 hybrid (attention plus Mamba-2) generation, aimed at long context at low memory.
 - **Good at:** Long-context handling for its size thanks to the hybrid design.
 - **Weak at:** Overtaken by Falcon-H1-Tiny and by Qwen3 at similar sizes; custom licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the current transformers release did not load the model, and that it worked only after installing transformers from source at a development version. Another notes that the custom llama.cpp branch also failed for GGUF conversion. A user asks about the training data, and the maintainers point to the technical report.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [tiiuae/Falcon-H1-0.5B-Base](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Base)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct/discussions/3) · [2](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct/discussions/5)
 - **Popularity:** 35 Hugging Face likes · 7,316 recent downloads · licence on record: other
 
 ### Falcon-H1-Tiny (90M family)
@@ -191,9 +194,10 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** Small English chat model with tool calling and a 32K context window, built as a hybrid of Gated DeltaNet-2 and attention layers and tuned for conversation, instruction following and reasoning.
 - **Good at:** Following detailed instructions and multi-turn chat, and making function calls, for a model of its size.
 - **Weak at:** Knowledge-heavy and arithmetic tasks such as MMLU and GSM8K, and some harder instruction benchmarks; it is English-only and can still fall into repetitive loops on some prompts.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for GGUF builds for Ollama or llama.cpp, and a reply says there are no plans yet and suggests a fork. One thread reports that the KV cache was not allocated when run on Kaggle T4 GPUs, and the authors reply by thanking the reporter. One commenter calls it the best small chat model they have tried.
 - **Links:** [Hugging Face](https://huggingface.co/MinimaLabs/KLM-1.6-Chat)
 - **Family** (as declared on Hugging Face): fine-tuned from [MinimaLabs/KLM-1.6](https://huggingface.co/MinimaLabs/KLM-1.6)
+- **Discussion:** [1](https://huggingface.co/MinimaLabs/KLM-1.6-Chat/discussions/2) · [2](https://huggingface.co/MinimaLabs/KLM-1.6-Chat/discussions/3) · [3](https://huggingface.co/MinimaLabs/KLM-1.6-Chat/discussions/1)
 - **Popularity:** 72 Hugging Face likes · 1,060 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It is a 99M-parameter hybrid of Gated DeltaNet-2 and attention with tool calling and a 32K context window.” [source](https://huggingface.co/MinimaLabs/KLM-1.6-Chat)
 
@@ -267,7 +271,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 
 ### nanochat d32
 
-**neural-model** · by Andrej Karpathy · about 2B (d32) params · memory need unknown · runs on nvidia, apple, cpu, browser · licence: MIT · released 2025-10 · maintained
+**neural-model** · by Andrej Karpathy · about 2B (d32) params · needs about 8.7 GB of memory (estimate) · runs on nvidia, apple, cpu, browser · licence: MIT · released 2025-10 · maintained
 
 - **What it does:** A full-stack minimal ChatGPT-style training and inference repo; the d32 checkpoint is the released model, with WebGPU browser demos.
 - **Good at:** Teaching and reproducing the whole pretrain-to-chat pipeline cheaply.
@@ -275,6 +279,17 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **Research note (no link, unverified):** Hub shows about 39K downloads and several community WebGPU demos.
 - **Links:** [Hugging Face](https://huggingface.co/karpathy/nanochat-d32)
 - **Popularity:** 98 Hugging Face likes · 1,423 recent downloads · licence on record: mit
+
+### nanowhale-100m
+
+**neural-model** · by Hugging Face (SmolLM team) · 110M total (mixture of experts) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-04 · active
+
+- **What it does:** A roughly 110M-parameter chat model that implements the DeepSeek-V4 architecture at miniature scale, with multi-head latent attention and a small mixture of experts. It was trained from scratch and then fine-tuned on a public chat dataset.
+- **Good at:** A compact example of a recent mixture-of-experts attention design that can be run and studied locally at very small size.
+- **Weak at:** The repository ships its own modelling files for the DeepSeek-V4-style layers, so loading it depends on that custom code. It is a research-scale chat model rather than a general assistant.
+- **What people say:** One commenter says they enjoy the DeepSeek-V4-style architecture at this scale on modest hardware and has tried the base version, though they are still early in understanding it. Another asked whether a model this small can produce logical English.
+- **Links:** [Hugging Face](https://huggingface.co/HuggingFaceTB/nanowhale-100m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48142260) · [2](https://news.ycombinator.com/item?id=48504032)
 
 ### Pleias-RAG-350M
 
@@ -369,6 +384,17 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **Discussion:** [1](https://news.ycombinator.com/item?id=42040965) · [2](https://news.ycombinator.com/item?id=42025143) · [3](https://news.ycombinator.com/item?id=42025114)
 - **Popularity:** 776 Hugging Face likes · 212,586 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42344779)
+
+### Supra2-100M-Instruct
+
+**neural-model** · by SupraLabs · 100M params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-08 · active
+
+- **What it does:** A 100M-parameter instruction-tuned English chat model, pretrained from scratch on web text with a Qwen3-style architecture and a 32,768-token tokenizer. A GGUF export is published alongside the safetensors weights.
+- **Good at:** Very small download and memory use for simple English chat and short answers, with a GGUF file for llama.cpp-style runners.
+- **Weak at:** The context window is 2K tokens and the pretraining is English-focused, so long documents and other languages are outside what the model card describes.
+- **What people say:** Users ask which datasets were used for fine-tuning, and a reply names FineWeb-Edu and DCLM as the pretraining text. One thread calls the model poor at coding, and the maintainers reply that it is aimed at efficiency rather than code. Another user asks for benchmarks or an eval harness to compare against their own 100M model.
+- **Links:** [Hugging Face](https://huggingface.co/SupraLabs/Supra2-100M-Instruct)
+- **Discussion:** [1](https://huggingface.co/SupraLabs/Supra2-100M-Instruct/discussions/1) · [2](https://huggingface.co/SupraLabs/Supra2-100M-Instruct/discussions/2) · [3](https://huggingface.co/SupraLabs/Supra2-100M-Instruct/discussions/4)
 
 ### AMD-Llama-135m
 

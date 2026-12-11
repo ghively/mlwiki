@@ -1,6 +1,6 @@
 # Multimodal embeddings (text + image + audio)
 
-*Family: [Retrieval & embeddings](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Retrieval & embeddings](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-10*
 
 Maps text, images, audio and sometimes video into one shared vector space so a text query can retrieve a photo, clip or page, or the reverse.
 
@@ -23,14 +23,15 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 | [EmbeddingGemma 2 (full multimodal)](#embeddinggemma-2-full-multimodal) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser, npu | Apache-2.0 | active |
 | [granite-embedding-748m-vision-r2](#granite-embedding-748m-vision-r2) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | active |
 | [jina-embeddings-v5-omni (nano / small)](#jina-embeddings-v5-omni-nano--small) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-NC-4.0 (non-commercial; contact vendor for commercial use) | active |
-| [LAION-CLAP (htsat-fused, larger_clap)](#laion-clap-htsat-fused-larger_clap) | neural-model | ? | ? | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
+| [LAION-CLAP (htsat-fused, larger_clap)](#laion-clap-htsat-fused-larger_clap) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
 | [LCO-Embedding-Omni (3B / 7B, 2605 update)](#lco-embedding-omni-3b--7b-2605-update) | neural-model | 9.4 GB | ≤16 GB | nvidia, apple | Apache-2.0 | maintained |
 | [Mistral Multimodal Embed 1B (Clipstral)](#mistral-multimodal-embed-1b-clipstral) | neural-model | 2.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
-| [MobileCLIP / MobileCLIP2](#mobileclip--mobileclip2) | neural-model | ? | ? | phone, apple, cpu, nvidia, browser | Apple Machine Learning Research Model licence (check terms before commercial use) | maintained |
+| [MobileCLIP / MobileCLIP2](#mobileclip--mobileclip2) | neural-model | 0.5 GB | ≤16 GB | phone, apple, cpu, nvidia, browser | Apple Machine Learning Research Model licence (check terms before commercial use) | maintained |
 | [multi-modal-embed-small](#multi-modal-embed-small) | neural-model | 1.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Nemotron-3.5-Embed-1B](#nemotron-35-embed-1b) | neural-model | 3.1 GB | ≤16 GB | nvidia, cpu | OpenMDW-1.1 (open model licence; commercial use allowed) | active |
 | [OmniEVIE-4B](#omnievie-4b) | neural-model | 9 GB | ≤16 GB | nvidia, apple | Apache-2.0 on the model card (the GitHub repo licence is flagged as non-standard) | active |
 | [OpenCLIP (library and checkpoint zoo)](#openclip-library-and-checkpoint-zoo) | library | ? | ? | cpu, nvidia, amd, apple, browser | MIT (OpenCLIP code; weights vary by checkpoint, many Apache-2.0 or MIT) | active |
+| [Ovis-Omni-Embedding-3B](#ovis-omni-embedding-3b) | neural-model | 13.3 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [pplx-embed-v2-late-0.6b](#pplx-embed-v2-late-06b) | neural-model | 1.2 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
 | [Qwen3-VL-Embedding (2B / 8B)](#qwen3-vl-embedding-2b--8b) | neural-model | 4.3 GB | ≤16 GB | nvidia, apple, cpu, amd | Apache-2.0 | active |
 | [SigLIP 2](#siglip-2) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, amd, apple, browser | Apache-2.0 | maintained |
@@ -45,8 +46,9 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** An omni-modal embedder converted to bidirectional attention from a decoder, shipped with Sentence Transformers support.
 - **Good at:** Mid-size multimodal embedder that loads with the standard library.
 - **Weak at:** Little community validation (about 1.4k downloads).
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether a ggml or GGUF version exists and whether vLLM support is planned. A reply mentions a third-party ggml port, and the maintainers say there are no vLLM plans.
 - **Links:** [Hugging Face](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding)
+- **Discussion:** [1](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding/discussions/3) · [2](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding/discussions/1)
 - **Popularity:** 51 Hugging Face likes · 1,416 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Multimodal embeddings (via Sentence Transformers): cross-modal retrieval (text ↔ image, text ↔ audio), multimodal semantic similarity, clustering, and classification across text, image, and audio modalities.” [source](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding)
 
@@ -89,7 +91,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **Weak at:** Very new, few downloads yet, no audio.
 - **Research note (no link, unverified):** Hub card only.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2)
-- **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-embedding-311m-multilingual-r2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2)
+- **Family** (as declared on Hugging Face): fine-tuned from [granite-embedding-311m-multilingual-r2](../retrieval-embeddings/text-embeddings.md#granite-embedding-311m-multilingual-r2)
 - **Popularity:** 74 Hugging Face likes · 453 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Model Summary: Granite-Embedding-748M-Vision-R2 is a 748M parameter multimodal embedding model from the Granite Embeddings collection for retrieving document pages directly from their images.” “One checkpoint produces two kinds of embedding from a single forward pass: a 768-dimensional single vector per query or page for fast first-stage search, and 128-dimensional multi-vectors (one per token) scored with late interaction (MaxSim) for high-accuracy search and reranking.” [source](https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2)
 
@@ -107,7 +109,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 
 ### LAION-CLAP (htsat-fused, larger_clap)
 
-**neural-model** · by LAION · ~150M-190M params · memory need unknown · runs on cpu, nvidia, apple, browser · licence: Apache-2.0 · released 2023-02 · maintained
+**neural-model** · by LAION · ~150M-190M params · needs about 0.8 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: Apache-2.0 · released 2023-02 · maintained
 
 - **What it does:** The long-standing open audio-text contrastive model for music and general sounds, with music and speech specialised variants.
 - **Good at:** Text-to-audio search, zero-shot tagging, Transformers.js build.
@@ -141,7 +143,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 
 ### MobileCLIP / MobileCLIP2
 
-**neural-model** · by Apple · S0 to S4 sizes (tens of millions to ~100M+) params · memory need unknown · runs on phone, apple, cpu, nvidia, browser · licence: Apple Machine Learning Research Model licence (check terms before commercial use) · released 2024-06 · maintained
+**neural-model** · by Apple · S0 to S4 sizes (tens of millions to ~100M+) params · needs about 0.5 GB of memory (estimate) · runs on phone, apple, cpu, nvidia, browser · licence: Apple Machine Learning Research Model licence (check terms before commercial use) · released 2024-06 · maintained
 
 - **What it does:** Fast mobile-optimised image-text encoders with Core ML and OpenCLIP/timm builds.
 - **Good at:** On-phone and Mac image search; very small and fast.
@@ -197,6 +199,16 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **Research note (no link, unverified):** Photo-search tools discussed on Hacker News are built on CLIP-class encoders like these.
 - **Links:** [Repo](https://github.com/mlfoundations/open_clip)
 - **Popularity:** 14,305 GitHub stars
+
+### Ovis-Omni-Embedding-3B
+
+**neural-model** · by ATH-MaaS · 3B params · needs about 13.3 GB of memory (estimate) · runs on nvidia, apple · licence: Apache-2.0 · released 2026-09 · active
+
+- **What it does:** A 3B universal embedding model initialized from Qwen2.5-Omni-3B that maps text, images, visual documents, video and audio into one vector space for any-to-any retrieval.
+- **Good at:** One encoder for several input types, including audio, as described on its model card.
+- **Weak at:** Recent release from a small maker, so long-run adoption is not yet established.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B)
 
 ### pplx-embed-v2-late-0.6b
 

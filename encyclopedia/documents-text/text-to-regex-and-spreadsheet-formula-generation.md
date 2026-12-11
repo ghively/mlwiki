@@ -1,6 +1,6 @@
 # Text-to-regex and spreadsheet formula generation
 
-*Family: [Documents & text](README.md) · 8 entries · maturity: early · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 7 entries · maturity: early · researched 2026-12-02*
 
 Turns a plain-language description (and for formulas, a sheet schema) into a regular expression or a spreadsheet formula, or infers a regex from example strings.
 
@@ -25,7 +25,6 @@ No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is de
 | [excel-formula-t5](#excel-formula-t5) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | not stated | stale |
 | [granite-excel-formula-qlora](#granite-excel-formula-qlora) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | not stated (base: IBM Granite 4.0 H 350M) | stale |
 | [Regex-AI-Llama-3.2-1B](#regex-ai-llama-32-1b) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, amd, apple | Llama 3.2 community licence | stale |
-| [t5-small-finetuned-en-to-regex](#t5-small-finetuned-en-to-regex) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 | stale |
 
 ## Entries
 
@@ -61,10 +60,12 @@ No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is de
 - **What it does:** MoE code model that also writes SQL and regex/spreadsheet formulas.
 - **Good at:** Fast SQL, regex and formula generation.
 - **Weak at:** General-purpose coder, not SQL-specialised.
+- **What people say:** One commenter calls Qwen3-Coder-30B-A3B an outdated non-reasoning model that newer models from the same family beat at a smaller size. Others use it as a coding agent: one plans to keep running it under llama-server, and another pairs it with a planner model under vLLM and OpenCode.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-Coder-30B-A3B-Instruct](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen3-coder-30b-a3b-instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50181243) · [2](https://news.ycombinator.com/item?id=50178271) · [3](https://news.ycombinator.com/item?id=48522459)
 - **Popularity:** 1,214 Hugging Face likes · 1,225,804 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49918498) · [2](https://news.ycombinator.com/item?id=50178271) · [3](https://news.ycombinator.com/item?id=48522459) · [4](https://news.ycombinator.com/item?id=50181243)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49918498)
 
 ### regex-sft Qwen3 ONNX (0.6B, 0.8B, 1.7B)
 
@@ -113,17 +114,6 @@ No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is de
 - **Family** (as declared on Hugging Face): quantized from [Llama 3.2 1B Instruct](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#llama-32-1b-instruct)
 - **Popularity:** 1 Hugging Face likes · 98 recent downloads · licence on record: llama3.2
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Intended Use: This model is intended to assist users in generating regular expressions.” [source](https://huggingface.co/mishl/Regex-AI-Llama-3.2-1B)
-
-### t5-small-finetuned-en-to-regex
-
-**neural-model** · by rymaju (community) · about 60M (T5-small) params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, browser · licence: Apache-2.0 · released 2022-11 · stale
-
-- **What it does:** A T5-small fine-tuned to translate English descriptions to regexes, in the line of the 2016 DeepRegex task.
-- **Good at:** Tiny demonstration model.
-- **Weak at:** Not documented, 2022-era, and likely limited to simple patterns.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/rymaju/t5-small-finetuned-en-to-regex) · [Paper](https://arxiv.org/abs/1608.03000)
-- **Popularity:** 154 recent downloads · licence on record: apache-2.0
 
 ## Where to watch
 

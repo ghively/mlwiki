@@ -97,7 +97,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **Weak at:** Needs a commercial or open formal tool to be sure an assertion is right.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/wyt2000/CodeV-SVA-8B) · [Repo](https://github.com/wyt2000/CodeV-SVA) · [Paper](https://arxiv.org/abs/2603.14239)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 8 GitHub stars · 182 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “We introduce CodeV-SVA, a family of large language models designed to translate natural-language verification properties into SystemVerilog Assertions (SVAs).” [source](https://huggingface.co/wyt2000/CodeV-SVA-8B)
 
@@ -150,7 +150,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **Weak at:** Its own testing is model-written, so it can be fooled where a real simulator would catch an error.
 - **What people say:** The only GitHub issue asks whether the 36k training set will be released.
 - **Links:** [Hugging Face](https://huggingface.co/AS-SiliconMind/SiliconMind-V1-Qwen3-8B) · [Repo](https://github.com/AS-SiliconMind/SiliconMind-V1) · [Paper](https://arxiv.org/abs/2603.08719)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Discussion:** [1](https://github.com/AS-SiliconMind/SiliconMind-V1/issues/1)
 - **Popularity:** 54 GitHub stars · 83 recent downloads · licence on record: apache-2.0
 
@@ -202,7 +202,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **Weak at:** Model cards are untouched auto-generated trainer stubs, so little is documented about data or limits.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nyu-dice-lab/VeriThoughts-Reasoning-7B-Qwen3)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 1 Hugging Face likes · 40 recent downloads · licence on record: apache-2.0
 
 ### ChiseLLM-32B (Q4_K_M)

@@ -1,6 +1,6 @@
 # Visual document retrieval
 
-*Family: [Retrieval & embeddings](README.md) · 26 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Retrieval & embeddings](README.md) · 27 entries · maturity: moving-fast · researched 2026-12-10*
 
 Find the right page of a PDF, slide deck or scan from a text question by embedding the page image directly, with no OCR step.
 
@@ -42,6 +42,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 | [Tomoro ColQwen3 Embed 4B](#tomoro-colqwen3-embed-4b) | neural-model | 3 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [V-SPLADE (quality / efficient)](#v-splade-quality--efficient) | neural-model | 0.7 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [vdr-2b-multi-v1 and DSE-Qwen2-2B](#vdr-2b-multi-v1-and-dse-qwen2-2b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | maintained |
+| [WeMM-Embedding (2B / 9B)](#wemm-embedding-2b--9b) | neural-model | 22.6 GB | 32 GB class | nvidia | Apache-2.0 | active |
 | [ColPali v1.3](#colpali-v13) | neural-model | 6.5 GB | ≤16 GB | nvidia, apple, cpu | MIT on the card (base PaliGemma/Gemma terms also apply) | superseded |
 | [VisRAG-Ret](#visrag-ret) | neural-model | 7 GB | ≤16 GB | nvidia | Apache-2.0 | superseded |
 
@@ -207,7 +208,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **Weak at:** r2 is days old (Dec 2026) with custom code.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2)
-- **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-embedding-311m-multilingual-r2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2)
+- **Family** (as declared on Hugging Face): fine-tuned from [granite-embedding-311m-multilingual-r2](../retrieval-embeddings/text-embeddings.md#granite-embedding-311m-multilingual-r2)
 - **Popularity:** 74 Hugging Face likes · 453 recent downloads · licence on record: apache-2.0
 
 ### Jina Embeddings v4
@@ -283,7 +284,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **Weak at:** Gemma licence; 4B.
 - **Research note (no link, unverified):** Moderate adoption; Indic-language niche.
 - **Links:** [Hugging Face](https://huggingface.co/Cognitive-Lab/NetraEmbed)
-- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model)
+- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 4B-it](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#gemma-3-4b-it)
 - **Popularity:** 28 Hugging Face likes · 806 recent downloads · licence on record: gemma
 - **How it works, from the project's page** (picked by a model, not rewritten): “NetraEmbed is a multilingual multimodal embedding model that encodes both visual documents and text queries into single dense vectors.” [source](https://huggingface.co/Cognitive-Lab/NetraEmbed)
 
@@ -349,6 +350,17 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **Links:** [Hugging Face](https://huggingface.co/llamaindex/vdr-2b-multi-v1)
 - **Family** (as declared on Hugging Face): fine-tuned from [MrLight/dse-qwen2-2b-mrl-v1](https://huggingface.co/MrLight/dse-qwen2-2b-mrl-v1)
 - **Popularity:** 128 Hugging Face likes · 15,175 recent downloads · licence on record: apache-2.0
+
+### WeMM-Embedding (2B / 9B)
+
+**neural-model** · by Tencent · 2B / 9B params · needs about 22.6 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-08 · active
+
+- **What it does:** Universal multimodal embedding models built on Qwen3.5 that accept text, images, video, visual documents and interleaved inputs and return normalized vectors, 2048 dimensions for the 2B model and 4096 for the 9B model. Audio input is not supported. The footprint shown is for the 9B model at bf16.
+- **Good at:** Text, image, video and document inputs in one embedding space, as described on the model card.
+- **Weak at:** No audio input. The 9B model needs about 19 GB for bf16 weights alone.
+- **What people say:** One thread asks why the card pins SGLang 0.5.9, and the maintainers reply that it is the minimum verified version and newer releases also work.
+- **Links:** [Hugging Face](https://huggingface.co/tencent/WeMM-Embedding-9B)
+- **Discussion:** [1](https://huggingface.co/tencent/WeMM-Embedding-9B/discussions/3)
 
 ### ColPali v1.3
 

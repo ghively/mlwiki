@@ -106,8 +106,9 @@ Driving world models that fit 16 GB are rare: Cosmos-Drive-Dreams and large Cosm
 - **What it does:** A small end-to-end driving VLA with hierarchical vision-language alignment that outputs trajectories.
 - **Good at:** Very small, so it is among the cheapest driving VLAs to run or fine-tune.
 - **Weak at:** Gated weights; little documentation of real-world behaviour.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how to request permission to use the model.
 - **Links:** [Hugging Face](https://huggingface.co/OpenDriveVLA/OpenDriveVLA-0.5B)
+- **Discussion:** [1](https://huggingface.co/OpenDriveVLA/OpenDriveVLA-0.5B/discussions/1)
 - **Popularity:** 25 Hugging Face likes · 104 recent downloads · licence on record: apache-2.0
 
 ### openpilot driving models

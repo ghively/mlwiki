@@ -1,6 +1,6 @@
 # Named-entity and relation extraction
 
-*Family: [Documents & text](README.md) · 25 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 28 entries · maturity: mature · researched 2026-12-02*
 
 Finds and labels entities (people, organisations, places, products, genes, amounts) in text and optionally the relations between them, using trained taggers, zero-shot encoders or rule engines.
 
@@ -20,17 +20,20 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 |---|---|---|---|---|---|---|
 | [dslim/bert-base-NER](#dslimbert-base-ner) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, browser | MIT | maintained |
 | [Flair](#flair) | library | 1 GB | ≤16 GB | cpu, nvidia, apple | MIT (GitHub shows no SPDX id) | maintained |
+| [GLiFormer Large v1](#gliformer-large-v1) | neural-model | 2.8 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [GLiNER (original v2.1 family)](#gliner-original-v21-family) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 (v2.1 models); the first gliner_base is CC-BY-NC | maintained |
 | [GLiNER inference ports (gline-rs, GLiNER.cpp, ONNX)](#gliner-inference-ports-gline-rs-glinercpp-onnx) | library | 0.2 GB | ≤16 GB | cpu, browser | Apache-2.0 | active |
 | [GLiNER medium news v2.1](#gliner-medium-news-v21) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [GLiNER-Guard Omni](#gliner-guard-omni) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [GLiNER2 (first generation)](#gliner2-first-generation) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
+| [GLiNER2-PII (Fastino privacy filter)](#gliner2-pii-fastino-privacy-filter) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [GLiNER2.5 (small, base, multi)](#gliner25-small-base-multi) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [GLiREL](#glirel) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | none stated | maintained |
 | [Knowledgator GLiNER variants (multitask, bi-encoder, X, relex)](#knowledgator-gliner-variants-multitask-bi-encoder-x-relex) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [LFM2.5-Encoder-350M-PII-Detector](#lfm25-encoder-350m-pii-detector) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | LFM 1.0 licence | active |
 | [NuNER Zero and NuNER v2](#nuner-zero-and-nuner-v2) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [NVIDIA GLiNER-PII](#nvidia-gliner-pii) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | NVIDIA Open Model License (commercial use allowed) | maintained |
+| [OpenAI Privacy Filter](#openai-privacy-filter) | neural-model | 3.4 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
 | [OpenMed NER suite](#openmed-ner-suite) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [PII-Tracer](#pii-tracer) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | MIT | active |
 | [Regex, gazetteers and CRF taggers (FlashText, pyahocorasick, sklearn-crfsuite)](#regex-gazetteers-and-crf-taggers-flashtext-pyahocorasick-sklearn-crfsuite) | classical-method | 0.1 GB | ≤16 GB | cpu, browser, mcu | MIT (FlashText); BSD-3-Clause (pyahocorasick) | maintained |
@@ -70,6 +73,17 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **Discussion:** [1](https://github.com/flairNLP/flair/pull/2573)
 - **Popularity:** 14,400 GitHub stars · 36 Hugging Face likes · 187,300 recent downloads
 
+### GLiFormer Large v1
+
+**neural-model** · by Knowledgator · 575.6M params · needs about 2.8 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-09 · active
+
+- **What it does:** One encoder with task heads for named entity recognition, text classification, relation extraction and structured record extraction. Entity types, labels and extraction schemas are supplied at inference time.
+- **Good at:** Several extraction tasks from one checkpoint, with a layout-aware design that also accepts document-layout inputs.
+- **Weak at:** The model card reports English results only, and quality on other languages and on document-layout inputs is not established there. The footprint assumes full-precision weights.
+- **What people say:** One thread reports that the documented predict_relations call did not work because the open_relex head was missing from the checkpoint; the maintainers replied that the joint_relex head was meant for that method. Another user asks which license applies, and the maintainers say it is Apache 2.0.
+- **Links:** [Hugging Face](https://huggingface.co/knowledgator/gliformer-large-v1) · [Home](https://pypi.org/project/gliformer/)
+- **Discussion:** [1](https://huggingface.co/knowledgator/gliformer-large-v1/discussions/3) · [2](https://huggingface.co/knowledgator/gliformer-large-v1/discussions/1)
+
 ### GLiNER (original v2.1 family)
 
 **neural-model** · by Urchade Zaratiana and community · about 166M (small) / 195M (medium) / about 460M (large) / 289M (multi) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: Apache-2.0 (v2.1 models); the first gliner_base is CC-BY-NC · released 2024-03 · maintained
@@ -103,8 +117,9 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** GLiNER-medium fine-tuned on synthetic AskNews-NER data for long-context news entity extraction.
 - **Good at:** News text and light production use.
 - **Weak at:** Dataset biased toward western languages and countries, inherits Llama biases.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for the fine-tuning code and data format, and a reply says the authors' own repo is not yet released and points to the GLiNER example fine-tune script.
 - **Links:** [Hugging Face](https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1)
+- **Discussion:** [1](https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1/discussions/2)
 - **Popularity:** 85 Hugging Face likes · 16,479 recent downloads · licence on record: apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Although the goal of the dataset is to reduce bias, and improve diversity, it is still biased to western languages and countries.” [source](https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1)
 
@@ -133,6 +148,17 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47266736)
 - **Popularity:** 2,516 GitHub stars · 109 Hugging Face likes · 40,082 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/fastino-ai/GLiNER2/issues/17) · [2](https://news.ycombinator.com/item?id=49796048)
+
+### GLiNER2-PII (Fastino privacy filter)
+
+**neural-model** · by Fastino · about 0.2B params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-05 · active
+
+- **What it does:** GLiNER2 fine-tune for detecting and masking personally identifiable information across 42 entity types in seven languages. The entity labels are given in the schema at inference time.
+- **Good at:** Covers many PII entity types and several European languages with one small encoder, and the label list can be changed without retraining.
+- **Weak at:** The model card says it was trained on a synthetic corpus, so accuracy on real documents may differ. Stored weights are larger than the stated parameter count.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi)
+- **Popularity:** 123 Hugging Face likes · 113,498 recent downloads · licence on record: apache-2.0
 
 ### GLiNER2.5 (small, base, multi)
 
@@ -180,9 +206,10 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** 40 PII types across 11 domains in 16 languages from a fine-tuned small encoder.
 - **Good at:** Wide type taxonomy and multilingual coverage in a small model.
 - **Weak at:** Needs custom decode helper code and trust_remote_code; exact-type labelling is weaker than detection alone; LFM licence terms.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the author's PII benchmark results could not be reproduced, and asks what the 18-locale filter and the source datasets are. The authors reply that the card does not say enough to reproduce them and promise details.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2.5-Encoder (230M, 350M)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#lfm25-encoder-230m-350m)
+- **Discussion:** [1](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector/discussions/2)
 - **Popularity:** 48 Hugging Face likes · 4,050 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “A full fine-tune of LFM2.5-Encoder-350M with a token-classification head, covering 40 PII types across 16 languages.” [source](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “A full fine-tune of LFM2.5-Encoder-350M with a token-classification head, covering 40 PII types across 16 languages.” [source](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector)
@@ -205,9 +232,23 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** GLiNER fine-tune detecting 55+ PII and PHI types, trained on NVIDIA Nemotron-PII.
 - **Good at:** Broad zero-shot-style PII label set, US and international formats.
 - **Weak at:** English only; the card advises threshold tuning and human review for high-stakes use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which entity labels are supported, and a reply says the model takes labels at inference time, so there is no fixed list. Others ask for a fine-tuning script, which a reply points to in the GLiNER repo, and for an ONNX export, which the GLiNER conversion example covers.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/gliner-PII)
+- **Discussion:** [1](https://huggingface.co/nvidia/gliner-PII/discussions/6) · [2](https://huggingface.co/nvidia/gliner-PII/discussions/9) · [3](https://huggingface.co/nvidia/gliner-PII/discussions/5) · [4](https://huggingface.co/nvidia/gliner-PII/discussions/4)
 - **Popularity:** 172 Hugging Face likes · 15,598 recent downloads · licence on record: other
+
+### OpenAI Privacy Filter
+
+**neural-model** · by OpenAI · 1.5B total, 50M active params · needs about 3.4 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: Apache-2.0 · released 2026-04 · active
+
+- **What it does:** Bidirectional token classifier that finds and labels personally identifiable information in text, then decodes spans with a constrained Viterbi step. Intended for on-premises data sanitisation and masking.
+- **Good at:** Long inputs up to a 128,000-token window in one pass, runtime presets for the precision and recall trade-off, and fine-tuning on a custom label distribution.
+- **Weak at:** Limited to its eight privacy label categories; other entity types need a different model. The model card describes it as trained for PII only.
+- **What people say:** Commenters describe running it locally as a PII filter before sending requests to cloud LLM APIs. One is building an anonymising proxy that pairs it with regex detection.
+- **Links:** [Hugging Face](https://huggingface.co/openai/privacy-filter) · [Home](https://huggingface.co/openai/privacy-filter)
+- **Family** (as declared on Hugging Face): others here built on it: [OpenMed privacy-filter fine-tunes (multilingual-v2, nemotron-v2)](../documents-text/pii-detection-and-scrubbing.md#openmed-privacy-filter-fine-tunes-multilingual-v2-nemotron-v2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47918832) · [2](https://news.ycombinator.com/item?id=47907836)
+- **Popularity:** 1,837 Hugging Face likes · 150,689 recent downloads · licence on record: apache-2.0
 
 ### OpenMed NER suite
 
@@ -227,8 +268,9 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** Bidirectional Qwen3 encoder that tags nine PII categories in conversational text with a constrained decoder and adds a conversation-level sensitivity score.
 - **Good at:** Chat and prompt text, with a sensitivity head.
 - **Weak at:** Needs transformers 5.2+ and trust_remote_code; 4,096-token limit; no MLX loader.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether it can be served with vLLM or SGLang in production, and the authors say further versions will follow.
 - **Links:** [Hugging Face](https://huggingface.co/perplexity-ai/PII-Tracer)
+- **Discussion:** [1](https://huggingface.co/perplexity-ai/PII-Tracer/discussions/2)
 - **Popularity:** 98 Hugging Face likes · 8,236 recent downloads · licence on record: mit
 
 ### Regex, gazetteers and CRF taggers (FlashText, pyahocorasick, sklearn-crfsuite)

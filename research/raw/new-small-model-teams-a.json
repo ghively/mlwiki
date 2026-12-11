@@ -12,7 +12,7 @@
     "Keep private data on the device and escalate to a larger model on the same machine",
     "Add a second opinion step before a small model's answer is trusted"
    ],
-   "maturity": "research",
+   "maturity": "research-only",
    "state_of_play": "Cascades are well described in papers (FrugalGPT, AutoMix, cascade routing, speculative cascades, Inter-Cascade) but I found few ready-to-run open tools. The usable code I opened is AutoMix and the ETH cascade-routing library, and both are research code whose examples use 8B to 70B models, often through hosted APIs. Several 2026 preprints I saw in search results study confidence-driven escalation. I opened two: one uses verbalized confidence and finds that how well the small model's confidence separates right from wrong answers is the bottleneck (some small models give near-constant confidence and cannot be cascaded at any threshold); the other proposes confidence-based selection starting from the smallest model. Neither page lists code. I found no off-the-shelf Ollama or llama.cpp tool that escalates on token-probability thresholds. In practice people write a small wrapper. The Hazy Research Minions protocol pairs a small local model with a cloud model, so it is outside this encyclopedia's local-only rule, but its blog says local models below 3B are not effective for it. Existing routers (RouteLLM, Arch-Router and others) are already in the Model routers category.",
    "gap": "Almost no open cascade tooling is tested with models of 4B or less as the first stage. Calibration of tiny models' confidence is weak and workload-specific, and there is no packaged local escalation tool. On the question of whether teams of small models beat one bigger model: I found no head-to-head evidence for sub-4B teams in the pages I opened. The only related statement I read is the Minions blog saying models under 3B are not effective for its small-plus-cloud protocol, and the AutoMix and cascade-routing repos only demonstrate 8B-70B pairs. Treat the claim as untested at this size.",
    "watch": [
@@ -35,14 +35,17 @@
      "does": "The original paper on LLM cascades: query a cheap model first, score the answer, and only pass the query to a pricier model when the score is low. It also covers prompt adaptation and LLM approximation as other cost cuts.",
      "good_at": "A clear description of the cascade idea and the learned choice of which models to chain.",
      "weak_at": "The arXiv page links no code, so there is no official implementation to run. It was written around paid commercial APIs, not local small models.",
-     "people_say": "No practitioner reports found.",
+     "people_say": "One commenter summarises it as a simple but flexible LLM cascade that learns which model combinations to use for different queries, and says its experiments show it can match the best individual model while reducing cost.",
      "links": {
       "repo": null,
       "hf": null,
       "paper": "https://arxiv.org/abs/2305.05176",
       "home": null
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35912402"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "AutoMix",
@@ -149,7 +152,7 @@
     "Swap a task adapter on a laptop or phone without reloading the base model",
     "Mix adapters automatically (gated mixing) instead of picking one"
    ],
-   "maturity": "growing",
+   "maturity": "moving-fast",
    "state_of_play": "Multi-adapter serving is built into the mainstream servers: vLLM, SGLang and llama.cpp, plus Hugging Face PEFT for Python. The research systems that pioneered it (S-LoRA, Punica, LoRAX) are all archived read-only, so the capability has moved into general engines. On Apple platforms, the Foundation Models adapter toolkit is already in the catalog. Adapter composition research exists (LoraHub, MIT licence, composes up to many Flan-T5 task adapters without gradients; X-LoRA gating). A 2026 study of nearly 1000 user-contributed Llama 3.1 8B LoRAs on Hugging Face found adaptive merging gives limited gain over simply training a new LoRA on the same 100 examples, and that gains mostly looked like regularisation. Open collections of many small-base task adapters are scarce; the largest I opened was a community repo for a 135M SmolLM2 whose own page calls most older adapters experimental.",
    "gap": "Most serving papers and docs target 7B+ bases on datacentre GPUs, and archived repos need old CUDA stacks. I found no tested guide for hosting many adapters on a 1B-4B base on a phone or CPU-only box, and llama.cpp does not batch requests with different adapters. I found no open, well-documented library of task adapters on sub-4B bases that you could mix and match. On whether a team of adapters on a small base beats one bigger model: I found no direct evidence; the only relevant study I opened (recycled LoRAs on an 8B base) is about merging and did not compare against a bigger model.",
    "watch": [
@@ -264,8 +267,8 @@
      "runs_on": [
       "nvidia"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2024-01",
      "status": "active",
      "does": "SGLang serves many adapters with a GPU pool of adapter slots (default 8 per batch), a CPU-memory pool, LRU or FIFO eviction, pinning, and runtime /load_lora_adapter and /unload_lora_adapter admin endpoints. Adapter chosen with base-model:adapter-name in the model field.",
      "good_at": "Fine control over how many adapters sit on the GPU versus CPU, plus pinned adapters.",
@@ -291,7 +294,7 @@
       "apple",
       "amd"
      ],
-     "licence": "unknown",
+     "licence": "MIT",
      "released": "2024-07",
      "status": "active",
      "does": "llama.cpp can load several GGUF LoRA adapters (--lora, --lora-scaled), keep them unmerged, and change their scale at runtime; the library API adds and removes adapters on a context without touching model weights. The server completion endpoint takes a per-request lora list of id and scale.",
@@ -316,8 +319,8 @@
       "cpu",
       "nvidia"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2023-01",
      "status": "active",
      "does": "In PEFT you load several LoRA adapters on one base model with load_adapter, switch with set_adapter, remove with delete_adapter, and run a mixed batch where each sample uses a different adapter through adapter_names. hotswap_adapter replaces a loaded adapter's weights in place and avoids recompiling under torch.compile.",
      "good_at": "The simplest Python route to many adapters on one small model, also for diffusers.",

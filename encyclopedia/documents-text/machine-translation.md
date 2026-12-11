@@ -1,6 +1,6 @@
 # Machine translation
 
-*Family: [Documents & text](README.md) · 33 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 34 entries · maturity: moving-fast · researched 2026-12-02*
 
 Translates text from one language to another on your own hardware, either with dedicated sequence-to-sequence models or with translation-tuned small LLMs.
 
@@ -46,7 +46,8 @@ No open small model matches frontier systems on long documents, rare languages a
 | [Tower-Plus (2B, 9B)](#tower-plus-2b-9b) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [TranslateGemma (4B, 12B)](#translategemma-4b-12b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu, browser | Gemma Terms of Use (gated: log in and accept) | active |
 | [TranslateGemma 27B-it (Q4_K_M / Q5_K_M)](#translategemma-27b-it-q4_k_m--q5_k_m) | neural-model | 18 GB | 32 GB class | nvidia, apple, amd, cpu | Gemma | active |
-| [Wren-Translate-270M-6L](#wren-translate-270m-6l) | neural-model | 0.2 GB | ≤16 GB | phone, cpu, apple | wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply) | early |
+| [Wren-Translate-270M-6L](#wren-translate-270m-6l) | neural-model | 0.2 GB | ≤16 GB | phone, cpu, apple | wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply) | active |
+| [Hunyuan-MT-7B](#hunyuan-mt-7b) | neural-model | 19.3 GB | 32 GB class | nvidia, cpu | Tencent Hunyuan Community License. Excludes the European Union, the United Kingdom and South Korea. | superseded |
 | [HY-MT1.5 (1.8B, 7B)](#hy-mt15-18b-7b) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, apple, phone | not stated on the model card (check the repository licence file; Tencent models often carry territorial limits) | superseded |
 | [M2M100 (418M, 1.2B) and SMaLL-100](#m2m100-418m-12b-and-small-100) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, browser | MIT | superseded |
 | [mBART-50 many-to-many](#mbart-50-many-to-many) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia, apple | not shown in Hub metadata (check repo) | superseded |
@@ -138,9 +139,10 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses this quantised build for README generation and likes it. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45778011) · [2](https://news.ycombinator.com/item?id=45775449)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
 
 ### GemmaX2-28 (2B, 9B)
@@ -254,8 +256,9 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** T5-style translation model covering 400+ languages including rare ones.
 - **Good at:** Rare-language coverage.
 - **Weak at:** Older; bf16 is 21 GB, quantised GGUF exists (cstr) but smaller.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to run the published GGUF files with llama.cpp, and one reply says the files lacked required metadata and that converting and quantizing the model locally worked. Users also ask how to set the source and target languages, and a reply says only the target is set, through a leading token, with no source-language option.
 - **Links:** [Hugging Face](https://huggingface.co/google/madlad400-10b-mt)
+- **Discussion:** [1](https://huggingface.co/google/madlad400-10b-mt/discussions/3) · [2](https://huggingface.co/google/madlad400-10b-mt/discussions/2)
 - **Popularity:** 138 Hugging Face likes · 5,640 recent downloads · licence on record: apache-2.0
 
 ### MiniTranslator-2B
@@ -405,14 +408,15 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Gemma 3 fine-tuned for translation across about 55 languages; accepts images so it can translate text inside pictures.
 - **Good at:** Highest-quality open translation that fits 24 GB; image text translation.
 - **Weak at:** Needs its specific prompt format; larger than Hy-MT2 7B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which languages are supported, and maintainers point to the chat template file for the list. Requests recur for an FP8 build for vLLM and for smaller MoE or E3B variants. One user asks for a step-by-step way to run it with mlx-lm on a Mac, and a reply describes the required single-message template format.
 - **Links:** [Hugging Face](https://huggingface.co/google/translategemma-27b-it)
 - **Family** (as declared on Hugging Face): others here built on it: [TranslateGemma 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#translategemma-27b-it-q4_k_m)
+- **Discussion:** [1](https://huggingface.co/google/translategemma-27b-it/discussions/1) · [2](https://huggingface.co/google/translategemma-27b-it/discussions/5) · [3](https://huggingface.co/google/translategemma-27b-it/discussions/4) · [4](https://huggingface.co/google/translategemma-27b-it/discussions/7)
 - **Popularity:** 415 Hugging Face likes · 4,724 recent downloads · licence on record: gemma
 
 ### Wren-Translate-270M-6L
 
-**neural-model** · by ELEJOAI · 270M (T5Gemma 2, 18-layer encoder, 6-layer decoder) params · needs about 0.2 GB of memory (estimate) · runs on phone, cpu, apple · licence: wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply) · released 2026-12 · early
+**neural-model** · by ELEJOAI · 270M (T5Gemma 2, 18-layer encoder, 6-layer decoder) params · needs about 0.2 GB of memory (estimate) · runs on phone, cpu, apple · licence: wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply) · released 2026-12 · active
 
 - **What it does:** On-device translation across 70 languages with a built-in hallucination and omission self-check that adds no weights; the mobile INT8 pack is about 187 MB.
 - **Good at:** Very small phone-ready translator with a self-check.
@@ -421,6 +425,17 @@ No open small model matches frontier systems on long documents, rare languages a
 - **Links:** [Hugging Face](https://huggingface.co/ELEJOAI/Wren-Translate-270M-6L)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/t5gemma-2-270m-270m](https://huggingface.co/google/t5gemma-2-270m-270m)
 - **Popularity:** 1 Hugging Face likes · 27 recent downloads · licence on record: other
+
+### Hunyuan-MT-7B
+
+**neural-model** · by Tencent · 7B params · needs about 19.3 GB of memory (estimate) · runs on nvidia, cpu · licence: Tencent Hunyuan Community License. Excludes the European Union, the United Kingdom and South Korea. · released 2025-08 · superseded
+
+- **What it does:** A translation model from Tencent that covers mutual translation among 33 languages, including five ethnic minority languages of China. It is the first release of the Hunyuan-MT line.
+- **Good at:** Broad multilingual coverage in a single 7B model, as described on its model card.
+- **Weak at:** Licence excludes several regions. Newer releases in the same Tencent line (HY-MT1.5 and later) supersede it, so new projects should start from those.
+- **What people say:** One thread reports a GGUF conversion failure with llama.cpp, an assertion about RoPE scaling, which was resolved after the maintainers updated max_position_embeddings in config.json. Users also complain that the license excludes people in the EU, and ask for ONNX weights, which a commenter answered with an export script.
+- **Links:** [Hugging Face](https://huggingface.co/tencent/Hunyuan-MT-7B) · [Home](https://hunyuan.tencent.com)
+- **Discussion:** [1](https://huggingface.co/tencent/Hunyuan-MT-7B/discussions/1) · [2](https://huggingface.co/tencent/Hunyuan-MT-7B/discussions/3) · [3](https://huggingface.co/tencent/Hunyuan-MT-7B/discussions/5)
 
 ### HY-MT1.5 (1.8B, 7B)
 

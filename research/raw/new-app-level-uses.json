@@ -416,7 +416,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Gemma 4 fine-tunes that repair speaker labels in a diarized transcript using language context (the DiarizationLM idea), so words at speaker boundaries land with the right speaker.",
      "good_at": "Cheap post-fix on top of any ASR plus diarizer pipeline; GGUF builds exist.",
      "weak_at": "Very new and barely downloaded; the 12B size needs a quantized build to fit 16 GB.",
@@ -575,7 +575,7 @@
      "org": "Glimpse",
      "kind": "neural-model",
      "params": "2B (LoRA on a ternary 2-bit Bonsai base)",
-     "footprint_gb": null,
+     "footprint_gb": 4.5,
      "runs_on": [
       "apple",
       "nvidia",
@@ -606,7 +606,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Qwen3.5-4B LoRA that edits dictated text: strips fillers, applies self-corrections and spoken punctuation, and formats lists and email bodies while keeping names, numbers and negation.",
      "good_at": "Q4_K_M file about 2.6 GiB; the card is unusually frank about its limits.",
      "weak_at": "Trained on about 2,500 synthetic English examples from 98 templates; no formal benchmark; may invent words, change numbers, lose negation or answer a question instead of cleaning it.",
@@ -629,7 +629,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-10",
-     "status": "early",
+     "status": "active",
      "does": "Qwen3-1.7B fine-tune for speech-to-text cleanup in English and Hindi, shipped as GGUF; also available as an MLX 6-bit build.",
      "good_at": "Includes Hindi; small enough for a laptop.",
      "weak_at": "Little documentation was read beyond the Hub tags; no published evaluation.",
@@ -653,7 +653,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Tiny Qwen3-0.6B text normaliser for Chinese and English dictation output, shipped as GGUF.",
      "good_at": "Smallest of the Qwen-based cleanup models; Chinese plus English.",
      "weak_at": "Only Hub tags were read; no evaluation published.",
@@ -776,11 +776,17 @@
      "does": "Token-classification model that restores punctuation in transcribed speech for English, German, French and Italian via the deepmultilingualpunctuation package.",
      "good_at": "Most downloaded punctuation restorer; works on any length text.",
      "weak_at": "Trained on parliamentary speech so other domains vary; colons and hyphens are unreliable; no casing or filler removal.",
-     "people_say": "No fresh community discussion read.",
+     "people_say": "Users ask whether only sentence-ending full stops can be restored, since the model predicts all punctuation marks. One thread compares it with felflare/bert-restore-punctuation and says the other model worked better on Whisper transcripts. A German-language report says the model over-predicts periods in interview transcripts. One thread asks about hosted inference, which is answered.",
      "links": {
       "hf": "https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/3",
+      "https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/7",
+      "https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/11",
+      "https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "punctuators (punctuation_fullstop_truecase)",
@@ -797,12 +803,17 @@
      "does": "Restores punctuation, true-case and sentence boundaries in one pass and runs from an ONNX file via the punctuators package; multilingual variants exist.",
      "good_at": "Light CPU-only step that can sit between an ASR engine and an LLM.",
      "weak_at": "Trained on news text so conversational input can go wrong; acronym handling is unpredictable.",
-     "people_say": "No fresh community discussion read.",
+     "people_say": "Threads report that splitting long input into parts for distributed inference roughly doubled runtime, that several sentences sometimes come back as one element, and that already cased or punctuated input gives odd output. One user asks about NVIDIA Riva, and the author replies that the model will not load in mainline NeMo.",
      "links": {
       "hf": "https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-04"
+     "community_links": [
+      "https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/6",
+      "https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/5",
+      "https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/4",
+      "https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "NeMo text processing (inverse text normalization)",
@@ -908,7 +919,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-12",
      "status": "maintained",
      "does": "Small Python wrapper around Apple Vision and Live Text that returns text, confidence and bounding box per string.",
      "good_at": "One pip install gives Python access to the best free OCR on a Mac.",
@@ -930,7 +941,7 @@
      ],
      "licence": "MIT",
      "released": "2026-06",
-     "status": "early",
+     "status": "active",
      "does": "MCP server for Claude Code that uses Apple Vision for offline OCR of images and PDFs, plus face, barcode and rectangle detection and UI-element lookup, so the model gets extracted text rather than the image.",
      "good_at": "Keeps screenshots and documents local; shows the trend of using OS OCR as a pre-processing step for LLM agents.",
      "weak_at": "Tiny project (single-digit stars); Mac only.",
@@ -1339,11 +1350,16 @@
      "does": "Webcam eye-tracking in the browser that learns the mapping from eye features to screen position from your clicks.",
      "good_at": "No server or hardware; runs locally in JavaScript.",
      "weak_at": "Maintainers say updates are no longer guaranteed; accuracy varies by setup and calibration.",
-     "people_say": "No fresh community thread was read.",
+     "people_say": "Commenters describe WebGazer.js as more complete than newer iris-landmark models, since it reports where on the screen someone is looking, but say it is not very precise with a single webcam. One person with RSI found it has no click mechanism, so a click would have to be added.",
      "links": {
       "repo": "https://github.com/brownhci/WebGazer"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25297776",
+      "https://news.ycombinator.com/item?id=23183533",
+      "https://news.ycombinator.com/item?id=23863669"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Cboard",

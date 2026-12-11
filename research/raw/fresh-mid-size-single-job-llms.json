@@ -1,0 +1,200 @@
+{
+ "chunk": "fresh-mid-size-single-job-llms",
+ "family": "Mid-size single-job LLMs",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Mid-size vision-language models",
+   "entries": [
+    {
+     "name": "Qwen3.8-27B",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A 27B dense model from Qwen that accepts text and image input and produces text, with reasoning and chat modes. Local use is usually through a quantized GGUF build.",
+     "good_at": "Image understanding and document reading at a size that fits a 24 GB GPU or a 32 GB unified-memory machine at Q4.",
+     "weak_at": "Full-precision weights are far above the local tier, so a quantized build is needed. Long contexts add memory on top of the weights.",
+     "people_say": "One commenter reports strong results on Ada and SPARK repair and verification for a model that runs on consumer hardware. Another finds it useful for reference and basic code review, but says it could not solve their tasks as a coding agent.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.8-27B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50823715",
+      "https://news.ycombinator.com/item?id=50791490",
+      "https://news.ycombinator.com/item?id=50818774"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Abliterated / uncensored builds",
+   "entries": [
+    {
+     "name": "Huihui-Qwen3.8-27B-abliterated (GGUF)",
+     "org": "huihui-ai (community)",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 20.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Qwen3.8-27B with refusal behaviour reduced by abliteration, distributed as GGUF files at several quantization levels.",
+     "good_at": "Local chat on requests the base model declines, at the same footprint as the base model at Q4_K.",
+     "weak_at": "Abliteration can change behaviour beyond refusals, so output quality is not guaranteed to match the base model.",
+     "people_say": "Users ask for abliterated versions of other Qwen3.8 derivatives, such as Swift or ISTA quantizations, and maintainers reply that some cannot be built without an imatrix file. Users ask which file to choose among the MTP and non-MTP variants inside Unsloth Studio. One thread reports that the patch did not cover a layer type in a newer Unsloth quant, and the maintainers say some quant files work with the current patch while a new one is planned.",
+     "links": {
+      "hf": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/discussions/27",
+      "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/discussions/31",
+      "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/discussions/39"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Qwen3.8-27B Uncensored HauhauCS Aggressive (MTP GGUF)",
+     "org": "HauhauCS (community)",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 21.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "An uncensored Qwen3.8-27B build in GGUF form, with a multi-token prediction variant among its files and several quantization levels.",
+     "good_at": "Local use with fewer refusals at a size that fits a 24 GB GPU at Q4.",
+     "weak_at": "Behaviour changes are made by the maker and are not documented in detail on the page. Check the file list before choosing a quantization.",
+     "people_say": "One thread reports that the reasoning trace stays in English even when the final answer is written in the user's own language, and that system prompts and chat templates did not change this in their tests. One thread reports that loading the MTP variant in llama.cpp failed until a FastMTP-patched build was compiled, and users are pointed to the model README. Users ask how it compares with the huihui build and ask for a Qwen4-35B-A3B version.",
+     "links": {
+      "hf": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/discussions/12",
+      "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/discussions/69",
+      "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/discussions/40",
+      "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/discussions/39"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Small math reasoners",
+   "entries": [
+    {
+     "name": "QED-Nano",
+     "org": "lm-provers (community)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 9.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A 4B model post-trained to write natural-language mathematical proofs. It is built on Qwen3-4B-Thinking-2507 and its page describes an agent scaffold for longer inference.",
+     "good_at": "Writing olympiad-style proofs in English at a small size.",
+     "weak_at": "Aimed at proof writing rather than short numeric answers. The page says the scaffold matters for its best results.",
+     "people_say": "Users ask whether the model can write Lean 4 formal proofs or use tools, and the maintainers reply that it was trained only for natural-language proofs with no tool-calling fine-tune. One thread asks about training costs, which the maintainers answered by adding figures to the model card.",
+     "links": {
+      "hf": "https://huggingface.co/lm-provers/QED-Nano"
+     },
+     "community_links": [
+      "https://huggingface.co/lm-provers/QED-Nano/discussions/2",
+      "https://huggingface.co/lm-provers/QED-Nano/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "LFM2-350M-Math",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "0.35B",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM 1.0 licence (lfm1.0)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A 350M-parameter reasoning model from Liquid AI, fine-tuned for math problems on top of LFM2-350M.",
+     "good_at": "Short math problems on phones and other small devices.",
+     "weak_at": "Limited capacity at 350M parameters, so harder multi-step problems may fail.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2-350M-Math"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Legal LLMs",
+   "entries": [
+    {
+     "name": "Mizan-27B Turkish Legal LLM (Q4_K_M GGUF)",
+     "org": "AlicanKiraz0 (community)",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "cc-by-nc-4.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A Turkish legal-domain model built on Qwen3.6-27B and distributed as a Q4_K_M GGUF file.",
+     "good_at": "Turkish legal text at a size that fits a 24 GB GPU or a 32 GB unified-memory machine.",
+     "weak_at": "The licence is non-commercial. This review did not check its legal output against Turkish sources.",
+     "people_say": "One thread reports that the GGUF failed to load in LM Studio with a missing-tensor error, and the maintainer says a corrected file was published on the main branch. Users ask what data the fine-tune used, and the discussion gives only a brief description.",
+     "links": {
+      "hf": "https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF"
+     },
+     "community_links": [
+      "https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF/discussions/1",
+      "https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

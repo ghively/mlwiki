@@ -20,11 +20,11 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 |---|---|---|---|---|---|---|
 | [ComfyUI-PartField and ComfyUI-SegviGen](#comfyui-partfield-and-comfyui-segvigen) | tool-app | ? | ? | nvidia | follows upstream (PartField: NVIDIA licence); SegviGen wrapper licence not stated | maintained |
 | [Find3D](#find3d) | neural-model | ? | ? | nvidia | MIT | maintained |
-| [GeoSAM2](#geosam2) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
-| [P3-SAM (Hunyuan3D-Part)](#p3-sam-hunyuan3d-part) | neural-model | ? | ? | nvidia | custom Tencent licence in the HF repo (GitHub lists NOASSERTION); check territory limits | maintained |
-| [PartField](#partfield) | neural-model | ? | ? | nvidia | NVIDIA licence (GitHub lists NOASSERTION); some HF mirrors label it MIT | maintained |
-| [PartLLM](#partllm) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
-| [PartSAM](#partsam) | neural-model | ? | ? | nvidia | MIT for original code; PartField-derived files remain under the NVIDIA licence | active |
+| [GeoSAM2](#geosam2) | neural-model | 0.7 GB | ≤16 GB | nvidia | Apache-2.0 | active |
+| [P3-SAM (Hunyuan3D-Part)](#p3-sam-hunyuan3d-part) | neural-model | 11.4 GB | ≤16 GB | nvidia | custom Tencent licence in the HF repo (GitHub lists NOASSERTION); check territory limits | maintained |
+| [PartField](#partfield) | neural-model | 1.5 GB | ≤16 GB | nvidia | NVIDIA licence (GitHub lists NOASSERTION); some HF mirrors label it MIT | maintained |
+| [PartLLM](#partllm) | neural-model | 11.8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
+| [PartSAM](#partsam) | neural-model | 1.1 GB | ≤16 GB | nvidia | MIT for original code; PartField-derived files remain under the NVIDIA licence | active |
 | [Point-SAM](#point-sam) | neural-model | ? | ? | nvidia | MIT | maintained |
 | [SAMPart3D](#sampart3d) | neural-model | ? | ? | nvidia | MIT | maintained |
 | [SAM3D (Segment Anything in 3D Scenes)](#sam3d-segment-anything-in-3d-scenes) | neural-model | ? | ? | nvidia | MIT | superseded |
@@ -56,7 +56,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 
 ### GeoSAM2
 
-**neural-model** · by VAST AI Research · unknown params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2026-04 · active
+**neural-model** · by VAST AI Research · unknown params · needs about 0.7 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-04 · active
 
 - **What it does:** Adapts SAM2 to 3D part segmentation by prompting on rendered geometry views and fusing the results back onto the mesh (CVPR 2026).
 - **Good at:** Permissively licensed part segmentation that builds on a strong 2D prior.
@@ -69,7 +69,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 
 ### P3-SAM (Hunyuan3D-Part)
 
-**neural-model** · by Tencent Hunyuan · 0.45 GB weights (p3sam.safetensors) params · memory need unknown · runs on nvidia · licence: custom Tencent licence in the HF repo (GitHub lists NOASSERTION); check territory limits · released 2025-09 · maintained
+**neural-model** · by Tencent Hunyuan · 0.45 GB weights (p3sam.safetensors) params · needs about 11.4 GB of memory (estimate) · runs on nvidia · licence: custom Tencent licence in the HF repo (GitHub lists NOASSERTION); check territory limits · released 2025-09 · maintained
 
 - **What it does:** A native 3D point-promptable segmenter: it takes a mesh, predicts masks at several granularities and an IoU score, and merges them into semantic parts with bounding boxes.
 - **Good at:** Segments any input mesh (scans, AI-generated, stylised) without rendering views; designed as the front end of the X-Part generator.
@@ -83,7 +83,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 
 ### PartField
 
-**neural-model** · by NVIDIA / University of Toronto · unknown params · memory need unknown · runs on nvidia · licence: NVIDIA licence (GitHub lists NOASSERTION); some HF mirrors label it MIT · released 2025-03 · maintained
+**neural-model** · by NVIDIA / University of Toronto · unknown params · needs about 1.5 GB of memory (estimate) · runs on nvidia · licence: NVIDIA licence (GitHub lists NOASSERTION); some HF mirrors label it MIT · released 2025-03 · maintained
 
 - **What it does:** A feed-forward model that predicts a continuous part-based feature field for any 3D shape; clustering the features yields hierarchical part decompositions of meshes, point clouds or Gaussian splats.
 - **Good at:** Fast, scalable part decomposition at a chosen granularity; often used as the segmentation front end in part-generation pipelines.
@@ -96,7 +96,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 
 ### PartLLM
 
-**neural-model** · by czvvd (academic) · unknown params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2026-09 · active
+**neural-model** · by czvvd (academic) · unknown params · needs about 11.8 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-09 · active
 
 - **What it does:** A unified multimodal foundation for 3D part segmentation (SIGGRAPH Asia 2026) that combines a language model with 3D encoders for promptable and instruction-driven segmentation.
 - **Good at:** Instruction-style part queries with an Apache-2.0 licence.
@@ -109,7 +109,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 
 ### PartSAM
 
-**neural-model** · by czvvd (community / academic) · unknown params · memory need unknown · runs on nvidia · licence: MIT for original code; PartField-derived files remain under the NVIDIA licence · released 2025-09 · active
+**neural-model** · by czvvd (community / academic) · unknown params · needs about 1.1 GB of memory (estimate) · runs on nvidia · licence: MIT for original code; PartField-derived files remain under the NVIDIA licence · released 2025-09 · active
 
 - **What it does:** A promptable part-segmentation model trained on native 3D data (ICLR 2026), built on the PartField encoder, that segments parts from clicks or boxes on a point cloud.
 - **Good at:** Interactive SAM-style prompting directly in 3D without multi-view rendering.

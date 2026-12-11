@@ -1,11 +1,12 @@
 # E
 
-300 entries. [All letters](../INDEX.md) · [families](../README.md)
+316 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [E prover](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#e-prover) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [E-commerce and domain query-rewriters (Hub community fine-tunes)](../documents-text/query-rewriting.md#e-commerce-and-domain-query-rewriters-hub-community-fine-tunes) — Query rewriting
 - [E-RAFT](../vision/event-camera-neuromorphic-vision.md#e-raft) — Event-camera (neuromorphic) vision
 - [E2B (open-source sandbox infrastructure)](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#e2b-open-source-sandbox-infrastructure) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [E2B infrastructure (self-hosted runtime)](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#e2b-infrastructure-self-hosted-runtime) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [E2VID](../vision/event-camera-neuromorphic-vision.md#e2vid) — Event-camera (neuromorphic) vision
 - [e3nn](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#e3nn) — Graph neural network libraries and toolkits
 - [EAGLE (EAGLE-1, 2 and 3 reference code)](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#eagle-eagle-1-2-and-3-reference-code) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
@@ -19,9 +20,12 @@
 - [Earth2Studio](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#earth2studio) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [EarthDial](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#earthdial) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
 - [Earthformer](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#earthformer) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
+- [earthkit-data](../geospatial-earth-observation/ml-weather-prediction.md#earthkit-data) — ML weather prediction
+- [earthkit-transforms](../geospatial-earth-observation/ml-weather-prediction.md#earthkit-transforms) — ML weather prediction
 - [EarthMind (4B)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#earthmind-4b) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
 - [EASE (Enhanced AI Scoring Engine)](../long-tail-domains/automated-essay-and-short-answer-grading.md#ease-enhanced-ai-scoring-engine) — Automated essay and short-answer grading
 - [EASSE](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#easse) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
+- [Easy Diffusion](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#easy-diffusion) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [Easy Effects, NoiseTorch and noise-suppression-for-voice (RNNoise wrappers)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#easy-effects-noisetorch-and-noise-suppression-for-voice-rnnoise-wrappers) — Speech enhancement, isolation and echo cancellation
 - [Easy Rules](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#easy-rules) — Rule engines and expert systems
 - [Easy Turn](../speech-audio/end-of-turn-turn-taking-detection.md#easy-turn) — End-of-turn (turn-taking) detection
@@ -40,9 +44,12 @@
 - [ECAPA2](../speech-audio/speaker-verification-voiceprint.md#ecapa2) — Speaker verification (voiceprint)
 - [ECG-FM](../science-bio-medical/biosignals-sleep-ecg-ppg.md#ecg-fm) — Biosignals: sleep, ECG, PPG
 - [ECGFounder](../science-bio-medical/biosignals-sleep-ecg-ppg.md#ecgfounder) — Biosignals: sleep, ECG, PPG
+- [Echo state networks (Jaeger, 2001)](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#echo-state-networks-jaeger-2001) — Reservoir computing and echo state networks (reservoirpy)
 - [EchoMimic V2 / V3](../generation-video-music-sound/talking-head-video.md#echomimic-v2--v3) — Talking-head video
 - [EchoMimicV3 (1.3B)](../generation-image-3d-animation/portrait-animation.md#echomimicv3-13b) — Portrait animation
 - [Echoprint](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#echoprint) — Audio fingerprinting
+- [EchoTorch](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#echotorch) — Reservoir computing and echo state networks (reservoirpy)
+- [Eclipse LMOS (LMOS Protocol and platform)](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#eclipse-lmos-lmos-protocol-and-platform) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
 - [ECMWF AIFS ENS v2](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-ens-v2) — ML weather prediction
 - [ECMWF AIFS Single v1.1](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-single-v11) — ML weather prediction
 - [ECMWF AIFS Single v2](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-single-v2) — ML weather prediction
@@ -56,16 +63,18 @@
 - [Edge Impulse (EON compiler and EON Tuner)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#edge-impulse-eon-compiler-and-eon-tuner) — Microcontroller model compilers and quantisers
 - [Edge Impulse (motion classification)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#edge-impulse-motion-classification) — Human activity recognition (IMU)
 - [Edge Impulse anomaly detection blocks](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#edge-impulse-anomaly-detection-blocks) — Machine sound anomaly on microcontrollers
-- [Edge Impulse FOMO](../vision/object-detection.md#edge-impulse-fomo) — Object detection
 - [Edge Impulse FOMO](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#edge-impulse-fomo) — Person detection / visual wake word
+- [Edge Impulse FOMO](../vision/object-detection.md#edge-impulse-fomo) — Object detection
 - [Edge Impulse for Linux (EIM runner, SDKs, GStreamer plugin)](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-for-linux-eim-runner-sdks-gstreamer-plugin) — Edge Impulse
 - [Edge Impulse inferencing SDK (C++)](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-inferencing-sdk-c) — Edge Impulse
 - [Edge Impulse Studio](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-studio) — Edge Impulse
+- [Edge TPU Compiler (edgetpu_compiler)](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#edge-tpu-compiler-edgetpu_compiler) — Luxonis OAK and Coral Edge TPU model zoos
+- [Edge TPU Python API (deprecated)](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#edge-tpu-python-api-deprecated) — Luxonis OAK and Coral Edge TPU model zoos
 - [EdgeCoder-31M / Multilingual-61M](../retrieval-embeddings/text-embeddings.md#edgecoder-31m--multilingual-61m) — Text embeddings
 - [EdgeFace](../vision/face-recognition-and-clustering.md#edgeface) — Face recognition and clustering
 - [EdgeRazor (Qwen3-0.6B / 1.7B and MobileLLM-350M at 1.58-2.79 bit)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#edgerazor-qwen3-06b--17b-and-mobilellm-350m-at-158-279-bit) — 1-bit / ternary LLMs
-- [EdgeTAM](../vision/video-object-segmentation-and-promptable-tracking.md#edgetam) — Video object segmentation and promptable tracking
 - [EdgeTAM](../vision/promptable-segmentation-cut-out-by-click-or-text.md#edgetam) — Promptable segmentation (cut out by click or text)
+- [EdgeTAM](../vision/video-object-segmentation-and-promptable-tracking.md#edgetam) — Video object segmentation and promptable tracking
 - [EdgeTAM](../vision/person-re-identification-and-tracking.md#edgetam) — Person re-identification and tracking
 - [EdgeVox](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#edgevox) — Voice agent frameworks and pipeline orchestration
 - [EduKTM](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#eduktm) — Spaced repetition and knowledge tracing (FSRS, pyKT)
@@ -115,7 +124,6 @@
 - [ElNeMeR Receipt-Forgery-Detector (ONNX)](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#elnemer-receipt-forgery-detector-onnx) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
 - [EMA-VFI](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#ema-vfi) — 2D in-betweening (cartoon frame interpolation)
 - [EMAGE (PantoMatrix / character-policy)](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#emage-pantomatrix--character-policy) — Audio-driven gesture and dance generation
-- [Embedded Topic Model (ETM)](../time-series-tabular-classic-ml/topic-modelling.md#embedded-topic-model-etm) — Topic modelling
 - [Embedding Atlas](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#embedding-atlas) — Clustering and dimensionality reduction
 - [Embedding model plus logistic regression (linear probe)](../documents-text/zero-shot-and-few-shot-text-classification.md#embedding-model-plus-logistic-regression-linear-probe) — Zero-shot and few-shot text classification
 - [Embedding quantization in sentence-transformers (binary and int8)](../retrieval-embeddings/embedding-compression.md#embedding-quantization-in-sentence-transformers-binary-and-int8) — Embedding compression
@@ -151,7 +159,6 @@
 - [EnAmouur Qwen3.5-4B BetterNote v1 (French meeting notes)](../documents-text/summarization.md#enamouur-qwen35-4b-betternote-v1-french-meeting-notes) — Summarization
 - [EnCLAP](../speech-audio/audio-captioning.md#enclap) — Audio captioning
 - [EnCodec](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#encodec) — Neural audio codecs and vocoders
-- [End-to-end symbolic regression with transformers (E2E)](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#end-to-end-symbolic-regression-with-transformers-e2e) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
 - [Endgame dga_predict](../security-ops/dga-and-malicious-domain-detection.md#endgame-dga_predict) — DGA and malicious-domain detection
 - [Energy and zero-crossing endpointing](../speech-audio/voice-activity-detection.md#energy-and-zero-crossing-endpointing) — Voice activity detection
 - [Energy-TSPulse](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#energy-tspulse) — Time-series anomaly, imputation and classification
@@ -176,6 +183,7 @@
 - [Era3D](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#era3d) — Multi-view and turnaround image generation for 3D pipelines
 - [EraX-NSFW-V1.0](../vision/nsfw-image-detection.md#erax-nsfw-v10) — NSFW image detection
 - [ErisForge](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#erisforge) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [ERNIE-4.5-21B-A3B-PT (Baidu, text MoE)](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#ernie-45-21b-a3b-pt-baidu-text-moe) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [ERNIE-Image / ERNIE-Image-Turbo](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#ernie-image--ernie-image-turbo) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
 - [ERNIE-Image / Turbo](../generation-image-3d-animation/text-to-image-general.md#ernie-image--turbo) — Text-to-image (general)
 - [ERNIE-Image Prompt Enhancer (Ministral 3B)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#ernie-image-prompt-enhancer-ministral-3b) — Prompt enhancers and text-encoder LLMs for image and video generators
@@ -221,8 +229,8 @@
 - [ESP32-S3 BitNet LLM cluster](../tiny-tinyml-on-device/1-bit-ternary-llms.md#esp32-s3-bitnet-llm-cluster) — 1-bit / ternary LLMs
 - [Espaloma](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#espaloma) — Machine-learned interatomic potentials and MD engines
 - [ESPDet-Pico (ESP-Detection)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#espdet-pico-esp-detection) — Tiny object detection (CPU/NPU)
-- [eSpeak NG](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#espeak-ng) — Grapheme-to-phoneme and phonemizers
 - [eSpeak NG](../speech-audio/text-to-speech.md#espeak-ng) — Text-to-speech
+- [eSpeak NG](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#espeak-ng) — Grapheme-to-phoneme and phonemizers
 - [eSpeak NG](../tiny-tinyml-on-device/tiny-text-to-speech.md#espeak-ng) — Tiny text-to-speech
 - [eSpeak NG (synthesiser)](../speech-audio/classic-speech-synthesis.md#espeak-ng-synthesiser) — Classic speech synthesis
 - [ESPectre](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#espectre) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
@@ -263,7 +271,11 @@
 - [EVA-CLIP / EVA02-CLIP](../vision/zero-shot-image-classification-and-image-search-clip.md#eva-clip--eva02-clip) — Zero-shot image classification and image search (CLIP)
 - [Eval harnesses that accept a local judge (prometheus-eval, DeepEval, Ragas, Inspect AI)](../agents-safety/judges-and-reward-models.md#eval-harnesses-that-accept-a-local-judge-prometheus-eval-deepeval-ragas-inspect-ai) — Judges and reward models
 - [EvalML](../time-series-tabular-classic-ml/automl.md#evalml) — AutoML
+- [EvalScope](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#evalscope) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [Everything Presence One (ESPHome configs)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#everything-presence-one-esphome-configs) — Radar gesture and presence sensing
+- [Everything server (MCP protocol test server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#everything-server-mcp-protocol-test-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [Evidence](../runtimes-tooling-serving/self-hosted-dashboards-and-business-intelligence-grafana-apache-supers.md#evidence) — Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)
+- [Evidently](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#evidently) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [Evidently](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#evidently) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [EVIE-4.5B / OmniEVIE-4B](../retrieval-embeddings/visual-document-retrieval.md#evie-45b--omnievie-4b) — Visual document retrieval
 - [Evo (v1)](../science-bio-medical/dna-rna-and-genomic-language-models.md#evo-v1) — DNA, RNA and genomic language models
@@ -272,10 +284,12 @@
 - [EvoDiff](../science-bio-medical/protein-and-biomolecular-design.md#evodiff) — Protein and biomolecular design
 - [EvoJAX, scikit-optimize, GPyOpt and PySwarms](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evojax-scikit-optimize-gpyopt-and-pyswarms) — Evolutionary and black-box optimisation
 - [EVOLAND sentinel2_superresolution](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#evoland-sentinel2_superresolution) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [Evolutionary Model Merge (Sakana AI)](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#evolutionary-model-merge-sakana-ai) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [Evolutionary model merging (Sakana) and mergekit](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evolutionary-model-merging-sakana-and-mergekit) — Evolutionary and black-box optimisation
 - [evosax](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evosax) — Evolutionary and black-box optimisation
 - [EvoTorch](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evotorch) — Evolutionary and black-box optimisation
 - [EVREAL](../vision/event-camera-neuromorphic-vision.md#evreal) — Event-camera (neuromorphic) vision
+- [EXAONE 4.0 32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#exaone-40-32b) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [EXAONE 4.0.1 32B (Q4_K_M)](../mid-size-single-job-llms/multilingual-small-chat.md#exaone-401-32b-q4_k_m) — Multilingual small chat
 - [EXAONE Forecast for Finance 1.0](../mid-size-single-job-llms/finance-llms.md#exaone-forecast-for-finance-10) — Finance LLMs
 - [EXAONE Forecast for Finance 1.0](../time-series-tabular-classic-ml/financial-candlestick-models.md#exaone-forecast-for-finance-10) — Financial candlestick models
@@ -291,6 +305,7 @@
 - [ExifTool](../security-ops/content-provenance-and-c2pa-credentials-for-audio-image-and-video-c2pa.md#exiftool) — Content provenance and C2PA credentials for audio, image and video (c2patool, c2pa-rs)
 - [ExifTool](../security-ops/file-type-identification.md#exiftool) — File type identification
 - [ExLlama cache quantisation](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#exllama-cache-quantisation) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [ExLlamaV3](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#exllamav3) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [ExLlamaV3 and the EXL3 format](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#exllamav3-and-the-exl3-format) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [Experta and PyKnow](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#experta-and-pyknow) — Rule engines and expert systems
 - [ExpyKit](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#expykit) — Motion retargeting and skeleton mapping
@@ -298,7 +313,8 @@
 - [Extractive and heuristic titling (first-line truncation, KeyBERT, YAKE, c-TF-IDF)](../documents-text/tiny-title-generation.md#extractive-and-heuristic-titling-first-line-truncation-keybert-yake-c-tf-idf) — Tiny title generation
 - [ExtraHop DGA training dataset](../security-ops/dga-and-malicious-domain-detection.md#extrahop-dga-training-dataset) — DGA and malicious-domain detection
 - [Eye Aspect Ratio (EAR) blink and drowsiness detection](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#eye-aspect-ratio-ear-blink-and-drowsiness-detection) — Facial landmarks, blendshapes, expression and blink detection
-- [eyecite](../long-tail-domains/legal-text-models.md#eyecite) — Legal text models
 - [eyecite](../mid-size-single-job-llms/legal-llms.md#eyecite) — Legal LLMs
+- [eyecite](../long-tail-domains/legal-text-models.md#eyecite) — Legal text models
 - [EyeTrax](../long-tail-domains/gaze-tracking.md#eyetrax) — Gaze tracking
 - [EzAudio](../generation-video-music-sound/sound-effects-generation.md#ezaudio) — Sound effects generation
+- [ezrkllm-collection (pre-converted RKLLM models)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#ezrkllm-collection-pre-converted-rkllm-models) — Rockchip RKNN Model Zoo and RKLLM

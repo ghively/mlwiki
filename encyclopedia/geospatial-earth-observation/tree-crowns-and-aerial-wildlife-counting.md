@@ -122,7 +122,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 
 ### Detectree2
 
-**neural-model** · by Patrick Ball et al. (Cambridge, ecosystem science) · Mask R-CNN (Detectron2); size not stated params · needs about 8 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released unknown · maintained
+**neural-model** · by Patrick Ball et al. (Cambridge, ecosystem science) · Mask R-CNN (Detectron2); size not stated params · needs about 8 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released 2022-07 · maintained
 
 - **What it does:** Delineates individual tree crowns as polygons in aerial RGB and multispectral orthomosaics, aimed at dense tropical forest, with a model garden of pretrained models.
 - **Good at:** Crown outlines rather than boxes; tropical canopy; trained models you can start from.
@@ -147,7 +147,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 
 ### HerdNet
 
-**neural-model** · by Alexandre Delplanque (University of Liege) · 18M params · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT code; pretrained weights CC-BY-NC-SA-4.0 (academic, non-commercial only) · released unknown · maintained
+**neural-model** · by Alexandre Delplanque (University of Liege) · 18M params · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT code; pretrained weights CC-BY-NC-SA-4.0 (academic, non-commercial only) · released 2023-03 · maintained
 
 - **What it does:** Point and density based detector that counts African mammals (elephants, buffalo, kob, topi, warthog, waterbuck, plus a desert camel/donkey/sheep/goat model) in large aerial survey images.
 - **Good at:** Dense herds where boxes overlap; counting rather than boxing; small model.
@@ -160,7 +160,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 
 ### High Resolution Canopy Height model
 
-**neural-model** · by Meta AI Research / WRI · ViT-huge, ViT-large variants (checkpoints 2.9 GB, 749 MB compressed, 400 MB) params · needs about 3 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 (code and weights) · released unknown · maintained
+**neural-model** · by Meta AI Research / WRI · ViT-huge, ViT-large variants (checkpoints 2.9 GB, 749 MB compressed, 400 MB) params · needs about 3 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 (code and weights) · released 2023-04 · maintained
 
 - **What it does:** Predicts canopy height from plain RGB satellite or aerial imagery using a self-supervised ViT backbone and a decoder trained on aerial lidar.
 - **Good at:** Canopy height without lidar; the compressed checkpoint was tested on CPU.
@@ -222,7 +222,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 
 ### TreeCrownDelineation (AWF-GAUG)
 
-**neural-model** · by Forest research institute Goettingen (AWF) · U-Net based (size not read) params · memory need unknown · runs on nvidia, cpu · licence: MIT · released unknown · maintained
+**neural-model** · by Forest research institute Goettingen (AWF) · U-Net based (size not read) params · memory need unknown · runs on nvidia, cpu · licence: MIT · released 2022 · maintained
 
 - **What it does:** Individual tree crown delineation in optical remote sensing images combining a neural network with classical post-processing; recent commits in 2026.
 - **Good at:** Open MIT implementation aimed at forestry practitioners.
@@ -247,7 +247,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 
 ### BirdDetector (original)
 
-**neural-model** · by Weecology · RetinaNet (size not read) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: GPL-3.0 · released unknown · superseded
+**neural-model** · by Weecology · RetinaNet (size not read) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: GPL-3.0 · released 2021-08 · superseded
 
 - **What it does:** The original global bird detector for DeepForest-pytorch; replaced by the Hub-hosted deepforest-bird model.
 - **Good at:** Historical reference.
@@ -258,7 +258,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 
 ### Global Canopy Height Model (Lang et al.)
 
-**neural-model** · by ETH Zurich (Nico Lang) · CNN ensemble (size not read) params · memory need unknown · runs on nvidia, cpu · licence: MIT · released unknown · stale
+**neural-model** · by ETH Zurich (Nico Lang) · CNN ensemble (size not read) params · memory need unknown · runs on nvidia, cpu · licence: MIT · released 2022-04 · stale
 
 - **What it does:** Estimates 10 m global canopy height from Sentinel-2 using GEDI lidar as training signal; the code behind a widely used global map.
 - **Good at:** Global 10 m coverage; open code.

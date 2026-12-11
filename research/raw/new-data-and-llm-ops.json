@@ -14,7 +14,7 @@
     "keeping prompts and traces on your own machines instead of a SaaS",
     "watching a local model server (Ollama, vLLM) in production"
    ],
-   "maturity": "growing",
+   "maturity": "moving-fast",
    "state_of_play": "The field has settled on OpenTelemetry as the wire format: Phoenix (via OpenInference), OpenLIT, OpenLLMetry, Laminar, MLflow and Opik all accept or emit OTel spans, so instrumentation is fairly portable between backends. Langfuse is the most widely used self-hosted platform; it was bought by ClickHouse in January 2026 and says the core stays MIT, with a few enterprise features (in ee folders) behind a licence key. Its v3 stack needs Postgres, ClickHouse, Redis and S3-style storage, which makes it heavier than the old Postgres-only v2. Arize Phoenix is the lightest full UI (one container, SQLite by default) but is under the Elastic License 2.0, which is source-available, not OSI open source. Opik (Comet) and Laminar are Apache-2.0 but run several services. MLflow added tracing and GenAI evaluation to its existing Apache-2.0 tracking server. Helicone, an Apache-2.0 proxy-style tool, went into maintenance mode after Mintlify bought it in March 2026, so it is left out. Licence traps: Phoenix (ELv2) and the ee folders of Langfuse.",
    "gap": "There is no small single-binary trace viewer that a solo developer can point a local agent at with no database stack; Phoenix with SQLite comes closest. Evaluation still mostly means calling an LLM judge, and sharing traces between tools beyond raw OTel spans is still rough.",
    "watch": [
@@ -366,11 +366,16 @@
      "does": "Python suites of checks for data integrity, train-test drift and model performance on tabular, NLP and vision data.",
      "good_at": "Ready-made suites with HTML reports; covers data and model checks together.",
      "weak_at": "No release since December 2024; AGPL is a hurdle for some companies.",
-     "people_say": "",
+     "people_say": "Users ask how to pull the problematic columns out of failed checks in a suite result, and report an AttributeError ('Styler' object has no attribute 'render') when running full_suite in a notebook.",
      "links": {
       "repo": "https://github.com/deepchecks/deepchecks",
       "home": "https://pypi.org/project/deepchecks/"
-     }
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/75803720",
+      "https://stackoverflow.com/questions/76419410"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   }

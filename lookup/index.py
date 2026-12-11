@@ -2,19 +2,32 @@
 # requires-python = ">=3.11,<3.14"
 # dependencies = ["mcp==2.3.0", "fastembed==0.9.1", "numpy==2.5.5"]
 # ///
-"""Build a single-file SQLite index of the catalog: full text, a graph, and (optionally) embeddings.
+"""Build a single-file SQLite index of the library: full text, a graph, and (optionally) embeddings.
 
-No language model is involved. The catalog is already structured, so every edge comes from a field.
+Four kinds of node are searched: catalog entries, categories, guide sections (docs/guides) and bundled skills
+(lookup/skills). No language model is involved: every edge comes from a field, a recorded relation or an exact name.
+
+Edges (src, rel, dst):
+  entry    in_category    category       entry    made_by       org
+  entry    runs_on        runtime        entry    licence_kind  licence
+  entry    finetune_of / quantized_of / adapter_of / merge_of / superseded_by   entry   (research/family.json)
+  entry    also_in        entry          (the same name listed in another category)
+  category in_family      family
+  section  in_guide       guide          section  mentions      category | entry
+  skill    uses           category | entry | section | skill   (its [[...]] markers)
 """
 import hashlib
 import json
 import os
+import re
 import shutil
 import sqlite3
 import sys
 import threading
 import time
 from pathlib import Path
+
+import library
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data" / "catalog.json"
@@ -23,7 +36,7 @@ VECTORS = ROOT / "lookup" / ".cache" / "vectors.db"   # embeddings kept by text,
 MODEL = "BAAI/bge-small-en-v1.5"
 BUILDING = threading.RLock()
 STALE = 3600   # seconds after which a temporary index is nobody's
-VERSION = "1"
+VERSION = "4"
 
 SCHEMA = """
 create table meta(k text primary key, v text);
@@ -34,12 +47,127 @@ create index edges_src on edges(src, rel);
 create index edges_dst on edges(dst, rel);
 create virtual table entry_text using fts5(name, body, category, tokenize='porter unicode61');
 create virtual table category_text using fts5(name, body, tokenize='porter unicode61');
+create table sections(id integer primary key, guide text, slug text, heading text, level integer, text text);
+create virtual table section_text using fts5(heading, body, tokenize='porter unicode61');
+create table skills(id integer primary key, name text, description text, body text);
+create virtual table skill_text using fts5(name, description, body, tokenize='porter unicode61');
 create table vectors(kind text, id integer, v blob, primary key(kind, id));
 """
 
 
+def extra_files():
+    """Everything besides the catalog that goes into the index, so a change to any of them rebuilds it."""
+    files = sorted(library.GUIDES.glob("*.md")) + sorted(library.SKILLS.glob("*/SKILL.md"))
+    return files + ([library.FAMILY] if library.FAMILY.exists() else [])
+
+
 def fingerprint(source, embed):
-    return f"{VERSION}:{int(embed)}:{hashlib.sha256(Path(source).read_bytes()).hexdigest()}"
+    h = hashlib.sha256(Path(source).read_bytes())
+    for f in extra_files():
+        h.update(f.name.encode() + f.read_bytes())
+    return f"{VERSION}:{int(embed)}:{h.hexdigest()}"
+
+
+# lineage relations in research/family.json, read as "this entry is a <rel> of that one"
+LINEAGE = {"finetune": "finetune_of", "quantized": "quantized_of", "adapter": "adapter_of", "merge": "merge_of",
+           "superseded_by": "superseded_by"}
+MIN_MENTION = 6   # shorter entry names ("BERT", "SAM") are too often plain words to count as a mention
+
+
+def mention_index(names):
+    """name -> compiled pattern for a mention with word edges (names and text are both lower-cased)."""
+    return {n: re.compile(r"(?<![\w-])" + re.escape(n) + r"(?![\w-])") for n in names}
+
+
+# aliases too common in prose to mean a catalog item
+GENERIC = {"python", "models", "method", "methods", "library", "tools", "others", "similar", "agents", "server", "servers",
+           "memory", "search", "status", "testing", "classic", "official", "browser", "browsers", "plugins", "evaluation",
+           "general", "context", "prompts", "resources", "skills", "openai", "anthropic", "google", "microsoft", "routing",
+           "tracing", "logging", "guardrails", "workflows", "planning", "graphs", "summary", "default", "pattern", "patterns"}
+
+
+def mention_aliases(cats, by_name):
+    """lower-case alias -> category ids: the name, the name before its brackets, and each tool listed in the brackets."""
+    out = {}
+    for name, cid in cats.items():
+        short, _, rest = name.partition(" (")
+        names = {name} | ({short} if len(short.split()) >= 2 else set())
+        names |= {x.strip() for x in re.split(r"[,;/]| and ", rest.rstrip(")")) if proper(x.strip())}
+        for a in names:
+            a = a.strip().lower()
+            if len(a) >= MIN_MENTION and a not in GENERIC and not a.startswith(("e.g", "including", "plus ")):
+                out.setdefault(a, set()).add(cid)
+    return out
+
+
+def proper(name):
+    """Looks like a product or project name rather than a plain word: a capital or digit after the first letter, or
+    several words starting with capitals; not a shouted plain word such as ACCESS."""
+    if not name or (name.isupper() and name.isalpha()):
+        return False
+    words = name.split()
+    return bool(re.search(r"[A-Z0-9]", name[1:])) or (len(words) >= 2 and all(w[:1].isupper() for w in words))
+
+
+def graph_extras(db):
+    """Edges and rows that need the whole catalog in place: lineage, cross-listing, guides and skills."""
+    entries = {r["id"]: (r["name"], json.loads(r["data"])) for r in db.execute("select id, name, data from entries")}
+    by_name = {}
+    for i, (name, _) in entries.items():
+        by_name.setdefault(name, []).append(i)
+    edges = []
+    for ids in by_name.values():
+        edges += [(f"entry:{a}", "also_in", f"entry:{b}") for a in ids for b in ids if a != b]
+    for i, (_, e) in entries.items():
+        edges.append((f"entry:{i}", "licence_kind", f"licence:{library.licence_kind(e.get('licence'))}"))
+    repo_ids = {}
+    for i, (_, e) in entries.items():
+        r = library.hf_repo(e)
+        if r:
+            repo_ids.setdefault(r, []).append(i)
+    _, up, _ = library.lineage_maps([])
+    for repo, ids in repo_ids.items():
+        for rel, other in up.get(repo, []):
+            for a in ids:
+                edges += [(f"entry:{a}", LINEAGE.get(rel, rel), f"entry:{b}") for b in repo_ids.get(other, []) if b != a]
+    cats = {r["name"]: r["id"] for r in db.execute("select id, name from categories")}
+    category_aliases = mention_aliases(cats, by_name)
+    entry_aliases = {}
+    for n, ids in by_name.items():
+        for a in {n, n.split(" (")[0]}:
+            if len(a) >= MIN_MENTION and a.lower() not in GENERIC and proper(a):
+                entry_aliases.setdefault(a.lower(), ids[0])
+    patterns = mention_index(set(category_aliases) | set(entry_aliases))
+    section_ids = {}
+    for sid, s in enumerate(library.all_sections(), 1):
+        db.execute("insert into sections values(?,?,?,?,?,?)", (sid, s["guide"], s["slug"], s["heading"], s["level"], s["text"]))
+        db.execute("insert into section_text(rowid, heading, body) values(?,?,?)", (sid, s["heading"], s["text"]))
+        section_ids[(s["guide"], s["slug"])] = sid
+        node, text = f"section:{sid}", (s["heading"] + "\n" + s["text"]).lower()
+        edges.append((node, "in_guide", f"guide:{s['guide']}"))
+        targets = {f"category:{c}" for a, cs in category_aliases.items() if a in text and patterns[a].search(text) for c in cs}
+        targets |= {f"entry:{i}" for a, i in entry_aliases.items() if a in text and patterns[a].search(text)}
+        edges += [(node, "mentions", dst) for dst in sorted(targets)]
+    skill_ids = {}
+    for kid, (name, sk) in enumerate(library.skills().items(), 1):
+        db.execute("insert into skills values(?,?,?,?)", (kid, name, sk["description"], sk["body"]))
+        db.execute("insert into skill_text(rowid, name, description, body) values(?,?,?,?)",
+                   (kid, name.replace("-", " "), sk["description"], library.MARK.sub(lambda m: m.group(2), sk["body"])))
+        skill_ids[name] = kid
+    for name, kid in skill_ids.items():
+        for kind, value in library.markers(db.execute("select body from skills where id=?", (kid,)).fetchone()[0]):
+            if kind == "category" and value in cats:
+                dst = f"category:{cats[value]}"
+            elif kind == "entry" and value in by_name:
+                dst = f"entry:{by_name[value][0]}"
+            elif kind == "guide" and tuple(value.split("#", 1) + [""])[:2] in section_ids:
+                dst = f"section:{section_ids[tuple((value.split('#', 1) + [''])[:2])]}"
+            elif kind == "skill" and value in skill_ids:
+                dst = f"skill:{skill_ids[value]}"
+            else:
+                continue
+            edges.append((f"skill:{kid}", "uses", dst))
+    db.executemany("insert into edges values(?,?,?)", edges)
 
 
 def connect(path):
@@ -98,6 +226,7 @@ def _build(source, path):
                     edges.append((node, "made_by", f"org:{org}"))
                 edges += [(node, "runs_on", f"runtime:{r}") for r in runs]
                 db.executemany("insert into edges values(?,?,?)", edges)
+    graph_extras(db)
     db.execute("insert into meta values('fingerprint', ?)", (want,))
     db.commit()
     db.close()
@@ -146,6 +275,8 @@ def add_vectors(source=CATALOG, path=DB, cache=VECTORS, embedder=fastembed):
         kept.execute("create table if not exists vectors(key text primary key, v blob)")
         rows = [("entry", r[0], f"{r[1]} ({r[3]}). {r[2]}") for r in db.execute("select rowid, name, body, category from entry_text")]
         rows += [("category", r[0], f"{r[1]}. {r[2]}") for r in db.execute("select rowid, name, body from category_text")]
+        rows += [("section", r[0], f"{r[1]}. {r[2][:1500]}") for r in db.execute("select id, heading, text from sections")]
+        rows += [("skill", r[0], f"{r[1]}: {r[2]}") for r in db.execute("select id, name, description from skills")]
         keys = [hashlib.sha256(f"{MODEL}\n{text}".encode()).hexdigest() for _, _, text in rows]
         have = {r[0] for r in kept.execute("select key from vectors")}
         new = {k: text for k, (_, _, text) in zip(keys, rows) if k not in have}
@@ -202,5 +333,6 @@ class Vectors:
 if __name__ == "__main__":
     p = build(embed="--no-vectors" not in sys.argv)
     d = connect(p)
-    counts = {t: d.execute(f"select count(*) from {t}").fetchone()[0] for t in ("categories", "entries", "edges", "vectors")}
+    counts = {t: d.execute(f"select count(*) from {t}").fetchone()[0] for t in ("categories", "entries", "sections", "skills", "edges", "vectors")}
+    counts["edges by kind"] = dict(d.execute("select rel, count(*) from edges group by rel").fetchall())
     print(p, counts)

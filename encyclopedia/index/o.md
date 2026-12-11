@@ -1,6 +1,6 @@
 # O
 
-451 entries. [All letters](../INDEX.md) · [families](../README.md)
+498 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Oasis 500M (Open-Oasis)](../robotics-games-simulation/world-models-and-interactive-video.md#oasis-500m-open-oasis) — World models and interactive video
 - [OBBDetection](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#obbdetection) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
@@ -13,6 +13,8 @@
 - [Obsidian Auto Classifier](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#obsidian-auto-classifier) — Bookmark and note auto-tagging
 - [Obsidian Smart Connections](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#obsidian-smart-connections) — Bookmark and note auto-tagging
 - [Obsidian Web Clipper](../documents-text/html-to-markdown-conversion.md#obsidian-web-clipper) — HTML to Markdown conversion
+- [obsidian-mcp (StevenStavrakis)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#obsidian-mcp-stevenstavrakis) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
+- [obsidian-mcp-server (bbdaniels)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#obsidian-mcp-server-bbdaniels) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [OC-SORT](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#oc-sort) — Kalman filters and state estimation
 - [OC-SORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#oc-sort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [OC-SORT / Deep OC-SORT](../vision/person-re-identification-and-tracking.md#oc-sort--deep-oc-sort) — Person re-identification and tracking
@@ -50,22 +52,34 @@
 - [OFF price-tag-classification](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#off-price-tag-classification) — Shelf price-tag and nutrition-label extraction
 - [OFF price-tag-detection](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#off-price-tag-detection) — Shelf price-tag and nutrition-label extraction
 - [OFF price-tag-extractor](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#off-price-tag-extractor) — Shelf price-tag and nutrition-label extraction
+- [Official Go SDK (go-sdk)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#official-go-sdk-go-sdk) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [Official MCP Python SDK (mcp)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#official-mcp-python-sdk-mcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [Official MCP Registry](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#official-mcp-registry) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [Oido](../tiny-tinyml-on-device/open-vocabulary-speech-recognition-on-microcontrollers.md#oido) — Open-vocabulary speech recognition on microcontrollers
 - [OKVIS2](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#okvis2) — SLAM (live mapping and localisation)
 - [Olaf](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#olaf) — Music and audio embeddings / similarity
 - [Olaf (Overly Lightweight Acoustic Fingerprinting)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#olaf-overly-lightweight-acoustic-fingerprinting) — Audio fingerprinting
 - [Older open judges (JudgeLM, Skywork-Critic-Llama-3.1-8B, Patronus Lynx 8B)](../agents-safety/judges-and-reward-models.md#older-open-judges-judgelm-skywork-critic-llama-31-8b-patronus-lynx-8b) — Judges and reward models
+- [oletools](../security-ops/malware-and-file-scanning-static.md#oletools) — Malware and file scanning (static)
+- [Olive (olive-ai)](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#olive-olive-ai) — Microsoft Foundry Local and Windows on-device AI
 - [Olla](../runtimes-tooling-serving/model-swap-and-routing-proxies-for-local-servers-llama-swap-llama-cpp-.md#olla) — Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)
+- [Ollama](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#ollama) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [Ollama](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#ollama) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Ollama](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#ollama) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [Ollama (registry and local server)](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#ollama-registry-and-local-server) — Self-hosted model servers with built-in galleries
 - [Ollama (runtime and registry)](../ecosystems-hubs-catalogs/ollama-library.md#ollama-runtime-and-registry) — Ollama library
 - [Ollama (vision models)](../vision/small-vision-language-models-image-chat.md#ollama-vision-models) — Small vision-language models (image chat)
 - [Ollama hf.co direct pull](../ecosystems-hubs-catalogs/ollama-library.md#ollama-hfco-direct-pull) — Ollama library
 - [Ollama PR-review GitHub Actions (gitfox, ollama-pr-review-action)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#ollama-pr-review-github-actions-gitfox-ollama-pr-review-action) — Commit message and PR review models
 - [Ollama structured outputs](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#ollama-structured-outputs) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
 - [Ollama structured outputs (format parameter)](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#ollama-structured-outputs-format-parameter) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [ollama-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#ollama-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [ollama-subtitle-translator](../long-tail-domains/subtitle-translation-and-matching.md#ollama-subtitle-translator) — Subtitle translation and matching
 - [Ollaya](../agents-safety/decision-pick-one-of-n-encoders.md#ollaya) — Decision / pick-one-of-N encoders
+- [OLMo 2 7B Instruct (1124)](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#olmo-2-7b-instruct-1124) — General-purpose small chat and reasoning LLMs (1-14B)
+- [OLMo 3 32B Think](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#olmo-3-32b-think) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
+- [OLMo 3 7B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#olmo-3-7b-instruct) — General-purpose small chat and reasoning LLMs (1-14B)
+- [OLMo 3.1 32B Instruct](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#olmo-31-32b-instruct) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Olmo-3-7B-Think](../mid-size-single-job-llms/small-math-reasoners.md#olmo-3-7b-think) — Small math reasoners
 - [Olmo-3.1-32B-Think (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#olmo-31-32b-think-q4_k_m) — Small math reasoners
 - [olmOCR](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#olmocr) — Document-management AI (paperless pipelines)
@@ -78,7 +92,6 @@
 - [OlympicCoder-32B (Q4_K_M)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#olympiccoder-32b-q4_k_m) — Competitive-programming reasoners (14B and under, RL-trained)
 - [OlympicCoder-7B](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#olympiccoder-7b) — Competitive-programming reasoners (14B and under, RL-trained)
 - [OmDet-Turbo](../vision/open-vocabulary-detection.md#omdet-turbo) — Open-vocabulary detection
-- [OmegaFold](../science-bio-medical/protein-structure-and-complex-prediction.md#omegafold) — Protein structure and complex prediction
 - [OminiControl](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#ominicontrol) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [OMNI-DC](../vision/depth-completion-and-lidar-prompted-depth.md#omni-dc) — Depth completion and LiDAR-prompted depth
 - [OmniAvatar](../generation-image-3d-animation/portrait-animation.md#omniavatar) — Portrait animation
@@ -88,8 +101,8 @@
 - [OmniCoder-9B](../mid-size-single-job-llms/small-coding-agents.md#omnicoder-9b) — Small coding agents
 - [OmniEVIE-4B](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#omnievie-4b) — Multimodal embeddings (text + image + audio)
 - [OmniGen2](../generation-image-3d-animation/text-to-image-general.md#omnigen2) — Text-to-image (general)
-- [OmniGen2](../generation-image-3d-animation/identity-preserving-portraits.md#omnigen2) — Identity-preserving portraits
 - [OmniGen2](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#omnigen2) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [OmniGen2](../generation-image-3d-animation/identity-preserving-portraits.md#omnigen2) — Identity-preserving portraits
 - [OmniGenome](../science-bio-medical/dna-rna-and-genomic-language-models.md#omnigenome) — DNA, RNA and genomic language models
 - [OmniGlue](../vision/feature-matching.md#omniglue) — Feature matching
 - [Omnilingual ASR (300M-1B CTC and LLM variants)](../speech-audio/speech-to-text-offline-transcription.md#omnilingual-asr-300m-1b-ctc-and-llm-variants) — Speech-to-text (offline transcription)
@@ -103,7 +116,7 @@
 - [OmniSQL (7B, 14B)](../documents-text/table-question-answering-legacy.md#omnisql-7b-14b) — Table question answering (legacy)
 - [OmniSQL-32B (Q4_K_M)](../documents-text/text-to-sql.md#omnisql-32b-q4_k_m) — Text-to-SQL
 - [OmniSVG 1.1 (4B)](../generation-image-3d-animation/image-to-vector-svg.md#omnisvg-11-4b) — Image to vector (SVG)
-- [OmniTab](../documents-text/table-question-answering-legacy.md#omnitab) — Table question answering (legacy)
+- [OmniVoice](../long-tail-domains/ebook-to-audiobook.md#omnivoice) — Ebook to audiobook
 - [OmniVoice](../speech-audio/voice-cloning-and-expressive-speech.md#omnivoice) — Voice cloning and expressive speech
 - [OmniXAI](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#omnixai) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
 - [Omnizart](../long-tail-domains/chord-recognition.md#omnizart) — Chord recognition
@@ -122,15 +135,21 @@
 - [OnlinefR](../vision/single-image-camera-calibration.md#onlinefr) — Single-image camera calibration
 - [ONNX Model Zoo](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#onnx-model-zoo) — Vendor model zoos and edge-device catalogs
 - [ONNX Model Zoo](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#onnx-model-zoo) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
+- [ONNX Runtime](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#onnx-runtime) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
+- [ONNX Runtime GenAI (onnxruntime-genai)](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#onnx-runtime-genai-onnxruntime-genai) — Microsoft Foundry Local and Windows on-device AI
 - [ONNX Runtime Web](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#onnx-runtime-web) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [ONNX Runtime Web (onnxruntime-web)](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#onnx-runtime-web-onnxruntime-web) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [onnx-wakeword](../speech-audio/wake-word-detection.md#onnx-wakeword) — Wake word detection
 - [onnx2c](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#onnx2c) — Microcontroller model compilers and quantisers
 - [onnxmodelzoo on Hugging Face](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#onnxmodelzoo-on-hugging-face) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [OnnxTR](../documents-text/cpu-only-ocr.md#onnxtr) — CPU-only OCR
 - [Onsets and Frames (Magenta piano and drum transcription)](../speech-audio/audio-to-midi-transcription.md#onsets-and-frames-magenta-piano-and-drum-transcription) — Audio-to-MIDI transcription
+- [Onyx (formerly Danswer)](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#onyx-formerly-danswer) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [ooredoo-stamp-detection](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#ooredoo-stamp-detection) — Marks, signatures, stamps and checkbox detection
 - [OOTDiffusion](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#ootdiffusion) — Virtual try-on (CatVTON, IDM-VTON class)
 - [Opacus](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#opacus) — Federated and on-device training (Flower, on-device fine-tuning)
+- [Open Agent Specification (Agent Spec, pyagentspec)](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#open-agent-specification-agent-spec-pyagentspec) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
+- [Open Agentic Schema Framework (OASF, AGNTCY)](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#open-agentic-schema-framework-oasf-agntcy) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
 - [Open Australian Legal LLM](../long-tail-domains/legal-text-models.md#open-australian-legal-llm) — Legal text models
 - [Open Babel](../science-bio-medical/cheminformatics-toolkits.md#open-babel) — Cheminformatics toolkits
 - [Open Babel](../science-bio-medical/molecular-property-prediction.md#open-babel) — Molecular property prediction
@@ -139,6 +158,8 @@
 - [Open EDA verification loop (Icarus Verilog, Yosys, Verilator)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#open-eda-verification-loop-icarus-verilog-yosys-verilator) — Hardware description (Verilog/RTL) coders
 - [Open Food Facts product-photo models (price tags, logos, nutrition tables)](../long-tail-domains/retail-product-recognition-and-shelf-analytics.md#open-food-facts-product-photo-models-price-tags-logos-nutrition-tables) — Retail product recognition and shelf analytics
 - [Open Graph Benchmark (OGB)](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#open-graph-benchmark-ogb) — Graph neural network libraries and toolkits
+- [Open Interpreter](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#open-interpreter) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
+- [Open Interpreter](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#open-interpreter) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [Open JTalk via pyopenjtalk](../speech-audio/classic-speech-synthesis.md#open-jtalk-via-pyopenjtalk) — Classic speech synthesis
 - [Open Korean Text (Okt)](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#open-korean-text-okt) — Morphological analysers and language-specific tokenisers
 - [Open Model Zoo (OpenVINO)](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#open-model-zoo-openvino) — Vendor model zoos and edge-device catalogs
@@ -151,6 +172,7 @@
 - [Open Quartz Solar Forecast](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#open-quartz-solar-forecast) — Solar PV and home-energy forecasting
 - [Open Reaction Database schema (ord-schema)](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#open-reaction-database-schema-ord-schema) — Retrosynthesis and reaction prediction
 - [Open Vision Banana](../generation-image-3d-animation/image-editing-and-inpainting.md#open-vision-banana) — Image editing and inpainting
+- [Open WebUI](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#open-webui) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [Open WebUI](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#open-webui) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Open WebUI task model](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#open-webui-task-model) — Background task models for chat apps
 - [Open WebUI task model (chat titles and tags)](../documents-text/tiny-title-generation.md#open-webui-task-model-chat-titles-and-tags) — Tiny title generation
@@ -174,27 +196,35 @@
 - [Open3D](../retrieval-embeddings/3d-point-cloud-encoders.md#open3d) — 3D point-cloud encoders
 - [Open3D (mesh tools)](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#open3d-mesh-tools) — Mesh repair, remeshing and retopology
 - [Open3D-ML](../vision/3d-lidar-object-detection.md#open3d-ml) — 3D lidar object detection
+- [OpenAI Agents SDK](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#openai-agents-sdk) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [OpenAI Agents SDK](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#openai-agents-sdk) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [OpenAI CLIP (ViT-B/32, B/16, L/14)](../vision/zero-shot-image-classification-and-image-search-clip.md#openai-clip-vit-b32-b16-l14) — Zero-shot image classification and image search (CLIP)
 - [OpenAI CLIP (ViT-B/32, B/16, L/14)](../vision/image-feature-backbones.md#openai-clip-vit-b32-b16-l14) — Image feature backbones
 - [OpenAI CLIP ViT-B/32](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#openai-clip-vit-b32) — Tiny image backbones and zero-shot
+- [OpenAI Codex CLI](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#openai-codex-cli) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [OpenAI Gym, Baselines and Stable-Baselines (v2)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#openai-gym-baselines-and-stable-baselines-v2) — Reinforcement learning (agents that learn by trial and error)
+- [OpenAI Privacy Filter](../documents-text/named-entity-and-relation-extraction.md#openai-privacy-filter) — Named-entity and relation extraction
 - [OpenAI Privacy Filter](../documents-text/pii-detection-and-scrubbing.md#openai-privacy-filter) — PII detection and scrubbing
 - [OpenAI privacy-filter](../ecosystems-hubs-catalogs/hugging-face-hub.md#openai-privacy-filter) — Hugging Face Hub
 - [OpenALPR](../vision/licence-plate-recognition.md#openalpr) — Licence plate recognition
+- [openapi-mcp-generator](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#openapi-mcp-generator) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [OpenAssistant reward-model-deberta-v3-large-v2](../agents-safety/judges-and-reward-models.md#openassistant-reward-model-deberta-v3-large-v2) — Judges and reward models
 - [OpenAudio S1-mini (Fish Speech)](../tiny-tinyml-on-device/tiny-text-to-speech.md#openaudio-s1-mini-fish-speech) — Tiny text-to-speech
 - [OpenBB](../mid-size-single-job-llms/finance-llms.md#openbb) — Finance LLMs
 - [OpenBoard](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#openboard) — Keyboard next-word prediction and autocorrect language models
 - [OpenCap (opencap-core)](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#opencap-opencap-core) — 3D human pose, mesh recovery and markerless motion capture
+- [OpenClaw](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#openclaw) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
 - [OpenCLIP (library and checkpoint zoo)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#openclip-library-and-checkpoint-zoo) — Multimodal embeddings (text + image + audio)
 - [OpenCLIP and LAION CLIP checkpoints](../vision/zero-shot-image-classification-and-image-search-clip.md#openclip-and-laion-clip-checkpoints) — Zero-shot image classification and image search (CLIP)
 - [OpenCLIP LAION checkpoints](../vision/image-feature-backbones.md#openclip-laion-checkpoints) — Image feature backbones
 - [OpenCode](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#opencode) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [OpenCode](../mid-size-single-job-llms/small-coding-agents.md#opencode) — Small coding agents
+- [OpenCode](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#opencode) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [OpenCode small_model](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#opencode-small_model) — Background task models for chat apps
 - [OpenCodeReasoning-Nemotron (7B and 14B)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#opencodereasoning-nemotron-7b-and-14b) — Competitive-programming reasoners (14B and under, RL-trained)
 - [OpenCodeReasoning-Nemotron-1.1-32B (Q4_K_M)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#opencodereasoning-nemotron-11-32b-q4_k_m) — Competitive-programming reasoners (14B and under, RL-trained)
 - [opencommit (oco)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#opencommit-oco) — Commit message and PR review models
+- [OpenCompass](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#opencompass) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [OpenCUA-32B](../vision/screen-and-gui-parsing.md#opencua-32b) — Screen and GUI parsing
 - [OpenCUA-7B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#opencua-7b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [OpenCUA-7B](../vision/screen-and-gui-parsing.md#opencua-7b) — Screen and GUI parsing
@@ -207,6 +237,7 @@
 - [OpenCV camera calibration (checkerboard, ChArUco, fisheye)](../vision/single-image-camera-calibration.md#opencv-camera-calibration-checkerboard-charuco-fisheye) — Single-image camera calibration
 - [OpenCV classical flow (Farneback, DIS, Lucas-Kanade, TV-L1)](../vision/optical-flow-and-point-tracking.md#opencv-classical-flow-farneback-dis-lucas-kanade-tv-l1) — Optical flow and point tracking
 - [OpenCV cv::KalmanFilter](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#opencv-cvkalmanfilter) — Kalman filters and state estimation
+- [OpenCV DNN module](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#opencv-dnn-module) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [OpenCV dnn_superres (EDSR / ESPCN / FSRCNN / LapSRN)](../vision/image-upscaling-super-resolution.md#opencv-dnn_superres-edsr--espcn--fsrcnn--lapsrn) — Image upscaling (super-resolution)
 - [OpenCV dnn_superres (EDSR, ESPCN, FSRCNN, LapSRN)](../tiny-tinyml-on-device/tiny-super-resolution.md#opencv-dnn_superres-edsr-espcn-fsrcnn-lapsrn) — Tiny super-resolution
 - [OpenCV essential matrix + RANSAC (classical relative pose)](../vision/visual-relocalisation-and-relative-camera-pose.md#opencv-essential-matrix--ransac-classical-relative-pose) — Visual relocalisation and relative camera pose
@@ -250,6 +281,7 @@
 - [OpenGraph and AnyGraph](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#opengraph-and-anygraph) — Graph ML and graph foundation models
 - [OpenHands](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#openhands) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [OpenHands](../mid-size-single-job-llms/small-coding-agents.md#openhands) — Small coding agents
+- [OpenHands benchmarks evaluation harness](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#openhands-benchmarks-evaluation-harness) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [OpenHands critic (4B)](../agents-safety/judges-and-reward-models.md#openhands-critic-4b) — Judges and reward models
 - [OpenHands Critic 4B v1.0](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#openhands-critic-4b-v10) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
 - [openISP](../vision/raw-photo-denoise-and-neural-isp.md#openisp) — Raw photo denoise and neural ISP
@@ -259,8 +291,10 @@
 - [OpenL3 and VGGish embeddings](../speech-audio/sound-event-tagging.md#openl3-and-vggish-embeddings) — Sound-event tagging
 - [OpenLID-v3](../documents-text/language-identification.md#openlid-v3) — Language identification
 - [OpenLIT](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#openlit) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
+- [OpenLLM (BentoML)](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#openllm-bentoml) — Self-hosted model servers with built-in galleries
 - [OpenLLMetry](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#openllmetry) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
 - [OpenLRM (mix-large-1.1)](../vision/image-to-3d-single-object.md#openlrm-mix-large-11) — Image-to-3D (single object)
+- [OpenManus](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#openmanus) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
 - [OpenMath-Nemotron (1.5B, 7B, 14B)](../mid-size-single-job-llms/small-math-reasoners.md#openmath-nemotron-15b-7b-14b) — Small math reasoners
 - [OpenMath-Nemotron-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#openmath-nemotron-32b-q4_k_m) — Small math reasoners
 - [OpenMed NER models (Disease, Chemical, Pharma, Anatomy, Oncology, Genomic and more)](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#openmed-ner-models-disease-chemical-pharma-anatomy-oncology-genomic-and-more) — Clinical and biomedical text NLP, including de-identification
@@ -286,7 +320,6 @@
 - [OpenPCDet](../vision/3d-lidar-object-detection.md#openpcdet) — 3D lidar object detection
 - [OpenPCDet and mmdetection3d](../retrieval-embeddings/3d-point-cloud-encoders.md#openpcdet-and-mmdetection3d) — 3D point-cloud encoders
 - [openpie-0.6](../robotics-games-simulation/robot-vision-language-action-policies.md#openpie-06) — Robot vision-language-action policies
-- [OpenPifPaf](../long-tail-domains/exercise-pose-and-rep-counting.md#openpifpaf) — Exercise pose and rep counting
 - [openpilot driving models](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#openpilot-driving-models) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
 - [OpenPose](../long-tail-domains/exercise-pose-and-rep-counting.md#openpose) — Exercise pose and rep counting
 - [OpenPose](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#openpose) — 3D human pose, mesh recovery and markerless motion capture
@@ -295,8 +328,10 @@
 - [OpenProvence (xsmall, base, large)](../documents-text/prompt-compression-and-context-pruning.md#openprovence-xsmall-base-large) — Prompt compression and context pruning
 - [OpenRadar (PreSense)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#openradar-presense) — Radar gesture and presence sensing
 - [OpenReasoning-Nemotron (1.5B, 7B, 14B)](../mid-size-single-job-llms/small-math-reasoners.md#openreasoning-nemotron-15b-7b-14b) — Small math reasoners
+- [OpenRLHF](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#openrlhf) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [OpenRouteService](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#openrouteservice) — Geocoding and routing (non-ML infrastructure)
 - [OpenRubrics RubricRM / RubricARM / RubricARROW judges (4B, 8B)](../agents-safety/judges-and-reward-models.md#openrubrics-rubricrm--rubricarm--rubricarrow-judges-4b-8b) — Judges and reward models
+- [OpenSandbox](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#opensandbox) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [OpenSAR Insight vessel detection](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#opensar-insight-vessel-detection) — SAR imagery analysis and ship detection
 - [OpenSCAD](../long-tail-domains/text-to-cad.md#openscad) — Text-to-CAD
 - [OpenSCAD-Code Qwen3.5 Preview](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#openscad-code-qwen35-preview) — Blender / bpy and 3D scripting coders
@@ -319,6 +354,7 @@
 - [OpenSfM](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#opensfm) — Photogrammetry (photos to 3D)
 - [OpenSfM](../vision/multi-view-3d-reconstruction.md#opensfm) — Multi-view 3D reconstruction
 - [OpenShape / ULIP](../retrieval-embeddings/3d-point-cloud-encoders.md#openshape--ulip) — 3D point-cloud encoders
+- [openskills](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#openskills) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [OpenSlide](../science-bio-medical/pathology-and-histology-foundation-models.md#openslide) — Pathology and histology foundation models
 - [openSMILE](../speech-audio/rich-transcription-emotion-events-dialects.md#opensmile) — Rich transcription (emotion, events, dialects)
 - [openSMILE](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#opensmile) — Speaker traits (age, gender, emotion from voice)
@@ -336,6 +372,7 @@
 - [OpenSuperWhisper](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#opensuperwhisper) — Desktop dictation apps
 - [OpenSwipe (KDE Plasma)](../documents-text/swipe-keyboard-decoding.md#openswipe-kde-plasma) — Swipe-keyboard decoding
 - [OpenTapioca](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#opentapioca) — Entity linking and knowledge-graph triple extraction
+- [OpenTelemetry Collector](../security-ops/observability-stacks-for-metrics-logs-and-traces-prometheus-grafana-lo.md#opentelemetry-collector) — Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)
 - [OpenThai2.1 ASR Edge](../speech-audio/low-resource-and-dialect-speech-recognition.md#openthai21-asr-edge) — Low-resource and dialect speech recognition
 - [OpenThai2.2-OCR-Markdown](../documents-text/document-ocr-and-parsing-small-vlms.md#openthai22-ocr-markdown) — Document OCR and parsing (small VLMs)
 - [OpenTofu (plan and refresh-only)](../security-ops/config-drift-detection.md#opentofu-plan-and-refresh-only) — Config drift detection
@@ -346,6 +383,7 @@
 - [OpenUtau](../speech-audio/singing-voice-synthesis.md#openutau) — Singing voice synthesis
 - [OpenVector](../generation-image-3d-animation/image-to-vector-svg.md#openvector) — Image to vector (SVG)
 - [OpenViking](../agents-safety/memory-extraction-and-query-expansion.md#openviking) — Memory extraction and query expansion
+- [OpenVINO](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#openvino) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [OpenVINO GenAI](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#openvino-genai) — Intel Geti and OpenVINO Open Model Zoo
 - [OpenVINO model hub on Hugging Face (LLMs, Whisper, Kokoro, rerankers as -ov repos)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#openvino-model-hub-on-hugging-face-llms-whisper-kokoro-rerankers-as--ov-repos) — Intel Geti and OpenVINO Open Model Zoo
 - [OpenVINO Model Server and Model API](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#openvino-model-server-and-model-api) — Intel Geti and OpenVINO Open Model Zoo
@@ -369,6 +407,7 @@
 - [OPERA RTC-S1 processor](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#opera-rtc-s1-processor) — SAR imagery analysis and ship detection
 - [Operon (PyOperon)](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#operon-pyoperon) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
 - [Opik](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#opik) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
+- [OPRO (Large Language Models as Optimizers)](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#opro-large-language-models-as-optimizers) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [OProver 8B](../mid-size-single-job-llms/theorem-proving-lean-4.md#oprover-8b) — Theorem proving (Lean 4)
 - [Ops-ColQwen3-4B](../retrieval-embeddings/visual-document-retrieval.md#ops-colqwen3-4b) — Visual document retrieval
 - [OPSIN](../science-bio-medical/cheminformatics-toolkits.md#opsin) — Cheminformatics toolkits
@@ -415,6 +454,8 @@
 - [ormbg (Open Remove Background Model)](../vision/background-removal-and-matting.md#ormbg-open-remove-background-model) — Background removal and matting
 - [Orpheus TTS 3B](../speech-audio/text-to-speech.md#orpheus-tts-3b) — Text-to-speech
 - [Orpheus TTS 3B](../tiny-tinyml-on-device/tiny-text-to-speech.md#orpheus-tts-3b) — Tiny text-to-speech
+- [Orpheus-FastAPI](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#orpheus-fastapi) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
+- [Ory Hydra](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#ory-hydra) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Ory Keto](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#ory-keto) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [OS accessibility trees (AT-SPI, UI Automation, AXUIElement)](../vision/screen-and-gui-parsing.md#os-accessibility-trees-at-spi-ui-automation-axuielement) — Screen and GUI parsing
 - [OS-Atlas (4B / 7B)](../vision/screen-and-gui-parsing.md#os-atlas-4b--7b) — Screen and GUI parsing
@@ -422,6 +463,7 @@
 - [OSMnx](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#osmnx) — Geocoding and routing (non-ML infrastructure)
 - [Oso (legacy open-source library)](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#oso-legacy-open-source-library) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [OSQP, Clarabel and SCS (convex solvers)](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#osqp-clarabel-and-scs-convex-solvers) — Constraint, SAT and optimisation solvers
+- [osquery](../security-ops/network-and-runtime-intrusion-detection.md#osquery) — Network and runtime intrusion detection
 - [osquery](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#osquery) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
 - [osquery](../security-ops/config-drift-detection.md#osquery) — Config drift detection
 - [OSRM](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#osrm) — Pathfinding and classic game AI
@@ -429,10 +471,13 @@
 - [OSSEC](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#ossec) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
 - [Ostris H3 Image VAE](../generation-image-3d-animation/fast-preview-decoders.md#ostris-h3-image-vae) — Fast preview decoders
 - [OSV-5M baseline](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#osv-5m-baseline) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [OSWorld](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#osworld) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Otaku TTI 1.1](../generation-image-3d-animation/tiny-trainable-text-to-image.md#otaku-tti-11) — Tiny / trainable text-to-image
+- [oterm](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#oterm) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [Other abliteration toolkits (abliterix, Orion-zhen/abliteration, FailSpy abliterator, ErisForge, phantom-kv)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#other-abliteration-toolkits-abliterix-orion-zhenabliteration-failspy-abliterator-erisforge-phantom-kv) — Abliterated / uncensored builds
 - [Other Braindecode-hosted EEG foundation models (BrainBERT, DIVER, DuIN, Brant, BaRISTA, EEG-DINO, NeuroRVQ)](../science-bio-medical/eeg-and-brain-computer-interface-models.md#other-braindecode-hosted-eeg-foundation-models-brainbert-diver-duin-brant-barista-eeg-dino-neurorvq) — EEG and brain-computer-interface models
 - [Other OpenMMLab toolboxes (MMPretrain, MMSegmentation, MMOCR, MMRotate, MMAction2, MMDeploy)](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#other-openmmlab-toolboxes-mmpretrain-mmsegmentation-mmocr-mmrotate-mmaction2-mmdeploy) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
+- [Oumi](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#oumi) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [OuteTTS 0.3 500M](../tiny-tinyml-on-device/tiny-text-to-speech.md#outetts-03-500m) — Tiny text-to-speech
 - [OuteTTS 1.0 1B](../speech-audio/voice-cloning-and-expressive-speech.md#outetts-10-1b) — Voice cloning and expressive speech
 - [Outlines](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#outlines) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
@@ -443,12 +488,14 @@
 - [Overture Maps buildings](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#overture-maps-buildings) — Aerial building and feature segmentation
 - [OVHaiLLM Qwen-Open-Finance-R-8B and Llama-Open-Finance-8B](../mid-size-single-job-llms/finance-llms.md#ovhaillm-qwen-open-finance-r-8b-and-llama-open-finance-8b) — Finance LLMs
 - [Ovis-Image-7B](../generation-image-3d-animation/text-to-image-general.md#ovis-image-7b) — Text-to-image (general)
+- [Ovis-Omni-Embedding-3B](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#ovis-omni-embedding-3b) — Multimodal embeddings (text + image + audio)
 - [Ovis2.5 (2B and 9B)](../vision/small-vision-language-models-image-chat.md#ovis25-2b-and-9b) — Small vision-language models (image chat)
 - [OvisOCR3](../documents-text/document-ocr-and-parsing-small-vlms.md#ovisocr3) — Document OCR and parsing (small VLMs)
 - [OVOS m2v intents (ovos-m2v-pipeline)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#ovos-m2v-intents-ovos-m2v-pipeline) — Intent classification (voice assistants)
 - [OWASP AIBOM Generator](../security-ops/model-provenance-licence-and-supply-chain-checks.md#owasp-aibom-generator) — Model provenance, licence and supply-chain checks
 - [OWASP Core Rule Set (CRS)](../security-ops/web-attack-and-waf-request-classification-coraza-plus-owasp-crs-crowds.md#owasp-core-rule-set-crs) — Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)
 - [OwenElliott image-safety-classifier (xs / s / m / l)](../vision/nsfw-image-detection.md#owenelliott-image-safety-classifier-xs--s--m--l) — NSFW image detection
+- [OWL (CAMEL)](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#owl-camel) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
 - [OWLv2 and OWL-ViT](../vision/open-vocabulary-detection.md#owlv2-and-owl-vit) — Open-vocabulary detection
 - [OWLv2 base](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#owlv2-base) — Tiny object detection (CPU/NPU)
 - [ownscribe](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#ownscribe) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)

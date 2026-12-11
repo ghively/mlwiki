@@ -96,6 +96,7 @@ No small open model handles multiple surveys (Euclid, Rubin, DESI) with calibrat
 - **Good at:** Standard Python pipeline step before statmorph; well documented.
 - **Weak at:** Not a classifier; facts here are from general knowledge, not a page read.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://pypi.org/project/photutils/)
 
 ### statmorph
 

@@ -103,8 +103,10 @@ No remote-sensing VLM ships with a clean permissive licence, a quantized one-com
 - **What it does:** MoE vision-language model usable zero-shot on aerial and satellite imagery, with only 3B parameters active so it is fast on a 32 GB Mac.
 - **Good at:** Much faster per token than the dense 32B; Q4_K_M GGUF is 18.6 GB plus a 1.1 GB mmproj.
 - **Weak at:** Same lack of remote-sensing training; lower accuracy than the dense 32B on detailed scene reasoning.
+- **What people say:** One thread reports that the Q6_K_XL quant missed most text in a label-reading task while Q4 worked. Another asks about running the model through llama-cpp-python, and a follow-up says that route fails. Users report that ollama does not load the separate projector file, and replies advise llama.cpp; a changelog for the updated files is also requested.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
+- **Discussion:** [1](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF/discussions/2) · [2](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF/discussions/1) · [3](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF/discussions/4) · [4](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF/discussions/3)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 
@@ -115,9 +117,10 @@ No remote-sensing VLM ships with a clean permissive licence, a quantized one-com
 - **What it does:** General vision-language model that can caption, answer questions about and ground objects in aerial and satellite images without remote-sensing-specific training.
 - **Good at:** Strong general image understanding and OCR on maps; Q4_K_M GGUF is 19.8 GB plus a 1.2 GB mmproj, so about 22 GB with context.
 - **Weak at:** Not trained on multispectral, SAR or oblique-free overhead imagery; small-object counting and fine land-cover classes are unreliable without fine-tuning.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the F32 or F16 vision projector file helps, and replies say BF16 or F16 is enough. A llama.cpp error with all projector files turned out to come from a wrong model filename, and the projector files worked once the right model was used.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
+- **Discussion:** [1](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF/discussions/1) · [2](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF/discussions/2)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
 
 ### SkySenseGPT (SkySense-Chat)

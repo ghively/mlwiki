@@ -163,8 +163,9 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - **What it does:** Image classifier with six classes: crack, scratch, flat tire, dent, glass shatter, lamp broken.
 - **Good at:** Simple whole-image labelling; 31 likes make it the most-liked classifier
 - **Weak at:** No metrics or dataset in the card; the example code prints a raw logit as a probability
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the car damage classifier can be retrained or used in a mobile app for real-time camera detection, and the author says others are welcome to use it.
 - **Links:** [Hugging Face](https://huggingface.co/beingamit99/car_damage_detection)
+- **Discussion:** [1](https://huggingface.co/beingamit99/car_damage_detection/discussions/1)
 - **Popularity:** 31 Hugging Face likes · 181 recent downloads · licence on record: mit
 
 ### Engine-sound fault classification

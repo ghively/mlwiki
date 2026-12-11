@@ -88,7 +88,7 @@ Knowledge tracing has no widely used, packaged open model for production tutorin
 
 ### fsrs-optimizer
 
-**library** · by open-spaced-repetition · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: BSD-3-Clause · released unknown · maintained
+**library** · by open-spaced-repetition · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: BSD-3-Clause · released 2023-07 · maintained
 
 - **What it does:** Python package that fits FSRS parameters from a review-log CSV (card id, time, rating and optional state and duration).
 - **Good at:** The reference parameter-fitting tool shared by different FSRS implementations.
@@ -154,7 +154,7 @@ Knowledge tracing has no widely used, packaged open model for production tutorin
 
 ### ts-fsrs
 
-**library** · by open-spaced-repetition · needs about 50 MB of memory (estimate) · runs on cpu, browser, phone · licence: MIT · released unknown · active
+**library** · by open-spaced-repetition · needs about 50 MB of memory (estimate) · runs on cpu, browser, phone · licence: MIT · released 2023-03 · active
 
 - **What it does:** TypeScript FSRS scheduler (versions 3 to 7, default FSRS-7) plus a Rust-backed optimizer package for Node, browsers and Cloudflare Workers.
 - **Good at:** Web and mobile flashcard apps; the most widely used scheduler among apps in awesome-fsrs.

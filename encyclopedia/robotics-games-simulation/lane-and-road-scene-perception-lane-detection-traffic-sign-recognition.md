@@ -91,7 +91,7 @@ No maintained, permissively licensed, general traffic-sign detector covering mul
 - **Weak at:** AGPL licence is strong copyleft; coverage differs strongly by country and sign style.
 - **Research note (no link, unverified):** The two newest models have thousands of downloads within days of release, so demand is high; they carry the AGPL licence from Ultralytics.
 - **Links:** [Hugging Face](https://huggingface.co/dsilbermann/traffic_sign_detection_europe) · [Home](https://huggingface.co/pgodlews/uk-traffic-signs-yolo11)
-- **Family** (as declared on Hugging Face): fine-tuned from [Ultralytics YOLO-seg (YOLOv8 / YOLO11 / YOLO26)](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#ultralytics-yolo-seg-yolov8--yolo11--yolo26)
+- **Family** (as declared on Hugging Face): fine-tuned from [Ultralytics YOLO26 (n/s)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#ultralytics-yolo26-ns)
 - **Popularity:** 1 Hugging Face likes · 3,937 recent downloads · licence on record: agpl-3.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Do not use it in safety-critical applications, such as autonomous driving or driver assistance systems.” [source](https://huggingface.co/dsilbermann/traffic_sign_detection_europe)
 

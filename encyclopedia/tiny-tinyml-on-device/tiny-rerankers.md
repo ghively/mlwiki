@@ -208,9 +208,10 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** A late-interaction retriever and reranker built on Liquid's hybrid LFM2.5 backbone, sold alongside an LFM2.5 embedding model of the same size.
 - **Good at:** On-device retrieval with long context at 350M.
 - **Weak at:** Custom licence; larger than the sub-100M options.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether the model works for Russian, and the maintainers say it was not trained on Russian pairs but should generalise, with fine-tuning suggested if it underperforms.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-ColBERT-350M)
 - **Family** (as declared on Hugging Face): fine-tuned from [LiquidAI/LFM2.5-350M-Base](https://huggingface.co/LiquidAI/LFM2.5-350M-Base)
+- **Discussion:** [1](https://huggingface.co/LiquidAI/LFM2.5-ColBERT-350M/discussions/2)
 - **Popularity:** 125 Hugging Face likes · 34,617 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “E-commerce: find products across many languages with semantic search at scale.” [source](https://huggingface.co/LiquidAI/LFM2.5-ColBERT-350M)
 

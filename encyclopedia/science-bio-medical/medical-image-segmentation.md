@@ -14,13 +14,13 @@ The workhorse is still nnU-Net, a self-configuring U-Net framework that most cha
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [BiomedParse](#biomedparse) | neural-model | ? | ? | nvidia | Apache-2.0 code; check weights terms on the model card | maintained |
+| [BiomedParse](#biomedparse) | neural-model | 7.5 GB | ≤16 GB | nvidia | Apache-2.0 code; check weights terms on the model card | maintained |
 | [Brain MRI tools: HD-BET, FastSurfer, SynthSeg](#brain-mri-tools-hd-bet-fastsurfer-synthseg) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | all Apache-2.0 code | maintained |
 | [lungmask](#lungmask) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [MedSAM2](#medsam2) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 code; model card CC BY-SA 4.0 | maintained |
 | [MONAI and the MONAI Model Zoo](#monai-and-the-monai-model-zoo) | library | 4 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 (individual zoo bundles carry their own licences) | active |
 | [MONAI Label and 3D Slicer with SlicerTotalSegmentator](#monai-label-and-3d-slicer-with-slicertotalsegmentator) | tool-app | 4 GB | ≤16 GB | cpu, nvidia, apple | MONAI Label Apache-2.0; SlicerTotalSegmentator Apache-2.0; 3D Slicer is free open source under a BSD-style Slicer licence | active |
-| [nnInteractive](#nninteractive) | neural-model | ? | ? | nvidia | Apache-2.0 code; check the model weights licence on the model card | active |
+| [nnInteractive](#nninteractive) | neural-model | 0.5 GB | ≤16 GB | nvidia | Apache-2.0 code; check the model weights licence on the model card | active |
 | [nnU-Net v2](#nnu-net-v2) | neural-model | 6 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | active |
 | [PyRadiomics](#pyradiomics) | library | 1 GB | ≤16 GB | cpu | BSD-3-Clause | maintained |
 | [SAM-Med3D](#sam-med3d) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
@@ -32,7 +32,7 @@ The workhorse is still nnU-Net, a self-configuring U-Net framework that most cha
 
 ### BiomedParse
 
-**neural-model** · by Microsoft Research · unknown params · memory need unknown · runs on nvidia · licence: Apache-2.0 code; check weights terms on the model card · released 2024-05 · maintained
+**neural-model** · by Microsoft Research · unknown params · needs about 7.5 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 code; check weights terms on the model card · released 2024-05 · maintained
 
 - **What it does:** Text-prompted segmentation, detection and recognition across nine imaging modalities: you name the object and it finds and outlines it.
 - **Good at:** No click or box needed; one model for many modalities.
@@ -113,7 +113,7 @@ The workhorse is still nnU-Net, a self-configuring U-Net framework that most cha
 
 ### nnInteractive
 
-**neural-model** · by DKFZ (MIC) · unknown params · memory need unknown · runs on nvidia · licence: Apache-2.0 code; check the model weights licence on the model card · released 2025-03 · active
+**neural-model** · by DKFZ (MIC) · unknown params · needs about 0.5 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 code; check the model weights licence on the model card · released 2025-03 · active
 
 - **What it does:** Framework for 3D interactive segmentation from points, scribbles, boxes and lasso prompts, built on the nnU-Net ecosystem.
 - **Good at:** Fast iterative 3D annotation; integrates with viewers; maintained by the nnU-Net group.
@@ -144,7 +144,9 @@ The workhorse is still nnU-Net, a self-configuring U-Net framework that most cha
 - **What it does:** Extracts hand-crafted shape, intensity and texture features from a scan and a mask; a classic non-neural route to tumour characterisation with a standard classifier on top.
 - **Good at:** Reproducible, interpretable features; runs anywhere on CPU.
 - **Weak at:** Features are sensitive to resolution and segmentation differences; development has slowed.
+- **What people say:** Users ask why a package installed with pip cannot be imported under its package name, since the module is imported as radiomics. Other threads report Windows compile failures when building from source with MSVC, Slicer 3D extension errors on macOS, and how to use NIfTI (.nii.gz) masks when the examples expect NRRD files.
 - **Links:** [Repo](https://github.com/AIM-Harvard/pyradiomics)
+- **Discussion:** [1](https://stackoverflow.com/questions/51715784) · [2](https://stackoverflow.com/questions/46016385) · [3](https://stackoverflow.com/questions/48856874) · [4](https://stackoverflow.com/questions/50845524)
 - **Popularity:** 1,471 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/AIM-Harvard/pyradiomics/pull/158) · [2](https://github.com/AIM-Harvard/pyradiomics/issues/360)
 

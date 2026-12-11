@@ -210,7 +210,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 
 ### rs-embed
 
-**library** · by CyberGIS (University of Illinois) · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released unknown · active
+**library** · by CyberGIS (University of Illinois) · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released 2026-04 · active
 
 - **What it does:** A wrapper that gets embeddings from many remote sensing foundation models for any place and time in one call.
 - **Good at:** Comparing several embedding models without learning each API.
@@ -272,7 +272,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 
 ### TerraTorch
 
-**library** · by IBM and TorchGeo community · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released unknown · active
+**library** · by IBM and TorchGeo community · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released 2024-05 · active
 
 - **What it does:** Fine-tuning toolkit for geospatial foundation models built on PyTorch Lightning and TorchGeo, with YAML configs for Prithvi, TerraMind and others plus ready decoders.
 - **Good at:** Config-driven fine-tuning of Prithvi and TerraMind; updated daily.
@@ -286,7 +286,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 
 ### TESSERA (and GeoTessera)
 
-**neural-model** · by University of Cambridge (ucam-eo) · not stated params · memory need unknown · runs on cpu, nvidia · licence: MIT for the code and GeoTessera library; embedding-data licence not stated on the pages read · released unknown · active
+**neural-model** · by University of Cambridge (ucam-eo) · not stated params · memory need unknown · runs on cpu, nvidia · licence: MIT for the code and GeoTessera library; embedding-data licence not stated on the pages read · released 2025-06 · active
 
 - **What it does:** A foundation model that compresses a full year of Sentinel-1 and Sentinel-2 time series into a 128-channel, 10 m embedding map. The GeoTessera library downloads precomputed global tiles for 2017 to 2025 on demand, so most users never run the model.
 - **Good at:** Wall-to-wall global embeddings you can just download; Zarr and browser explorers for land-cover classification with a few labels.
@@ -298,7 +298,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 
 ### TorchGeo
 
-**library** · by Microsoft / TorchGeo community (Linux Foundation) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**library** · by Microsoft / TorchGeo community (Linux Foundation) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2021-11 · active
 
 - **What it does:** PyTorch library of geospatial datasets, samplers, transforms and a hub of pretrained weights (DOFA, CROMA, SatlasPretrain, SSL4EO, Copernicus-FM, FTW and more).
 - **Good at:** The standard way to load EO weights and datasets; huge ecosystem; very active.

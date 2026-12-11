@@ -22,7 +22,7 @@ DolphinGemma (Google, about 400M parameters, designed for a Pixel phone) was ann
 | [AVES / AVEX animal vocalization encoders](#aves--avex-animal-vocalization-encoders) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT (code); check the checkpoint terms before commercial use | active |
 | [Koogu](#koogu) | library | 2 GB | ≤16 GB | cpu, nvidia | GPL-3.0 | maintained |
 | [Multispecies whale model](#multispecies-whale-model) | neural-model | ? | ? | cpu, nvidia | The training code repo is Apache-2.0 | maintained |
-| [NatureLM-audio](#naturelm-audio) | neural-model | ? | ? | nvidia | CC-BY-NC-SA-4.0 (non-commercial); needs the separately licensed Llama 3.1 base | active |
+| [NatureLM-audio](#naturelm-audio) | neural-model | 1.9 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0 (non-commercial); needs the separately licensed Llama 3.1 base | active |
 | [OpenSoundscape](#opensoundscape) | library | 1 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [OrcaHello](#orcahello) | neural-model | ? | ? | cpu | MIT | active |
 | [PAMGuard](#pamguard) | tool-app | ? | ? | cpu | GPL-3.0 | active |
@@ -85,14 +85,14 @@ DolphinGemma (Google, about 400M parameters, designed for a Pixel phone) was ann
 
 ### NatureLM-audio
 
-**neural-model** · by Earth Species Project · about 665M trained weights on top of Llama-3.1-8B-Instruct and a BEATs encoder params · memory need unknown · runs on nvidia · licence: CC-BY-NC-SA-4.0 (non-commercial); needs the separately licensed Llama 3.1 base · released 2025-03 · active
+**neural-model** · by Earth Species Project · about 665M trained weights on top of Llama-3.1-8B-Instruct and a BEATs encoder params · needs about 1.9 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-SA-4.0 (non-commercial); needs the separately licensed Llama 3.1 base · released 2025-03 · active
 
 - **What it does:** An audio-language model for bioacoustics that can name species, detect calls, caption sounds and guess life stage from a prompt plus a recording.
 - **Good at:** Asking free-form questions about an animal recording and getting a species-level answer for many taxa.
 - **Weak at:** Heavy: it needs the 8B Llama base and no official quantised build was seen, so the research could not confirm a 16 GB fit. Non-commercial licence.
 - **Research note (no link, unverified):** About 109K Hub downloads and two community demo Spaces; repo issues are CLI details such as a missing merging-alpha option.
 - **Links:** [Hugging Face](https://huggingface.co/EarthSpeciesProject/NatureLM-audio) · [Repo](https://github.com/earthspecies/NatureLM-audio) · [Paper](https://arxiv.org/abs/2411.07186)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 113 GitHub stars · 40 Hugging Face likes · 116,000 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “NatureLM-audio is the first audio-language foundation model specifically designed for bioacoustics.” “It is trained on a diverse dataset of text-audio pairs spanning bioacoustics, speech, and music, enabling it to perform tasks such as species classification, detection, captioning, and lifestage classification.” “The model uses a BEATs audio encoder, Q-Former for connecting audio embeddings to the LLM, and Llama-3.1-8B-Instruct as the text generator.” [source](https://huggingface.co/EarthSpeciesProject/NatureLM-audio)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “NatureLM-audio can be used directly for bioacoustic tasks such as species classification, detection, and captioning.” “It is particularly useful for biodiversity monitoring, conservation, and animal behavior studies.” [source](https://huggingface.co/EarthSpeciesProject/NatureLM-audio)

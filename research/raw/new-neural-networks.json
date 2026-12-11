@@ -41,13 +41,19 @@
      "does": "PyTorch is a Python package that provides NumPy-like tensor computation with GPU acceleration, plus a tape-based autograd system for building and training deep neural networks.",
      "good_at": "It builds networks dynamically, so model behavior can change freely and code runs line by line with readable stack traces. It works naturally with NumPy, SciPy and Cython, supports CUDA, ROCm and Intel GPUs, and lets you write custom layers in Python or C++.",
      "weak_at": "Building from source is heavy, needing a modern C++ compiler, lots of disk space and a long first build; prebuilt binaries are the easier route. Mobile and edge deployment goes through the separate ExecuTorch project, and there is no built-in high-level training loop.",
-     "people_say": "",
+     "people_say": "Users ask how to check whether PyTorch is using the GPU, how to save and load a trained model, why zero_grad() is needed, and how to print a model summary.",
      "links": {
       "repo": "https://github.com/pytorch/pytorch",
       "home": "https://pytorch.org"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/48152674",
+      "https://stackoverflow.com/questions/42703500",
+      "https://stackoverflow.com/questions/48001598",
+      "https://stackoverflow.com/questions/42480111"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TensorFlow",
@@ -65,13 +71,19 @@
      "does": "TensorFlow is an open source, end-to-end machine learning platform originally developed by Google Brain, used for research on neural networks and for building and deploying ML applications. It provides stable Python and C++ APIs and installs via pip, with CUDA GPU support and a smaller CPU-only package.",
      "good_at": "It offers a broad ecosystem of tools, libraries, tutorials and community resources covering both research and deployment. It runs on Linux, Windows and macOS, and targets Android through LiteRT.",
      "weak_at": "APIs for languages other than Python and C++ do not guarantee backward compatibility. GPU support in the standard package is for CUDA cards on Ubuntu and Windows, with other devices needing plugins; many researchers now prefer PyTorch or JAX for experimentation.",
-     "people_say": "",
+     "people_say": "Users ask what the AVX/AVX2 CPU warning means, why pip cannot find TensorFlow, how to save and restore a trained model, and what logits means.",
      "links": {
       "repo": "https://github.com/tensorflow/tensorflow",
       "home": "https://tensorflow.org"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/47068709",
+      "https://stackoverflow.com/questions/38896424",
+      "https://stackoverflow.com/questions/33759623",
+      "https://stackoverflow.com/questions/34240703"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "JAX",
@@ -89,13 +101,16 @@
      "does": "JAX is a Python library for accelerator-oriented array computation that applies composable transformations to NumPy-style functions: automatic differentiation, JIT compilation through XLA, and auto-vectorization. It targets CPUs, GPUs and TPUs and can scale across many devices.",
      "good_at": "Differentiates native Python and NumPy code to any order, including through loops, branches and recursion. Grad, jit and vmap compose freely, which makes things like fast per-example gradients easy, and it offers automatic, explicit and manual parallelism for multi-device scaling.",
      "weak_at": "It is a research project with known sharp edges, and jit restricts the Python control flow a function can use. It has no native Windows GPU support, and Apple, AMD and Intel GPU support is experimental or limited. Neural-network layers and training loops need separate libraries, so a higher-level framework may suit beginners better.",
-     "people_say": "",
+     "people_say": "One commenter who works mainly in PyTorch says JAX is in another league, because its purely functional approach makes large transformations easier to reason about.",
      "links": {
       "repo": "https://github.com/jax-ml/jax",
       "home": "https://docs.jax.dev"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35028305"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Keras",
@@ -115,13 +130,17 @@
      "does": "Keras 3 is a high-level, multi-backend deep learning framework that runs on JAX, TensorFlow, or PyTorch, with an OpenVINO backend for inference only. It is used to build and train models for vision, language, audio, time series and recommender tasks.",
      "good_at": "Lets the same high-level model code run on different backends, so you can pick the fastest or most suitable one and avoid framework lock-in. It works as a drop-in replacement for tf.keras, accepts tf.data and PyTorch DataLoader inputs, and scales from a laptop to GPU or TPU clusters.",
      "weak_at": "The backend must be set before import and cannot be changed afterward, and the OpenVINO backend only supports predict, not training. Native Windows is not recommended (WSL2 is advised), and work needing low-level control of a specific framework may be better done directly in PyTorch, JAX or TensorFlow.",
-     "people_say": "",
+     "people_say": "Commenters recommend Keras for newcomers: one calls it a safe choice and points to Chollet's book, and another suggests learning Keras before TensorFlow or PyTorch.",
      "links": {
       "repo": "https://github.com/keras-team/keras",
       "home": "http://keras.io/"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=18944957",
+      "https://news.ycombinator.com/item?id=16230345"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "tinygrad",
@@ -141,12 +160,16 @@
      "does": "tinygrad is a minimal end-to-end deep learning stack with a tensor library with autograd, a compiler and IR that fuse and lower kernels, JIT and graph execution, and nn/optim/datasets modules for training. It aims to sit between PyTorch and micrograd, and runs on backends such as CPU, CUDA, Metal, OpenCL, AMD, NV, QCOM and WebGPU.",
      "good_at": "Its compiler and IR are fully visible and hackable, and lazy evaluation fuses operations like a matmul into one kernel. It offers a PyTorch-like eager API and training loops, and supports many accelerators, where a new backend only needs about 25 low-level ops.",
      "weak_at": "It is not yet at version 1.0 and has fewer functional transforms than JAX (no full vmap/pmap), and code outside its core folder is not well tested. For mature production workloads with broad ecosystem support, PyTorch or JAX is the safer choice.",
-     "people_say": "",
+     "people_say": "Commenters praise tinygrad as a small, hackable framework with no dependencies and far fewer lines of code than PyTorch. One who implemented a neural network verification algorithm on it found its small set of operations made the work easy, while noting the field is more research than practice.",
      "links": {
       "repo": "https://github.com/tinygrad/tinygrad"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49322279",
+      "https://news.ycombinator.com/item?id=46267208"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PaddlePaddle",
@@ -164,13 +187,16 @@
      "does": "PaddlePaddle is an open-source deep learning framework from China, also known as 飞桨, that supports single-machine and distributed training as well as cross-platform deployment. It sits within a wider ecosystem of model libraries, development kits and tools.",
      "good_at": "It offers unified dynamic/static graphs with automatic parallelism, one framework for both training and inference of large models, and high-order differentiation for scientific computing. It also provides a neural network compiler and a pluggable adaptation layer for multiple chip types.",
      "weak_at": "Its documentation and community are centered on Chinese-language resources, and its ecosystem is smaller outside China than PyTorch or TensorFlow. For a single machine with mainstream tooling and the widest set of third-party models, PyTorch is usually the easier choice.",
-     "people_say": "",
+     "people_say": "One commenter calls PaddlePaddle fast and fantastic, without giving detail.",
      "links": {
       "repo": "https://github.com/PaddlePaddle/Paddle",
       "home": "http://www.paddlepaddle.org/"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49421763"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MindSpore",
@@ -188,13 +214,17 @@
      "does": "MindSpore is an open source deep learning framework for training and inference across mobile, edge and cloud scenarios. It has native support for Huawei Ascend AI processors and also runs on GPU (CUDA) and CPU backends.",
      "good_at": "It builds automatic differentiation on source transformation, which handles control flow and allows static compilation optimization. It also offers automatic parallel training that combines data, model and hybrid parallelism, and it is best suited to Huawei Ascend hardware.",
      "weak_at": "Its ecosystem and community are smaller than PyTorch's or TensorFlow's, so there are fewer third-party models and tutorials. It is also most mature on Ascend, so on other hardware PyTorch or JAX may be the safer choice.",
-     "people_say": "",
+     "people_say": "One commenter says much of its use in China is reimplementing published papers. Another says it borrows ideas from PyTorch and JAX, trading some conceptual purity for practical usability.",
      "links": {
       "repo": "https://github.com/mindspore-ai/mindspore",
       "home": "https://gitee.com/mindspore/mindspore"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40110953",
+      "https://news.ycombinator.com/item?id=40108827"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Flux.jl",
@@ -212,13 +242,17 @@
      "does": "Flux is a pure-Julia machine learning library that provides lightweight abstractions on top of Julia's native GPU and automatic differentiation support. It offers layers, losses, optimisers and training utilities, and almost any parameterised Julia function can serve as a model.",
      "good_at": "Makes simple models easy to write while staying hackable, with built-in layers for MLP, convolutional, recurrent and attention models. It supports a choice of AD engine (Zygote, Enzyme or Mooncake), GPUs from NVIDIA, AMD and Apple, optional compiled training through Reactant, and distributed training with MPI and NCCL.",
      "weak_at": "It requires working in Julia, so it fits poorly if your team or tooling is Python-based. Its ecosystem of pretrained models and community resources is smaller than those of PyTorch or TensorFlow.",
-     "people_say": "",
+     "people_say": "One commenter used Flux.jl for a convolutional network in electromagnetics and found it a breath of fresh air compared with Python and PyTorch. Another says it cannot train a state-of-the-art LLM and that the Julia ecosystem lacks the resources to match PyTorch.",
      "links": {
       "repo": "https://github.com/FluxML/Flux.jl",
       "home": "https://fluxml.ai/"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41798011",
+      "https://news.ycombinator.com/item?id=40406424"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Burn",
@@ -284,12 +318,16 @@
      "does": "A tiny scalar-valued autograd engine that implements reverse-mode backpropagation over a dynamically built graph, plus a small neural network library with a PyTorch-like API. It is about 100 lines for the engine and 50 for the nn library.",
      "good_at": "Good for learning how backpropagation and neural nets work, since every neuron is broken into individual adds and multiplies. It is enough to train a small MLP binary classifier, and graphviz notebooks can visualize the computation graph.",
      "weak_at": "Operating on single scalars with no tensor support makes it far too slow for real workloads, and it has no GPU support. For practical training, use PyTorch, JAX or a similar framework.",
-     "people_say": "",
+     "people_say": "Commenters use micrograd as a teaching tool: one says its roughly 100 lines show that backpropagation needs no matrix calculus, and another recommends Karpathy's video walkthrough for building intuition.",
      "links": {
       "repo": "https://github.com/karpathy/micrograd"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=26678475",
+      "https://news.ycombinator.com/item?id=37658898"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Apache MXNet",
@@ -307,13 +345,17 @@
      "does": "Apache MXNet is a deep learning framework that lets you mix symbolic and imperative programming, with a dynamic dependency scheduler that parallelizes operations automatically. It offers a NumPy-like interface with Gluon 2.0 and bindings for many languages including Python, Java, C++, R, Scala and Julia.",
      "good_at": "Scales across multiple GPUs and machines through ps-lite, Horovod and BytePS, and is lightweight and portable to ARM and edge devices. Automatic hybridization gives imperative code the speed of symbolic graphs, and its backend can be extended for custom accelerators.",
      "weak_at": "The Apache project has been retired to the Apache Attic, so it no longer gets active development or new releases. For new projects, PyTorch, TensorFlow or JAX have far larger communities and ecosystems.",
-     "people_say": "",
+     "people_say": "One commenter reports promising results from an AWS team's implementation on MXNet. Another notes that Keras support required installing a forked keras-mxnet package.",
      "links": {
       "repo": "https://github.com/apache/mxnet",
       "home": "https://mxnet.apache.org"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=21740965",
+      "https://news.ycombinator.com/item?id=21001208"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -351,13 +393,17 @@
      "does": "PyTorch Lightning is a deep learning framework that organizes PyTorch code to automate training infrastructure such as backpropagation, mixed precision, and multi-GPU or distributed training. You define a LightningModule and use a Trainer to pretrain or finetune models, scaling from CPU to multi-node GPUs.",
      "good_at": "It removes repetitive engineering code while leaving model logic under your control, and the same code scales from one device to many GPUs. It covers many tasks, including image, text, audio, diffusion, recommendation and time-series work, and Lightning Fabric offers expert-level control.",
      "weak_at": "It only works with PyTorch, so it is no use for JAX or Flax projects. Its Trainer abstractions can feel restrictive for highly custom training loops, where Fabric or plain PyTorch may suit better.",
-     "people_say": "",
+     "people_say": "One commenter reports that security researchers found malicious code hidden in PyTorch Lightning. Another says security issues on its repository were automatically commented on and closed by a bot, with only one handled properly.",
      "links": {
       "repo": "https://github.com/Lightning-AI/pytorch-lightning",
       "home": "https://lightning.ai/pytorch-lightning/?utm_source=ptl_readme&utm_medium=referral&utm_campaign=ptl_readme"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48994963",
+      "https://news.ycombinator.com/item?id=47970986"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Flax",
@@ -375,13 +421,18 @@
      "does": "Flax is a neural network library and ecosystem for JAX. Its NNX API lets you define models as regular Python objects with reference sharing and mutability, and it includes layers, utilities and examples for research.",
      "good_at": "It offers flexibility: you fork an example and modify the training loop rather than add features to a framework. It ships common layers (Linear, Conv, norms, attention, LSTM/GRU cells, Dropout) plus utilities for checkpointing, metrics and replicated training, and it runs on CPUs, GPUs and TPUs through JAX.",
      "weak_at": "It requires JAX and a recent Python (3.12 or later), so it is not a drop-in choice for PyTorch-based workflows. It has two APIs, Linen and the newer NNX, so older tutorials and code may not match current guidance.",
-     "people_say": "",
+     "people_say": "Users ask how Flax differs from dm-haiku. Others report a 'module flax has no attribute nn' error after version changes, and a JAX GRU that runs much slower than the PyTorch equivalent.",
      "links": {
       "repo": "https://github.com/google/flax",
       "home": "https://flax.readthedocs.io"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/67319350",
+      "https://stackoverflow.com/questions/73924768",
+      "https://stackoverflow.com/questions/69767707"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Equinox",
@@ -399,12 +450,15 @@
      "does": "Equinox is a JAX library for building neural networks and other models using PyTorch-like syntax, where models are plain PyTrees. It also provides filtered transformation APIs, PyTree manipulation routines and runtime errors.",
      "good_at": "Models pass smoothly across JIT/grad/vmap boundaries because eqx.Module simply registers a class as a PyTree, so code stays compatible with the rest of the JAX ecosystem. It offers advanced features such as PyTree manipulation and runtime errors that Flax and Haiku lack.",
      "weak_at": "It is not a full training framework, so optimisers (Optax), checkpointing (Orbax) and training loops must come from other libraries. It requires working in JAX, so it is a poor fit if you want a PyTorch-native workflow.",
-     "people_say": "",
+     "people_say": "One commenter doing differentiable programming in JAX says the library has rough edges but reports large speedups after jit, and uses Equinox for neural networks.",
      "links": {
       "repo": "https://github.com/patrick-kidger/equinox"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30666093"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Optax",
@@ -422,13 +476,18 @@
      "does": "Optax is a gradient processing and optimization library for JAX. It supplies optimizers, loss functions and small composable building blocks for turning gradients into parameter updates.",
      "good_at": "Combining low-level pieces into custom optimizers or other gradient-processing steps, with simple, well-tested implementations that follow the standard equations. It includes many popular optimizers and loss functions that work with jax.grad.",
      "weak_at": "It is not a full training framework: it has no model definitions or training loop, so you pair it with a JAX library such as Flax. It only works within JAX, so PyTorch users need other tools.",
-     "people_say": "",
+     "people_say": "Users ask how to jit a training step that uses an Optax optimizer defined outside it, and how to freeze part of a Flax nnx model while optimizing the rest. One thread asks how to compute a Hessian-vector product of a Flax network's output.",
      "links": {
       "repo": "https://github.com/google-deepmind/optax",
       "home": "https://optax.readthedocs.io"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/73621269",
+      "https://stackoverflow.com/questions/79580101",
+      "https://stackoverflow.com/questions/72479294"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "einops",
@@ -474,13 +533,16 @@
      "does": "A thin PyTorch wrapper centered on one Accelerator class that lets an ordinary training loop run on CPU, single or multiple GPUs, and TPUs, with or without mixed precision. It also ships an optional CLI to configure and launch scripts, plus FSDP and DeepSpeed integration.",
      "good_at": "Adds distributed and mixed-precision (fp8, fp16, bf16) support with only a few changed lines while you keep full control of your own training loop. The same code runs unchanged from a local debug machine to a distributed setup, and a notebook launcher covers Colab and Kaggle.",
      "weak_at": "It is not a high-level framework and gives you no ready-made trainer, so you must write the training loop yourself. If you want that abstraction, use a higher-level library built on top of it, such as fastai or Catalyst.",
-     "people_say": "",
+     "people_say": "One commenter reports their team found Accelerate very good and easy to use, with simple code they can adapt as needed.",
      "links": {
       "repo": "https://github.com/huggingface/accelerate",
       "home": "https://huggingface.co/docs/accelerate"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35755211"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "skorch",
@@ -498,12 +560,17 @@
      "does": "skorch is a scikit-learn compatible neural network library that wraps PyTorch, so PyTorch modules can be trained through familiar estimator classes such as NeuralNetClassifier with fit and predict_proba.",
      "good_at": "It works inside scikit-learn Pipelines and GridSearchCV, and adds built-in callbacks for learning rate scheduling, early stopping, checkpointing, parameter freezing, custom scoring and progress bars. It also integrates with GPyTorch for Gaussian processes and with Hugging Face.",
      "weak_at": "The project is in a low development stage, with feature development stopped and only occasional additions, so it is not the pick for the newest training features. It also needs a separately installed PyTorch, and for large-scale or distributed training a dedicated trainer such as Lightning is usually a better fit.",
-     "people_say": "",
+     "people_say": "Users ask how to pass a PyTorch TensorDataset to skorch with cross-validation, which raises a stratified CV error unless y is passed explicitly. Others report a TypeError from take() when passing numpy arrays, and ask how to pass the input dimension through fit.",
      "links": {
       "repo": "https://github.com/skorch-dev/skorch"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/56490278",
+      "https://stackoverflow.com/questions/57179394",
+      "https://stackoverflow.com/questions/60005715"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PyTorch Ignite",
@@ -521,13 +588,18 @@
      "does": "A high-level library for training and evaluating neural networks in PyTorch. It supplies an engine and event system that replaces hand-written epoch and iteration loops, plus built-in metrics and handlers.",
      "good_at": "Cuts boilerplate compared with pure PyTorch while leaving the user in control, since it works as a library rather than inverting program control. Handlers can be any function and can be filtered, stacked or fired on custom events. It ships ready-made metrics (precision, recall, accuracy, confusion matrix, IoU, regression metrics) that can be composed arithmetically.",
      "weak_at": "It only works with PyTorch, so it is no help for JAX or Flax projects. Users still write their own training step, so it is less turnkey than frameworks that automate the whole loop.",
-     "people_say": "",
+     "people_say": "Users ask how to train with optimizers such as torch.optim LBFGS inside Ignite's engine. Other questions cover reloading an Ignite checkpoint to run single images when the saved model fails on a batch-sized input shape, and how to use a scikit-learn F1 score as a custom metric.",
      "links": {
       "repo": "https://github.com/pytorch/ignite",
       "home": "https://pytorch-ignite.ai"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/57806980",
+      "https://stackoverflow.com/questions/79925632",
+      "https://stackoverflow.com/questions/68159503"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Composer",
@@ -585,17 +657,20 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "1958",
      "status": "maintained",
      "does": "A feedforward neural network of fully connected layers of neurons with nonlinear activation functions, trained with backpropagation and gradient descent variants. It has an input layer, one or more hidden layers and an output layer, and can handle data that is not linearly separable.",
      "good_at": "Flexible for learning arbitrary input-output mappings, with output layers adaptable to regression, binary or multi-class classification. It is applicable across many domains and is the basis of deep learning.",
      "weak_at": "Parameter count grows quickly with layer sizes because every neuron connects to every neuron in the next layer, so it is less practical for high-dimensional inputs like images, where convolutional networks fit better. Sigmoid hidden layers can suffer vanishing gradients, and deep MLPs can be hard to train.",
-     "people_say": "",
+     "people_say": "One commenter reports building a small multilayer perceptron of roughly 650 parameters for a binary classification task.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Multilayer_perceptron"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50352363"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Convolutional neural network (CNN)",
@@ -608,17 +683,21 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "1980",
      "status": "maintained",
      "does": "A feedforward neural network architecture that learns its own filters (kernels) by sliding them over input data to produce feature maps, usually followed by pooling and fully connected layers. It is applied to images, video, audio, text and time series.",
      "good_at": "Shared filter weights over small receptive fields need far fewer parameters than fully connected layers, which allows deeper networks and needs little hand-engineered preprocessing. It is the long-standing standard for computer vision and image processing tasks such as classification, segmentation and medical imaging.",
      "weak_at": "In some vision tasks it has been displaced by transformer architectures. Each convolutional neuron sees only a local region, so capturing wide context requires stacking many layers or using dilation.",
-     "people_say": "",
+     "people_say": "One commenter reports using a convolutional network in a Kaggle diabetic retinopathy challenge after a few months of learning to implement one. Another notes that CNNs are translation-invariant but not rotation-invariant, so a rotated image can change the prediction.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Convolutional_neural_network"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9960015",
+      "https://news.ycombinator.com/item?id=9750133"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Recurrent neural network (RNN)",
@@ -636,12 +715,15 @@
      "does": "A neural network architecture for sequential data such as text, speech and time series. It feeds a hidden state (a form of memory) from one time step into the next, so it can capture temporal dependencies in a sequence.",
      "good_at": "Handles ordered data where context from earlier steps matters, including speech recognition, handwriting recognition, language modeling and machine translation. Variants such as LSTM, GRU and bidirectional or stacked configurations extend it, and RNNs stay relevant where computational efficiency or real-time sequential processing is needed.",
      "weak_at": "Plain RNNs suffer from vanishing gradients and struggle with long-range dependencies, which LSTM and GRU variants were built to address. They process steps one after another, so they parallelize poorly, and transformers have largely replaced them for many language tasks.",
-     "people_say": "",
+     "people_say": "One commenter, the author of a paper on RNN-generated music, reports that even LSTM variants were fragile when learning very long-timescale structure, and that a perturbed network could drift into a state it never recovered from.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Recurrent_neural_network"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9774442"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Long short-term memory (LSTM)",
@@ -654,17 +736,21 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "1997",
      "status": "maintained",
      "does": "LSTM is a recurrent neural network architecture whose units have a memory cell and forget, input and output gates that control what information is kept, written and output over time. It is trained with backpropagation through time and designed to ease the vanishing gradient problem in sequence learning.",
      "good_at": "It handles long-range dependencies in sequences and is relatively insensitive to gap length compared with plain RNNs and hidden Markov models. It has been applied to speech recognition, machine translation, time series and energy forecasting, and reinforcement learning tasks like robot control and video games.",
      "weak_at": "Because they process steps sequentially, they are also harder to parallelize during training than Transformers.",
-     "people_say": "",
+     "people_say": "Commenters mention LSTMs for speech prosody prediction and for music generation. One cited music study reports LSTM outputs were more musically plausible than GRU outputs.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Long_short-term_memory"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9770307",
+      "https://news.ycombinator.com/item?id=9009111"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gated recurrent unit (GRU)",
@@ -677,17 +763,22 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2014",
      "status": "maintained",
      "does": "A gating mechanism for recurrent neural networks, introduced in 2014 by Kyunghyun Cho et al., that uses update and reset gates to decide which features of the hidden state to keep or overwrite. It resembles an LSTM but has no separate context vector or output gate.",
      "good_at": "Uses fewer parameters than an LSTM while performing similarly on polyphonic music modeling, speech signal modeling and natural language processing. It also comes in simplified variants such as the minimal gated unit and the light GRU.",
      "weak_at": "It is not consistently better than an LSTM, and which gated unit works best depends on the task. As a recurrent model it processes sequences step by step, so for long-range dependencies and parallel training a transformer is usually the better choice.",
-     "people_say": "",
+     "people_say": "Commenters describe the GRU as a simpler gated alternative to the LSTM with fewer gates. One cited music study found LSTM outputs more musically plausible than GRU outputs, and one commenter notes GRU-based response generators were part of a conversational chatbot system.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Gated_recurrent_unit"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9770307",
+      "https://news.ycombinator.com/item?id=38150202",
+      "https://news.ycombinator.com/item?id=14526946"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Transformer",
@@ -700,7 +791,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2017-06",
      "status": "maintained",
      "does": "A family of neural network architectures built on multi-head attention, where input such as text, images or audio is turned into tokens and embedding vectors, and each token is contextualized against the others in the context window. It was introduced in 2017 and underlies large language models such as GPTs.",
      "good_at": "Computation can be parallelized across sequence positions during training, which is easier than with recurrent networks like LSTMs. It applies to many domains, including language, vision, audio, reinforcement learning and multimodal work, and supports pretraining followed by fine-tuning.",
@@ -728,12 +819,18 @@
      "does": "A neural network that learns from unlabeled data by training an encoder to compress inputs into a lower-dimensional code and a decoder to reconstruct the input from that code. The codes serve as embeddings for other machine learning algorithms.",
      "good_at": "Learns compact representations for dimensionality reduction without labels, and has variants for specific goals: sparse, denoising and contractive for classification features, and variational for generating new data. It is also applied to anomaly detection and feature detection, and deep versions compress better than shallow or linear ones.",
      "weak_at": "If the code is as large as the input or the model has too much capacity, it can learn the identity function and become useless. A single-layer linear autoencoder learns the same subspace as PCA, so it adds little over PCA, and deep versions depend on regularization and training strategy.",
-     "people_say": "",
+     "people_say": "Users ask how to build LSTM autoencoders that compress a sequence into a fixed-size vector. Other questions include a Keras error where a model receives two input tensors instead of one, the choice of binary cross-entropy as a reconstruction loss, and why a numpy implementation of sparse autoencoder backpropagation runs slower than the MATLAB version.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Autoencoder"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/44647258",
+      "https://stackoverflow.com/questions/61586981",
+      "https://stackoverflow.com/questions/52441877",
+      "https://stackoverflow.com/questions/18516605"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Variational autoencoder (VAE)",
@@ -746,17 +843,21 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2013-12",
      "status": "maintained",
      "does": "A neural network architecture introduced by Kingma and Welling in 2013 in which an encoder maps each input to a distribution in a probabilistic latent space and a decoder maps latent points back to the input space. Encoder and decoder are trained together with the reparameterization trick, optimizing a reconstruction term plus a KL divergence term.",
      "good_at": "Works as a generative model with amortized inference, so the same encoder parameters are reused across data points and latent codes are inferred quickly. Originally unsupervised, it has also been shown effective for semi-supervised and supervised learning, and variants such as β-VAE and conditional VAE adapt it to disentangled or label-conditioned representations.",
      "weak_at": "The KL term can cause mode-seeking behaviour, and the Gaussian noise assumption on the output is a modelling choice that may not fit every kind of data. Generated samples from a plain VAE are often blurrier than those from adversarial or diffusion models.",
-     "people_say": "",
+     "people_say": "Commenters mention VAEs for anomaly detection, where an article's authors updated their write-up to describe a VAE-based architecture, and in one researcher's Poisson variational autoencoder with a recurrent encoder.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Variational_autoencoder"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47553809",
+      "https://news.ycombinator.com/item?id=46970296"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Generative adversarial network (GAN)",
@@ -769,17 +870,21 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2014-06",
      "status": "maintained",
      "does": "A generative adversarial network trains two neural networks against each other in a zero-sum game: a generator that produces candidate samples from random latent input, and a discriminator that judges whether samples are real or generated. It learns to produce new data with the same statistics as its training set, such as realistic-looking photographs.",
      "good_at": "Generates a complete sample in a single pass and places no restriction on the type of function the networks use. It learns without labels, since the generator is trained only to fool the discriminator, and it has also proved useful for semi-supervised, supervised and reinforcement learning.",
      "weak_at": "Training is unstable, since gradient descent often fails to reach equilibrium and the game can collapse. It is prone to mode collapse, where the generator covers only part of the data, and to vanishing gradients when the discriminator gets too strong. As an implicit model it gives no likelihood and no way to find the latent code for a given sample, which flow-based models do provide.",
-     "people_say": "",
+     "people_say": "Several threads report DCGAN-style models that produce poor output or collapse on MNIST, even after common stabilisation tricks. One TensorFlow thread asks how to restore only some variables when the generator and discriminator are trained with separate optimisers.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Generative_adversarial_network"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/60421475",
+      "https://stackoverflow.com/questions/41621071"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Residual network (ResNet)",
@@ -792,17 +897,22 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2015-12",
      "status": "maintained",
      "does": "ResNet is a deep learning architecture in which stacked layers learn residual functions relative to their inputs, using skip connections that add the input to the block output. It was developed in 2015 for image recognition and won that year's ImageNet challenge.",
      "good_at": "Residual connections stabilize training and convergence of networks with hundreds of layers and ease the degradation problem seen when stacking many plain layers. The motif is widely reused, including in transformers, and comes in basic, bottleneck and pre-activation block variants.",
      "weak_at": "Originally designed for computer vision, so it is not a general fit for sequence tasks by itself. Very deep versions are costly to train, and later variants such as Wide ResNet, ResNeXt and SE-ResNet reported improvements over the original design.",
-     "people_say": "",
+     "people_say": "Several threads are TensorFlow questions where a residual network is part of the code. Reported problems include an EagerTensor capture runtime error in a tf.data pipeline, an undefined channel dimension in a dilated residual network, and lower multi-GPU throughput than in MXNet.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Residual_neural_network"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/57968999",
+      "https://stackoverflow.com/questions/48264676",
+      "https://stackoverflow.com/questions/36047937"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "U-Net",
@@ -815,7 +925,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2015-05",
      "status": "maintained",
      "does": "A convolutional neural network for image segmentation with a contracting path and a symmetric expansive path that forms a U shape. Skip connections concatenate high-resolution features from the contracting path into the upsampling layers, and the design is also used in diffusion models for denoising.",
      "good_at": "Works with relatively few training images and produces precise, pixel-level segmentation, with fast inference on a GPU. It is widely used in biomedical imaging such as CT and MRI organ segmentation, and handles mixed input resolutions and large images via mirrored borders and overlapping tiles.",
@@ -838,17 +948,20 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2015-03",
      "status": "maintained",
      "does": "A class of generative models that learn to reverse a gradual noising process: a forward process adds Gaussian noise to data, and a neural network (the backbone, typically a U-net or transformer) learns to denoise step by step. New samples are generated by starting from random noise and iteratively denoising it.",
      "good_at": "Generating new data that follows the training distribution, mainly for images: denoising, inpainting, super-resolution, image and video generation. They can be combined with text encoders and cross-attention for text-conditioned generation, as in Stable Diffusion and DALL-E, and have also been applied to text, sound and reinforcement learning.",
      "weak_at": "Sampling is iterative, requiring many network evaluations, so generation is slower than single-pass generators such as GANs or VAEs. Training and running image-scale diffusion models can also be heavy on a single machine.",
-     "people_say": "",
+     "people_say": "One commenter reports that a brand graphic produced headlessly in Blender looked far better than diffusion-model output for their purpose, though the graphic was deliberately non-photorealistic.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Diffusion_model"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50819159"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mixture of experts",
@@ -866,12 +979,16 @@
      "does": "Mixture of experts is an ensemble-style architecture in which several expert networks and a gating function split a problem into regions, and the gate's weights combine the experts' outputs. In deep learning it is used as a sparse layer where only a few experts are queried per input, a form of conditional computation.",
      "good_at": "Lets very large models use fewer experts per input, so inference compute can stay lower even with many more parameters. Experts tend to specialize on local regions of the input space, and variants such as hierarchical gating, hard routing and shared experts adapt it to different problems.",
      "weak_at": "Vanilla routing tends to leave some experts overused and others idle, so it needs load-balancing losses, capacity limits and handling of dropped tokens. All experts' parameters must still be held in memory, which makes it a poor fit for small single-machine setups, where a plain dense network is simpler.",
-     "people_say": "",
+     "people_say": "One commenter reports that a Qwen 35B-A3B mixture-of-experts model can run on modest hardware by keeping inactive experts in system RAM and loading only the active experts onto the GPU, at some cost in speed. Another says large MoE models are a reasonable choice for users with a lot of RAM.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Mixture_of_experts"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50818248",
+      "https://news.ycombinator.com/item?id=50783405"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Hopfield network",
@@ -889,12 +1006,16 @@
      "does": "A recurrent network of binary threshold neurons with symmetric connections that works as a content-addressable (associative) memory. Patterns are stored with a Hebbian rule, and the network recalls them by updating its units until it settles into a local energy minimum.",
      "good_at": "Recovers a complete stored pattern from a partial or noisy input, and its energy-function dynamics are well understood and converge to stable states. It can also be used for optimization by writing a cost function as the Hopfield energy.",
      "weak_at": "Classical versions are rarely used in modern machine learning because of binary neurons, limited scalability and incompatibility with gradient-based learning. They can settle in spurious local minima, and optimization with them does not guarantee a solution, so modern Hopfield networks (dense associative memories) or other architectures are better for large memory capacity.",
-     "people_say": "",
+     "people_say": "Users ask how to implement the binary threshold activation of a Hopfield network in TensorFlow, since a hard threshold removes gradients and training fails with a no-gradients error. Another asks whether it can be built in Keras or TensorFlow at all.",
      "links": {
       "home": "https://en.wikipedia.org/wiki/Hopfield_network"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/37743574",
+      "https://stackoverflow.com/questions/44395673"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -932,12 +1053,16 @@
      "does": "A PyTorch library of differentiable ordinary differential equation solvers, with a main odeint interface for initial value problems and gradients for its main arguments. It runs on the GPU and can backpropagate either through the solver internals or via the adjoint method.",
      "good_at": "The adjoint method (odeint_adjoint) backpropagates with O(1) memory, so solves can use as many steps as needed. It offers many adaptive and fixed-step solvers (default dopri5), SciPy solver wrappers, and differentiable event handling for terminating a solve.",
      "weak_at": "The adjoint method needs the function to be an nn.Module, or its parameters passed explicitly, and backpropagating through solver internals is not numerically stable for all solvers. The released package offers mostly explicit solvers, so stiff problems may need the SciPy wrapper or the newer implicit solvers in the repository.",
-     "people_say": "",
+     "people_say": "Users ask how to switch on the adaptive solver, since the step size stayed fixed in one example. Another asks how to use a neural ODE to classify two concentric rings, where a tensor shape error appears.",
      "links": {
       "repo": "https://github.com/rtqichen/torchdiffeq"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/78152635",
+      "https://stackoverflow.com/questions/75973552"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Diffrax",
@@ -955,12 +1080,15 @@
      "does": "Diffrax is a JAX library of numerical differential equation solvers for ODEs, SDEs and CDEs, installed with pip. It runs on GPU, is autodifferentiable, and supports neural differential equations.",
      "good_at": "Offers many solvers (Tsit5, Dopri8, symplectic, implicit), dense solutions, PyTree states, multiple adjoint methods for backpropagation, and vmappable everything including the integration region. It solves all equation types in one unified, compact design.",
      "weak_at": "It requires JAX and Python 3.10+, so it suits people working in the JAX ecosystem rather than PyTorch users. It is a solver toolkit, not a ready-made pretrained model, so you must build and train the neural differential equation models yourself.",
-     "people_say": "",
+     "people_say": "One thread reports a question about declaring abstract attributes through the constructor when subclassing a Diffrax wrapped-solver dataclass.",
      "links": {
       "repo": "https://github.com/patrick-kidger/diffrax"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/79894693"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ncps (liquid and closed-form networks)",
@@ -1001,12 +1129,15 @@
      "does": "Mamba is a selective state space model architecture for sequence modeling, with a PyTorch library covering Mamba, Mamba-2 and Mamba-3 blocks, a full language model example, and pretrained base models from 130M to 2.8B parameters trained on the Pile or SlimPajama.",
      "good_at": "Linear-time sequence modeling with a hardware-aware design, aimed at information-dense data like language where earlier subquadratic models fell short of Transformers. It ships ready-made blocks, pretrained checkpoints, and scripts for generation benchmarking and zero-shot evaluation.",
      "weak_at": "The pretrained checkpoints are base models only, without instruction tuning, and are not expected to match larger or fine-tuned models. Setup is demanding: it needs Linux, and the CUDA kernels need an NVIDIA GPU (or AMD with extra prerequisites), so it is a poor fit for CPU-only machines.",
-     "people_say": "",
+     "people_say": "One commenter says Mamba has not yet shown superior performance to open transformer models of 7B to 34B parameters, and notes that the name collides with the mamba package manager.",
      "links": {
       "repo": "https://github.com/state-spaces/mamba"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39483329"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "xLSTM",
@@ -1024,13 +1155,17 @@
      "does": "xLSTM is a recurrent neural network architecture that extends the original LSTM with exponential gating and a matrix memory (mLSTM) alongside a state-tracking variant (sLSTM). The repository provides PyTorch code for block stacks and language models, plus a 7B-parameter xLSTM Large model trained on 2.3T tokens.",
      "good_at": "Combines sLSTM's state tracking, which solves tasks like parity, with mLSTM's matrix memory, which helps associative recall. It can serve as an alternative backbone to Transformer blocks, and the 7B variant is optimized for fast, efficient inference.",
      "weak_at": "The fastest paths depend on custom Triton kernels and NVIDIA GPUs, with the sLSTM CUDA kernel needing compute capability 8.0 or higher. Other hardware such as Apple Metal falls back to slower native PyTorch code, so it is a poor fit for CPU-only or lightweight setups.",
-     "people_say": "",
+     "people_say": "Commenters note that xLSTM has so far been explored mainly at small scale, a few billion parameters, and one questions whether its comparisons against a short 2K-token transformer context are fair.",
      "links": {
       "repo": "https://github.com/NX-AI/xlstm",
       "home": "https://www.nx-ai.com/"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48970911",
+      "https://news.ycombinator.com/item?id=48635265"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Norse",
@@ -1096,12 +1231,17 @@
      "does": "RWKV is an attention-free RNN architecture for language models that can also be trained in parallel like a GPT transformer. The current version, RWKV-7 \"Goose\", comes with training code, inference runtimes, mobile and GUI apps, and released weights.",
      "good_at": "It runs in linear time with constant memory (no kv-cache) and a small state size, which suits long contexts and large-batch inference. It can be run in either RNN or GPT-like mode and has a broad ecosystem of runtimes, fine-tuning tools and mobile inference libraries.",
      "weak_at": "There is no simple drop-in RWKV-7 layer, because initialisation, weight decay and learning rate are set per parameter; adapting it to another task means changing the reference training code. The FLA implementation is not yet aligned with the reference and performs worse.",
-     "people_say": "",
+     "people_say": "Commenters report that RWKV handles very long inputs and generates quickly, though early versions were slow to tokenize input. One says a quantized 7B model runs reasonably on most laptops, and a contributor says tooling still lags behind transformers.",
      "links": {
       "repo": "https://github.com/BlinkDL/RWKV-LM"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41447757",
+      "https://news.ycombinator.com/item?id=36039572",
+      "https://news.ycombinator.com/item?id=37376014"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Hopfield layers",
@@ -1119,13 +1259,16 @@
      "does": "A PyTorch library that adds a Hopfield layer, a modern continuous-state Hopfield network equivalent to transformer attention, as a memory component in deep learning models. It offers Hopfield, HopfieldPooling and HopfieldLayer modules that can act as attention, pooling, lookup or plug-in replacements for other layers.",
      "good_at": "Easy to adopt, since one argument (the input size) is enough to get started. Works as a flexible drop-in for pooling, attention, permutation-equivariant layers and GRU/LSTM layers, and the paper reports strong results on immune repertoire classification, where it stores hundreds of thousands of patterns.",
      "weak_at": "Tested only on older environments (PyTorch 1.6, Python 3.8), so it may need adjustments with current versions. The number of stored patterns must be traded off against convergence speed and retrieval error, and it is a research codebase rather than a general-purpose tool.",
-     "people_say": "",
+     "people_say": "One commenter found the image-storage demo uninformative but says the PyTorch implementation looks interesting and that these layer types promise strong results.",
      "links": {
       "repo": "https://github.com/ml-jku/hopfield-layers",
       "home": "https://ml-jku.github.io/hopfield-layers/"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27009197"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Neural Tangents",

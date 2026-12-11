@@ -1,6 +1,6 @@
 # Molecular generation and de novo design
 
-*Family: [Science, bio & medical](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Science, bio & medical](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
 
 Generates new molecules, usually as SMILES, guided toward a property or target by reinforcement learning, language models or diffusion.
 
@@ -29,9 +29,6 @@ No clear, community-agreed open benchmark for real-world usefulness of generator
 | [SyntheMol](#synthemol) | tool-app | 4 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [ChemGPT](#chemgpt) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | see model card (none stated) | stale |
 | [GB-GA (graph genetic algorithm)](#gb-ga-graph-genetic-algorithm) | classical-method | 1 GB | ≤16 GB | cpu | MIT | stale |
-| [GraphINVENT](#graphinvent) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [MoLeR](#moler) | neural-model | 3 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [MolGPT](#molgpt) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [REINVENT 3](#reinvent-3) | tool-app | 4 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | superseded |
 | [TargetDiff](#targetdiff) | neural-model | 8 GB | ≤16 GB | nvidia | no licence file | stale |
 
@@ -175,40 +172,6 @@ No clear, community-agreed open benchmark for real-world usefulness of generator
 - **Research note (no link, unverified):** Frequently noted as a hard-to-beat baseline.
 - **Links:** [Repo](https://github.com/jensengroup/GB_GA)
 - **Popularity:** 97 GitHub stars · licence on record: MIT
-
-### GraphINVENT
-
-**neural-model** · by AstraZeneca · small params · needs about 4 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2020 · stale
-
-- **What it does:** Graph-based generative model.
-- **Good at:** Graph generation baseline
-- **Weak at:** Archived
-- **Research note (no link, unverified):** Archived.
-- **Links:** [Repo](https://github.com/MolecularAI/GraphINVENT)
-- **Popularity:** 379 GitHub stars · licence on record: MIT
-- **How it works, from the project's page** (picked by a model, not rewritten): “GraphINVENT is a platform for graph-based molecular generation using graph neural networks.” “GraphINVENT uses a tiered deep neural network architecture to probabilistically generate new molecules a single bond at a time.” [source](https://github.com/MolecularAI/GraphINVENT)
-
-### MoLeR
-
-**neural-model** · by Microsoft Research · small params · needs about 3 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021 · stale
-
-- **What it does:** Scaffold-conditioned graph generator.
-- **Good at:** Motif-based generation
-- **Weak at:** Repository archived
-- **Research note (no link, unverified):** Archive flag set.
-- **Links:** [Repo](https://github.com/microsoft/molecule-generation)
-- **Popularity:** 327 GitHub stars · licence on record: MIT
-
-### MolGPT
-
-**neural-model** · by Devalab · not stated params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021 · stale
-
-- **What it does:** Small conditional GPT over SMILES.
-- **Good at:** Property-conditioned generation baseline
-- **Weak at:** Old
-- **Research note (no link, unverified):** Baseline in papers.
-- **Links:** [Repo](https://github.com/devalab/molgpt)
-- **Popularity:** 179 GitHub stars · licence on record: MIT
 
 ### REINVENT 3
 

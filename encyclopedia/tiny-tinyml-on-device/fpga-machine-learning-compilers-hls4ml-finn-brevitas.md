@@ -199,9 +199,11 @@ A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap o
 - **What it does:** AMD's older stack for deploying CNN inference on Xilinx edge and data-center FPGAs through a fixed DPU overlay. Last repo push Feb 2026.
 - **Good at:** Running standard vision CNNs on Zynq UltraScale+ without writing HLS.
 - **Weak at:** Less active than the open compilers; closed-ish toolchain pieces; fixed-overlay design, not custom dataflow.
+- **What people say:** Commenters are negative. One says it is riddled with bugs and undocumented incompatibilities, and that they could not get it working beyond the demo models. Another notes that it once took hundreds of gigabytes of disk space, and a third describes a setup that needs drivers and a Vitis AI compiler that requires a free licence.
 - **Links:** [Repo](https://github.com/Xilinx/Vitis-AI)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45401374) · [2](https://news.ycombinator.com/item?id=40622966) · [3](https://news.ycombinator.com/item?id=41029198)
 - **Popularity:** 1,820 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45401374) · [2](https://news.ycombinator.com/item?id=41029198) · [3](https://news.ycombinator.com/item?id=40622966) · [4](https://news.ycombinator.com/item?id=40616642)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40616642)
 
 ## Where to watch
 

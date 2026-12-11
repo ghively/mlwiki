@@ -1,6 +1,6 @@
 # Chord recognition
 
-*Family: [Long-tail domains](README.md) · 15 entries · maturity: mature · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 13 entries · maturity: mature · researched 2026-12-02*
 
 Estimates the chord progression (root, quality and sometimes bass note) of a recording over time.
 
@@ -29,10 +29,8 @@ No open model with clear commercial-use weights that handles bass, inversions an
 | [Omnizart](#omnizart) | library | 2 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [Sheet Sage](#sheet-sage) | neural-model | ? | ? | nvidia, cpu | not detected by GitHub (check repo) | maintained |
 | [Tsumugi-Chords](#tsumugi-chords) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | weights CC-BY-NC-4.0 (non-commercial); code MIT | active |
-| [autochord](#autochord) | neural-model | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | stale |
 | [BTC (Bi-directional Transformer for Chord recognition)](#btc-bi-directional-transformer-for-chord-recognition) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia | MIT (code); weights licence unstated upstream, a third-party GGUF conversion is tagged cc-by-nc-sa-4.0, so treat the weights as non-commercial until confirmed | stale |
 | [Chordino and NNLS-Chroma](#chordino-and-nnls-chroma) | classical-method | 0.1 GB | ≤16 GB | cpu | GPL-2.0 | stale |
-| [crema](#crema) | neural-model | 0.3 GB | ≤16 GB | cpu | BSD-2-Clause | stale |
 
 ## Entries
 
@@ -172,19 +170,6 @@ No open model with clear commercial-use weights that handles bass, inversions an
 - **Links:** [Hugging Face](https://huggingface.co/anime-song/Tsumugi-Chords) · [Repo](https://github.com/anime-song/Tsumugi-Chords)
 - **Popularity:** 5 GitHub stars · 1,713 recent downloads · licence on record: cc-by-nc-4.0
 
-### autochord
-
-**neural-model** · by community (cjbayron) · Bi-LSTM-CRF on NNLS chroma params · needs about 0.5 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2021-04 · stale
-
-- **What it does:** Python library (TensorFlow) and JavaScript viewer for recognising chords in songs, from an ISMIR 2021 late-breaking demo.
-- **Good at:** Simple chord charts; permissive licence.
-- **Weak at:** Only simplified chords; needs the Vamp NNLS plugin; Linux-first.
-- **What people say:** Users ask about aligning to bars, training the model and complex chords; it does only simplified chords according to issue replies.
-- **Links:** [Repo](https://github.com/cjbayron/autochord) · [Home](https://cjbayron.github.io/autochord/)
-- **Discussion:** [1](https://github.com/cjbayron/autochord/issues/8) · [2](https://github.com/cjbayron/autochord/issues/5)
-- **Popularity:** 166 GitHub stars · licence on record: Apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “Under the hood autochord.recognize() runs the NNLS-Chroma VAMP plugin to extract chroma features from the audio, and feeds it to a Bi-LSTM-CRF model in TensorFlow to recognize the chords.” [source](https://github.com/cjbayron/autochord)
-
 ### BTC (Bi-directional Transformer for Chord recognition)
 
 **neural-model** · by Jonggwon Park et al. · small transformer (a few million) params · needs about 0.2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT (code); weights licence unstated upstream, a third-party GGUF conversion is tagged cc-by-nc-sa-4.0, so treat the weights as non-commercial until confirmed · released 2019-06 · stale
@@ -209,17 +194,6 @@ No open model with clear commercial-use weights that handles bass, inversions an
 - **Discussion:** [1](https://github.com/cjbayron/autochord/issues/1)
 - **Popularity:** 17 GitHub stars · licence on record: GPL-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=29462914) · [2](https://news.ycombinator.com/item?id=7430568)
-
-### crema
-
-**neural-model** · by Brian McFee · small CNN-RNN params · needs about 0.3 GB of memory (estimate) · runs on cpu · licence: BSD-2-Clause · released 2017-04 · stale
-
-- **What it does:** Convolutional and recurrent estimators for music analysis, including chord estimation.
-- **Good at:** Permissive, clean API from a librosa maintainer.
-- **Weak at:** Last push May 2024; TensorFlow-era stack.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/bmcfee/crema)
-- **Popularity:** 99 GitHub stars · licence on record: BSD-2-Clause
 
 ## Where to watch
 

@@ -1,6 +1,6 @@
 # Schema-driven structured information extraction
 
-*Family: [Documents & text](README.md) · 19 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 20 entries · maturity: moving-fast · researched 2026-12-10*
 
 Takes text (or a page image) and a schema or template and returns the fields in structured form such as JSON, with the right types.
 
@@ -21,6 +21,7 @@ Small open extractors do not reliably report that a field is absent instead of i
 | [GLiNER (v1 family)](#gliner-v1-family) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
 | [GLiNER multitask (Knowledgator)](#gliner-multitask-knowledgator) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [GLiNER2 (base, large)](#gliner2-base-large) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
+| [GLiNER2 Python package](#gliner2-python-package) | library | ? | ? | cpu, nvidia, apple | Apache-2.0 | active |
 | [GLiNER2.5 (base, multi)](#gliner25-base-multi) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Instructor](#instructor) | library | <1 MB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [LangExtract](#langextract) | library | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
@@ -60,8 +61,9 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** GLiNER variant trained for multiple tasks (NER, relation extraction, summarisation-style spans) with one checkpoint.
 - **Good at:** More tasks from one encoder than plain GLiNER.
 - **Weak at:** Low download count; overlapped by GLiNER2.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports an error running the relation-extraction snippet in token-level span mode, which the maintainers say needs a newer GLiNER package. Another reports a runtime error when fine-tuning with the project notebook. Users also ask for the synthetic training data, which was later published, and ask whether the model will be supported in transformers, given slow activity on the GLiNER repository.
 - **Links:** [Hugging Face](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5)
+- **Discussion:** [1](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/2) · [2](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/5) · [3](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/1) · [4](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/9)
 - **Popularity:** 142 Hugging Face likes · 680 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Named Entity Recognition (NER): Identifies and categorizes entities such as names, organizations, dates, and other specific items in the text.” [source](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5)
 
@@ -79,6 +81,16 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **Popularity:** 2,516 GitHub stars · 107 Hugging Face likes · 168,006 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “GLiNER2 unifies Named Entity Recognition, Text Classification, Structured Data Extraction, and Relation Extraction into a single 205M parameter model.” [source](https://huggingface.co/fastino/gliner2-base-v1)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50264803) · [2](https://news.ycombinator.com/item?id=49796048)
+
+### GLiNER2 Python package
+
+**library** · by Fastino · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-07 · active
+
+- **What it does:** Python package for schema-based information extraction and text classification with GLiNER2 models. One model call handles several extraction tasks described in a schema.
+- **Good at:** Runs the GLiNER2 model family from one interface, and the same schema style covers entities, classes and structures.
+- **Weak at:** Tied to the GLiNER2 model family; other extraction models need other tools. The package is also on a fast release cycle, so pin the version.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://pypi.org/project/gliner2/)
 
 ### GLiNER2.5 (base, multi)
 
@@ -100,8 +112,9 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** Python library that uses Pydantic models as the extraction schema and retries until the LLM's reply validates; works with local servers such as Ollama and llama.cpp.
 - **Good at:** Very simple developer experience for typed extraction.
 - **Weak at:** Retries cost tokens; relies on the model following the schema.
-- **Research note (no link, unverified):** One of the most common libraries recommended for schema extraction with any LLM backend.
+- **What people say:** One commenter reports using Instructor to force model output into a predefined Pydantic model, and says the output is guaranteed to fit that model.
 - **Links:** [Repo](https://github.com/567-labs/instructor)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46349308)
 - **Popularity:** 14,168 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/567-labs/instructor/pull/916) · [2](https://github.com/567-labs/instructor/pull/1392) · [3](https://github.com/567-labs/instructor/pull/135) · [4](https://github.com/567-labs/instructor/pull/439)
 
@@ -139,9 +152,10 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter building a streaming voice pipeline says they use this model as the LLM and that it works well for their use case. Another comment says it works well as the LLM after switching from Nemotron 3.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46752256) · [2](https://news.ycombinator.com/item?id=46742667)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### NuExtract-2.0 (2B, 4B, 8B)
@@ -192,10 +206,11 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** MoE general model; fast on Macs and 24 GB GPUs.
 - **Good at:** Summarisation, schema extraction, query rewriting at speed.
 - **Weak at:** Weaker reasoning than dense 32B.
+- **What people say:** Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=47370701) · [3](https://news.ycombinator.com/item?id=46537097) · [4](https://news.ycombinator.com/item?id=46526698) · [5](https://news.ycombinator.com/item?id=46522661)
 - **Popularity:** 327 Hugging Face likes · 250,136 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46522661) · [2](https://news.ycombinator.com/item?id=46537097) · [3](https://news.ycombinator.com/item?id=48566516)
 
 ### Qwen3-32B (Q4_K_M)
 
@@ -204,9 +219,10 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** Dense general model with thinking mode, usable for summarisation, extraction and rewriting.
 - **Good at:** Long document summaries, JSON extraction.
 - **Weak at:** Dense 32B is slower than the A3B MoE.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3)
 - **Popularity:** 80 Hugging Face likes · 123,282 recent downloads · licence on record: apache-2.0
 
 ### ReaderLM-v2

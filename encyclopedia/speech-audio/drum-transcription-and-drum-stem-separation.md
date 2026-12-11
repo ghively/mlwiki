@@ -1,6 +1,6 @@
 # Drum transcription and drum stem separation
 
-*Family: [Speech & audio](README.md) · 8 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 7 entries · maturity: moving-fast · researched 2026-12-02*
 
 Writes the drum hits in a recording as MIDI (transcription) or splits a drum track into kick, snare, toms, hi-hat and cymbals (separation).
 
@@ -25,7 +25,6 @@ No commercial-friendly open model gives high-quality full-mix drum transcription
 | [DrumSep (Hybrid Demucs, inagoy)](#drumsep-hybrid-demucs-inagoy) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [DrumSep MDX23C (aufr33 and jarredou)](#drumsep-mdx23c-aufr33-and-jarredou) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, amd | No licence stated for the original weights; some ports label it 'other' or non-commercial | maintained |
 | [LarsNet](#larsnet) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Weights CC-BY-NC-4.0; code licence not stated; StemGMD dataset CC-BY-4.0 | maintained |
-| [ADTLib](#adtlib) | neural-model | 0.5 GB | ≤16 GB | cpu | BSD-2-Clause | stale |
 
 ## Entries
 
@@ -117,18 +116,6 @@ No commercial-friendly open model gives high-quality full-mix drum transcription
 - **Links:** [Hugging Face](https://huggingface.co/JosefKuchar/LarsNet) · [Repo](https://github.com/polimi-ispl/larsnet) · [Paper](https://arxiv.org/pdf/2312.09663.pdf)
 - **Discussion:** [1](https://github.com/polimi-ispl/larsnet/issues/1)
 - **Popularity:** 108 GitHub stars · licence on record: cc-by-nc-4.0
-
-### ADTLib
-
-**neural-model** · by Carl Southall et al. · small params · needs about 0.5 GB of memory (estimate) · runs on cpu · licence: BSD-2-Clause · released 2016 · stale
-
-- **What it does:** Earlier open automatic drum transcription library detecting kick, snare and hi-hat onsets.
-- **Good at:** Permissively licensed and simple.
-- **Weak at:** Only three classes; old code (last push 2024-04).
-- **Research note (no link, unverified):** Superseded in practice by ADTOF and newer models.
-- **Links:** [Repo](https://github.com/CarlSouthall/ADTLib)
-- **Popularity:** 210 GitHub stars · licence on record: BSD-2-Clause
-- **Discussions that name it:** [1](https://github.com/CarlSouthall/ADTLib/issues/9) · [2](https://github.com/CarlSouthall/ADTLib/issues/10) · [3](https://github.com/CarlSouthall/ADTLib/issues/1)
 
 ## Where to watch
 

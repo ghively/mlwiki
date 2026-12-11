@@ -19,11 +19,11 @@ No open, general neural background subtractor works across cameras without per-s
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [BGSLibrary](#bgslibrary) | library | 0.2 GB | ≤16 GB | cpu | MIT | maintained |
-| [CoTracker3](#cotracker3) | neural-model | ? | ? | nvidia, cpu | CC-BY-NC (mostly; some parts MIT/Apache-2.0) | active |
-| [Frame differencing and running-average background](#frame-differencing-and-running-average-background) | classical-method | 50 MB | ≤16 GB | cpu, phone, mcu, browser | Free (public methods) | mature |
+| [CoTracker3](#cotracker3) | neural-model | 0.1 GB | ≤16 GB | nvidia, cpu | CC-BY-NC (mostly; some parts MIT/Apache-2.0) | active |
+| [Frame differencing and running-average background](#frame-differencing-and-running-average-background) | classical-method | 50 MB | ≤16 GB | cpu, phone, mcu, browser | Free (public methods) | maintained |
 | [Frigate](#frigate) | tool-app | 4 GB | ≤16 GB | cpu, nvidia, amd, npu | MIT | active |
 | [Kerberos Agent (kerberos.io)](#kerberos-agent-kerberosio) | tool-app | 0.2 GB | ≤16 GB | cpu, phone | MIT | active |
-| [Lucas-Kanade and Farneback optical flow (OpenCV)](#lucas-kanade-and-farneback-optical-flow-opencv) | classical-method | 0.1 GB | ≤16 GB | cpu, phone, mcu | Apache-2.0 (OpenCV) | mature |
+| [Lucas-Kanade and Farneback optical flow (OpenCV)](#lucas-kanade-and-farneback-optical-flow-opencv) | classical-method | 0.1 GB | ≤16 GB | cpu, phone, mcu | Apache-2.0 (OpenCV) | maintained |
 | [MEMFOF](#memfof) | neural-model | 4 GB | ≤16 GB | nvidia | BSD-3-Clause | active |
 | [Moonfire NVR](#moonfire-nvr) | tool-app | 0.2 GB | ≤16 GB | cpu | GPL-3.0-or-later | maintained |
 | [Motion (the motion daemon)](#motion-the-motion-daemon) | tool-app | 0.1 GB | ≤16 GB | cpu, phone | GPL-3.0 | maintained |
@@ -56,7 +56,7 @@ No open, general neural background subtractor works across cameras without per-s
 
 ### CoTracker3
 
-**neural-model** · by Meta FAIR / Oxford VGG · memory need unknown · runs on nvidia, cpu · licence: CC-BY-NC (mostly; some parts MIT/Apache-2.0) · released 2024-10 · active
+**neural-model** · by Meta FAIR / Oxford VGG · needs about 0.1 GB of memory (estimate) · runs on nvidia, cpu · licence: CC-BY-NC (mostly; some parts MIT/Apache-2.0) · released 2024-10 · active
 
 - **What it does:** Transformer that tracks any pixel or a grid of points through a video, in offline or sliding-window online mode.
 - **Good at:** Long-range point tracking through occlusion.
@@ -69,7 +69,7 @@ No open, general neural background subtractor works across cameras without per-s
 
 ### Frame differencing and running-average background
 
-**classical-method** · by Textbook methods · needs about 50 MB of memory (estimate) · runs on cpu, phone, mcu, browser · licence: Free (public methods) · released unknown · mature
+**classical-method** · by Textbook methods · needs about 50 MB of memory (estimate) · runs on cpu, phone, mcu, browser · licence: Free (public methods) · released unknown · maintained
 
 - **What it does:** Compare the current frame to the previous one or to an exponentially averaged background, threshold the difference and group changed pixels into boxes; the basis of most DIY and NVR motion detectors.
 - **Good at:** Near-zero cost, works on microcontrollers and in browsers, easy to explain and tune.
@@ -107,7 +107,7 @@ No open, general neural background subtractor works across cameras without per-s
 
 ### Lucas-Kanade and Farneback optical flow (OpenCV)
 
-**classical-method** · by OpenCV (Lucas and Kanade; Farneback) · needs about 0.1 GB of memory (estimate) · runs on cpu, phone, mcu · licence: Apache-2.0 (OpenCV) · released 1981 · mature
+**classical-method** · by OpenCV (Lucas and Kanade; Farneback) · needs about 0.1 GB of memory (estimate) · runs on cpu, phone, mcu · licence: Apache-2.0 (OpenCV) · released 1981 · maintained
 
 - **What it does:** Sparse (pyramidal Lucas-Kanade tracking of corners) and dense (Farneback polynomial expansion) estimates of how pixels move between two frames.
 - **Good at:** CPU-only motion vectors for tracking, stabilisation and speed estimation.
@@ -271,7 +271,9 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** Pixel-level change detectors that combine colour and local binary similarity patterns with self-adjusting thresholds; strong pre-deep-learning references for tough scenes.
 - **Good at:** Handle illumination change and camouflage better than basic mixture models, available in BGSLibrary for OpenCV 4.
 - **Weak at:** Heavier on CPU than MOG2 and no longer developed.
+- **What people say:** One Stack Overflow question asks how to feed a six-channel image, made from a frame and its SuBSENSE background, into a Keras CNN, after OpenCV could not save such an image.
 - **Links:** [Repo](https://github.com/andrewssobral/bgslibrary)
+- **Discussion:** [1](https://stackoverflow.com/questions/60425531)
 - **Popularity:** 2,279 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The BGSLibrary (Background Subtraction Library) is a comprehensive C++ framework designed for background subtraction in computer vision applications, particularly for detecting moving objects in video streams.” [source](https://github.com/andrewssobral/bgslibrary)
 - **Discussions that name it:** [1](https://github.com/andrewssobral/bgslibrary/issues/181) · [2](https://github.com/andrewssobral/bgslibrary/issues/44) · [3](https://github.com/andrewssobral/bgslibrary/issues/104) · [4](https://github.com/andrewssobral/bgslibrary/issues/72) · [5](https://github.com/andrewssobral/bgslibrary/issues/39)

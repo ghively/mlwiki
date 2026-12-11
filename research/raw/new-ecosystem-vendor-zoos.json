@@ -383,11 +383,15 @@
      "does": "A Windows-maintained copy of ONNX Runtime that runs ONNX models locally and dynamically downloads vendor execution providers (AMD GPU, NVIDIA NvTensorRtRtx, Intel OpenVINO, Qualcomm QNN, AMD VitisAI, experimental WebGPU) so apps don't have to bundle IHV SDKs; feeds Microsoft's Foundry Local model catalog.",
      "good_at": "letting one ONNX model/app target NPU, GPU or CPU across different Windows PCs without separate builds per vendor SDK; EPs stay centrally updated by Windows rather than the app",
      "weak_at": "NPU and vendor-specific GPU EPs require Windows 11 24H2+ and matching drivers; it is a runtime/EP-management layer, not itself a source of models (models come from Foundry Local, Hugging Face, etc.); each EP carries its own separate licence to accept",
-     "people_say": "",
+     "people_say": "One commenter describes Windows ML as an inference framework with vendor-agnostic support across CPU, NPU and GPU. Another says Microsoft's recent developer conference focused heavily on local AI and Windows ML.",
      "links": {
       "home": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50027716",
+      "https://news.ycombinator.com/item?id=48389140"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MediaTek Genio IoT AI Hub Model Zoo (NeuroPilot)",

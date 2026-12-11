@@ -1,6 +1,6 @@
 # Security-domain and offensive-security LLMs
 
-*Family: [Security & ops](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Security & ops](README.md) · 19 entries · maturity: moving-fast · researched 2026-12-10*
 
 Language models tuned or continued-pretrained on security text (threat reports, CVEs, advisories, exploit write-ups) to answer security questions, triage alerts and reason about vulnerabilities, with a separate offensive-security branch that removes refusals.
 
@@ -24,11 +24,14 @@ No independently validated small security LLM; nearly all quality claims come fr
 | [Foundation-Sec-8B (base)](#foundation-sec-8b-base) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [Foundation-Sec-8B-Instruct and 1.1-8B-Instruct](#foundation-sec-8b-instruct-and-11-8b-instruct) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | other: NOTICE states Llama 3.1 Community License plus Cisco changes under Apache-2.0 | active |
 | [Foundation-Sec-8B-Reasoning](#foundation-sec-8b-reasoning) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | other: NOTICE states Llama 3.1 Community License plus Cisco changes under Apache-2.0 | active |
+| [Imperum-CybersecurityLLM-v1.0](#imperum-cybersecurityllm-v10) | neural-model | 25.4 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Llama-Primus-Merged](#llama-primus-merged) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT tag on the Hub (built on Llama-3.1-8B-Instruct, so Llama terms apply); gated download form | maintained |
 | [Qwensploit and other abliterated cyber merges (community)](#qwensploit-and-other-abliterated-cyber-merges-community) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 per card, subject to upstream licence compatibility | active |
 | [Qwensploit-V2 27B CyberSecurity (Q4_K_M)](#qwensploit-v2-27b-cybersecurity-q4_k_m) | neural-model | 20 GB | 32 GB class | nvidia, apple, amd, cpu | other | active |
 | [RavenX-CyberAgent 35B-A3B (Q4_K_M)](#ravenx-cyberagent-35b-a3b-q4_k_m) | neural-model | 24 GB | 32 GB class | nvidia, apple, amd, cpu | apache-2.0 | active |
 | [SecGPT (1.5B, 7B, 14B)](#secgpt-15b-7b-14b) | neural-model | 10 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
+| [security-slm-unsloth-1.5b](#security-slm-unsloth-15b) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Titus-CybersecurityLLM-v1.0](#titus-cybersecurityllm-v10) | neural-model | 25.4 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Trendyol-Cybersecurity-LLM Qwen3-32B (Q4_K_M)](#trendyol-cybersecurity-llm-qwen3-32b-q4_k_m) | neural-model | 22 GB | 32 GB class | nvidia, apple, amd, cpu | apache-2.0 | maintained |
 | [WhiteRabbitNeo V3-7B (now DeepHat-V1-7B)](#whiterabbitneo-v3-7b-now-deephat-v1-7b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 plus a custom extension with usage restrictions (no military use, no harm to minors, and others) | active |
 | [Lily-Cybersecurity-7B-v0.2](#lily-cybersecurity-7b-v02) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | superseded |
@@ -46,7 +49,7 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **Weak at:** Dual-use content; licence label does not match the base model; maker claims safety constraints but behaviour is community-tuned.
 - **What people say:** One commenter asked how to run it locally inside Docker on an 8 GB M1 MacBook, and whether a more powerful machine was needed.
 - **Links:** [Hugging Face](https://huggingface.co/AlicanKiraz0/Cybersecurity-BaronLLM_Offensive_Security_LLM_Q6_K_GGUF)
-- **Family** (as declared on Hugging Face): quantized from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): quantized from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47088771)
 - **Popularity:** 400 Hugging Face likes · 5,779 recent downloads · licence on record: mit
 
@@ -119,6 +122,16 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **How it works, from the project's page** (picked by a model, not rewritten): “Llama-3.1-FoundationAI-SecurityLLM-8B-Reasoning (Foundation-Sec-8B-Reasoning) is an open-weight, 8-billion parameter instruction-tuned language model specialized for cybersecurity applications.” [source](https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Non-security use cases - The model is specifically optimized for cybersecurity and may not perform as well on general tasks as models trained for broader applications.” “The model may struggle to understand the complex interrelationships between systems, users, and data in order to provide accurate context.” [source](https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning)
 
+### Imperum-CybersecurityLLM-v1.0
+
+**neural-model** · by IMPERUM B.V. · 35B total, about 3B active (MoE) params · needs about 25.4 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-08 · active
+
+- **What it does:** A cybersecurity LLM fine-tuned from Qwen3.6-35B-A3B for application security, DFIR, SOC and detection-engineering work. It is distributed as a single GGUF file for llama.cpp.
+- **Good at:** Mixture-of-experts design keeps per-token compute at roughly a 3B model; the Q4_K_M file is about 20 GB, so it fits a 32 GB-class machine.
+- **Weak at:** Large download and memory use compared with the 1.5B to 4B security models; the Q8_0 file needs about 36 GB and is out of scope.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/IMPERUM/Imperum-CybersecurityLLM-v1.0-GGUF)
+
 ### Llama-Primus-Merged
 
 **neural-model** · by Trend Micro AI Lab · 8.0B params · needs about 6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT tag on the Hub (built on Llama-3.1-8B-Instruct, so Llama terms apply); gated download form · released 2025-02 · maintained
@@ -126,9 +139,10 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** Llama-3.1-8B-Instruct with continued pretraining on the Primus security corpus and a merge to keep instruction following; companion open datasets (Primus-Seed, FineWeb, Instruct, Reasoning).
 - **Good at:** Open security training data and a documented recipe; good for building your own security tune.
 - **Weak at:** Gated access form; the MIT label does not cancel Llama's licence; the 70B Nemotron variants are too large for 16 GB.
-- **Research note (no link, unverified):** Modest uptake (hundreds of downloads); used mainly for the datasets.
+- **What people say:** One thread reports about 30 minutes to load and about 40 minutes per response, much slower than Llama 3.1 8B. A maintainer asks for reproducible code and environment details.
 - **Links:** [Hugging Face](https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged) · [Paper](https://arxiv.org/abs/2502.11191)
 - **Family** (as declared on Hugging Face): fine-tuned from [trendmicro-ailab/Llama-Primus-Base](https://huggingface.co/trendmicro-ailab/Llama-Primus-Base)
+- **Discussion:** [1](https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged/discussions/1)
 - **Popularity:** 16 Hugging Face likes · 699 recent downloads · licence on record: mit
 
 ### Qwensploit and other abliterated cyber merges (community)
@@ -162,9 +176,10 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** Abliterated Qwen3.6-35B-A3B MoE tuned for pentesting, bug-bounty and tool calling; Q4_K_M GGUF is 21.7 GB.
 - **Good at:** Agentic security workflows with tool calling; fast decode since only ~3B active.
 - **Weak at:** Abliterated community model; safety removed, claims unverified.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the GGUF fails to load in Ollama with a missing-tensor error. Users ask for a 27B dense variant and an F16 build, and the authors reply that they ship only Q4_K_M and Q8_0. One thread questions whether a pentest report from the model is a hallucination.
 - **Links:** [Hugging Face](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated)
+- **Discussion:** [1](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/3) · [2](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/7) · [3](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/6) · [4](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/9)
 - **Popularity:** 232 Hugging Face likes · 14,940 recent downloads · licence on record: apache-2.0
 
 ### SecGPT (1.5B, 7B, 14B)
@@ -177,6 +192,28 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **Research note (no link, unverified):** Community quantizers publish many GGUFs of it, but little discussion in English.
 - **Links:** [Hugging Face](https://huggingface.co/clouditera/SecGPT-14B)
 - **Popularity:** 4 Hugging Face likes · 47 recent downloads · licence on record: apache-2.0
+
+### security-slm-unsloth-1.5b
+
+**neural-model** · by Nguuma · 1.5B params · needs about 1.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-03 · active
+
+- **What it does:** A 1.5B reasoning model fine-tuned from a DeepSeek-R1 distill of Qwen 1.5B for security questions such as penetration-testing and threat-analysis prompts. It ships as a GGUF file for llama.cpp and Ollama.
+- **Good at:** Small footprint for an offline security assistant on modest hardware; the card points to its chain-of-thought style of answers.
+- **Weak at:** A 1.5B model has limited depth. The card reports its own internal evaluation only, with no independent evaluation found.
+- **What people say:** One thread reports that the repository holds two model files that do not match its name, and the maintainer points to the final fine-tuned GGUF file as the one to use.
+- **Links:** [Hugging Face](https://huggingface.co/Nguuma/security-slm-unsloth-1.5b)
+- **Discussion:** [1](https://huggingface.co/Nguuma/security-slm-unsloth-1.5b/discussions/1)
+
+### Titus-CybersecurityLLM-v1.0
+
+**neural-model** · by Alican Kiraz · 35B total, about 3B active (MoE) params · needs about 25.4 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-05 · active
+
+- **What it does:** A Turkish-first cybersecurity assistant fine-tuned from Qwen3.6-35B-A3B for SOC alert triage, DFIR checklists, threat hunting and detection-logic drafting. The Q4_K_M GGUF file is for llama.cpp-compatible runtimes; an MLX 4-bit build is also published.
+- **Good at:** Turkish-language security assistance alongside English; the Q4_K_M file is about 20 GB and fits a 32 GB-class machine.
+- **Weak at:** Specialised for Turkish and SOC-style prompts; broader coverage of other languages and tasks is not described in the card.
+- **What people say:** Users ask why the BF16 build is not in the repository, and replies speculate that it was withheld to limit abliterated derivatives, while the Q4_K_M build is described as a proof of concept.
+- **Links:** [Hugging Face](https://huggingface.co/AlicanKiraz0/Titus-CybersecurityLLM-v1.0-Q4_K_M-No-MTP-GGUF)
+- **Discussion:** [1](https://huggingface.co/AlicanKiraz0/Titus-CybersecurityLLM-v1.0-Q4_K_M-No-MTP-GGUF/discussions/1)
 
 ### Trendyol-Cybersecurity-LLM Qwen3-32B (Q4_K_M)
 

@@ -172,7 +172,9 @@ No open multilingual on-device keyboard LM maintained by a vendor; FUTO's offici
 - **What it does:** C++ context-aware spell checker using an n-gram language model with bindings for Python and other languages; the paid JamSpellPro adds a gradient-boosted ranker.
 - **Good at:** Uses surrounding words to choose among candidates; fast.
 - **Weak at:** Open version unchanged since 2024; you must train or download a model per language; the improved Pro version is not the open release.
+- **What people say:** Users report pip installation failing on macOS Big Sur even with SWIG installed through Homebrew, and ask how to train it for a non-Latin language such as Hindi, including what to use in place of the English alphabet file.
 - **Links:** [Repo](https://github.com/bakwc/JamSpell)
+- **Discussion:** [1](https://stackoverflow.com/questions/68589256) · [2](https://stackoverflow.com/questions/65758602)
 - **Popularity:** 666 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/bakwc/JamSpell/issues/53) · [2](https://github.com/bakwc/JamSpell/issues/133) · [3](https://github.com/bakwc/JamSpell/issues/65) · [4](https://github.com/bakwc/JamSpell/issues/24)
 

@@ -49,7 +49,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **Weak at:** Little documentation or evaluation; one-author projects; prone to the same over-editing as prompted LLMs.
 - **Research note (no link, unverified):** Usage is visible only through modest download counts.
 - **Links:** [Hugging Face](https://huggingface.co/thangalin/Qwen3.6-Grammar-Distill-GGUF)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
 - **Popularity:** 3 Hugging Face likes · 539 recent downloads · licence on record: apache-2.0
 
 ### flan-t5-large-grammar-synthesis (and base, small, XL)
@@ -223,7 +223,9 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** A context-aware spell checker that ranks candidate corrections with a trigram language model, with Python, Java and Swig bindings.
 - **Good at:** Uses surrounding words to choose among candidates; trains on your own corpus.
 - **Weak at:** Last pushed 2024; model files are large; not neural.
+- **What people say:** Users report pip installation failing on macOS Big Sur even with SWIG installed through Homebrew, and ask how to train it for a non-Latin language such as Hindi, including what to use in place of the English alphabet file.
 - **Links:** [Repo](https://github.com/bakwc/JamSpell)
+- **Discussion:** [1](https://stackoverflow.com/questions/68589256) · [2](https://stackoverflow.com/questions/65758602)
 - **Popularity:** 666 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/bakwc/JamSpell/issues/133) · [2](https://github.com/bakwc/JamSpell/issues/65) · [3](https://github.com/bakwc/JamSpell/issues/24) · [4](https://github.com/bakwc/JamSpell/issues/53) · [5](https://github.com/bakwc/JamSpell/issues/6)
 
@@ -242,7 +244,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 
 ### nlprule
 
-**library** · by Benjamin Minixhofer · needs about 0.1 GB of memory (estimate) · runs on cpu, browser · licence: MIT or Apache-2.0 (code); bundled binaries LGPL-2.1 from LanguageTool 5.2 · released unknown · stale
+**library** · by Benjamin Minixhofer · needs about 0.1 GB of memory (estimate) · runs on cpu, browser · licence: MIT or Apache-2.0 (code); bundled binaries LGPL-2.1 from LanguageTool 5.2 · released 2020-12 · stale
 
 - **What it does:** A Rust library with Python bindings that reimplements LanguageTool's rule-based grammar checking quickly for English and German, with experimental Spanish; also segmentation, POS tagging and lemmatisation.
 - **Good at:** Much faster, lower-memory LanguageTool-style rule checks embeddable in a Rust or Python app.

@@ -2950,7 +2950,9 @@
      "good_at": "Still a top baseline for feature-based ranking and tiny at serving time.",
      "weak_at": "Needs engineered features and labelled judgments or click-derived labels.",
      "people_say": "XGBoost and LightGBM users regularly discuss which objective is the real LambdaMART.",
-     "links": {},
+     "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/"
+     },
      "community_links": [
       "https://github.com/dmlc/xgboost/issues/4177"
      ]

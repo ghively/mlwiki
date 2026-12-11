@@ -94,8 +94,9 @@ No single portable open sandbox gives filesystem, network and syscall control on
 - **What it does:** Minimal KVM-based microVM monitor that boots in well under a second, used for serverless and agent code sandboxes.
 - **Good at:** Hardware-level isolation with small overhead.
 - **Weak at:** Needs KVM; guest image management.
-- **Research note (no link, unverified):** Base for many hosted agent-sandbox products.
+- **What people say:** Users ask how Firecracker differs from gVisor and Ignite, and how to build a custom kernel and ext4 root filesystem for a microVM. One question asks whether Firecracker can replace Docker in GitLab CI.
 - **Links:** [Repo](https://github.com/firecracker-microvm/firecracker)
+- **Discussion:** [1](https://stackoverflow.com/questions/56996602) · [2](https://stackoverflow.com/questions/53938944) · [3](https://stackoverflow.com/questions/59549662)
 - **Popularity:** 38,328 GitHub stars · licence on record: Apache-2.0
 
 ### Firejail

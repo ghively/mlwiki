@@ -51,7 +51,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** A scikit-learn-style toolkit for time-series classification, regression, clustering, anomaly detection and forecasting, including ROCKET, MiniRocket, HYDRA and InceptionTime.
 - **Good at:** The widest set of modern time-series classifiers and distance measures in one permissively licensed package.
 - **Weak at:** Fast-moving API; overlaps with sktime.
+- **What people say:** One commenter says aeon's advantage is a friendly deep-learning interface, with many models from a review of deep time-series classification included and with adjustable architecture settings.
 - **Links:** [Repo](https://github.com/aeon-toolkit/aeon)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=36435940)
 - **Popularity:** 1,486 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/aeon-toolkit/aeon/pull/2465) · [2](https://github.com/aeon-toolkit/aeon/pull/2382)
 
@@ -64,7 +66,7 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **Weak at:** Only meter-style data; very new.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/EnergyFM/energy-tspulse)
-- **Family** (as declared on Hugging Face): fine-tuned from [TSPulse](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#tspulse)
+- **Family** (as declared on Hugging Face): fine-tuned from [IBM Granite TSPulse r1](../security-ops/metric-anomaly-detection.md#ibm-granite-tspulse-r1)
 - **Popularity:** 46 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Energy-TSPulse is a domain-specific Time Series Foundation Model (TSFM) for energy meter data analytics, pretrained on large-scale real-world smart meter data from the EnergyBench corpus.” [source](https://huggingface.co/EnergyFM/energy-tspulse)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It can be adapted to a variety of downstream energy analytics tasks, including anomaly detection, appliance classification, and missing value imputation.” [source](https://huggingface.co/EnergyFM/energy-tspulse)
@@ -157,7 +159,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Offline change-point detection with PELT, binary segmentation, window and dynamic-programming search over several cost functions.
 - **Good at:** Locating where a series changes regime with a clear algorithmic choice.
 - **Weak at:** Offline only; you must pick a penalty or number of changes.
+- **What people say:** One commenter reports using ruptures alongside numpy, scipy and pandas to automate analysis of thousands of related signals when alerting systems flag problems.
 - **Links:** [Repo](https://github.com/deepcharles/ruptures)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=19789608)
 - **Popularity:** 2,128 GitHub stars · licence on record: BSD-2-Clause
 - **Discussions that name it:** [1](https://github.com/deepcharles/ruptures/pull/222) · [2](https://github.com/deepcharles/ruptures/pull/100) · [3](https://github.com/deepcharles/ruptures/pull/240) · [4](https://github.com/deepcharles/ruptures/pull/248) · [5](https://github.com/deepcharles/ruptures/pull/198)
 
@@ -230,7 +234,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Extracts hundreds of statistical features from each series and selects the relevant ones for a downstream classifier or regressor.
 - **Good at:** Feeding a gradient-boosted model with interpretable time-series features.
 - **Weak at:** Feature extraction is slow on large datasets; superseded by ROCKET for pure accuracy.
+- **What people say:** Several threads report that extract_relevant_features runs for many hours on large sensor datasets. Users ask how to limit extraction to specific features, such as variance and standard deviation, and how to keep only the N most relevant features. One thread reports a neural-network regression that predicts a constant value after tsfresh feature generation.
 - **Links:** [Repo](https://github.com/blue-yonder/tsfresh)
+- **Discussion:** [1](https://stackoverflow.com/questions/41148099) · [2](https://stackoverflow.com/questions/43253461) · [3](https://stackoverflow.com/questions/50426458) · [4](https://stackoverflow.com/questions/62991201)
 - **Popularity:** 9,497 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The package provides systematic time-series feature extraction by combining established algorithms from statistics, time-series analysis, signal processing, and nonlinear dynamics with a robust feature selection algorithm.” [source](https://github.com/blue-yonder/tsfresh)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=33449945) · [2](https://news.ycombinator.com/item?id=33448645) · [3](https://news.ycombinator.com/item?id=33448397) · [4](https://news.ycombinator.com/item?id=32398559)
@@ -242,7 +248,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Time-series machine learning with dynamic time warping (DTW) k-means clustering, kNN classification, shapelets and piecewise-aggregate representations.
 - **Good at:** DTW-based clustering and nearest-neighbour classification of short series.
 - **Weak at:** DTW is quadratic in length; older design than aeon.
+- **What people say:** Users ask how to cluster series of different lengths with DTW and whether zero-padding is valid. Other questions concern converting pandas rows or R data frames into the nested format that to_time_series_dataset expects, with one R reticulate thread reporting a TypeError.
 - **Links:** [Repo](https://github.com/tslearn-team/tslearn)
+- **Discussion:** [1](https://stackoverflow.com/questions/56478455) · [2](https://stackoverflow.com/questions/58577600) · [3](https://stackoverflow.com/questions/77157476) · [4](https://stackoverflow.com/questions/55662705)
 - **Popularity:** 3,197 GitHub stars · licence on record: BSD-2-Clause
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Depending on the use case, tslearn supports different tasks: classification, clustering and regression.” [source](https://github.com/tslearn-team/tslearn)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39344409) · [2](https://news.ycombinator.com/item?id=36434135) · [3](https://news.ycombinator.com/item?id=36433346) · [4](https://github.com/tslearn-team/tslearn/pull/152)
@@ -270,7 +278,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Rule-based and unsupervised time-series detectors (threshold, quantile, persist, seasonal, level-shift) that you chain into pipelines.
 - **Good at:** Transparent, explainable detectors an operator can tune.
 - **Weak at:** No releases since 2024; pandas compatibility may lag.
+- **What people say:** Users report a matplotlib style error (seaborn-whitegrid not valid) when running ADTK plots. Others hit a 'Series does not follow any known frequency' error with SeasonalAD after resampling, and ask how to filter the boolean anomaly output.
 - **Links:** [Repo](https://github.com/arundo/adtk)
+- **Discussion:** [1](https://stackoverflow.com/questions/78019854) · [2](https://stackoverflow.com/questions/62391189) · [3](https://stackoverflow.com/questions/71476726)
 - **Popularity:** 1,215 GitHub stars · licence on record: MPL-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=21559543) · [2](https://github.com/arundo/adtk/issues/99) · [3](https://github.com/arundo/adtk/issues/152)
 

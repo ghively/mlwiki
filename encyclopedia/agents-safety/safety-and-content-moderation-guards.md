@@ -172,7 +172,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **Weak at:** Two stacked licences; fixed categories; 8B is the practical floor.
 - **What people say:** Download volume is mostly through third-party FP8 and NVFP4 merges; limited discussion.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/)
 - **Popularity:** 27 Hugging Face likes · 9,188 recent downloads · licence on record: other
 
@@ -183,8 +183,9 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** Multimodal safety classifier for prompts and responses.
 - **Good at:** Image + text moderation in one model; 24 GB bf16 (a w4a16 quant exists, ~8 GB, under band).
 - **Weak at:** Large for a classifier; licence restrictions.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report errors running Llama Guard 4 with vLLM and with transformers, including a ZeroDivisionError and a TypeError in the cache code, and one thread says a specific preview build of transformers got the example running. Users ask how to apply custom safety categories, since the category-passing method used with the earlier Llama Guard 3 appears to no longer work as expected. One thread asks whether it can classify image-only inputs, and maintainers say it is not meant for that.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-Guard-4-12B)
+- **Discussion:** [1](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/14) · [2](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/17) · [3](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/21) · [4](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/15)
 - **Popularity:** 141 Hugging Face likes · 169,163 recent downloads · licence on record: other
 
 ### Model2Vec guard classifiers (enguard tiny-guard family)
@@ -357,7 +358,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **Weak at:** Superseded by Nemotron 3.5 Content Safety, which merges it with the multimodal model.
 - **Research note (no link, unverified):** Mostly picked up for abliterated and GGUF re-uploads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model)
+- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 4B-it](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#gemma-3-4b-it)
 - **Popularity:** 31 Hugging Face likes · 1,768 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Its primary use case is to serve as a customizable, high-performance classifier to enforce content safety and adherence to specific guidelines.” [source](https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B)
 

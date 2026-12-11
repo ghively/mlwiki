@@ -77,9 +77,11 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** An open machine-learning compiler that generates optimised code for many targets, including microcontroller deployment paths.
 - **Good at:** Compiler-level optimisation and many backends.
 - **Weak at:** Steeper learning curve; the research could not confirm the current status of the microcontroller-specific docs.
+- **What people say:** Commenters describe ML compilers such as Apache TVM as taking a trained model's graph and generating specialised kernels, which one says can beat generic PyTorch or TensorFlow kernels with relative ease.
 - **Links:** [Repo](https://github.com/apache/tvm)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44145235) · [2](https://news.ycombinator.com/item?id=44151956)
 - **Popularity:** 13,936 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44151956) · [2](https://news.ycombinator.com/item?id=44145235) · [3](https://news.ycombinator.com/item?id=42384523)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42384523)
 
 ### Brevitas and QKeras (quantisation-aware training)
 
@@ -163,8 +165,9 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** An MLIR-based compiler and runtime that lowers models to a unified IR from datacenter to mobile and embedded targets.
 - **Good at:** Modern compiler architecture and very active development.
 - **Weak at:** Embedded paths are less documented than TFLM.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports building a Lean 4 framework that compiles to StableHLO MLIR and runs on GPU through IREE.
 - **Links:** [Repo](https://github.com/iree-org/iree) · [Home](https://iree.dev/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48088624)
 - **Popularity:** 4,041 GitHub stars · licence on record: Apache-2.0
 
 ### LiteRT converter and quantisation tooling
@@ -217,11 +220,12 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** An ONNX-to-C compiler that emits a single C file with compile-time allocated buffers and no library dependency beyond the standard maths library.
 - **Good at:** Dependency-free C that any toolchain can compile.
 - **Weak at:** Float-oriented; floating-point hardware recommended.
+- **What people say:** One commenter recommends onnx2c as a route for targeting ONNX models on microcontrollers.
 - **Links:** [Repo](https://github.com/kraiskil/onnx2c)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43895634)
 - **Popularity:** 429 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Onnx2c is a ONNX to C compiler.” [source](https://github.com/kraiskil/onnx2c)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Onnx2c's target is "Tiny ML", meaning running the inference on microcontrollers.” [source](https://github.com/kraiskil/onnx2c)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43895634)
 
 ### Sony Model Compression Toolkit (MCT)
 

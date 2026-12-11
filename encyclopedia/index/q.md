@@ -1,6 +1,6 @@
 # Q
 
-267 entries. [All letters](../INDEX.md) · [families](../README.md)
+290 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Q-Align / OneAlign](../long-tail-domains/photo-quality-metrics.md#q-align--onealign) — Photo quality metrics
 - [Q-Align / OneAlign](../vision/aesthetic-scoring-and-photo-culling.md#q-align--onealign) — Aesthetic scoring and photo culling
@@ -12,8 +12,11 @@
 - [QDax and pyribs (quality-diversity)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#qdax-and-pyribs-quality-diversity) — Evolutionary and black-box optimisation
 - [Qdrant](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#qdrant) — Vector indexes and local vector databases
 - [Qdrant hybrid queries (prefetch, RRF, weighted RRF, DBSF)](../retrieval-embeddings/hybrid-search-fusion.md#qdrant-hybrid-queries-prefetch-rrf-weighted-rrf-dbsf) — Hybrid search fusion
+- [Qdrant MCP server (mcp-server-qdrant)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#qdrant-mcp-server-mcp-server-qdrant) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Qdrant quantization (scalar, product, binary, 1.5/2-bit, TurboQuant)](../retrieval-embeddings/embedding-compression.md#qdrant-quantization-scalar-product-binary-152-bit-turboquant) — Embedding compression
+- [QED-Nano](../mid-size-single-job-llms/small-math-reasoners.md#qed-nano) — Small math reasoners
 - [Qianfan-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#qianfan-ocr) — Document OCR and parsing (small VLMs)
+- [Qianfan-OCR](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#qianfan-ocr) — Document-management AI (paperless pipelines)
 - [QKMRZScanner](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#qkmrzscanner) — Barcode, QR code and machine-readable-zone reading
 - [Qlib](../time-series-tabular-classic-ml/financial-candlestick-models.md#qlib) — Financial candlestick models
 - [QMD (local hybrid search CLI and MCP server)](../agents-safety/memory-extraction-and-query-expansion.md#qmd-local-hybrid-search-cli-and-mcp-server) — Memory extraction and query expansion
@@ -40,6 +43,7 @@
 - [Qualcomm Lightweight-Face-Detection](../vision/face-recognition-and-clustering.md#qualcomm-lightweight-face-detection) — Face recognition and clustering
 - [QuantLib](../mid-size-single-job-llms/finance-llms.md#quantlib) — Finance LLMs
 - [Quark-Engine](../security-ops/android-app-malware-analysis.md#quark-engine) — Android app malware analysis
+- [Quarto](../runtimes-tooling-serving/notebooks-and-reproducible-report-generation-jupyter-quarto-papermill-.md#quarto) — Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)
 - [query-expansion Qwen2.5 and Llama-3.2 GGUFs (s-emanuilov)](../documents-text/query-rewriting.md#query-expansion-qwen25-and-llama-32-ggufs-s-emanuilov) — Query rewriting
 - [Query-expansion-Qwen2.5 (3B, 7B) GGUF](../agents-safety/memory-extraction-and-query-expansion.md#query-expansion-qwen25-3b-7b-gguf) — Memory extraction and query expansion
 - [QuickMT](../documents-text/machine-translation.md#quickmt) — Machine translation
@@ -48,12 +52,14 @@
 - [QuickSRNetSmall int8 for Arm Ethos-U (ExecuTorch)](../tiny-tinyml-on-device/tiny-super-resolution.md#quicksrnetsmall-int8-for-arm-ethos-u-executorch) — Tiny super-resolution
 - [Quickwit](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#quickwit) — Classic keyword search ranking (BM25)
 - [QuiltNet-B-32 (Quilt-1M)](../science-bio-medical/pathology-and-histology-foundation-models.md#quiltnet-b-32-quilt-1m) — Pathology and histology foundation models
+- [quivr](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#quivr) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [QuPath](../science-bio-medical/pathology-and-histology-foundation-models.md#qupath) — Pathology and histology foundation models
 - [QuRater-1.3B (QuRating)](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#qurater-13b-qurating) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
 - [Qwen Code](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#qwen-code) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [Qwen Code and Mistral Vibe](../mid-size-single-job-llms/small-coding-agents.md#qwen-code-and-mistral-vibe) — Small coding agents
 - [qwen-32B-legal (Q4_K_M)](../mid-size-single-job-llms/legal-llms.md#qwen-32b-legal-q4_k_m) — Legal LLMs
-- [Qwen-Audio-3.1-Jev-Tiny](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#qwen-audio-31-jev-tiny) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [Qwen-Agent](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#qwen-agent) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [Qwen-Audio-3.1-Jev-Tiny](../speech-audio/audio-question-decision-models.md#qwen-audio-31-jev-tiny) — Audio question ("decision") models
 - [Qwen-Image](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#qwen-image) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
 - [Qwen-Image (original / 2512)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-original--2512) — Text-to-image (general)
 - [Qwen-Image (Q8_0 GGUF)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-q8_0-gguf) — Text-to-image (general)
@@ -101,6 +107,7 @@
 - [Qwen2.5-Omni-7B](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#qwen25-omni-7b) — Small omni (any-to-any) models with text, image and audio in and speech out
 - [Qwen2.5-Omni-7B (bf16)](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#qwen25-omni-7b-bf16) — Small omni (any-to-any) models with text, image and audio in and speech out
 - [Qwen2.5-VL 3B / 7B](../vision/small-vision-language-models-image-chat.md#qwen25-vl-3b--7b) — Small vision-language models (image chat)
+- [Qwen2.5-VL-32B-Instruct](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen25-vl-32b-instruct) — Mid-size vision-language models
 - [Qwen2.5-VL-32B-Instruct (Q4_K_M)](../documents-text/document-ocr-and-parsing-small-vlms.md#qwen25-vl-32b-instruct-q4_k_m) — Document OCR and parsing (small VLMs)
 - [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b) — Video question answering (small video LLMs)
 - [Qwen2.5-VL-3B floor plan adapters (SFT and GRPO)](../vision/floor-plan-raster-parsing.md#qwen25-vl-3b-floor-plan-adapters-sft-and-grpo) — Floor-plan raster parsing
@@ -110,25 +117,33 @@
 - [Qwen3-0.6B (as a distillation base)](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#qwen3-06b-as-a-distillation-base) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
 - [qwen3-0.6b-dictation-polish](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#qwen3-06b-dictation-polish) — Dictation transcript clean-up and rewrite models
 - [Qwen3-1.7B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen3-17b) — Tiny language models (100-600M)
+- [Qwen3-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-14b) — General-purpose small chat and reasoning LLMs (1-14B)
+- [Qwen3-30B-A3B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-30b-a3b) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Qwen3-30B-A3B (Q4_K_M GGUF)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen3-30b-a3b-q4_k_m-gguf) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
+- [Qwen3-30B-A3B-Instruct-2507](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-30b-a3b-instruct-2507) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../documents-text/summarization.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Summarization
 - [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../documents-text/schema-driven-structured-information-extraction.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Schema-driven structured information extraction
-- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Prompt enhancers and text-encoder LLMs for image and video generators
-- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Book and long-document summarisation
 - [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Small coding agents
 - [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/long-context-specialists.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Long-context specialists
+- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#qwen3-30b-a3b-instruct-2507-q4_k_m) — Book and long-document summarisation
+- [Qwen3-30B-A3B-Thinking-2507](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-30b-a3b-thinking-2507) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Qwen3-30B-A3B-Thinking-2507 (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#qwen3-30b-a3b-thinking-2507-q4_k_m) — Small math reasoners
+- [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Qwen3-32B (Q4_K_M GGUF)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen3-32b-q4_k_m-gguf) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [Qwen3-32B (Q4_K_M)](../documents-text/summarization.md#qwen3-32b-q4_k_m) — Summarization
 - [Qwen3-32B (Q4_K_M)](../documents-text/schema-driven-structured-information-extraction.md#qwen3-32b-q4_k_m) — Schema-driven structured information extraction
+- [Qwen3-32B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-32b-q4_k_m) — Small coding agents
 - [Qwen3-32B (Q4_K_M)](../long-tail-domains/legal-text-models.md#qwen3-32b-q4_k_m) — Legal text models
 - [Qwen3-32B (Q4_K_M)](../long-tail-domains/tutoring-and-question-generation.md#qwen3-32b-q4_k_m) — Tutoring and question generation
 - [Qwen3-32B (Q4_K_M)](../long-tail-domains/automated-essay-and-short-answer-grading.md#qwen3-32b-q4_k_m) — Automated essay and short-answer grading
-- [Qwen3-32B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-32b-q4_k_m) — Small coding agents
+- [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b) — General-purpose small chat and reasoning LLMs (1-14B)
+- [Qwen3-4B-Instruct (Hailo-10H build)](../ecosystems-hubs-catalogs/hailo-model-zoo-and-raspberry-pi-ai-hat.md#qwen3-4b-instruct-hailo-10h-build) — Hailo Model Zoo and Raspberry Pi AI HAT
 - [Qwen3-4B-Instruct-2507](../documents-text/summarization.md#qwen3-4b-instruct-2507) — Summarization
 - [Qwen3-4B-Instruct-2507 and similar small instruct models as quiz and tutor engines](../long-tail-domains/tutoring-and-question-generation.md#qwen3-4b-instruct-2507-and-similar-small-instruct-models-as-quiz-and-tutor-engines) — Tutoring and question generation
 - [Qwen3-4B-RPG-Roleplay-V2](../mid-size-single-job-llms/creative-writing-and-roleplay.md#qwen3-4b-rpg-roleplay-v2) — Creative writing and roleplay
 - [Qwen3-4B-Thinking-2507](../mid-size-single-job-llms/small-math-reasoners.md#qwen3-4b-thinking-2507) — Small math reasoners
+- [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [Qwen3-8B Cooking Assistant](../long-tail-domains/recipe-generation.md#qwen3-8b-cooking-assistant) — Recipe generation
 - [Qwen3-8B Houdini VEX v11](../mid-size-single-job-llms/engine-verified-language-coders.md#qwen3-8b-houdini-vex-v11) — Engine-verified language coders
 - [Qwen3-ASR (0.6B and 1.7B)](../ecosystems-hubs-catalogs/modelscope.md#qwen3-asr-06b-and-17b) — ModelScope
@@ -175,9 +190,9 @@
 - [Qwen3-VL-30B-A3B-Instruct (Q4_K_M GGUF)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#qwen3-vl-30b-a3b-instruct-q4_k_m-gguf) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
 - [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../documents-text/document-ocr-and-parsing-small-vlms.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Document OCR and parsing (small VLMs)
 - [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../documents-text/receipt-and-invoice-extraction-to-json.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Receipt and invoice extraction to JSON
+- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Mid-size vision-language models
 - [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../long-tail-domains/meal-photo-calorie-estimation.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Meal photo calorie estimation
 - [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Shelf price-tag and nutrition-label extraction
-- [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen3-vl-30b-a3b-instruct-q4_k_m) — Mid-size vision-language models
 - [Qwen3-VL-30B-A3B-Instruct (Q4_K_M, MoE)](../vision/small-vision-language-models-image-chat.md#qwen3-vl-30b-a3b-instruct-q4_k_m-moe) — Small vision-language models (image chat)
 - [Qwen3-VL-32B-Instruct (Q4_K_M + mmproj)](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#qwen3-vl-32b-instruct-q4_k_m--mmproj) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
 - [Qwen3-VL-32B-Instruct (Q4_K_M GGUF)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#qwen3-vl-32b-instruct-q4_k_m-gguf) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
@@ -185,10 +200,10 @@
 - [Qwen3-VL-32B-Instruct (Q4_K_M)](../documents-text/receipt-and-invoice-extraction-to-json.md#qwen3-vl-32b-instruct-q4_k_m) — Receipt and invoice extraction to JSON
 - [Qwen3-VL-32B-Instruct (Q4_K_M)](../documents-text/chart-and-figure-to-data-table.md#qwen3-vl-32b-instruct-q4_k_m) — Chart and figure to data table
 - [Qwen3-VL-32B-Instruct (Q4_K_M)](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#qwen3-vl-32b-instruct-q4_k_m) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
+- [Qwen3-VL-32B-Instruct (Q4_K_M)](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen3-vl-32b-instruct-q4_k_m) — Mid-size vision-language models
 - [Qwen3-VL-32B-Instruct (Q4_K_M)](../long-tail-domains/meal-photo-calorie-estimation.md#qwen3-vl-32b-instruct-q4_k_m) — Meal photo calorie estimation
 - [Qwen3-VL-32B-Instruct (Q4_K_M)](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#qwen3-vl-32b-instruct-q4_k_m) — Shelf price-tag and nutrition-label extraction
 - [Qwen3-VL-32B-Instruct (Q4_K_M)](../long-tail-domains/retail-product-recognition-and-shelf-analytics.md#qwen3-vl-32b-instruct-q4_k_m) — Retail product recognition and shelf analytics
-- [Qwen3-VL-32B-Instruct (Q4_K_M)](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen3-vl-32b-instruct-q4_k_m) — Mid-size vision-language models
 - [Qwen3-VL-32B-Instruct (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#qwen3-vl-32b-instruct-q4_k_m) — Small vision-language models (image chat)
 - [Qwen3-VL-32B-Instruct (Q4_K_M)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#qwen3-vl-32b-instruct-q4_k_m) — Visual grounding and pointing (referring expressions to boxes or points)
 - [Qwen3-VL-32B-Instruct (Q4_K_M)](../vision/video-question-answering-small-video-llms.md#qwen3-vl-32b-instruct-q4_k_m) — Video question answering (small video LLMs)
@@ -219,15 +234,17 @@
 - [Qwen3.5 small series (0.8B, 2B, 4B, 9B)](../mid-size-single-job-llms/multilingual-small-chat.md#qwen35-small-series-08b-2b-4b-9b) — Multilingual small chat
 - [qwen3.5 small sizes (0.8B-9B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen35-small-sizes-08b-9b) — Ollama library
 - [Qwen3.5-0.8B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen35-08b) — Tiny language models (100-600M)
+- [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m) — Small coding agents
 - [Qwen3.5-27B (Q4_K_M)](../long-tail-domains/legal-text-models.md#qwen35-27b-q4_k_m) — Legal text models
 - [Qwen3.5-27B (Q4_K_M)](../long-tail-domains/tutoring-and-question-generation.md#qwen35-27b-q4_k_m) — Tutoring and question generation
 - [Qwen3.5-27B (Q4_K_M)](../long-tail-domains/automated-essay-and-short-answer-grading.md#qwen35-27b-q4_k_m) — Automated essay and short-answer grading
-- [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m) — Small coding agents
 - [Qwen3.5-27B (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#qwen35-27b-q4_k_m) — Small vision-language models (image chat)
+- [Qwen3.5-2B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen35-2b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [Qwen3.5-2B (general VLM for document QA)](../documents-text/document-question-answering-legacy.md#qwen35-2b-general-vlm-for-document-qa) — Document question answering (legacy)
-- [Qwen3.5-35B-A3B (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#qwen35-35b-a3b-q4_k_m) — Book and long-document summarisation
 - [Qwen3.5-35B-A3B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-35b-a3b-q4_k_m) — Small coding agents
+- [Qwen3.5-35B-A3B (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#qwen35-35b-a3b-q4_k_m) — Book and long-document summarisation
 - [Qwen3.5-35B-A3B (Q4_K_M, MoE)](../vision/small-vision-language-models-image-chat.md#qwen35-35b-a3b-q4_k_m-moe) — Small vision-language models (image chat)
+- [Qwen3.5-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen35-4b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [Qwen3.5-4B (thinking)](../mid-size-single-job-llms/small-math-reasoners.md#qwen35-4b-thinking) — Small math reasoners
 - [Qwen3.5-4B 3D-Coder and GLB-3D-Coder](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#qwen35-4b-3d-coder-and-glb-3d-coder) — Blender / bpy and 3D scripting coders
 - [Qwen3.5-4B and Gemma 4 E2B/E4B as proofreaders](../documents-text/spelling-and-grammar-checking.md#qwen35-4b-and-gemma-4-e2be4b-as-proofreaders) — Spelling and grammar checking
@@ -239,10 +256,12 @@
 - [Qwen3.5-4B-Wazuh-Triage-LoRA](../security-ops/log-anomaly-detection.md#qwen35-4b-wazuh-triage-lora) — Log anomaly detection
 - [Qwen3.5-9B](../mid-size-single-job-llms/small-coding-agents.md#qwen35-9b) — Small coding agents
 - [Qwen3.5-9B](../mid-size-single-job-llms/long-context-specialists.md#qwen35-9b) — Long-context specialists
+- [Qwen3.5-9B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen35-9b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [Qwen3.5-9B (thinking)](../mid-size-single-job-llms/small-math-reasoners.md#qwen35-9b-thinking) — Small math reasoners
 - [Qwen3.5-9B / Gemma-4-E4B Uncensored 'Aggressive'](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen35-9b--gemma-4-e4b-uncensored-aggressive) — Abliterated / uncensored builds
 - [Qwen3.5-9B Defiant Fable (Heretic, NEO IMATRIX, MTP)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen35-9b-defiant-fable-heretic-neo-imatrix-mtp) — Abliterated / uncensored builds
 - [Qwen3.5-9B-OpenSCAD-Instruct](../long-tail-domains/text-to-cad.md#qwen35-9b-openscad-instruct) — Text-to-CAD
+- [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b) — Ollama library
 - [Qwen3.6-27B (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-27b-q4_k_m) — Tool / function calling small LLMs
 - [Qwen3.6-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-27b-q4_k_m) — Small coding agents
 - [Qwen3.6-27B (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#qwen36-27b-q4_k_m) — Small vision-language models (image chat)
@@ -251,6 +270,10 @@
 - [Qwen3.6-35B-A3B (Q4_K_M, MoE)](../vision/video-question-answering-small-video-llms.md#qwen36-35b-a3b-q4_k_m-moe) — Video question answering (small video LLMs)
 - [Qwen3.6-35B-A3B (UD-Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-35b-a3b-ud-q4_k_m) — Tool / function calling small LLMs
 - [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m) — Small coding agents
+- [Qwen3.8-27B](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen38-27b) — Mid-size vision-language models
+- [Qwen3.8-27B](../vision/small-vision-language-models-image-chat.md#qwen38-27b) — Small vision-language models (image chat)
+- [Qwen3.8-27B (UD-Q4_K_M)](../vision/small-vision-language-models-image-chat.md#qwen38-27b-ud-q4_k_m) — Small vision-language models (image chat)
+- [Qwen3.8-27B Uncensored HauhauCS Aggressive (MTP GGUF)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen38-27b-uncensored-hauhaucs-aggressive-mtp-gguf) — Abliterated / uncensored builds
 - [Qwen3Guard (Gen 0.6B, 4B and Stream 0.6B)](../documents-text/toxicity-and-profanity-detection.md#qwen3guard-gen-06b-4b-and-stream-06b) — Toxicity and profanity detection
 - [Qwen3Guard-Gen (0.6B / 4B / 8B)](../agents-safety/safety-and-content-moderation-guards.md#qwen3guard-gen-06b--4b--8b) — Safety and content-moderation guards
 - [Qwen3Guard-Gen (0.6B / 4B / 8B)](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#qwen3guard-gen-06b--4b--8b) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)

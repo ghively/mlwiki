@@ -22,7 +22,7 @@ Few open predictive process-monitoring models are maintained: the research found
 | [bupaR (bupaverse)](#bupar-bupaverse) | library | 1 GB | ≤16 GB | cpu | MIT | maintained |
 | [Disco (Fluxicon)](#disco-fluxicon) | tool-app | 4 GB | ≤16 GB | cpu | proprietary, paid (buy button on site; terms not stated on the page read) | maintained |
 | [Inductive Miner, Alpha Miner and Heuristics Miner (discovery algorithms)](#inductive-miner-alpha-miner-and-heuristics-miner-discovery-algorithms) | classical-method | 0.5 GB | ≤16 GB | cpu | n/a (algorithms, implemented in pm4py and ProM) | active |
-| [Object-centric event logs (OCEL) and object-centric discovery](#object-centric-event-logs-ocel-and-object-centric-discovery) | classical-method | 2 GB | ≤16 GB | cpu | n/a (data standard and algorithms; implementations in pm4py and Rust4PM) | moving-fast |
+| [Object-centric event logs (OCEL) and object-centric discovery](#object-centric-event-logs-ocel-and-object-centric-discovery) | classical-method | 2 GB | ≤16 GB | cpu | n/a (data standard and algorithms; implementations in pm4py and Rust4PM) | active |
 | [pm4py](#pm4py) | library | 2 GB | ≤16 GB | cpu | AGPL-3.0 (commercial licence also sold) | active |
 | [ProM](#prom) | tool-app | 4 GB | ≤16 GB | cpu | GPL core, LGPL plug-ins | maintained |
 | [Rust4PM](#rust4pm) | library | 1 GB | ≤16 GB | cpu, browser | Apache-2.0 | active |
@@ -79,7 +79,7 @@ Few open predictive process-monitoring models are maintained: the research found
 
 ### Object-centric event logs (OCEL) and object-centric discovery
 
-**classical-method** · by community (OCEL standard, Aachen and Eindhoven groups) · needs about 2 GB of memory (estimate) · runs on cpu · licence: n/a (data standard and algorithms; implementations in pm4py and Rust4PM) · released 2020 · moving-fast
+**classical-method** · by community (OCEL standard, Aachen and Eindhoven groups) · needs about 2 GB of memory (estimate) · runs on cpu · licence: n/a (data standard and algorithms; implementations in pm4py and Rust4PM) · released 2020 · active
 
 - **What it does:** Extends process mining to events that touch several objects (an order, its items and a delivery) so one log can describe real multi-object processes.
 - **Good at:** Capturing real ERP data without flattening it into one case notion.

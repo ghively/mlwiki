@@ -563,11 +563,17 @@
      "does": "Java bi-flow generator and analyser (formerly ISCXFlowMeter) that produced the feature CSVs behind CIC-IDS2017 and related datasets.",
      "good_at": "Reproduces the features of many published IDS datasets.",
      "weak_at": "Java, jnetpcap and Gradle build; 12 open pull requests; feature definitions are not stable across forks, so results are hard to compare.",
-     "people_say": "Has 719 stars and 305 forks, showing many people keep their own variants. I did not read forum threads about it.",
+     "people_say": "Users report build and setup trouble: a Gradle build fails because the jnetpcap 1.4.1 dependency cannot be found, and a Ubuntu beginner cannot run the Python cicflowmeter package. Others ask how to read the output CSV in real time, and one reports that a correlation matrix fails because text columns such as the flow ID are not numeric.",
      "links": {
       "repo": "https://github.com/ahlashkari/CICFlowMeter"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/61939324",
+      "https://stackoverflow.com/questions/75538820",
+      "https://stackoverflow.com/questions/73354125",
+      "https://stackoverflow.com/questions/71636025"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ntopng",
@@ -1628,7 +1634,7 @@
      "runs_on": [
       "cpu"
      ],
-     "licence": "unknown",
+     "licence": "apache-2.0",
      "released": "2025-07",
      "status": "active",
      "does": "Multilingual text classifier for fraud with continuous learning; typical of Hub fraud models that classify messages rather than score behaviour.",

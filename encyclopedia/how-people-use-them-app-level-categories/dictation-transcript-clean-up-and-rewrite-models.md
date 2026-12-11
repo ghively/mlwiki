@@ -18,18 +18,18 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [dictation-cleanup-qwen3.5-4b](#dictation-cleanup-qwen35-4b) | neural-model | 3.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | early |
+| [dictation-cleanup-qwen3.5-4b](#dictation-cleanup-qwen35-4b) | neural-model | 3.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [fullstop-punctuation-multilang-large](#fullstop-punctuation-multilang-large) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
-| [Glimpse C1 2B](#glimpse-c1-2b) | neural-model | ? | ? | apple, nvidia, amd | Custom Glimpse C1 licence (free in the Glimpse app and for personal use; redistribution, hosting and training on outputs need written permission); base is Apache-2.0 | active |
+| [Glimpse C1 2B](#glimpse-c1-2b) | neural-model | 4.5 GB | ≤16 GB | apple, nvidia, amd | Custom Glimpse C1 licence (free in the Glimpse app and for personal use; redistribution, hosting and training on outputs need written permission); base is Apache-2.0 | active |
 | [Handy (with optional LLM post-processing)](#handy-with-optional-llm-post-processing) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT (name and logo not open) | active |
 | [herald-cleanup-1.7B](#herald-cleanup-17b) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [NeMo text processing (inverse text normalization)](#nemo-text-processing-inverse-text-normalization) | classical-method | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
 | [punctuators (punctuation_fullstop_truecase)](#punctuators-punctuation_fullstop_truecase) | neural-model | 1 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
-| [qwen3-0.6b-dictation-polish](#qwen3-06b-dictation-polish) | neural-model | 1 GB | ≤16 GB | cpu, phone, apple, nvidia | Apache-2.0 | early |
+| [qwen3-0.6b-dictation-polish](#qwen3-06b-dictation-polish) | neural-model | 1 GB | ≤16 GB | cpu, phone, apple, nvidia | Apache-2.0 | active |
 | [S1-mini](#s1-mini) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 plus a clause that it must keep the name S1-mini by Superwhisper | active |
 | [Sumi](#sumi) | tool-app | ? | ? | apple, nvidia, cpu | GPL-3.0 | active |
 | [Umless-Lite-0.8B (and Umless app)](#umless-lite-08b-and-umless-app) | neural-model | 1 GB | ≤16 GB | cpu, apple, nvidia | Apache-2.0 (bundled Parakeet CC-BY-4.0, Whisper MIT, Qwen Apache-2.0) | active |
-| [utter-dictation-cleanup (Qwen3-1.7B)](#utter-dictation-cleanup-qwen3-17b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | early |
+| [utter-dictation-cleanup (Qwen3-1.7B)](#utter-dictation-cleanup-qwen3-17b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Whispering (Epicenter)](#whispering-epicenter) | tool-app | ? | ? | cpu, apple, nvidia, browser | AGPL-3.0 (parent repository epicenter) | active |
 | [transcription-cleanup-llama3.2-1b](#transcription-cleanup-llama32-1b) | neural-model | 1 GB | ≤16 GB | apple | unknown (not shown on the card) | stale |
 
@@ -37,7 +37,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 
 ### dictation-cleanup-qwen3.5-4b
 
-**neural-model** · by community (hasanchadaram) · 4B params · needs about 3.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · early
+**neural-model** · by community (hasanchadaram) · 4B params · needs about 3.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · active
 
 - **What it does:** Qwen3.5-4B LoRA that edits dictated text: strips fillers, applies self-corrections and spoken punctuation, and formats lists and email bodies while keeping names, numbers and negation.
 - **Good at:** Q4_K_M file about 2.6 GiB; the card is unusually frank about its limits.
@@ -55,13 +55,14 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Token-classification model that restores punctuation in transcribed speech for English, German, French and Italian via the deepmultilingualpunctuation package.
 - **Good at:** Most downloaded punctuation restorer; works on any length text.
 - **Weak at:** Trained on parliamentary speech so other domains vary; colons and hyphens are unreliable; no casing or filler removal.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether only sentence-ending full stops can be restored, since the model predicts all punctuation marks. One thread compares it with felflare/bert-restore-punctuation and says the other model worked better on Whisper transcripts. A German-language report says the model over-predicts periods in interview transcripts. One thread asks about hosted inference, which is answered.
 - **Links:** [Hugging Face](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large)
+- **Discussion:** [1](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/3) · [2](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/7) · [3](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/11) · [4](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/4)
 - **Popularity:** 182 Hugging Face likes · 670,429 recent downloads · licence on record: mit
 
 ### Glimpse C1 2B
 
-**neural-model** · by Glimpse · 2B (LoRA on a ternary 2-bit Bonsai base) params · memory need unknown · runs on apple, nvidia, amd · licence: Custom Glimpse C1 licence (free in the Glimpse app and for personal use; redistribution, hosting and training on outputs need written permission); base is Apache-2.0 · released 2026-10 · active
+**neural-model** · by Glimpse · 2B (LoRA on a ternary 2-bit Bonsai base) params · needs about 4.5 GB of memory (estimate) · runs on apple, nvidia, amd · licence: Custom Glimpse C1 licence (free in the Glimpse app and for personal use; redistribution, hosting and training on outputs need written permission); base is Apache-2.0 · released 2026-10 · active
 
 - **What it does:** Cleanup adapter that removes false starts, resolves corrections, adds punctuation, handles spoken commands such as bullet lists and follows writing modes from formal email to chat.
 - **Good at:** Very compact ternary base; runs in the Glimpse app on Mac (Metal) and Windows (Vulkan).
@@ -117,14 +118,15 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Restores punctuation, true-case and sentence boundaries in one pass and runs from an ONNX file via the punctuators package; multilingual variants exist.
 - **Good at:** Light CPU-only step that can sit between an ASR engine and an LLM.
 - **Weak at:** Trained on news text so conversational input can go wrong; acronym handling is unpredictable.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Threads report that splitting long input into parts for distributed inference roughly doubled runtime, that several sentences sometimes come back as one element, and that already cased or punctuated input gives odd output. One user asks about NVIDIA Riva, and the author replies that the model will not load in mainline NeMo.
 - **Links:** [Hugging Face](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english)
+- **Discussion:** [1](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/6) · [2](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/5) · [3](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/4) · [4](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/9)
 - **Popularity:** 18 Hugging Face likes · 8,972 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This model accepts as input lower-cased, unpunctuated English text and performs in one pass punctuation restoration, true-casing (capitalization), and sentence boundary detection (segmentation).” [source](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english)
 
 ### qwen3-0.6b-dictation-polish
 
-**neural-model** · by community (liangyue36) · 0.6B params · needs about 1 GB of memory (estimate) · runs on cpu, phone, apple, nvidia · licence: Apache-2.0 · released 2026-11 · early
+**neural-model** · by community (liangyue36) · 0.6B params · needs about 1 GB of memory (estimate) · runs on cpu, phone, apple, nvidia · licence: Apache-2.0 · released 2026-11 · active
 
 - **What it does:** Tiny Qwen3-0.6B text normaliser for Chinese and English dictation output, shipped as GGUF.
 - **Good at:** Smallest of the Qwen-based cleanup models; Chinese plus English.
@@ -172,7 +174,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 
 ### utter-dictation-cleanup (Qwen3-1.7B)
 
-**neural-model** · by community (hpal007) · 1.7B params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-10 · early
+**neural-model** · by community (hpal007) · 1.7B params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-10 · active
 
 - **What it does:** Qwen3-1.7B fine-tune for speech-to-text cleanup in English and Hindi, shipped as GGUF; also available as an MLX 6-bit build.
 - **Good at:** Includes Hindi; small enough for a laptop.

@@ -270,30 +270,6 @@
      ]
     },
     {
-     "name": "ml6team keyphrase-extraction-distilbert-inspec",
-     "org": "ML6",
-     "kind": "neural-model",
-     "params": "about 66M",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple",
-      "browser"
-     ],
-     "licence": "MIT",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "Smaller DistilBERT version of the same token-classification keyphrase tagger, with KPTimes and OpenKP variants for news and web text.",
-     "good_at": "CPU-friendly tagging when KBIR is too heavy; news and web variants exist.",
-     "weak_at": "Lower quality than KBIR; same short-text and 512-token limits.",
-     "people_say": "Little discussion; used as the lightweight fallback in the same family.",
-     "links": {
-      "hf": "https://huggingface.co/ml6team/keyphrase-extraction-distilbert-inspec"
-     },
-     "community_links": []
-    },
-    {
      "name": "KeyBART",
      "org": "Bloomberg",
      "kind": "neural-model",
@@ -1176,11 +1152,14 @@
      "does": "7B multi-dialect SQL model from the Chat2DB database client project.",
      "good_at": "Multi-dialect training for MySQL, PostgreSQL and similar.",
      "weak_at": "No updates since 2024.",
-     "people_say": "No practitioner thread read.",
+     "people_say": "One thread reports that the sample code needed several fixes before it ran: a stray blank line caused a syntax error, the pipeline call needed a pad_token_id argument, and the example's table schema had to be edited before it generated SQL. A commenter also criticizes the sample code as rushed, and a later reply reports success after the changes.",
      "links": {
       "hf": "https://huggingface.co/Chat2DB/Chat2DB-SQL-7B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Chat2DB/Chat2DB-SQL-7B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "distil-qwen3-4b-text2sql",
@@ -1558,29 +1537,6 @@
      "community_links": []
     },
     {
-     "name": "castorini t5-base-canard",
-     "org": "Waterloo Castorini lab",
-     "kind": "neural-model",
-     "params": "0.22B",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "not declared on the Hub",
-     "released": "2021-06",
-     "status": "superseded",
-     "does": "T5-base trained on the CANARD dataset to turn a follow-up question into a self-contained one given the conversation history.",
-     "good_at": "Classic conversational query rewriting baseline.",
-     "weak_at": "2021 model, small training set, no maintained successor from the same group.",
-     "people_say": "No practitioner thread read.",
-     "links": {
-      "hf": "https://huggingface.co/castorini/t5-base-canard"
-     },
-     "community_links": []
-    },
-    {
      "name": "doc2query / docT5query and BeIR query-gen",
      "org": "Castorini, BeIR and doc2query contributors",
      "kind": "neural-model",
@@ -1790,7 +1746,7 @@
      ],
      "licence": "Apache-2.0 (Russian); varies",
      "released": "2026-04",
-     "status": "moving-fast",
+     "status": "active",
      "does": "Community re-trainings of the QMD query-expansion recipe for other languages and bases (adsholoko ja, AGmind ru, Qwen3.5-2B GGUF, LFM2.5-1.2B).",
      "good_at": "Show the recipe is being cloned; small and local.",
      "weak_at": "Per-language quality unreviewed.",
@@ -2553,11 +2509,14 @@
      "does": "Classifiers trained on real user-to-LLM chats (ToxicChat) rather than comments, aimed at moderating prompts.",
      "good_at": "Prompt-style toxicity and jailbreak-adjacent text, with open licences.",
      "weak_at": "Small download counts; narrower than guard models.",
-     "people_say": "No thread read.",
+     "people_say": "One thread reports that the model card rendered incorrectly, and the maintainers say a later pull request fixed it.",
      "links": {
       "hf": "https://huggingface.co/Intel/toxic-prompt-roberta"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Intel/toxic-prompt-roberta/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLiGuard-300M",
@@ -2702,11 +2661,16 @@
      "does": "Fast Python profanity censoring with leetspeak and unicode variant handling from a word list.",
      "good_at": "Predictable word-list behaviour and masking.",
      "weak_at": "List-based false positives (the Scunthorpe problem); last push 2024-05.",
-     "people_say": "No thread read.",
+     "people_say": "Users ask for faster alternatives when checking very large datasets, since per-row checking took days on a million-row frame. Others ask how to change the library's internals, such as the replacement function, by monkeypatching it. One Discord bot thread reports an error when the library is used in an auto-moderation cog.",
      "links": {
       "repo": "https://github.com/snguyenthanh/better_profanity"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/73630207",
+      "https://stackoverflow.com/questions/75221569",
+      "https://stackoverflow.com/questions/68795507"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "obscenity (Node.js) and rustrict (Rust)",
@@ -2869,7 +2833,7 @@
      ],
      "licence": "OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata)",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Fresh Japanese-language toxicity encoders fine-tuned from ModernBERT-ja and Tohoku BERT.",
      "good_at": "Fills a gap for Japanese moderation on CPU.",
      "weak_at": "Brand new, near-zero downloads, no independent reports.",
@@ -2892,7 +2856,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Toxicity and safety classifiers in three sizes; the small one is built on the multilingual mmBERT-small encoder.",
      "good_at": "Size ladder lets you pick CPU-friendly speed.",
      "weak_at": "New and unreviewed.",
@@ -3380,30 +3344,6 @@
      ]
     },
     {
-     "name": "T5 article and abstract title generators",
-     "org": "community (fabiochiu, czearing, Callidior, pbmstrk and others)",
-     "kind": "neural-model",
-     "params": "60M to 770M",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple",
-      "browser"
-     ],
-     "licence": "mixed: MIT (czearing), Apache-2.0 (Callidior), many undeclared",
-     "released": "2022-05",
-     "status": "stale",
-     "does": "T5 and BERT2BERT models trained on Medium article titles, arXiv abstracts and news to propose a title from text.",
-     "good_at": "Established small baselines for article-style titles; t5-small variants run anywhere.",
-     "weak_at": "Not chat-oriented; training licences unclear; no updates since 2022 to 2023.",
-     "people_say": "The Medium-trained t5-base and t5-small versions each have about ten likes and several hundred downloads, so they are used as starting points.",
-     "links": {
-      "hf": "https://huggingface.co/fabiochiu/t5-small-medium-title-generation"
-     },
-     "community_links": []
-    },
-    {
      "name": "Multilingual title and headline generators (sonoisa, gsarti it5, UBC-NLP AraT5)",
      "org": "community and university labs",
      "kind": "neural-model",
@@ -3486,7 +3426,7 @@
      ],
      "licence": "other (see card)",
      "released": "2026-09",
-     "status": "early",
+     "status": "active",
      "does": "230M Liquid LFM2.5 fine-tune for generating session titles in the OpenCode coding agent, with GGUF builds.",
      "good_at": "Tiny task-specific title writer.",
      "weak_at": "Tuned for coding sessions.",

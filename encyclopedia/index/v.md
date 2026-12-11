@@ -1,6 +1,6 @@
 # V
 
-226 entries. [All letters](../INDEX.md) · [families](../README.md)
+235 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [V-Express](../generation-image-3d-animation/portrait-animation.md#v-express) — Portrait animation
 - [V-JEPA 2](../robotics-games-simulation/world-models-and-interactive-video.md#v-jepa-2) — World models and interactive video
@@ -20,6 +20,8 @@
 - [Valhalla](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#valhalla) — Geocoding and routing (non-ML infrastructure)
 - [VAMP (Vector-Accelerated Motion Planning)](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#vamp-vector-accelerated-motion-planning) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [Vampire](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#vampire) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
+- [Vane (formerly Perplexica)](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#vane-formerly-perplexica) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
+- [Vane (formerly Perplexica)](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#vane-formerly-perplexica) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [Vanna (archived)](../documents-text/table-question-answering-legacy.md#vanna-archived) — Table question answering (legacy)
 - [Vanna and WrenAI (open text-to-SQL frameworks)](../documents-text/text-to-sql.md#vanna-and-wrenai-open-text-to-sql-frameworks) — Text-to-SQL
 - [VAR (Visual AutoRegressive modeling)](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#var-visual-autoregressive-modeling) — Unconditional / class-conditional image generation
@@ -30,9 +32,11 @@
 - [vec1 (SQLite official vector module)](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#vec1-sqlite-official-vector-module) — Vector indexes and local vector databases
 - [VectorChord-bm25](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#vectorchord-bm25) — Classic keyword search ranking (BM25)
 - [Vela agent guard (secrets, injection, risky tool calls)](../agents-safety/agent-defence-frameworks.md#vela-agent-guard-secrets-injection-risky-tool-calls) — Agent defence frameworks
+- [Velociraptor](../security-ops/malware-and-file-scanning-static.md#velociraptor) — Malware and file scanning (static)
 - [VelvetVoice](../tiny-tinyml-on-device/tiny-text-to-speech.md#velvetvoice) — Tiny text-to-speech
 - [vengi (voxedit)](../generation-image-3d-animation/voxel-and-brick-models.md#vengi-voxedit) — Voxel and brick models
 - [Venn-ABERS](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#venn-abers) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
+- [Verba](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#verba) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [VerbatimRAG extractor (verbatim-rag-modern-bert-v2, acl-verbatim-modernbert)](../documents-text/extractive-question-answering-legacy.md#verbatimrag-extractor-verbatim-rag-modern-bert-v2-acl-verbatim-modernbert) — Extractive question answering (legacy)
 - [Verde](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#verde) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
 - [VeriCoder (Qwen 14B and Gemma 12B)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#vericoder-qwen-14b-and-gemma-12b) — Hardware description (Verilog/RTL) coders
@@ -42,6 +46,7 @@
 - [VeriReason (1.5B, 3B, 7B)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#verireason-15b-3b-7b) — Hardware description (Verilog/RTL) coders
 - [VeriScore claim extractor (mistral_based_claim_extractor)](../documents-text/claim-extraction.md#veriscore-claim-extractor-mistral_based_claim_extractor) — Claim extraction
 - [VeriThoughts reasoning models](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#verithoughts-reasoning-models) — Hardware description (Verilog/RTL) coders
+- [verl (Volcano Engine Reinforcement Learning for LLMs)](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#verl-volcano-engine-reinforcement-learning-for-llms) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [VERSA](../speech-audio/audio-quality-aesthetics-scoring.md#versa) — Audio quality / aesthetics scoring
 - [VersaPRM](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#versaprm) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
 - [Versatile Thermostat](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#versatile-thermostat) — Home statistical sensors (Bayesian, filters)
@@ -76,6 +81,7 @@
 - [VibeVoice-Realtime 0.5B](../tiny-tinyml-on-device/tiny-text-to-speech.md#vibevoice-realtime-05b) — Tiny text-to-speech
 - [VibeVoice-Realtime-0.5B](../speech-audio/text-to-speech.md#vibevoice-realtime-05b) — Text-to-speech
 - [ViCLIP](../vision/video-embeddings-and-video-text-retrieval.md#viclip) — Video embeddings and video-text retrieval
+- [VictoriaMetrics](../security-ops/observability-stacks-for-metrics-logs-and-traces-prometheus-grafana-lo.md#victoriametrics) — Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)
 - [VictoriaMetrics vmanomaly](../security-ops/metric-anomaly-detection.md#victoriametrics-vmanomaly) — Metric anomaly detection
 - [viddexa nsfw-detection-2 (nano / mini)](../vision/nsfw-image-detection.md#viddexa-nsfw-detection-2-nano--mini) — NSFW image detection
 - [Video Depth Anything](../generation-video-music-sound/2d-to-stereo-3d-video.md#video-depth-anything) — 2D-to-stereo 3D video
@@ -89,9 +95,9 @@
 - [Video2X](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#video2x) — 2D in-betweening (cartoon frame interpolation)
 - [Video2X](../generation-video-music-sound/video-to-video-and-video-upscaling.md#video2x) — Video-to-video and video upscaling
 - [Video2X](../generation-video-music-sound/frame-interpolation.md#video2x) — Frame interpolation
+- [Video2X](../tiny-tinyml-on-device/tiny-super-resolution.md#video2x) — Tiny super-resolution
 - [Video2X](../vision/photo-and-footage-restoration-and-colourisation.md#video2x) — Photo and footage restoration and colourisation
 - [Video2X](../vision/image-upscaling-super-resolution.md#video2x) — Image upscaling (super-resolution)
-- [Video2X](../tiny-tinyml-on-device/tiny-super-resolution.md#video2x) — Tiny super-resolution
 - [VideoChat-Flash (2B / 7B)](../vision/video-question-answering-small-video-llms.md#videochat-flash-2b--7b) — Video question answering (small video LLMs)
 - [VideoChat3 (4B)](../vision/video-question-answering-small-video-llms.md#videochat3-4b) — Video question answering (small video LLMs)
 - [VideoLLaMA3 (2B / 7B)](../vision/video-question-answering-small-video-llms.md#videollama3-2b--7b) — Video question answering (small video LLMs)
@@ -116,25 +122,26 @@
 - [Viridithas](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#viridithas) — Game-tree search engines (chess, Go)
 - [Viseron](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#viseron) — Motion and background-subtraction detection
 - [Viseron](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#viseron) — Home Assistant add-ons and HACS
+- [Viseron](../ecosystems-hubs-catalogs/open-source-nvr-hubs-scrypted.md#viseron) — Open-source NVR hubs (Scrypted)
 - [Viseron](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#viseron) — NVR / camera AI descriptions
 - [Viseron](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#viseron) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
-- [VISinger2](../speech-audio/singing-voice-synthesis.md#visinger2) — Singing voice synthesis
 - [Vision-Braille-Qwen3-8B](../long-tail-domains/braille-ocr.md#vision-braille-qwen3-8b) — Braille OCR
 - [Vision-Braille-Qwen3-8B](../long-tail-domains/braille-translation-liblouis-louis-rs.md#vision-braille-qwen3-8b) — Braille translation (liblouis, louis-rs)
 - [Vision-language models on AI Hub (Qwen3-VL 2B to 8B, Qwen2.5-VL-7B, SmolVLM2, Intern3.5-VL, LFM3-VL)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#vision-language-models-on-ai-hub-qwen3-vl-2b-to-8b-qwen25-vl-7b-smolvlm2-intern35-vl-lfm3-vl) — Qualcomm AI Hub
 - [VisionFM](../science-bio-medical/ophthalmology-and-dermatology-image-models.md#visionfm) — Ophthalmology and dermatology image models
 - [VisionKit Live Text (ImageAnalyzer) and RecognizeDocumentsRequest](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#visionkit-live-text-imageanalyzer-and-recognizedocumentsrequest) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
+- [VisionPsy2-850M](../vision/small-vision-language-models-image-chat.md#visionpsy2-850m) — Small vision-language models (image chat)
 - [VisionReasoner](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#visionreasoner) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [VisionState](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#visionstate) — Few-shot camera-state sensors (Local vision)
 - [vismatch (image-matching-models)](../vision/feature-matching.md#vismatch-image-matching-models) — Feature matching
 - [ViSQOL](../speech-audio/audio-quality-aesthetics-scoring.md#visqol) — Audio quality / aesthetics scoring
 - [VisRAG-Ret](../retrieval-embeddings/visual-document-retrieval.md#visrag-ret) — Visual document retrieval
-- [Visual Speech Recognition for Multiple Languages](../speech-audio/lip-reading.md#visual-speech-recognition-for-multiple-languages) — Lip reading
 - [VisualQuality-R1-7B](../long-tail-domains/photo-quality-metrics.md#visualquality-r1-7b) — Photo quality metrics
 - [ViT base (google/vit-base-patch16-224) and DeiT](../vision/image-classification.md#vit-base-googlevit-base-patch16-224-and-deit) — Image classification
 - [ViT fine-tunes on Oxford-IIIT Pets (37 breeds)](../long-tail-domains/pet-breed-and-animal-pose.md#vit-fine-tunes-on-oxford-iiit-pets-37-breeds) — Pet breed and animal pose
 - [vit-base-violence-detection](../vision/image-safety-moderation-beyond-nudity.md#vit-base-violence-detection) — Image safety moderation beyond nudity
 - [ViT-GPT2 image captioning](../vision/image-captioning.md#vit-gpt2-image-captioning) — Image captioning
+- [vit-prisma](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#vit-prisma) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [Viterbi, Baum-Welch and forward-backward (core HMM algorithms)](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#viterbi-baum-welch-and-forward-backward-core-hmm-algorithms) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [Vitis AI (DPU stack)](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#vitis-ai-dpu-stack) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
 - [Vitis AI (Xilinx FPGA and Versal inference stack)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#vitis-ai-xilinx-fpga-and-versal-inference-stack) — AMD Ryzen AI / Vitis AI
@@ -147,8 +154,10 @@
 - [VLA-0-Smol](../robotics-games-simulation/robot-vision-language-action-policies.md#vla-0-smol) — Robot vision-language-action policies
 - [VLA-Adapter](../robotics-games-simulation/robot-vision-language-action-policies.md#vla-adapter) — Robot vision-language-action policies
 - [VLA-JEPA](../robotics-games-simulation/robot-vision-language-action-policies.md#vla-jepa) — Robot vision-language-action policies
+- [VLAC (vision-language-action critic, 2B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#vlac-vision-language-action-critic-2b) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [VLAI severity classifier (CIRCL)](../security-ops/cve-severity-and-exploit-prediction.md#vlai-severity-classifier-circl) — CVE severity and exploit prediction
 - [VLFeat](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#vlfeat) — Classic feature detection and image processing (OpenCV)
+- [vLLM](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#vllm) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [vLLM and SGLang structured-output backends](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#vllm-and-sglang-structured-output-backends) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
 - [vLLM multi-LoRA serving](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#vllm-multi-lora-serving) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [vLLM multimodal inputs](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#vllm-multimodal-inputs) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
@@ -159,24 +168,24 @@
 - [vLLM Semantic Router fact-check classifier and HaluGate](../agents-safety/hallucination-and-grounding-checks.md#vllm-semantic-router-fact-check-classifier-and-halugate) — Hallucination and grounding checks
 - [vLLM Semantic Router mmBERT jailbreak detector](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#vllm-semantic-router-mmbert-jailbreak-detector) — Tiny jailbreak / guard classifiers
 - [vLLM Speculators](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#vllm-speculators) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
+- [vLLM-Omni](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#vllm-omni) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [VLMEvalKit](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#vlmevalkit) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [VLX-Seek 1.5 (10B) and 1.6 (0.6B, 3B)](../vision/open-vocabulary-detection.md#vlx-seek-15-10b-and-16-06b-3b) — Open-vocabulary detection
 - [vn-diacritic-vit5-base](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#vn-diacritic-vit5-base) — Transliteration, romanisation and diacritic restoration
 - [VobSub2SRT](../long-tail-domains/subtitle-ocr-pgs-vobsub-bitmap-subtitles-to-srt.md#vobsub2srt) — Subtitle OCR (PGS/VobSub bitmap subtitles to SRT)
 - [Vocal separation then Whisper (stem-then-transcribe recipe)](../speech-audio/lyrics-transcription-lyrics-to-audio-alignment-and-singing-note-transc.md#vocal-separation-then-whisper-stem-then-transcribe-recipe) — Lyrics transcription, lyrics-to-audio alignment and singing note transcription
 - [Vocalinux](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#vocalinux) — Desktop dictation apps
-- [VocalMat](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#vocalmat) — Laboratory ultrasonic vocalisation analysis
 - [Vocode (vocode-core)](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#vocode-vocode-core) — Voice agent frameworks and pipeline orchestration
 - [vocoder watermark detectors (small and large)](../speech-audio/audio-watermarking.md#vocoder-watermark-detectors-small-and-large) — Audio watermarking
 - [Vocos](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#vocos) — Neural audio codecs and vocoders
 - [voi-slop-detect-380M (and 4B sibling)](../documents-text/ai-text-slop-detection.md#voi-slop-detect-380m-and-4b-sibling) — AI-text ("slop") detection
 - [Voice Dream Reader](../long-tail-domains/ebook-to-audiobook.md#voice-dream-reader) — Ebook to audiobook
 - [voice2json and Rhasspy 3](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#voice2json-and-rhasspy-3) — Classic speech recognition (Kaldi-era)
-- [VoiceFilter (community implementations)](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#voicefilter-community-implementations) — Target-speaker extraction and multi-speaker speech separation
-- [VoiceFixer](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#voicefixer) — Speech enhancement, isolation and echo cancellation
 - [VoiceInk](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#voiceink) — Desktop dictation apps
 - [VOICEVOX (song feature)](../speech-audio/singing-voice-synthesis.md#voicevox-song-feature) — Singing voice synthesis
 - [VOID (Video Object and Interaction Deletion)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#void-video-object-and-interaction-deletion) — Video editing, inpainting and camera re-direction
 - [Voikko (libvoikko, voikko-fi)](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#voikko-libvoikko-voikko-fi) — Morphological analysers and language-specific tokenisers
+- [Voila](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#voila) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Voquill](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#voquill) — Desktop dictation apps
 - [Vosk](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#vosk) — OS built-in and SDK speech recognition
 - [Vosk](../speech-audio/low-resource-and-dialect-speech-recognition.md#vosk) — Low-resource and dialect speech recognition
@@ -186,6 +195,7 @@
 - [Vosk grammar-constrained recognition](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#vosk-grammar-constrained-recognition) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
 - [Vosk models (small and big, 20+ languages)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#vosk-models-small-and-big-20-languages) — Classic speech recognition (Kaldi-era)
 - [Vosk Server](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#vosk-server) — Classic speech recognition (Kaldi-era)
+- [Vosk server](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#vosk-server) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [Vosk with grammar and dynamic vocabulary](../speech-audio/constrained-phrase-speech-recognition.md#vosk-with-grammar-and-dynamic-vocabulary) — Constrained-phrase speech recognition
 - [Vowpal Wabbit](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#vowpal-wabbit) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [Vowpal Wabbit (contextual bandits)](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#vowpal-wabbit-contextual-bandits) — Contextual bandits and online learning (Vowpal Wabbit, River)
@@ -193,14 +203,15 @@
 - [Vowpal Wabbit hashing and MinHash / SimHash / LSH (datasketch)](../tiny-tinyml-on-device/hash-embeddings.md#vowpal-wabbit-hashing-and-minhash--simhash--lsh-datasketch) — Hash embeddings
 - [Vox-Profile emotion and trait models](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#vox-profile-emotion-and-trait-models) — Speaker traits (age, gender, emotion from voice)
 - [VoxCPM 0.5B](../tiny-tinyml-on-device/tiny-text-to-speech.md#voxcpm-05b) — Tiny text-to-speech
+- [VoxCPM2](../long-tail-domains/ebook-to-audiobook.md#voxcpm2) — Ebook to audiobook
 - [VoxCPM2](../speech-audio/voice-cloning-and-expressive-speech.md#voxcpm2) — Voice cloning and expressive speech
 - [Voxel-art style adapters (Fictiverse Voxel Art, Qwen-Image Voxel Style)](../generation-image-3d-animation/voxel-and-brick-models.md#voxel-art-style-adapters-fictiverse-voxel-art-qwen-image-voxel-style) — Voxel and brick models
 - [VoxelModel-v1](../generation-image-3d-animation/voxel-and-brick-models.md#voxelmodel-v1) — Voxel and brick models
 - [VoxelNeXt](../vision/3d-lidar-object-detection.md#voxelnext) — 3D lidar object detection
 - [Voxelorama (Pixelorama extension)](../generation-image-3d-animation/voxel-and-brick-models.md#voxelorama-pixelorama-extension) — Voxel and brick models
 - [Voxtral 4B TTS](../speech-audio/text-to-speech.md#voxtral-4b-tts) — Text-to-speech
-- [Voxtral Mini 3B](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#voxtral-mini-3b) — Speech translation, speech-to-text and speech-to-speech
 - [Voxtral Mini 3B](../speech-audio/speech-to-text-offline-transcription.md#voxtral-mini-3b) — Speech-to-text (offline transcription)
+- [Voxtral Mini 3B](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#voxtral-mini-3b) — Speech translation, speech-to-text and speech-to-speech
 - [Voxtral Mini 3B](../speech-audio/small-audio-llms-and-speech-to-speech.md#voxtral-mini-3b) — Small audio LLMs and speech-to-speech
 - [Voxtral Mini 3B (2507)](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#voxtral-mini-3b-2507) — Tiny speech recognition (CPU/phone)
 - [Voxtral Mini 4B Realtime](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#voxtral-mini-4b-realtime) — Desktop dictation apps
@@ -210,11 +221,9 @@
 - [Voxtype](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#voxtype) — Desktop dictation apps
 - [Voyager](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#voyager) — Vector indexes and local vector databases
 - [VPT and MineStudio (STEVE-1)](../robotics-games-simulation/game-playing-and-npc-agents.md#vpt-and-minestudio-steve-1) — Game-playing and NPC agents
-- [VQ-BeT and Behavior Transformers](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#vq-bet-and-behavior-transformers) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
 - [VQ-Font](../generation-image-3d-animation/font-generation.md#vq-font) — Font generation
 - [VQAScore (t2v_metrics)](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#vqascore-t2v_metrics) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
 - [VQF (versatile quaternion-based filter)](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#vqf-versatile-quaternion-based-filter) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
-- [VQFR](../vision/face-restoration.md#vqfr) — Face restoration
 - [VRMBG-3.0](../vision/background-removal-and-matting.md#vrmbg-30) — Background removal and matting
 - [VROOM](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#vroom) — Geocoding and routing (non-ML infrastructure)
 - [VROOM](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#vroom) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)

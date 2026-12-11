@@ -1,6 +1,6 @@
 # Ensembles, voting and mixture-of-agents with small models
 
-*Family: [Agents & safety](README.md) · 10 entries · maturity: growing · researched 2026-12-05*
+*Family: [Agents & safety](README.md) · 10 entries · maturity: moving-fast · researched 2026-12-05*
 
 Combine the outputs of several weak models, or many samples from one model, to get a better answer than a single pass: rank candidates with a small judge, vote, debate, aggregate in layers, or merge weights.
 
@@ -20,7 +20,7 @@ Almost none of the open code was tested with generators under 4B and a reward mo
 |---|---|---|---|---|---|---|
 | [LLM-Blender (PairRanker and GenFuser)](#llm-blender-pairranker-and-genfuser) | library | 8 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Mixture-of-Agents (MoA) reference code](#mixture-of-agents-moa-reference-code) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
-| [MoA-MLC-Chat](#moa-mlc-chat) | tool-app | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | unknown | unknown |
+| [MoA-MLC-Chat](#moa-mlc-chat) | tool-app | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | unknown |  |
 | [Model Swarms](#model-swarms) | library | 18 GB | 32 GB class | nvidia | Apache-2.0 | maintained |
 | [PairRM](#pairrm) | neural-model | 1.6 GB | ≤16 GB | cpu, nvidia, apple | MIT | maintained |
 | [search-and-learn](#search-and-learn) | library | ? | ? | nvidia | Apache-2.0 | maintained |
@@ -53,7 +53,7 @@ Almost none of the open code was tested with generators under 4B and a reward mo
 
 ### MoA-MLC-Chat
 
-**tool-app** · by severian42 (community) · 0.5B to 8B (example config) params · needs about 8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: unknown · released unknown · unknown
+**tool-app** · by severian42 (community) · 0.5B to 8B (example config) params · needs about 8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: unknown · released 2024-06
 
 - **What it does:** Gradio chat app that runs a Mixture-of-Agents setup on local models through MLC. The example config uses small reference models (Qwen2 0.5B and 1.5B, Phi-3 mini) and an 8B aggregator; rounds and models are set in a .env file.
 - **Good at:** A ready local MoA demo that mixes small reference models with one aggregator.
@@ -78,8 +78,9 @@ Almost none of the open code was tested with generators under 4B and a reward mo
 - **What it does:** A small pairwise ranker built on DeBERTa-v3-Large. It reads an instruction and two candidate answers and says which is better, so it can pick the best of several answers from other models.
 - **Good at:** Cheap best-of-N reranking of candidate answers; usable as a light evaluator or as a preference signal for RLHF tooling; runs on a laptop.
 - **Weak at:** Total context is only 2048 tokens (about 1224 for the prompt and 412 per candidate), so long answers get cut. Model card has no dedicated limitations section.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how PairRM differs from the pair-ranker model, and a reply says the architecture is the same while the training data and context length differ. Other questions cover running the model directly with transformers instead of the llm-blender library, which a reply says is hard because of custom layers, and whether the pairwise training data will be released, with a pointer to an existing processed dataset.
 - **Links:** [Hugging Face](https://huggingface.co/llm-blender/PairRM) · [Repo](https://github.com/yuchenlin/LLM-Blender) · [Paper](https://arxiv.org/abs/2306.02561)
+- **Discussion:** [1](https://huggingface.co/llm-blender/PairRM/discussions/3) · [2](https://huggingface.co/llm-blender/PairRM/discussions/2) · [3](https://huggingface.co/llm-blender/PairRM/discussions/4)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “PairRM can be used to (re-)rank a list of candidate outputs and thus can be used an LLM evaluator to efficiently assess the quality of LLMs in local environment.” [source](https://huggingface.co/llm-blender/PairRM)
 
 ### search-and-learn

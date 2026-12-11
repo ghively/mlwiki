@@ -268,8 +268,9 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** A Llama-3-8B fine-tune on a large corpus of tables for few-shot and zero-shot tabular prediction by prompting with serialised rows.
 - **Good at:** Language-model-style tabular prediction with the ability to read text; community GGUF quantisations run in about 5 GB.
 - **Weak at:** Much heavier and slower than the in-context tabular transformers; no maintenance.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the Hugging Face version gave near-random accuracy on a toy classification task, while the llama.cpp GGUF build did well on the same problem. Users ask for example inference code, which the maintainers say is pending. A separate thread concerns the required Llama 3 name prefix in the model name.
 - **Links:** [Hugging Face](https://huggingface.co/mlfoundations/tabula-8b)
+- **Discussion:** [1](https://huggingface.co/mlfoundations/tabula-8b/discussions/3) · [2](https://huggingface.co/mlfoundations/tabula-8b/discussions/2) · [3](https://huggingface.co/mlfoundations/tabula-8b/discussions/1)
 - **Popularity:** 29 Hugging Face likes · 79 recent downloads · licence on record: llama3
 
 ## Where to watch

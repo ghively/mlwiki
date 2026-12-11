@@ -50,8 +50,9 @@ No compact open end-to-end text spotter that is as easy to install as EasyOCR bu
 - **What it does:** Two-stage OCR library with swappable detection and recognition architectures, with a Hugging Face demo.
 - **Good at:** Choosing architectures freely; clean Python API.
 - **Weak at:** Needs Python 3.11 or later; aimed more at documents than street scenes.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to recognise text in PDFs rotated at arbitrary angles, since the library only handles upright text well. One thread reports a DLL load failure for onnx_cpp2py_export on Windows.
 - **Links:** [Repo](https://github.com/mindee/doctr)
+- **Discussion:** [1](https://stackoverflow.com/questions/76702297) · [2](https://stackoverflow.com/questions/78996950)
 - **Popularity:** 6,447 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “End-to-End OCR is achieved in docTR using a two-stage approach: text detection (localizing words), then text recognition (identify all characters in the word).” [source](https://github.com/mindee/doctr)
 
@@ -112,7 +113,9 @@ No compact open end-to-end text spotter that is as easy to install as EasyOCR bu
 - **What it does:** Classic OCR engine with an LSTM recogniser for 100+ languages; line-based and best with clean, well-lit text.
 - **Good at:** Ubiquitous and light; good on scans and screenshots.
 - **Weak at:** The project does not address natural scenes; clutter, curved text and perspective need preprocessing.
+- **What people say:** One thread asks which image-processing steps improve Tesseract accuracy on pixelated, fax-like scans. A Gaussian blur gave only a small gain.
 - **Links:** [Repo](https://github.com/tesseract-ocr/tesseract)
+- **Discussion:** [1](https://stackoverflow.com/questions/9480013)
 - **Popularity:** 77,771 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9828789) · [2](https://news.ycombinator.com/item?id=9782832) · [3](https://news.ycombinator.com/item?id=9813402)
 

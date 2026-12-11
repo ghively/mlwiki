@@ -170,9 +170,11 @@ No small open model that handles photographs into clean layered SVG with colour 
 - **What it does:** Collection of differentiable-rendering vectorisers: image vectorisation (DiffVG, LIVE, CLIPasso, CLIPascene) and text-to-SVG (VectorFusion, DiffSketcher, SVGDreamer, Word-As-Image).
 - **Good at:** One place to run many research vectorisers.
 - **Weak at:** Stable Diffusion based methods need model downloads; xFormers install issues; layout pipeline unfinished.
+- **What people say:** One commenter suggests PyTorch-SVGRender as a self-hosted option that can run on your own GPU, though they were not sure runnable weights had been released for the newest follow-up model.
 - **Links:** [Repo](https://github.com/ximinng/PyTorch-SVGRender)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43787091)
 - **Popularity:** 499 GitHub stars · licence on record: MPL-2.0
-- **Discussions that name it:** [1](https://github.com/ximinng/PyTorch-SVGRender/issues/1) · [2](https://github.com/ximinng/PyTorch-SVGRender/issues/12) · [3](https://github.com/ximinng/PyTorch-SVGRender/issues/17) · [4](https://github.com/ximinng/PyTorch-SVGRender/issues/20) · [5](https://github.com/ximinng/PyTorch-SVGRender/issues/23) · [6](https://news.ycombinator.com/item?id=43787091)
+- **Discussions that name it:** [1](https://github.com/ximinng/PyTorch-SVGRender/issues/1) · [2](https://github.com/ximinng/PyTorch-SVGRender/issues/12) · [3](https://github.com/ximinng/PyTorch-SVGRender/issues/17) · [4](https://github.com/ximinng/PyTorch-SVGRender/issues/20) · [5](https://github.com/ximinng/PyTorch-SVGRender/issues/23)
 
 ### StarVector (1B and 8B im2svg)
 

@@ -1,6 +1,6 @@
 # Live music jamming
 
-*Family: [Generation: video, music & sound](README.md) · 10 entries · maturity: early · researched 2026-12-02*
+*Family: [Generation: video, music & sound](README.md) · 11 entries · maturity: early · researched 2026-12-10*
 
 Generates or transforms music continuously in real time, responding to your playing, MIDI, text or audio prompts while you perform.
 
@@ -23,6 +23,7 @@ No open model both listens to a live instrument and plays a stylistically matche
 | [Band-in-a-Box and iReal Pro (rule-based accompaniment)](#band-in-a-box-and-ireal-pro-rule-based-accompaniment) | tool-app | ? | ? | cpu, phone | Paid commercial local apps | active |
 | [DEMON (Diffusion Engine for Musical Orchestrated Noise)](#demon-diffusion-engine-for-musical-orchestrated-noise) | library | 12 GB | ≤16 GB | nvidia | MIT | active |
 | [Magenta RealTime 2 (Small 230M / Base 2.4B)](#magenta-realtime-2-small-230m--base-24b) | neural-model | 1 GB | ≤16 GB | apple, cpu, nvidia, amd, phone | Weights CC-BY-4.0, code Apache-2.0 (plus responsible-use terms) | active |
+| [Magenta RealTime 3](#magenta-realtime-3) | neural-model | 11.8 GB | ≤16 GB |  | Code Apache-2.0, weights CC-BY-4.0, plus responsible-use terms | active |
 | [Magenta.js (MusicRNN, ImprovRNN, Piano Genie, MusicVAE)](#magentajs-musicrnn-improvrnn-piano-genie-musicvae) | library | 0.1 GB | ≤16 GB | browser, cpu | Apache-2.0 | maintained |
 | [Notochord](#notochord) | neural-model | ? | ? | cpu, nvidia, apple | MIT | maintained |
 | [RAVE (Realtime Audio Variational autoEncoder) and RAVE VST](#rave-realtime-audio-variational-autoencoder-and-rave-vst) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, amd | CC-BY-NC-4.0 (non-commercial) | active |
@@ -96,6 +97,17 @@ No open model both listens to a live instrument and plays a stylistically matche
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48407815) · [2](https://news.ycombinator.com/item?id=48483562) · [3](https://huggingface.co/google/magenta-realtime-2/discussions/3) · [4](https://huggingface.co/mattmireles/magenta-realtime-2-iphone)
 - **Popularity:** 1,889 GitHub stars · 264 Hugging Face likes · 24,580 recent downloads · licence on record: cc-by-4.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49374837) · [2](https://news.ycombinator.com/item?id=48449142) · [3](https://github.com/magenta/magenta-realtime/issues/12) · [4](https://github.com/magenta/magenta-realtime/issues/25) · [5](https://github.com/magenta/magenta-realtime/issues/39)
+
+### Magenta RealTime 3
+
+**neural-model** · by Google DeepMind (Magenta) · 2.3B streaming encoder-decoder LLM plus SpectroStream codec params · needs about 11.8 GB of memory (estimate) · licence: Code Apache-2.0, weights CC-BY-4.0, plus responsible-use terms · released 2026-12 · active
+
+- **What it does:** Open-weights live music model that streams a synchronized audio accompaniment while it listens to a live audio input. It is the successor of Magenta RealTime 2 and is steered by live audio rather than mainly by style prompts.
+- **Good at:** Low-latency accompaniment that responds to live audio input, which the model card presents as its main purpose.
+- **Weak at:** Trained mostly on instrumental stock music, so vocals are not its focus. The model card does not name inference hardware, and its evaluation numbers were deferred to a later technical report.
+- **What people say:** A comment in a thread about a community demo reports a 404 page for the demo link.
+- **Links:** [Hugging Face](https://huggingface.co/google/magenta-realtime-3) · [Home](https://magenta.withgoogle.com/magenta-realtime-3)
+- **Discussion:** [1](https://huggingface.co/google/magenta-realtime-3/discussions/1)
 
 ### Magenta.js (MusicRNN, ImprovRNN, Piano Genie, MusicVAE)
 

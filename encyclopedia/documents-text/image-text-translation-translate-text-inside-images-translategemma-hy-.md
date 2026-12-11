@@ -130,7 +130,9 @@ No open model that reads an image, translates it and re-renders the translated t
 - **What it does:** Compact document parsing model for OCR, tables, formulas, charts, seals and text spotting. It does not translate; it is the reading half of an OCR-plus-translator pipeline. GGUF builds exist.
 - **Good at:** Strong, permissive OCR front end for a cascade with Hy-MT3 or another small translator.
 - **Weak at:** Recognition only; full-page parsing needs the PaddleOCR toolchain and a Paddle install; the transformers path supports element-level recognition only.
+- **What people say:** Users ask whether a GGUF build exists; replies say GGUF support has been added, and a follow-up reports that blank table cells disappear in GGUF output. One thread reports that the model fails with transformers 5.0 despite the model card, and describes a workaround with 4.57.6 and a monkey-patch. Other threads ask how to fine-tune on a consumer GPU, with one reporting heavy hallucination after fine-tuning with TRL, and ask for support for Amharic and other low-resource languages.
 - **Links:** [Hugging Face](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6)
+- **Discussion:** [1](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/discussions/1) · [2](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/discussions/8) · [3](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/discussions/5) · [4](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/discussions/2)
 - **Popularity:** 592 Hugging Face likes · 111,792 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “PaddleOCR-VL-1.6 introduces a region-aware data optimization framework that identifies weak regions from the previous model, applies targeted enhancement to those regions, and improves the reliability of supervision signals.” [source](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49066823)
@@ -166,9 +168,10 @@ No open model that reads an image, translates it and re-renders the translated t
 - **What it does:** Gemma 3 fine-tuned for translation across about 55 languages; accepts images so it can translate text inside pictures.
 - **Good at:** Highest-quality open translation that fits 24 GB; image text translation.
 - **Weak at:** Needs its specific prompt format; larger than Hy-MT2 7B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which languages are supported, and maintainers point to the chat template file for the list. Requests recur for an FP8 build for vLLM and for smaller MoE or E3B variants. One user asks for a step-by-step way to run it with mlx-lm on a Mac, and a reply describes the required single-message template format.
 - **Links:** [Hugging Face](https://huggingface.co/google/translategemma-27b-it)
 - **Family** (as declared on Hugging Face): others here built on it: [TranslateGemma 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#translategemma-27b-it-q4_k_m)
+- **Discussion:** [1](https://huggingface.co/google/translategemma-27b-it/discussions/1) · [2](https://huggingface.co/google/translategemma-27b-it/discussions/5) · [3](https://huggingface.co/google/translategemma-27b-it/discussions/4) · [4](https://huggingface.co/google/translategemma-27b-it/discussions/7)
 - **Popularity:** 415 Hugging Face likes · 4,724 recent downloads · licence on record: gemma
 
 ### TranslateGemma 4B

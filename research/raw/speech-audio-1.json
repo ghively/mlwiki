@@ -399,11 +399,17 @@
      "does": "Wraps faster-whisper with forced alignment for accurate word timestamps and pyannote speaker diarization.",
      "good_at": "Meeting and interview transcripts with who-said-what and tight word timing.",
      "weak_at": "Diarization needs pyannote models that are gated on Hugging Face; Whisper hallucination still applies.",
-     "people_say": "Frequently named as the standard way to get diarized transcripts from Whisper; no new threads were read in this pass.",
+     "people_say": "Commenters value WhisperX for word-level timestamps and speaker labels. One team used it in a ticket-extraction pipeline but found it struggles with overlapping speech and quick language switches. Setup is a common complaint: one says it needs a downgraded FFmpeg, and another notes its pyannote dependency complicates scripted installs.",
      "links": {
       "repo": "https://github.com/m-bain/whisperX"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50782795",
+      "https://news.ycombinator.com/item?id=49512830",
+      "https://news.ycombinator.com/item?id=48822845",
+      "https://news.ycombinator.com/item?id=48178641"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Canary 1B v2",
@@ -460,7 +466,7 @@
      ],
      "licence": "Apache-2.0 (gated: accept terms on Hugging Face)",
      "released": "2026-03",
-     "status": "active",
+     "status": "superseded",
      "does": "A 14-language transcriber with weights under Apache-2.0 that you can download once you accept the access terms; Arabic-specific and WebGPU builds exist.",
      "good_at": "General multilingual transcription; popular (millions of downloads) and supported in dictation apps.",
      "weak_at": "Gated download; custom code on the card; smaller language list than Whisper.",
@@ -788,11 +794,15 @@
      "does": "A compact speech-language model for multilingual ASR and two-way speech translation in English, French, German, Spanish, Portuguese and Japanese, with keyword-list biasing for names and acronyms.",
      "good_at": "Keyword biasing for jargon and proper names; Apache licence; half the size of the older Granite speech 3.3 2B; runs on modest GPUs or CPU quantized.",
      "weak_at": "Six languages; autoregressive so slower than the CTC sibling; long audio needs chunking.",
-     "people_say": "Frequently downloaded (over 100k recent downloads) with several GGUF conversions by third parties; no deep practitioner review read.",
+     "people_say": "One thread reports empty transcripts on long recordings, and a reply suggests segmenting with voice activity detection instead of fixed-length chunks. Users note that output from the vLLM setup has no punctuation or capitalization, which the maintainers say is not yet supported.",
      "links": {
       "hf": "https://huggingface.co/ibm-granite/granite-4.0-1b-speech"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-4.0-1b-speech/discussions/3",
+      "https://huggingface.co/ibm-granite/granite-4.0-1b-speech/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Whistle",
@@ -1005,11 +1015,15 @@
      "does": "A compact speech recognizer from the GLM family aimed at Mandarin, Cantonese and English including low-volume speech.",
      "good_at": "MIT licence; handles quiet or whispered speech better than most small models according to the card.",
      "weak_at": "Few languages; no streaming; modest ecosystem of ports.",
-     "people_say": "Well liked on the Hub (hundreds of likes) but I found no practitioner thread comparing it to Qwen3-ASR.",
+     "people_say": "Users welcome the MIT-licensed release and ask for a larger model in the series. One thread asked for a Jinja template file, and the maintainers say it was added.",
      "links": {
       "hf": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/2",
+      "https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Phi-4-multimodal-instruct (speech mode)",
@@ -1426,7 +1440,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-09",
-     "status": "early",
+     "status": "active",
      "does": "A native streaming Chinese and English recognizer with selectable latency (240-560 ms) and a rolling KV cache so memory stays constant on endless audio.",
      "good_at": "Designed for 24/7 captioning without drift; semantic VAD that tells thinking pauses from end of turn.",
      "weak_at": "Needs an adapted vLLM build; 4B means about 9 GB; very new with only a few hundred downloads.",
@@ -1568,11 +1582,17 @@
      "does": "A wav2vec2 model that predicts arousal, dominance and valence as continuous values rather than fixed emotion labels.",
      "good_at": "Research and prototyping of dimensional emotion; 190k downloads show wide reuse.",
      "weak_at": "Non-commercial licence; trained on a limited corpus.",
-     "people_say": "No community threads read in this pass.",
+     "people_say": "Users report a shape error (1, 16000) versus (16000, 1) when running the model card code, which the author later fixed. Others report arousal, valence and dominance values clustered around 3.2 to 3.4 from the inference API, and ask how to run the model on a WAV file.",
      "links": {
       "hf": "https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim/discussions/2",
+      "https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim/discussions/11",
+      "https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim/discussions/4",
+      "https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "speechbrain emotion-recognition-wav2vec2-IEMOCAP",
@@ -2379,11 +2399,15 @@
      "does": "A Vietnamese TTS available as a 0.3B Q4 GGUF and a v3 Turbo variant.",
      "good_at": "Vietnamese speech on CPU; v3 Turbo has 2.4 million downloads.",
      "weak_at": "One language; licence needs checking.",
-     "people_say": "No forum threads read.",
+     "people_say": "One thread asks whether the preset voices can be used commercially and what the training data provenance is. A follow-up asks for confirmation for a compliance review. Another reports that voice cloning did not work, and the author says it was fixed in the newer repository.",
      "links": {
       "hf": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/discussions/3",
+      "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Meta MMS-TTS",
@@ -3725,11 +3749,14 @@
      "does": "A turn-taking module that combines acoustic and linguistic signals for Chinese and English full-duplex spoken dialogue, with open training and test sets.",
      "good_at": "Combining audio and text cues; open datasets.",
      "weak_at": "Research-grade packaging; size and exact control states are in the paper.",
-     "people_say": "No discussion threads read.",
+     "people_say": "One thread asks for a simple usage demo of the model. A reply points to a streaming dialogue baseline from a competition.",
      "links": {
       "hf": "https://huggingface.co/ASLP-lab/Easy-Turn"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ASLP-lab/Easy-Turn/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Silence-timer endpointing",
@@ -3950,11 +3977,14 @@
      "does": "Outputs a turn-state signal for full-duplex dialogue (complete, incomplete, backchannel, wait) from acoustic plus linguistic features (state names come from the paper; verify on the card).",
      "good_at": "Unified signal combining audio and text.",
      "weak_at": "Chinese and English; research packaging.",
-     "people_say": "No discussion read.",
+     "people_say": "One thread asks for a simple usage demo of the model. A reply points to a streaming dialogue baseline from a competition.",
      "links": {
       "hf": "https://huggingface.co/ASLP-lab/Easy-Turn"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ASLP-lab/Easy-Turn/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SenseVoice emotion tags",
@@ -4173,28 +4203,6 @@
       "https://community.home-assistant.io/t/porcupine-free-tier-shutdown-alternatives-for-home-assistant-voice-users/1012382",
       "https://community.home-assistant.io/t/fyi-picovoice-confirmed-free-tier-accesskeys-will-stop-working-after-june-30-2026/1012744"
      ]
-    },
-    {
-     "name": "Mycroft Precise",
-     "org": "Mycroft AI (community)",
-     "kind": "neural-model",
-     "params": "small GRU",
-     "footprint_gb": 0.01,
-     "runs_on": [
-      "cpu",
-      "phone"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018",
-     "status": "stale",
-     "does": "A GRU-based wake-word listener trained from recordings; last pushed in November 2023.",
-     "good_at": "Historic Linux and Raspberry Pi wake-word option.",
-     "weak_at": "Unmaintained; needs hundreds of recordings to train.",
-     "people_say": "No fresh threads; listed in guides as legacy.",
-     "links": {
-      "repo": "https://github.com/MycroftAI/mycroft-precise"
-     },
-     "community_links": []
     },
     {
      "name": "Hugging Face wake-word fine-tunes (WakeHuBERT, Reachy wake)",

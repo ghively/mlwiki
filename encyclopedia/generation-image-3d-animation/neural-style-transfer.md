@@ -1,6 +1,6 @@
 # Neural style transfer
 
-*Family: [Generation: image, 3D & animation](README.md) · 13 entries · maturity: mature · researched 2026-12-02*
+*Family: [Generation: image, 3D & animation](README.md) · 12 entries · maturity: mature · researched 2026-12-02*
 
 Re-renders a content image in the look of a style image or style prompt (painting, anime, sketch) while keeping the content's structure.
 
@@ -30,7 +30,6 @@ No actively maintained, permissively licensed tiny arbitrary-style model for pho
 | [InstantStyle](#instantstyle) | neural-model | 8 GB | ≤16 GB | nvidia | not stated for code; checkpoints follow the IP-Adapter licence (Apache-2.0) | stale |
 | [Magenta arbitrary-image-stylization](#magenta-arbitrary-image-stylization) | neural-model | 0.5 GB | ≤16 GB | cpu, phone, browser, nvidia | not stated on the page; check the repo LICENSE | stale |
 | [StyleShot](#styleshot) | neural-model | 4 GB | ≤16 GB | nvidia | MIT on the card, with a stated research, personal and non-commercial disclaimer | stale |
-| [StyTR-2](#stytr-2) | neural-model | ? | ? | nvidia, cpu | not stated on the repository page | stale |
 
 ## Entries
 
@@ -106,7 +105,7 @@ No actively maintained, permissively licensed tiny arbitrary-style model for pho
 - **Weak at:** Labelled alpha, works well only on some styles; the 20B base needs quantisation for 16 GB (no tested figure on the card).
 - **Research note (no link, unverified):** Fairly popular for a community LoRA (about 5.7k downloads).
 - **Links:** [Hugging Face](https://huggingface.co/zooeyy/Style-Transfer)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Popularity:** 24 Hugging Face likes · 5,794 recent downloads · licence on record: apache-2.0
 
 ### AdaIN (pytorch-AdaIN)
@@ -179,17 +178,6 @@ No actively maintained, permissively licensed tiny arbitrary-style model for pho
 - **Links:** [Hugging Face](https://huggingface.co/Gaojunyao/StyleShot) · [Repo](https://github.com/open-mmlab/StyleShot) · [Paper](https://arxiv.org/abs/2407.01414) · [Home](https://styleshot.github.io)
 - **Popularity:** 477 GitHub stars · 16 Hugging Face likes · licence on record: mit
 - **Discussions that name it:** [1](https://github.com/open-mmlab/StyleShot/issues/54) · [2](https://github.com/open-mmlab/StyleShot/issues/18) · [3](https://github.com/open-mmlab/StyleShot/issues/50) · [4](https://github.com/open-mmlab/StyleShot/issues/17) · [5](https://github.com/open-mmlab/StyleShot/issues/31)
-
-### StyTR-2
-
-**neural-model** · by CASIA and collaborators (Yingying Deng et al.) · memory need unknown · runs on nvidia, cpu · licence: not stated on the repository page · released 2022 · stale
-
-- **What it does:** CVPR 2022 transformer style transfer with separate content and style encoders and a transformer decoder, aimed at keeping content structure and avoiding the content leak seen in CNN methods.
-- **Good at:** Better content preservation than AdaIN-style methods in the authors' comparisons.
-- **Weak at:** Weights hosted on Google Drive, pinned to Python 3.6 and PyTorch 1.4, no stated licence, 21 open issues.
-- **Research note (no link, unverified):** Used as a comparison baseline in later papers; the repo has 444 stars and no recent changes visible.
-- **Links:** [Repo](https://github.com/diyiiyiii/StyTR-2) · [Paper](https://arxiv.org/abs/2105.14576)
-- **Popularity:** 444 GitHub stars
 
 ## Where to watch
 

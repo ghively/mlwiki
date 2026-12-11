@@ -94,7 +94,7 @@ No strong, current, permissively licensed Indic retriever or reranker family com
 - **Weak at:** Only returns declared options, Russian-focused, and new.
 - **Research note (no link, unverified):** Gained a few dozen likes quickly.
 - **Links:** [Hugging Face](https://huggingface.co/ai-forever/FRIDA-Decisions)
-- **Family** (as declared on Hugging Face): fine-tuned from [FRIDA](../retrieval-embeddings/language-specific-retrieval-models.md#frida)
+- **Family** (as declared on Hugging Face): fine-tuned from [FRIDA (Russian/English)](../retrieval-embeddings/text-embeddings.md#frida-russianenglish)
 - **Popularity:** 60 Hugging Face likes · 1,278 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “FRIDA-Decisions makes structured decisions over Russian text in a single encoder pass: pick one of K options, place a text on an ordinal scale, answer yes / no, or rank candidates.” [source](https://huggingface.co/ai-forever/FRIDA-Decisions)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “T5's relative positions accept a longer state_max, but the model was trained on texts up to 512 tokens, and on longer ones accuracy may drop, especially for questions about details deep in the text.” [source](https://huggingface.co/ai-forever/FRIDA-Decisions)

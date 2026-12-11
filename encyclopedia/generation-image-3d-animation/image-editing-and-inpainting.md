@@ -37,7 +37,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 | [LongCat-Image-Edit](#longcat-image-edit) | neural-model | 10 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [Mage-Flow-Edit](#mage-flow-edit) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [MOSS-Image edit LoRAs (chinoll, HQ)](#moss-image-edit-loras-chinoll-hq) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | see repos (base Apache-2.0) | active |
-| [Open Vision Banana](#open-vision-banana) | neural-model | 10 GB | ≤16 GB | nvidia | FLUX Non-Commercial License | research-only |
+| [Open Vision Banana](#open-vision-banana) | neural-model | 10 GB | ≤16 GB | nvidia | FLUX Non-Commercial License | active |
 | [OpenCV inpaint (Telea / Navier-Stokes) and PatchMatch / Resynthesizer](#opencv-inpaint-telea--navier-stokes-and-patchmatch--resynthesizer) | classical-method | 0.1 GB | ≤16 GB | cpu, nvidia, amd, apple, browser, phone, mcu | Apache-2.0 (OpenCV); GPL-3.0 (Resynthesizer) | maintained |
 | [Qwen-Image 2.1 (edit modes)](#qwen-image-21-edit-modes) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | Qwen Research License (non-commercial / research) | active |
 | [Qwen-Image-Edit multiple-angles / relight / texture-apply LoRAs](#qwen-image-edit-multiple-angles--relight--texture-apply-loras) | neural-model | 12 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 / see repos | maintained |
@@ -60,9 +60,10 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Unified multimodal model that understands, generates and edits images; 14.7B total params means ~29 GB at bf16, so use an 8-bit or compressed build to land under 28 GB (not verified here).
 - **Good at:** One model for chat, generation and editing.
 - **Weak at:** bf16 just exceeds the band; quantised builds not verified.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for a smaller 1.5B variant for development, and maintainers say it is not planned because it was not well optimized. Several threads ask for a GGUF version and a hosted demo, and one user says the official hosted demo lacked features. One thread claims the model is malware with no supporting evidence, and commenters ask for proof.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)
+- **Discussion:** [1](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/1) · [2](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/21) · [3](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/5) · [4](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/3)
 - **Popularity:** 1,225 Hugging Face likes · 10,014 recent downloads · licence on record: apache-2.0
 
 ### BFS Best Face/Head Swap LoRAs
@@ -119,9 +120,10 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Inpainting and outpainting model on the 12B FLUX transformer.
 - **Good at:** Clean mask inpainting and outpainting.
 - **Weak at:** Non-commercial; single-task.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to train LoRAs or fine-tune the fill model, and one reply reports a community trainer working on a consumer GPU, while another reports blurrier inpainting from a home-made training script. Requests for LoRA extracts and GGUF quants recur. One thread reports a state_dict loading error that was fixed by updating ComfyUI.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
 - **Family** (as declared on Hugging Face): others here built on it: [CatVTON-FLUX](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#catvton-flux)
+- **Discussion:** [1](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/26) · [2](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/31) · [3](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/2) · [4](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/1)
 - **Popularity:** 1,410 Hugging Face likes · 52,482 recent downloads · licence on record: other
 
 ### FLUX.1-Kontext-dev (bf16)
@@ -131,10 +133,11 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** In-context instruction image editing on the 12B FLUX transformer, bf16 ~24 GB.
 - **Good at:** Consistent character and object edits by text instruction.
 - **Weak at:** Non-commercial; Q8 halves memory.
+- **What people say:** One commenter describes it as gaining traction quickly and inspiring many derivatives on Hugging Face. Another points to its non-commercial licence as a drawback.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev)
 - **Family** (as declared on Hugging Face): others here built on it: [FLUX.1 Kontext relighting LoRAs](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#flux1-kontext-relighting-loras)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44507671) · [2](https://news.ycombinator.com/item?id=44388441)
 - **Popularity:** 2,962 Hugging Face likes · 139,677 recent downloads · licence on record: other
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44507671) · [2](https://news.ycombinator.com/item?id=44388441)
 
 ### FLUX.2 klein 4B / 9B (edit)
 
@@ -293,7 +296,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 
 ### Open Vision Banana
 
-**neural-model** · by FunAILab · 9B (FLUX.2 klein base fine-tune) params · needs about 10 GB of memory (estimate) · runs on nvidia · licence: FLUX Non-Commercial License · released 2026-11 · research-only
+**neural-model** · by FunAILab · 9B (FLUX.2 klein base fine-tune) params · needs about 10 GB of memory (estimate) · runs on nvidia · licence: FLUX Non-Commercial License · released 2026-11 · active
 
 - **What it does:** Fine-tune of FLUX.2 klein base 9B that turns the image editor into a generalist visual perception model: semantic, instance and referring segmentation, depth and surface-normal estimation by generating the answer as an image.
 - **Good at:** One generative model for many perception tasks, open recipe.
@@ -338,7 +341,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **Weak at:** Fixed prompt formats, tied to one base version.
 - **Research note (no link, unverified):** The multiple-angles LoRA has ~1.6k likes.
 - **Links:** [Hugging Face](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Popularity:** 1,608 Hugging Face likes · 94,895 recent downloads · licence on record: apache-2.0
 
 ### Qwen-Image-Edit-2509 (Q8_0 GGUF)
@@ -348,9 +351,10 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** 20B editing model with multi-image input; Q8_0 GGUF 21.8 GB (Q4_K_M 13.1 GB).
 - **Good at:** Text-preserving edits and multi-image composition.
 - **Weak at:** Large; needs text encoder offload on 24 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses this model to restore old film photographs and is very pleased with the results.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) · [Repo](https://huggingface.co/QuantStack/Qwen-Image-Edit-2509-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen-Image-Edit relight LoRA](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#qwen-image-edit-relight-lora), [Marigold V2 (depth / normals / albedo)](../generation-image-3d-animation/pbr-texture-and-material-generation.md#marigold-v2-depth--normals--albedo), [WindowSeat reflection removal](../generation-image-3d-animation/image-editing-and-inpainting.md#windowseat-reflection-removal), [Apply Texture LoRA (Qwen-Image-Edit 2509)](../generation-image-3d-animation/scene-texturing-projection.md#apply-texture-lora-qwen-image-edit-2509)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50235546)
 - **Popularity:** 1,267 Hugging Face likes · 489,056 recent downloads · licence on record: apache-2.0
 
 ### Qwen-Image-Edit-2511
@@ -374,10 +378,12 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Later 20B Qwen edit release, same architecture as 2509; Q8 footprint inferred from identical parameter count (no GGUF repo checked).
 - **Good at:** Improved consistency over 2509.
 - **Weak at:** GGUF availability not verified here.
+- **What people say:** One commenter describes it as a decent image model with a different niche from Z-Image. Another uses it as a refinement pass after other image models.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen-Image-Edit multiple-angles / relight / texture-apply LoRAs](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-multiple-angles--relight--texture-apply-loras), [Marigold V2 roughness adapter (test)](../generation-image-3d-animation/pbr-texture-and-material-generation.md#marigold-v2-roughness-adapter-test), [Qwen-Image-Edit-2511 Lightning (4-step)](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511-lightning-4-step), [Character turnaround-sheet LoRAs (Qwen-Image-Edit and FLUX Kontext)](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#character-turnaround-sheet-loras-qwen-image-edit-and-flux-kontext), [Style-transfer LoRA for Qwen-Image-Edit-2511 (zooeyy)](../generation-image-3d-animation/neural-style-transfer.md#style-transfer-lora-for-qwen-image-edit-2511-zooeyy)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49023998) · [2](https://news.ycombinator.com/item?id=46728858)
 - **Popularity:** 1,574 Hugging Face likes · 247,029 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49023998) · [2](https://news.ycombinator.com/item?id=46047753)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46047753)
 
 ### Qwen-Image-Edit-2511 Lightning (4-step)
 
@@ -388,7 +394,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **Weak at:** Depends on the Lightning/LightX2V stack; true-CFG multi-reference edits behave differently.
 - **What people say:** About 930k downloads, the most-used 2511 add-on on the Hub; a thread notes 'artifacts at true CFG, fine on Lightning' for multi-reference edits.
 - **Links:** [Hugging Face](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Discussion:** [1](https://huggingface.co/Qwen/Qwen-Image-Edit-2511/discussions)
 - **Popularity:** 545 Hugging Face likes · 938,141 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Qwen-Image-Edit-2511-Lightning is a collection of optimized models tailored for image editing tasks, leveraging step distillation and quantization techniques to deliver high-efficiency inference performance.” [source](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning)

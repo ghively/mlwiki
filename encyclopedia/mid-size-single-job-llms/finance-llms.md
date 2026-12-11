@@ -20,13 +20,13 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 |---|---|---|---|---|---|---|
 | [DianJin-R1-32B (Q4_K_M)](#dianjin-r1-32b-q4_k_m) | neural-model | 21.5 GB | 32 GB class | nvidia, apple, amd, cpu | MIT | maintained |
 | [DianJin-R1-7B](#dianjin-r1-7b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT | maintained |
-| [EXAONE Forecast for Finance 1.0](#exaone-forecast-for-finance-10) | neural-model | ? | ? | nvidia, cpu | EXAONE licence (custom; code under a different licence) | active |
+| [EXAONE Forecast for Finance 1.0](#exaone-forecast-for-finance-10) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | EXAONE licence (custom; code under a different licence) | active |
 | [Fin-R1](#fin-r1) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple, amd | Apache-2.0 per badge; Hub licence field was blank (a thread asks for one) | maintained |
 | [FinanceGemma-E4B](#financegemma-e4b) | neural-model | 3.5 GB | ≤16 GB | cpu, nvidia, apple, amd, phone | Apache-2.0 | active |
 | [FinBERT (ProsusAI)](#finbert-prosusai) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple, browser, phone | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [FinGPT](#fingpt) | library | 5 GB | ≤16 GB | nvidia, cpu, apple | MIT | maintained |
 | [Fino1-8B](#fino1-8b) | neural-model | 5.5 GB | ≤16 GB | cpu, nvidia, apple, amd | Llama 3.1 community licence; gated, research use only | maintained |
-| [Kronos (mini / small / base)](#kronos-mini--small--base) | neural-model | ? | ? | cpu, nvidia, apple | MIT | active |
+| [Kronos (mini / small / base)](#kronos-mini--small--base) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [OpenBB](#openbb) | tool-app | 0.5 GB | ≤16 GB | cpu | see repo LICENSE (GitHub lists 'other') | active |
 | [OVHaiLLM Qwen-Open-Finance-R-8B and Llama-Open-Finance-8B](#ovhaillm-qwen-open-finance-r-8b-and-llama-open-finance-8b) | neural-model | 5.2 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 (Qwen version, gated download); Llama 3.1 licence (Llama version) | maintained |
 | [QuantLib](#quantlib) | library | 0.1 GB | ≤16 GB | cpu | QuantLib licence (BSD-style; GitHub lists 'other') | active |
@@ -64,13 +64,14 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 
 ### EXAONE Forecast for Finance 1.0
 
-**neural-model** · by LG AI Research · see card params · memory need unknown · runs on nvidia, cpu · licence: EXAONE licence (custom; code under a different licence) · released 2026-10 · active
+**neural-model** · by LG AI Research · see card params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: EXAONE licence (custom; code under a different licence) · released 2026-10 · active
 
 - **What it does:** A time-series foundation model for finance that replaces attention with a causal 1D convolution for time mixing and a pooling MLP for variate mixing, so cost grows linearly with length and number of series; pretrained on a synthetic financial corpus with heavy tails and regime shifts.
 - **Good at:** Zero-shot forecasting of many series at once with low compute.
 - **Weak at:** Custom non-Apache licence; brand new.
-- **Research note (no link, unverified):** Too recent for community threads; the card positions it against Chronos, Moirai, TimesFM and TiRex.
+- **What people say:** One thread asks for a live forward-only evaluation and questions a model card claim that the model is the only finance-pretrained time-series model. The maintainers reply that the claim needs a correction.
 - **Links:** [Hugging Face](https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0) · [Repo](https://github.com/LGAI-Research/EXAONE-Forecast) · [Paper](https://arxiv.org/abs/2609.04239)
+- **Discussion:** [1](https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0/discussions/1)
 - **Popularity:** 16 GitHub stars · 11 Hugging Face likes · 3,043 recent downloads · licence on record: other
 
 ### Fin-R1
@@ -138,7 +139,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 
 ### Kronos (mini / small / base)
 
-**neural-model** · by NeoQuasar (Tsinghua-linked researchers) · mini, small, base (see card) params · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2025-08 · active
+**neural-model** · by NeoQuasar (Tsinghua-linked researchers) · mini, small, base (see card) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: MIT · released 2025-08 · active
 
 - **What it does:** A foundation model for the 'language' of candlesticks: a tokenizer turns OHLCV bars into hierarchical tokens and a decoder-only transformer pre-trained on 12 billion K-line records from 45 exchanges forecasts them zero-shot.
 - **Good at:** Candlestick forecasting experiments and as a base to fine-tune on a market of your own.
@@ -173,7 +174,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 - **Weak at:** Gated download; no independent evaluation; plain Q&A tuning rather than reasoning traces.
 - **Research note (no link, unverified):** Modest likes (17 and 50) and a few thousand downloads; three Hub demo Spaces exist.
 - **Links:** [Hugging Face](https://huggingface.co/OVHaiLLM/Qwen-Open-Finance-R-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 18 Hugging Face likes · 89 recent downloads · licence on record: apache-2.0
 
 ### QuantLib

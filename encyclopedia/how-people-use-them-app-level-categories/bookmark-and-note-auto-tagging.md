@@ -259,8 +259,9 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 - **What it does:** Token-classification model fine-tuned on the Inspec dataset to pull keyphrases from English abstracts.
 - **Good at:** Small supervised extractor.
 - **Weak at:** Trained on scientific abstracts; last updated 2023.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a postprocess TypeError after a transformers update renamed the model_outputs argument, and a replacement function fixes it. Users ask how to get more keyphrases from the pipeline, and one asks why the hidden states have 25 layers rather than 24.
 - **Links:** [Hugging Face](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec)
+- **Discussion:** [1](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec/discussions/3) · [2](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec/discussions/6) · [3](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec/discussions/4)
 - **Popularity:** 134 Hugging Face likes · 83,699 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “KBIR or Keyphrase Boundary Infilling with Replacement is a pre-trained model which utilizes a multi-task learning setup for optimizing a combined loss of Masked Language Modeling (MLM), Keyphrase Boundary Infilling (KBI) and Keyphrase Replacement Classification (KRC).” [source](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec)
 
@@ -271,8 +272,9 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 - **What it does:** Lightweight model Linkwarden's docs suggest for its Ollama tagging worker.
 - **Good at:** Small and sufficient for tag lists.
 - **Weak at:** Older; superseded by Phi-4-mini, Qwen3 and Gemma 3/4 class models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says Phi-3 mini runs on a CPU but is not yet good enough for most on-device uses. Another notes that Phi models have leaned on synthetic training data, and a third describes running it through a local OpenAI-compatible server as a drop-in for Ollama.
 - **Links:** [Home](https://docs.linkwarden.app/self-hosting/ai-worker)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40644046) · [2](https://news.ycombinator.com/item?id=41048541) · [3](https://news.ycombinator.com/item?id=45145747)
 
 ### t5-base-tag-generation
 

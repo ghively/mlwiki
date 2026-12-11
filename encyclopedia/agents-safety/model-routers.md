@@ -1,6 +1,6 @@
 # Model routers
 
-*Family: [Agents & safety](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Agents & safety](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
 
 Small models and rule systems that look at a request and decide which model, agent, tool or cost tier should handle it.
 
@@ -23,6 +23,7 @@ There is no open router that reliably predicts query difficulty across domains, 
 | [Cost-aware router sceptic view](#cost-aware-router-sceptic-view) | classical-method | <1 MB | ≤16 GB | cpu | n/a | active |
 | [Decision-model routers (GLiNER2.5-Decide, Kev, d1, Jeff)](#decision-model-routers-gliner25-decide-kev-d1-jeff) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | mostly Apache-2.0 | active |
 | [Horizon-Labs and Tamarillo prompt-complexity routers](#horizon-labs-and-tamarillo-prompt-complexity-routers) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
+| [LFM2.5-Encoder-350M-Prompt-Router](#lfm25-encoder-350m-prompt-router) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple | LFM 1.0 (Liquid AI custom licence, open weights) | active |
 | [LLMRouter](#llmrouter) | library | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [NVIDIA prompt-task-and-complexity-classifier](#nvidia-prompt-task-and-complexity-classifier) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | NVIDIA Open Model License | maintained |
 | [Plano and Plano-Orchestrator (4B)](#plano-and-plano-orchestrator-4b) | tool-app | 3 GB | ≤16 GB | cpu, nvidia, apple | Plano proxy Apache-2.0; Plano-Orchestrator weights under a Katanemo licence ('other') | active |
@@ -97,6 +98,17 @@ There is no open router that reliably predicts query difficulty across domains, 
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/multilingual-prompt-task-complexity-base)
 - **Family** (as declared on Hugging Face): quantized from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Popularity:** 93 recent downloads · licence on record: apache-2.0
+
+### LFM2.5-Encoder-350M-Prompt-Router
+
+**neural-model** · by Liquid AI · 350M params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: LFM 1.0 (Liquid AI custom licence, open weights) · released 2026-07 · active
+
+- **What it does:** A bidirectional encoder fine-tuned from LFM2.5-Encoder-350M that scores one prompt against a list of user-defined routing lanes in a single pass, so a caller can pick a route without a generative model.
+- **Good at:** Zero-shot routing with lane names written as free text, in one forward pass on a CPU.
+- **Weak at:** Routing quality depends on how the lanes are worded; it is a router, not a general classifier, and its custom licence has terms to read before commercial use.
+- **What people say:** One thread asks for a GGUF build of the model, and a second commenter agrees.
+- **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Prompt-Router) · [Home](https://docs.liquid.ai/lfm/getting-started/welcome)
+- **Discussion:** [1](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Prompt-Router/discussions/2)
 
 ### LLMRouter
 

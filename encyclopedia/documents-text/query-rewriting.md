@@ -1,6 +1,6 @@
 # Query rewriting
 
-*Family: [Documents & text](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
 
 Rewrites or expands a user's search query (resolving conversation context, fixing spelling, adding synonyms or hypothetical answers) so a retriever finds better results.
 
@@ -22,13 +22,12 @@ No standard small query-rewriting model with a published evaluation and a permis
 | [IBM Granite 3.2 8B aLoRA RAG query-rewrite](#ibm-granite-32-8b-alora-rag-query-rewrite) | neural-model | 5.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | maintained |
 | [Mozilla query-intent-detection (MobileBERT)](#mozilla-query-intent-detection-mobilebert) | neural-model | 0.2 GB | ≤16 GB | cpu, phone, browser | Apache-2.0 | active |
 | [QMD query-expansion models (tobil)](#qmd-query-expansion-models-tobil) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT (GGUF repo); QMD tool MIT | active |
-| [qmd-query-expansion language variants (Japanese, Russian, Qwen3.5-2B, LFM2.5)](#qmd-query-expansion-language-variants-japanese-russian-qwen35-2b-lfm25) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (Russian); varies | moving-fast |
+| [qmd-query-expansion language variants (Japanese, Russian, Qwen3.5-2B, LFM2.5)](#qmd-query-expansion-language-variants-japanese-russian-qwen35-2b-lfm25) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (Russian); varies | active |
 | [Qwen2.5-7B query rewriters (caraman)](#qwen25-7b-query-rewriters-caraman) | neural-model | 5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [RM3 pseudo-relevance feedback (Anserini and Pyserini)](#rm3-pseudo-relevance-feedback-anserini-and-pyserini) | classical-method | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | active |
 | [SPLADE and Splade_PP (learned sparse expansion)](#splade-and-splade_pp-learned-sparse-expansion) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-SA-4.0 (Naver, non-commercial); Qdrant/Splade_PP_en_v1 Apache-2.0 | maintained |
 | [SymSpell](#symspell) | classical-method | 0.1 GB | ≤16 GB | cpu, browser, phone | MIT | maintained |
 | [Synonym, stemming and WordNet expansion (Lucene, Elasticsearch, NLTK)](#synonym-stemming-and-wordnet-expansion-lucene-elasticsearch-nltk) | classical-method | 50 MB | ≤16 GB | cpu | Apache-2.0 (Lucene); WordNet licence for the data | active |
-| [castorini t5-base-canard](#castorini-t5-base-canard) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | not declared on the Hub | superseded |
 | [doc2query / docT5query and BeIR query-gen](#doc2query--doct5query-and-beir-query-gen) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 for the doc2query org checkpoints; others undeclared | stale |
 | [query-expansion Qwen2.5 and Llama-3.2 GGUFs (s-emanuilov)](#query-expansion-qwen25-and-llama-32-ggufs-s-emanuilov) | neural-model | 2.2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 on Qwen builds; Llama 3.2 licence on the 3B Llama build | stale |
 | [SlimPLM query rewriting](#slimplm-query-rewriting) | neural-model | 4.5 GB | ≤16 GB | nvidia, apple, cpu | Llama 2 licence | stale |
@@ -86,7 +85,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 
 ### qmd-query-expansion language variants (Japanese, Russian, Qwen3.5-2B, LFM2.5)
 
-**neural-model** · by community · 1.2B to 2B params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 (Russian); varies · released 2026-04 · moving-fast
+**neural-model** · by community · 1.2B to 2B params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 (Russian); varies · released 2026-04 · active
 
 - **What it does:** Community re-trainings of the QMD query-expansion recipe for other languages and bases (adsholoko ja, AGmind ru, Qwen3.5-2B GGUF, LFM2.5-1.2B).
 - **Good at:** Show the recipe is being cloned; small and local.
@@ -157,18 +156,6 @@ No standard small query-rewriting model with a published evaluation and a permis
 - **Research note (no link, unverified):** Kept as the baseline every neural rewriter has to beat.
 - **Links:** [Home](https://github.com/castorini/anserini)
 - **Popularity:** 1,265 GitHub stars · licence on record: Apache-2.0
-
-### castorini t5-base-canard
-
-**neural-model** · by Waterloo Castorini lab · 0.22B params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: not declared on the Hub · released 2021-06 · superseded
-
-- **What it does:** T5-base trained on the CANARD dataset to turn a follow-up question into a self-contained one given the conversation history.
-- **Good at:** Classic conversational query rewriting baseline.
-- **Weak at:** 2021 model, small training set, no maintained successor from the same group.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/castorini/t5-base-canard)
-- **Popularity:** 4 Hugging Face likes · 669 recent downloads
-- **When to use it, from the project's page** (picked by a model, not rewritten): “This model is trained for conversational question rewriting.” [source](https://huggingface.co/castorini/t5-base-canard)
 
 ### doc2query / docT5query and BeIR query-gen
 

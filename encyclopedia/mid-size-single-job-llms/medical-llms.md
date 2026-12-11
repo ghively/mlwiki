@@ -69,8 +69,9 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Medical multimodal LLM on Qwen2.5-VL covering imaging and text QA; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Medical VQA and report generation.
 - **Weak at:** Research use only; larger than most local medical models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users reported missing preprocessor and vocabulary files, which the maintainers uploaded. Users ask for fine-tuning or SFT scripts, and replies point to LLaMA-Factory since the model is Qwen2.5-VL based. One thread reports the 32B model failing to load with a safetensors header error, and another asks why the smaller model scores higher on report generation, which the maintainers say was surprising to them.
 - **Links:** [Hugging Face](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B)
+- **Discussion:** [1](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/2) · [2](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/1) · [3](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/5) · [4](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/4)
 - **Popularity:** 84 Hugging Face likes · 1,684 recent downloads · licence on record: mit
 
 ### Lingshu-7B (and 32B)
@@ -106,8 +107,9 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Image-and-text medical assistant, instruction-tuned for chat (inferred from name and tags; model card is empty)
 - **Good at:** Not stated in the card
 - **Weak at:** Not stated in the card
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the Gemma MTP drafter can be used with this model, and a reply says it may not speed things up much because the model is fine-tuned. One thread describes a third-party port to C++ and CUDA.
 - **Links:** [Hugging Face](https://huggingface.co/google/medgemma-2-26B-A4B-it)
+- **Discussion:** [1](https://huggingface.co/google/medgemma-2-26B-A4B-it/discussions/1) · [2](https://huggingface.co/google/medgemma-2-26B-A4B-it/discussions/2)
 
 ### MedGemma 2 E4B (instruction-tuned) GGUF
 
@@ -224,8 +226,9 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Clinically aligned Llama-3 8B (and 70B) instruct models; the card states they are not ready for real clinical use.
 - **Good at:** A 2024 open clinical-chat baseline.
 - **Weak at:** Aged; superseded by Qwen3-based medical models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks where the instruction fine-tuning approach is documented; the maintainers point to a paper describing full fine-tuning of the 8B and 70B models.
 - **Links:** [Hugging Face](https://huggingface.co/m42-health/Llama3-Med42-8B)
+- **Discussion:** [1](https://huggingface.co/m42-health/Llama3-Med42-8B/discussions/2)
 - **Popularity:** 102 Hugging Face likes · 1,922 recent downloads · licence on record: llama3
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The Med42-v2 suite of models is not ready for real clinical use.” [source](https://huggingface.co/m42-health/Llama3-Med42-8B)
 

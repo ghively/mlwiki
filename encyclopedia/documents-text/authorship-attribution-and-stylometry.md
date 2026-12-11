@@ -38,6 +38,7 @@ Open small models for authorship across many languages are scarce; most neural c
 - **Good at:** Long texts, small corpora, interpretable results.
 - **Weak at:** Topic confounds and short texts.
 - **Research note (no link, unverified):** Stylo and faststylometry both build on this family.
+- **Links:** [Home](https://cran.r-project.org/package=stylo)
 
 ### Fast Stylometry
 

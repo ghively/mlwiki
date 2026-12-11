@@ -38,8 +38,9 @@ No open model robustly handles noisy phone audio, non-native speakers and multi-
 - **What it does:** A turn-taking module that combines acoustic and linguistic signals for Chinese and English full-duplex spoken dialogue, with open training and test sets.
 - **Good at:** Combining audio and text cues; open datasets.
 - **Weak at:** Research-grade packaging; size and exact control states are in the paper.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks for a simple usage demo of the model. A reply points to a streaming dialogue baseline from a competition.
 - **Links:** [Hugging Face](https://huggingface.co/ASLP-lab/Easy-Turn)
+- **Discussion:** [1](https://huggingface.co/ASLP-lab/Easy-Turn/discussions/1)
 - **Popularity:** 18 Hugging Face likes · 2,000 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Easy Turn Trainset is a large-scale audio dataset for turn-taking detection, comprising both real and synthetic data.” [source](https://huggingface.co/ASLP-lab/Easy-Turn)
 

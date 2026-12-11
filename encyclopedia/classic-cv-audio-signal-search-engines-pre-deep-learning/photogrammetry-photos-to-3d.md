@@ -24,7 +24,7 @@ No open feed-forward reconstructor under a permissive licence scales past a few 
 | [CUT3R](#cut3r) | neural-model | ? | ? | nvidia | see repo LICENSE (not confirmed) | active |
 | [Depth Anything 3](#depth-anything-3) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 for small and base; CC BY-NC 4.0 for large and giant | active |
 | [DUSt3R](#dust3r) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | CC BY-NC-SA 4.0 (non-commercial) | maintained |
-| [Fast3R](#fast3r) | neural-model | ? | ? | nvidia, cpu | FAIR NC Research License (non-commercial) | active |
+| [Fast3R](#fast3r) | neural-model | 3.1 GB | ≤16 GB | nvidia, cpu | FAIR NC Research License (non-commercial) | active |
 | [hloc (Hierarchical Localization)](#hloc-hierarchical-localization) | library | 4 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [MapAnything](#mapanything) | neural-model | 6 GB | ≤16 GB | nvidia | Apache-2.0 variant (map-anything-apache); original CC BY-NC 4.0 | active |
 | [MASt3R and MASt3R-SfM](#mast3r-and-mast3r-sfm) | neural-model | 5 GB | ≤16 GB | nvidia | CC BY-NC-SA 4.0 (non-commercial) | maintained |
@@ -37,7 +37,7 @@ No open feed-forward reconstructor under a permissive licence scales past a few 
 | [OpenSfM](#opensfm) | library | 4 GB | ≤16 GB | cpu | BSD-2-Clause | maintained |
 | [Pi3](#pi3) | neural-model | 6 GB | ≤16 GB | nvidia | Pi3 weights BSD-2-Clause on the Hub; Pi3X CC BY-NC 4.0 | active |
 | [RealityScan (formerly RealityCapture)](#realityscan-formerly-realitycapture) | tool-app | 16 GB | ≤16 GB | nvidia | Proprietary; per a 2026 roundup free only under stated exceptions, check Epic's current terms | active |
-| [StreamVGGT](#streamvggt) | neural-model | ? | ? | nvidia | see repo LICENSE.txt (not confirmed) | active |
+| [StreamVGGT](#streamvggt) | neural-model | 6 GB | ≤16 GB | nvidia | see repo LICENSE.txt (not confirmed) | active |
 | [VGGT (Visual Geometry Grounded Transformer)](#vggt-visual-geometry-grounded-transformer) | neural-model | 8 GB | ≤16 GB | nvidia | Original weights CC BY-NC 4.0; a separate VGGT-1B-Commercial release under a custom Meta licence | active |
 | [GLOMAP](#glomap) | library | 4 GB | ≤16 GB | cpu | BSD-3-Clause | superseded |
 
@@ -119,7 +119,7 @@ No open feed-forward reconstructor under a permissive licence scales past a few 
 
 ### Fast3R
 
-**neural-model** · by Meta FAIR · memory need unknown · runs on nvidia, cpu · licence: FAIR NC Research License (non-commercial) · released 2025 · active
+**neural-model** · by Meta FAIR · needs about 3.1 GB of memory (estimate) · runs on nvidia, cpu · licence: FAIR NC Research License (non-commercial) · released 2025 · active
 
 - **What it does:** Reconstructs a scene from many unposed images in one forward pass, returning a point map per view and PnP-estimated camera poses.
 - **Good at:** One-pass multi-view reconstruction with a Gradio demo.
@@ -286,7 +286,7 @@ No open feed-forward reconstructor under a permissive licence scales past a few 
 
 ### StreamVGGT
 
-**neural-model** · by wzzheng (academic) · memory need unknown · runs on nvidia · licence: see repo LICENSE.txt (not confirmed) · released 2025-07 · active
+**neural-model** · by wzzheng (academic) · needs about 6 GB of memory (estimate) · runs on nvidia · licence: see repo LICENSE.txt (not confirmed) · released 2025-07 · active
 
 - **What it does:** Causal-attention VGGT variant with cached memory tokens that updates a reconstruction incrementally as frames arrive.
 - **Good at:** Streaming 4D geometry without reprocessing past frames; FlashAttention-2 inference.

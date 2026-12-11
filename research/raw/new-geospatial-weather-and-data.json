@@ -146,7 +146,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-08",
-     "status": "early",
+     "status": "active",
      "does": "Physics-conditioned radar nowcaster that combines an advection-style evolution network with a generative network; this Hub repo carries the model code and inference script for the MRMS radar dataset.",
      "good_at": "Reference code for a physics-plus-generative design; a recent, regional (US MRMS) re-implementation.",
      "weak_at": "The Hub repo's weight folder holds only a placeholder, so you must train or find weights yourself; a handful of downloads so far.",
@@ -253,7 +253,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "158M",
-     "footprint_gb": null,
+     "footprint_gb": 0.8,
      "runs_on": [
       "nvidia"
      ],
@@ -598,7 +598,7 @@
      "org": "Microsoft Research",
      "kind": "neural-model",
      "params": "1.3B-class fine-tunes (exact counts not on the pages read)",
-     "footprint_gb": null,
+     "footprint_gb": 6.1,
      "runs_on": [
       "nvidia"
      ],
@@ -658,7 +658,9 @@
      "good_at": "Trivial to run on any device, widely used on public air-quality maps.",
      "weak_at": "Calibrated for US conditions and one sensor family; high-smoke episodes need the extended form.",
      "people_say": "Described from the published method; no thread read this session.",
-     "links": {},
+     "links": {
+      "home": "https://www.epa.gov/air-sensor-toolbox/"
+     },
      "community_links": []
     },
     {
@@ -1031,7 +1033,7 @@
      ],
      "licence": "unspecified on GitHub",
      "released": "2026",
-     "status": "early",
+     "status": "active",
      "does": "FAISS kNN similarity search and a small web UI over AlphaEarth embeddings.",
      "good_at": "Shows the 'find similar places' pattern on a laptop.",
      "weak_at": "Tiny personal project (about 1 star), no licence.",

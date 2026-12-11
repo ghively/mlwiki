@@ -1,6 +1,6 @@
 # Video question answering (small video LLMs)
 
-*Family: [Vision](README.md) · 27 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Vision](README.md) · 28 entries · maturity: moving-fast · researched 2026-12-10*
 
 Takes a video (and sometimes its soundtrack) plus a text question and answers in words, by sampling frames into a small vision-language model.
 
@@ -23,7 +23,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 | [InternVideo2.5 Chat (8B)](#internvideo25-chat-8b) | neural-model | 9 GB | ≤16 GB | nvidia, apple | Apache-2.0 | maintained |
 | [InternVL3.5 (1B to 8B)](#internvl35-1b-to-8b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | maintained |
 | [InternVL3.5-38B (Q4_K_M)](#internvl35-38b-q4_k_m) | neural-model | 22 GB | 32 GB class | nvidia, apple, amd, cpu | see model card | active |
-| [Keye-VL-8B](#keye-vl-8b) | neural-model | 6 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
+| [Keye-VL-1.5-8B](#keye-vl-15-8b) | neural-model | 20.9 GB | 32 GB class | nvidia | Apache-2.0 | active |
 | [Kimi-VL-A3B (Instruct / Thinking)](#kimi-vl-a3b-instruct--thinking) | neural-model | 10 GB | ≤16 GB | nvidia, apple, cpu | MIT | maintained |
 | [LFM3-VL-2B](#lfm3-vl-2b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple, phone, npu | LFM Open License 1.0 (custom; see card) | active |
 | [LLaVA-OneVision-1.5 (4B / 8B)](#llava-onevision-15-4b--8b) | neural-model | 6 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
@@ -42,6 +42,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 | [VideoChat3 (4B)](#videochat3-4b) | neural-model | 9 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [WeMM-Video (2B / 4B / 9B, GGUF)](#wemm-video-2b--4b--9b-gguf) | neural-model | 5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Gemma 3n (E2B / E4B)](#gemma-3n-e2b--e4b) | neural-model | 3 GB | ≤16 GB | phone, nvidia, apple, cpu | Gemma terms (gated) | superseded |
+| [Keye-VL-8B](#keye-vl-8b) | neural-model | 6 GB | ≤16 GB | nvidia | Apache-2.0 | superseded |
 | [LLaVA-Video / LLaVA-NeXT-Video (7B)](#llava-video--llava-next-video-7b) | neural-model | 5 GB | ≤16 GB | nvidia, apple | Apache-2.0 | superseded |
 | [Qwen2.5-VL-3B](#qwen25-vl-3b) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu, phone | Qwen RESEARCH LICENSE (3B is not Apache-2.0; Hub metadata did not state one) | superseded |
 | [VideoLLaMA3 (2B / 7B)](#videollama3-2b--7b) | neural-model | 4 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
@@ -110,16 +111,16 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **Family** (as declared on Hugging Face): quantized from [OpenGVLab/InternVL3_5-38B](https://huggingface.co/OpenGVLab/InternVL3_5-38B)
 - **Popularity:** 2 Hugging Face likes · 14,620 recent downloads · licence on record: apache-2.0
 
-### Keye-VL-8B
+### Keye-VL-1.5-8B
 
-**neural-model** · by Kuaishou Kling · 8.7B params · needs about 6 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-06 · maintained
+**neural-model** · by Kwai (Kuaishou) Keye team · 8B params · needs about 20.9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-08 · active
 
-- **What it does:** Video-centric 8B VLM from a short-video company, tuned for video comprehension.
-- **Good at:** Short-video content understanding.
-- **Weak at:** Preview release; custom code.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview)
-- **Popularity:** 87 Hugging Face likes · 2,598 recent downloads · licence on record: apache-2.0
+- **What it does:** Multimodal model from the Kwai Keye team for video and image understanding. The card describes a slow-fast video encoding strategy and a context window of up to 128K tokens.
+- **Good at:** Long video understanding and reasoning, according to the model card, which describes a post-training pipeline focused on reasoning.
+- **Weak at:** It loads with custom model code from its repository rather than a plain transformers class. The 8.7B bf16 weights are about 17 GB before quantisation.
+- **What people say:** Users ask for ONNX weights and for llama.cpp support, since the model is built on Qwen3 and SigLIP parts that llama.cpp already implements. Users also ask how it compares with ARC-Hunyuan-Video-7B, and the replies so far are holding responses saying the team is looking into it.
+- **Links:** [Hugging Face](https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B) · [Paper](https://arxiv.org/abs/2509.01563)
+- **Discussion:** [1](https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B/discussions/1) · [2](https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B/discussions/4) · [3](https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B/discussions/2)
 
 ### Kimi-VL-A3B (Instruct / Thinking)
 
@@ -128,9 +129,10 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Mixture-of-experts vision-language model that activates only about 3B parameters per token; tagged for video, long context and screen agents.
 - **Good at:** Fast generation for its quality because few parameters are active; long context; MIT licence.
 - **Weak at:** All 16B weights must be in memory, so quantised it needs around 10 GB; custom code.
-- **Research note (no link, unverified):** A WebGPU GGUF demo space exists, showing people run it in-browser.
+- **What people say:** One thread reports a KeyError for the 'eager' attention option, which the maintainers fixed on the main branch. Users ask how to prompt the model for grounding output, one reports that it returned boxes rather than points, and another reports that evaluation results differ from the official ones, with many outputs in Chinese even for English inputs.
 - **Links:** [Hugging Face](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct) · [Paper](https://arxiv.org/abs/2504.07491)
 - **Family** (as declared on Hugging Face): fine-tuned from [moonshotai/Moonlight-16B-A3B](https://huggingface.co/moonshotai/Moonlight-16B-A3B)
+- **Discussion:** [1](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/5) · [2](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/1) · [3](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/32)
 - **Popularity:** 287 Hugging Face likes · 22,461 recent downloads · licence on record: mit
 
 ### LFM3-VL-2B
@@ -256,10 +258,12 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** MoE multimodal model with video input.
 - **Good at:** Fast clip Q&A.
 - **Weak at:** Memory is tight with video context.
+- **What people say:** Commenters report fast generation on modest hardware, including a 16 GB laptop GPU, a 48 GB MacBook used all day for simple tasks, and speculative decoding on a 48 GB laptop. One commenter fine-tuning a grammar-correction adapter says their adapter still trails this model slightly, and another considers it dated now that newer Qwen releases are out.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50806807) · [2](https://news.ycombinator.com/item?id=50786859) · [3](https://news.ycombinator.com/item?id=50783297) · [4](https://news.ycombinator.com/item?id=50757521) · [5](https://news.ycombinator.com/item?id=50635894)
 - **Popularity:** 1,853 Hugging Face likes · 2,029,988 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50757521) · [2](https://news.ycombinator.com/item?id=50589356)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50589356)
 
 ### RynnBrain 1.1 (2B / 9B)
 
@@ -344,6 +348,18 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-3n-E2B-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3n E2B / E4B](../vision/small-vision-language-models-image-chat.md#gemma-3n-e2b--e4b)
 - **Popularity:** 339 Hugging Face likes · 26,351 recent downloads · licence on record: gemma
+
+### Keye-VL-8B
+
+**neural-model** · by Kuaishou Kling · 8.7B params · needs about 6 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-06 · superseded
+
+- **What it does:** Video-centric 8B VLM from a short-video company, tuned for video comprehension.
+- **Good at:** Short-video content understanding.
+- **Weak at:** Preview release; custom code.
+- **What people say:** Users request GGUF and mmproj files, and one reply notes llama.cpp does not support the model yet, with vLLM support being integrated. Other threads ask for release of the base or ViT weights and report unsatisfactory Screenspot results, with the team saying the GUI tasks were not specifically optimised. One thread reports the technical report link in the model card is broken.
+- **Links:** [Hugging Face](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview)
+- **Discussion:** [1](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/1) · [2](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/6) · [3](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/4) · [4](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/3)
+- **Popularity:** 87 Hugging Face likes · 2,598 recent downloads · licence on record: apache-2.0
 
 ### LLaVA-Video / LLaVA-NeXT-Video (7B)
 

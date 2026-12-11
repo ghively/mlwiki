@@ -1,0 +1,96 @@
+{
+ "chunk": "fresh-documents---text-1",
+ "family": "Documents & text",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Document OCR and parsing (small VLMs)",
+   "entries": [
+    {
+     "name": "Dolphin-v2",
+     "org": "ByteDance",
+     "kind": "neural-model",
+     "params": "3.8B",
+     "footprint_gb": 9.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Qwen Research License Agreement (LICENSE file in the repository; research and non-commercial terms). No licence field on the model card.",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A universal document parsing vision-language model built on a Qwen2.5-VL architecture. It classifies a page as digital-born or photographed, lays out its elements, and parses text, tables, formulas and code blocks into structured output.",
+     "good_at": "Mixed digital and photographed pages in one model, with a two-stage layout-then-parse design; the model card lists 21 element categories, including code blocks and formulas.",
+     "weak_at": "Licence terms are unclear for commercial use. The model card does not report independent evaluation, and no local test was run for this entry.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance/Dolphin-v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Falcon-OCR",
+     "org": "Technology Innovation Institute (TII)",
+     "kind": "neural-model",
+     "params": "270M",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "A 270M-parameter early-fusion vision-language model for document OCR. Given a page image it outputs plain text, LaTeX for formulas or HTML for tables, and switches task by prompt.",
+     "good_at": "Very small footprint for a document VLM. The model card says version 1.5 (updated 2026-09) targets complex tables, handwriting and degraded or historical scans.",
+     "weak_at": "Multi-page and layout-heavy pages are not described on the model card. Figures come from the model card only; no local test was run for this entry.",
+     "people_say": "Users ask whether the Arabic variant can be run on premises under its license, and ask for fine-tuning scripts, which the maintainers say are coming. One thread from a PaddleOCR researcher asks the project to credit the PP-DocLayoutV3 layout model it builds on.",
+     "links": {
+      "hf": "https://huggingface.co/tiiuae/Falcon-OCR",
+      "paper": "https://arxiv.org/pdf/2603.27365"
+     },
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-OCR/discussions/17",
+      "https://huggingface.co/tiiuae/Falcon-OCR/discussions/10",
+      "https://huggingface.co/tiiuae/Falcon-OCR/discussions/11"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Machine translation",
+   "entries": [
+    {
+     "name": "Hunyuan-MT-7B",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 19.3,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Tencent Hunyuan Community License. Excludes the European Union, the United Kingdom and South Korea.",
+     "released": "2025-08",
+     "status": "superseded",
+     "does": "A translation model from Tencent that covers mutual translation among 33 languages, including five ethnic minority languages of China. It is the first release of the Hunyuan-MT line.",
+     "good_at": "Broad multilingual coverage in a single 7B model, as described on its model card.",
+     "weak_at": "Licence excludes several regions. Newer releases in the same Tencent line (HY-MT1.5 and later) supersede it, so new projects should start from those.",
+     "people_say": "One thread reports a GGUF conversion failure with llama.cpp, an assertion about RoPE scaling, which was resolved after the maintainers updated max_position_embeddings in config.json. Users also complain that the license excludes people in the EU, and ask for ONNX weights, which a commenter answered with an export script.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan-MT-7B",
+      "home": "https://hunyuan.tencent.com"
+     },
+     "community_links": [
+      "https://huggingface.co/tencent/Hunyuan-MT-7B/discussions/1",
+      "https://huggingface.co/tencent/Hunyuan-MT-7B/discussions/3",
+      "https://huggingface.co/tencent/Hunyuan-MT-7B/discussions/5"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

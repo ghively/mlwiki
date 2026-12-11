@@ -136,9 +136,10 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** Probabilistic time-series modelling toolkit with deep models (DeepAR, TFT, N-BEATS-style) plus simple baselines and evaluation metrics.
 - **Good at:** Probabilistic forecasts over many series and a standard evaluation harness.
 - **Weak at:** Deep models need GPU for larger jobs; classical methods are thin compared with StatsForecast.
+- **What people say:** Commenters find GluonTS easy to use from Python and enjoyable to work with, and one says it includes other time-series models beyond its deep ones. A commenter says its documentation is not great.
 - **Links:** [Repo](https://github.com/awslabs/gluonts)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=27700194) · [2](https://news.ycombinator.com/item?id=40136445) · [3](https://news.ycombinator.com/item?id=23042206)
 - **Popularity:** 5,268 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=27700194) · [2](https://news.ycombinator.com/item?id=23042206) · [3](https://news.ycombinator.com/item?id=40136445)
 
 ### Kats
 
@@ -329,7 +330,9 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** BATS and TBATS models for series with several or non-integer seasonal periods (for example daily plus weekly plus yearly).
 - **Good at:** Multiple and fractional seasonality without manual feature work.
 - **Weak at:** Slow to fit on long series; StatsForecast and MSTL are faster alternatives.
+- **What people say:** Users ask how to add holiday effects to TBATS forecasts, noting that dummy variables treat all holidays alike. Another thread reports numerically unstable fits, with a very large fitted variance, in R forecast's tbats.
 - **Links:** [Repo](https://github.com/intive-DataScience/tbats)
+- **Discussion:** [1](https://stackoverflow.com/questions/46873899) · [2](https://stackoverflow.com/questions/34333967)
 - **Popularity:** 183 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/intive-DataScience/tbats/issues/23) · [2](https://github.com/intive-DataScience/tbats/issues/35) · [3](https://github.com/intive-DataScience/tbats/issues/5) · [4](https://github.com/intive-DataScience/tbats/issues/28) · [5](https://github.com/intive-DataScience/tbats/issues/19)
 

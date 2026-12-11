@@ -1,6 +1,6 @@
 # Road network and vector map extraction (SAM-Road, Sat2Graph)
 
-*Family: [Geospatial & earth observation](README.md) · 9 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Geospatial & earth observation](README.md) · 6 entries · maturity: moving-fast · researched 2026-12-02*
 
 Turns aerial or satellite images into road centrelines or a connected graph of intersections and segments, rather than just a pixel mask of road surface.
 
@@ -20,13 +20,10 @@ No open model is maintained to take arbitrary new imagery to an OSM-ready routab
 |---|---|---|---|---|---|---|
 | [RNGDet++](#rngdet) | neural-model | 8 GB | ≤16 GB | nvidia | GPL-3.0 | maintained |
 | [Skeletonize-and-trace (scikit-image, sknw, OSMnx)](#skeletonize-and-trace-scikit-image-sknw-osmnx) | classical-method | 1 GB | ≤16 GB | cpu | BSD-3-Clause (scikit-image) | active |
-| [CoANet](#coanet) | neural-model | 4 GB | ≤16 GB | nvidia | GPL-3.0 | stale |
-| [CRESI (City-scale Road Extraction from Satellite Imagery)](#cresi-city-scale-road-extraction-from-satellite-imagery) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 | [D-LinkNet](#d-linknet) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 | [RoadTracer](#roadtracer) | neural-model | 4 GB | ≤16 GB | nvidia | MIT | stale |
 | [RoboSat (Mapbox)](#robosat-mapbox) | library | 4 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 | [SAM-Road](#sam-road) | neural-model | 6 GB | ≤16 GB | nvidia | MIT | stale |
-| [Sat2Graph](#sat2graph) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 
 ## Entries
 
@@ -50,30 +47,7 @@ No open model is maintained to take arbitrary new imagery to an OSM-ready routab
 - **Good at:** Gets a first routable graph out of any segmentation model with a few lines of code.
 - **Weak at:** Spurs, gaps and false junctions need manual cleanup; no learning of topology.
 - **Research note (no link, unverified):** Standard final stage in CRESI-style pipelines.
-
-### CoANet
-
-**neural-model** · by Jie Mei et al. (Nankai University) · connectivity attention network params · needs about 4 GB of memory (estimate) · runs on nvidia · licence: GPL-3.0 · released 2022-11 · stale
-
-- **What it does:** A road extraction network that adds strip convolution and connectivity attention to better preserve road connectivity in the predicted mask.
-- **Good at:** Connected road predictions in segmentation form.
-- **Weak at:** GPL-3.0 and mask-only output.
-- **Links:** [Repo](https://github.com/mj129/CoANet)
-- **Popularity:** 144 GitHub stars · licence on record: GPL-3.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “We develop a strip convolution module (SCM) that leverages four strip convolutions to capture long-range context information from different directions and avoid interference from irrelevant regions.” [source](https://github.com/mj129/CoANet)
-- **Discussions that name it:** [1](https://github.com/mj129/CoANet/issues/9) · [2](https://github.com/mj129/CoANet/issues/7) · [3](https://github.com/mj129/CoANet/issues/4) · [4](https://github.com/mj129/CoANet/issues/1)
-
-### CRESI (City-scale Road Extraction from Satellite Imagery)
-
-**neural-model** · by CosmiQ Works / In-Q-Tel (Adam Van Etten) · multi-class segmentation (U-Net/ResNet family) plus graph post-processing params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2019-07 · stale
-
-- **What it does:** The SpaceNet 5 baseline: segments roads with speed classes, skeletonises them, and builds a graph with travel-time estimates.
-- **Good at:** Routable graphs with speed and travel time, useful for emergency routing.
-- **Weak at:** Tied to SpaceNet data formats and a docker environment; archived-feeling since 2022.
-- **What people say:** Issues say graph generation fails on imagery that does not come from SpaceNet and report skeleton-to-graph key errors.
-- **Links:** [Repo](https://github.com/avanetten/cresi)
-- **Discussion:** [1](https://github.com/avanetten/cresi/issues/15) · [2](https://github.com/avanetten/cresi/issues/18)
-- **Popularity:** 205 GitHub stars · licence on record: Apache-2.0
+- **Links:** [Home](https://scikit-image.org/docs/stable/api/skimage.morphology.html)
 
 ### D-LinkNet
 
@@ -124,20 +98,6 @@ No open model is maintained to take arbitrary new imagery to an OSM-ready routab
 - **Discussion:** [1](https://github.com/htcr/sam_road/issues/32) · [2](https://github.com/htcr/sam_road/issues/33) · [3](https://github.com/htcr/sam_road/issues/37)
 - **Popularity:** 303 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/htcr/sam_road/issues/42) · [2](https://github.com/htcr/sam_road/issues/31)
-
-### Sat2Graph
-
-**neural-model** · by MIT CSAIL (Songtao He et al.) · encoder-decoder producing graph-tensor encoding params · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released 2020-07 · stale
-
-- **What it does:** Extracts road graphs from satellite imagery by encoding the graph as a tensor that a standard segmentation-style network can predict, then decoding it back to vertices and edges. Comes with a Docker inference server and an iD editor demo.
-- **Good at:** Directly connected road graphs rather than disjoint segments; docker server for use inside OSM editors.
-- **Weak at:** Old stack (Go dependency for decoding); dataset download scripts broke.
-- **What people say:** Issues include a broken data-download script and a user whose iD editor integration did nothing, where the author asked for browser console logs.
-- **Links:** [Repo](https://github.com/songtaohe/Sat2Graph) · [Paper](https://arxiv.org/pdf/2007.09547.pdf)
-- **Discussion:** [1](https://github.com/songtaohe/Sat2Graph/issues/4) · [2](https://github.com/songtaohe/Sat2Graph/issues/6)
-- **Popularity:** 220 GitHub stars · licence on record: MIT
-- **When not to use it, from the project's page** (picked by a model, not rewritten): “This is an experimental model and it performs poorly at places where high resolution satellite imagery is not available.” [source](https://github.com/songtaohe/Sat2Graph)
-- **Discussions that name it:** [1](https://github.com/songtaohe/Sat2Graph/issues/18) · [2](https://github.com/songtaohe/Sat2Graph/issues/15) · [3](https://github.com/songtaohe/Sat2Graph/issues/9)
 
 ## Where to watch
 

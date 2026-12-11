@@ -1,27 +1,40 @@
 # Rockchip RKNN Model Zoo and RKLLM
 
-*Family: [Ecosystems, hubs & catalogs](README.md) · 2 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Ecosystems, hubs & catalogs](README.md) · 5 entries · maturity: moving-fast · researched 2026-12-02*
 
-Vendor toolchains and examples for running vision, speech and small language models on Rockchip RK35xx NPUs found in cheap ARM boards.
+Rockchip's toolchain for converting neural networks and large language models to run on the NPU of Rockchip system-on-chip boards, plus the on-board runtime packages that load them.
 
-**Uses:** Orange Pi / Radxa Rock 5 boards; NPU object detection; small local LLMs on SBCs
+**Uses:** Orange Pi / Radxa Rock 5 boards; NPU object detection; small local LLMs on SBCs; Converting an ONNX object detector to an RKNN file on a Linux PC and running it on an RK3588 board; Running a pre-converted small LLM through the RKLLM runtime on an RK3588-class board; Loading RKNN models from Python on a board with RKNN-Toolkit-Lite2; Choosing a community-converted model from Hugging Face instead of converting it yourself
 
 ## State of play
 
-airockchip maintains rknn_model_zoo for vision, OCR, speech and translation, and a separate rknn-llm repo whose list now includes Qwen, Gemma, Phi, MiniCPM, InternVL and SmolVLM families. Conversion runs on an x86 Linux PC and then the model is copied to the board. Community write-ups say the RK3588 only does W8A8 for LLMs and reach roughly 10-15 tokens per second on 1-2B models; larger ones such as ChatGLM3 6B are single-digit. The kernel driver is open source but the userspace stack is closed, and an open driver is in progress.
+Rockchip splits its tooling between a host-side conversion toolkit (RKNN-Toolkit2) and on-board runtimes (RKNN-Toolkit-Lite2 for Python and the native RKNN runtime), and it publishes the model zoo and the RKLLM LLM toolkit separately. The RKLLM stack targets the RK3588 family and, per Radxa's current guides, related chips in the RK3576 and RK3562 series. Recent RKLLM releases list a range of small instruction models and vision-language models, and the airockchip repository names Qwen-family and DeepSeek-distilled models. Community collections on Hugging Face provide pre-converted LLMs for boards that users do not want to convert themselves. Most board-level guides come from SBC vendors such as Radxa and Banana Pi rather than from Rockchip directly.
 
 ## What's still missing
 
-Proprietary userspace; open NPU driver incomplete.
+Conversion and runtime are separate packages on separate machines, and support differs by chip and release, so a model that converts may not run on every board. Model support lists come from vendor docs and community pages that do not always match the latest release. Quantisation options on RK3588 are limited, which constrains quality for larger models. The licence of several packages is not stated in their PyPI metadata, so check the repository before redistributing converted files, and check each source model's licence too.
 
 ## At a glance
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
+| [ezrkllm-collection (pre-converted RKLLM models)](#ezrkllm-collection-pre-converted-rkllm-models) | neural-model | ? | ? | npu | MIT (Hugging Face licence tag on the collection; check each model's own licence) | maintained |
 | [RKLLM (rknn-llm toolkit and runtime)](#rkllm-rknn-llm-toolkit-and-runtime) | library | ? | ? | npu | see repo LICENSE | active |
 | [RKNN Model Zoo (rknn_model_zoo)](#rknn-model-zoo-rknn_model_zoo) | library | ? | ? | npu | Apache-2.0 | active |
+| [RKNN-Toolkit-Lite2 (on-board Python runtime)](#rknn-toolkit-lite2-on-board-python-runtime) | library | ? | ? | npu | unknown (PyPI metadata does not state one) | active |
+| [RKNN-Toolkit2 (conversion toolkit)](#rknn-toolkit2-conversion-toolkit) | tool-app | ? | ? | cpu | unknown (PyPI metadata does not state one; check the repository) | active |
 
 ## Entries
+
+### ezrkllm-collection (pre-converted RKLLM models)
+
+**neural-model** · by community (Pelochus) · various small LLMs params · memory need unknown · runs on npu · licence: MIT (Hugging Face licence tag on the collection; check each model's own licence) · released 2024-04 · maintained
+
+- **What it does:** A Hugging Face collection of language models already converted to the RKLLM format for RK3588-class boards, so users can skip the conversion step.
+- **Good at:** Gives a quick starting point for running an LLM on an RK3588 board without a conversion toolchain.
+- **Weak at:** Only the models in the collection are provided; each one is tied to the RKLLM release it was built with.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Pelochus/ezrkllm-collection)
 
 ### RKLLM (rknn-llm toolkit and runtime)
 
@@ -50,9 +63,36 @@ Proprietary userspace; open NPU driver incomplete.
 - **How it works, from the project's page** (picked by a model, not rewritten): “RKNN Model Zoo is developed based on the RKNPU SDK toolchain and provides deployment examples for current mainstream algorithms.” [source](https://github.com/airockchip/rknn_model_zoo)
 - **Discussions that name it:** [1](https://github.com/airockchip/rknn_model_zoo/issues/193) · [2](https://github.com/airockchip/rknn_model_zoo/issues/333) · [3](https://github.com/airockchip/rknn_model_zoo/issues/303) · [4](https://github.com/airockchip/rknn_model_zoo/issues/302)
 
+### RKNN-Toolkit-Lite2 (on-board Python runtime)
+
+**library** · by Rockchip (airockchip) · memory need unknown · runs on npu · licence: unknown (PyPI metadata does not state one) · released 2024-11 · active
+
+- **What it does:** Lightweight Python runtime that loads converted RKNN models on the board and runs them on the NPU.
+- **Good at:** Small install on the board, with no conversion tools needed at run time.
+- **Weak at:** Must match the conversion toolkit and the board's NPU driver version.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/airockchip/rknn-toolkit2/tree/master/rknn-toolkit-lite2) · [Home](https://pypi.org/pypi/rknn-toolkit-lite2/json)
+- **Popularity:** 3,596 GitHub stars
+
+### RKNN-Toolkit2 (conversion toolkit)
+
+**tool-app** · by Rockchip (airockchip) · memory need unknown · runs on cpu · licence: unknown (PyPI metadata does not state one; check the repository) · released 2024-09 · active
+
+- **What it does:** Host-side Python toolkit that converts and quantises ONNX and other model files into RKNN files for Rockchip NPUs.
+- **Good at:** Converts many common vision and transformer graphs for the NPU, with an offline conversion step so the board does not need the full toolkit.
+- **Weak at:** Runs on a host PC, not on the board, so every board also needs a separate runtime package. Operator support varies by chip.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/airockchip/rknn-toolkit2) · [Home](https://pypi.org/pypi/rknn-toolkit2/json)
+- **Popularity:** 3,596 GitHub stars
+
 ## Where to watch
 
 - airockchip GitHub
 - Armbian forum
 - Radxa docs
 - r/RockchipNPU
+- <https://github.com/airockchip/rknn-llm>
+- <https://github.com/airockchip/rknn_model_zoo>
+- <https://pypi.org/pypi/rknn-toolkit2/json>
+- <https://huggingface.co/Pelochus/ezrkllm-collection>
+- <https://docs.radxa.com/en/rock5/rock5b/app-development/rkllm_usage>

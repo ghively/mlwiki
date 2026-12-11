@@ -1,6 +1,6 @@
 # Text embeddings
 
-*Family: [Retrieval & embeddings](README.md) · 45 entries · maturity: mature · researched 2026-12-02*
+*Family: [Retrieval & embeddings](README.md) · 49 entries · maturity: mature · researched 2026-12-10*
 
 Turns a piece of text into a list of numbers so that texts with similar meaning land close together and can be found by distance.
 
@@ -29,13 +29,16 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 | [F2LLM-v2 (80M to 4B)](#f2llm-v2-80m-to-4b) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [FastEmbed](#fastembed) | library | ? | ? | cpu, nvidia, apple | Apache-2.0 | active |
 | [FRIDA (Russian/English)](#frida-russianenglish) | neural-model | 1.7 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
+| [granite-embedding-311m-multilingual-r2](#granite-embedding-311m-multilingual-r2) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [granite-embedding-97m-multilingual-r2](#granite-embedding-97m-multilingual-r2) | neural-model | 0.25 GB | ≤16 GB | cpu, nvidia, amd, apple, browser | Apache-2.0 | active |
 | [granite-embedding-english-r2 / small-english-r2](#granite-embedding-english-r2--small-english-r2) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, amd, apple, browser | Apache-2.0 | active |
 | [gte-base-en-v1.5](#gte-base-en-v15) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, amd, apple, browser | Apache-2.0 | maintained |
 | [gte-multilingual-base / gte-modernbert-base](#gte-multilingual-base--gte-modernbert-base) | neural-model | 0.35 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [Harrier-OSS-v1 (270M / 0.6B)](#harrier-oss-v1-270m--06b) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
+| [Harrier-OSS-v1 (27B)](#harrier-oss-v1-27b) | neural-model | 19.9 GB | 32 GB class | nvidia, amd, apple | MIT | active |
 | [Infinity (embedding server)](#infinity-embedding-server) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [jina-embeddings-v5-text-nano / small](#jina-embeddings-v5-text-nano--small) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple | CC-BY-NC-4.0 (non-commercial; contact vendor for commercial use) | active |
+| [KaLM-Embedding-V2.5 (multilingual mini instruct)](#kalm-embedding-v25-multilingual-mini-instruct) | neural-model | 2.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [LFM2.5-Embedding-350M](#lfm25-embedding-350m) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple, phone, npu | LFM Open License v1.0 | active |
 | [llama-embed-nemotron-8b](#llama-embed-nemotron-8b) | neural-model | 4.5 GB | ≤16 GB | nvidia, apple, cpu | Custom NVIDIA licence (listed as 'other' on the Hub; check terms before commercial use) | active |
 | [mdbr-leaf-ir / mdbr-leaf-mt (LEAF)](#mdbr-leaf-ir--mdbr-leaf-mt-leaf) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, amd, apple, browser, phone | Apache-2.0 | active |
@@ -59,6 +62,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 | [stella_en_400M_v5](#stella_en_400m_v5) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
 | [Text Embeddings Inference (TEI)](#text-embeddings-inference-tei) | tool-app | ? | ? | cpu, nvidia, apple | Apache-2.0 | active |
 | [Universal Sentence Encoder / TF-IDF + LSA (classic baselines)](#universal-sentence-encoder--tf-idf--lsa-classic-baselines) | classical-method | 50 MB | ≤16 GB | cpu, browser, phone, mcu | Apache-2.0 (scikit-learn, gensim) | maintained |
+| [zembed-1](#zembed-1) | neural-model | 9.7 GB | ≤16 GB | nvidia, amd, apple | Apache-2.0 | active |
 | [all-mpnet-base-v2](#all-mpnet-base-v2) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple, browser | Apache-2.0 | superseded |
 | [EmbeddingGemma-300m (v1)](#embeddinggemma-300m-v1) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser, npu | Gemma terms of use (manual-approval gate on the Hub) | superseded |
 | [gte-Qwen2-1.5B-instruct](#gte-qwen2-15b-instruct) | neural-model | 3.6 GB | ≤16 GB | nvidia, apple, cpu, amd | Apache-2.0 | superseded |
@@ -115,8 +119,9 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** Gemma-2-9B-based multilingual dense text embedder.
 - **Good at:** Multilingual and cross-lingual retrieval; fits a 24 GB GPU at bf16 (about 18.5 GB weights).
 - **Weak at:** Heavy for an embedder; slow indexing; Gemma licence terms; older than Qwen3-Embedding. The hub copy is stored in fp32 (37 GB download).
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports NaN embeddings with the example code, and a commenter says setting float16 through model kwargs avoided the problem. Another reports that a custom inference endpoint did not recognize the gemma2 architecture, and a pull request adds a pinned transformers version. A Chinese-language thread reports an import error that is fixed by installing FlagEmbedding from git.
 - **Links:** [Hugging Face](https://huggingface.co/BAAI/bge-multilingual-gemma2)
+- **Discussion:** [1](https://huggingface.co/BAAI/bge-multilingual-gemma2/discussions/2) · [2](https://huggingface.co/BAAI/bge-multilingual-gemma2/discussions/9) · [3](https://huggingface.co/BAAI/bge-multilingual-gemma2/discussions/5) · [4](https://huggingface.co/BAAI/bge-multilingual-gemma2/discussions/12)
 - **Popularity:** 204 Hugging Face likes · 63,189 recent downloads · licence on record: gemma
 
 ### bge-small-en-v1.5
@@ -210,6 +215,17 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **How it works, from the project's page** (picked by a model, not rewritten): “FRIDA is a full-scale finetuned general text embedding model inspired by denoising architecture based on T5.” [source](https://huggingface.co/ai-forever/FRIDA)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Maximum input text length is limited to 512 tokens.” [source](https://huggingface.co/ai-forever/FRIDA)
 
+### granite-embedding-311m-multilingual-r2
+
+**neural-model** · by IBM Granite · 311M params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-04 · active
+
+- **What it does:** A multilingual text embedding model from the IBM Granite line, in its second revision, published on Hugging Face under an Apache-2.0 licence. It is the larger of the two multilingual r2 text models.
+- **Good at:** Covers a long list of languages in one compact model, as listed on its model card.
+- **Weak at:** Text only, so it does not embed images or audio.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2)
+- **Family** (as declared on Hugging Face): others here built on it: [granite-embedding-748m-vision-r2](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#granite-embedding-748m-vision-r2)
+
 ### granite-embedding-97m-multilingual-r2
 
 **neural-model** · by IBM · 97M params · needs about 0.25 GB of memory (estimate) · runs on cpu, nvidia, amd, apple, browser · licence: Apache-2.0 · released 2026-04 · active
@@ -268,6 +284,17 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47681078)
 - **Popularity:** 343 Hugging Face likes · 149,822 recent downloads · licence on record: mit
 
+### Harrier-OSS-v1 (27B)
+
+**neural-model** · by Microsoft · 27B params · needs about 19.9 GB of memory (estimate) · runs on nvidia, amd, apple · licence: MIT · released 2026-03 · active
+
+- **What it does:** The largest size in the Microsoft harrier-oss-v1 multilingual embedding family, a decoder-only model with last-token pooling and normalized output. Community GGUF builds exist, and a Q4_K_M build is about 16.6 GB on disk.
+- **Good at:** Multilingual text embeddings across a wide language list on its model card, including retrieval and reranking-style tasks.
+- **Weak at:** The full-precision weights are about 54 GB, so a quantized build is needed on a 24 to 32 GB machine.
+- **What people say:** One thread reports that the 27B model fails to load in sentence-transformers v5, while the 0.6B and 270M models load. The reporter traces it to a tokenizer configuration difference that makes the Gemma3 processor load without the image settings it needs.
+- **Links:** [Hugging Face](https://huggingface.co/microsoft/harrier-oss-v1-27b)
+- **Discussion:** [1](https://huggingface.co/microsoft/harrier-oss-v1-27b/discussions/3)
+
 ### Infinity (embedding server)
 
 **tool-app** · by michaelfeil (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2023 · active
@@ -291,6 +318,17 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **Links:** [Hugging Face](https://huggingface.co/jinaai/jina-embeddings-v5-text-small) · [Paper](https://arxiv.org/abs/2602.15547)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base)
 - **Popularity:** 209 Hugging Face likes · 67,133 recent downloads · licence on record: cc-by-nc-4.0
+
+### KaLM-Embedding-V2.5 (multilingual mini instruct)
+
+**neural-model** · by KaLM-Embedding project · 0.5B params · needs about 2.4 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-09 · active
+
+- **What it does:** A compact English and Chinese embedding model based on Qwen2.5-0.5B, published with an arXiv technical report and used through the sentence-transformers interface.
+- **Good at:** A small footprint for English and Chinese retrieval and similarity tasks.
+- **Weak at:** Covers English and Chinese only, so other languages need a broader multilingual model.
+- **What people say:** One thread asks how this release relates to the earlier v2 model, and the maintainers reply that v2.5 was obtained by further training on top of v2.
+- **Links:** [Hugging Face](https://huggingface.co/KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5) · [Paper](https://arxiv.org/abs/2506.20923)
+- **Discussion:** [1](https://huggingface.co/KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5/discussions/2)
 
 ### LFM2.5-Embedding-350M
 
@@ -448,7 +486,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **Weak at:** Needs the right query instruction and end-of-text handling to perform; embeddings differ across vLLM versions and GPUs; static (Model2Vec) distillations of it have been disappointing.
 - **What people say:** On its model page, users report vector drift across vLLM releases and GPU models (the reply: freeze model revision, dtype, instructions and serving stack), and one builder asked which embedder to pick on a 16 GB M4 Mac. A Model2Vec issue says distilling it into a static model gave disappointing quality.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) · [Paper](https://arxiv.org/abs/2506.05176) · [Home](https://qwenlm.github.io/blog/qwen3-embedding/)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base); others here built on it: [Octen-Embedding-0.6B / 4B / 8B](../retrieval-embeddings/text-embeddings.md#octen-embedding-06b--4b--8b), [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skill-venus-embedding-06b)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base); others here built on it: [Octen-Embedding-0.6B / 4B / 8B](../retrieval-embeddings/text-embeddings.md#octen-embedding-06b--4b--8b), [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/text-embeddings.md#skill-venus-embedding-06b)
 - **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/discussions/60) · [2](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/discussions/63) · [3](https://github.com/MinishLab/model2vec/issues/261)
 - **Popularity:** 1,304 Hugging Face likes · 5,503,110 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47619455) · [2](https://news.ycombinator.com/item?id=47585050)
@@ -486,9 +524,10 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** Vision-language embedding model that maps text, images and screenshots into one vector space.
 - **Good at:** Multimodal and visual-document retrieval from a single model; about 16.3 GB of bf16 weights.
 - **Weak at:** Weights alone exceed 16 GB at bf16; quantised GGUF support for the multimodal path is less mature than for text-only embedders.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask in Chinese whether the model accepts multiple images per input, and replies say it does. A follow-up asks about a maximum number of images, which the thread does not answer.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL 2B / 4B / 8B](../vision/small-vision-language-models-image-chat.md#qwen3-vl-2b--4b--8b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B/discussions/7)
 - **Popularity:** 501 Hugging Face likes · 196,993 recent downloads · licence on record: apache-2.0
 
 ### sentence-transformers (library)
@@ -572,6 +611,16 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **Weak at:** No deep paraphrase understanding; weak across languages and for short queries.
 - **Research note (no link, unverified):** General practitioner advice repeated across retrieval write-ups is to try BM25 or TF-IDF first because chunking and keyword matching often matter more than the embedder (this is a recurring theme in the sources read for the first pass, not a single thread).
 - **Links:** [Repo](https://scikit-learn.org/stable/modules/decomposition.html)
+
+### zembed-1
+
+**neural-model** · by ZeroEntropy · 4B params · needs about 9.7 GB of memory (estimate) · runs on nvidia, amd, apple · licence: Apache-2.0 · released 2026-03 · active
+
+- **What it does:** A 4B multilingual embedding model built on a Qwen3-4B base and distilled from the maker's reranker zerank-2. Its model card describes output at several vector sizes and quantization down to binary vectors.
+- **Good at:** Multilingual retrieval with flexible output dimensions and compressed vectors, as described on its model card.
+- **Weak at:** Its model card reports the maker's own evaluations, and the technical report is listed there as coming soon, so the claims are not checked independently in this entry.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/zeroentropy/zembed-1-embedding)
 
 ### all-mpnet-base-v2
 

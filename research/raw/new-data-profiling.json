@@ -1,0 +1,165 @@
+{
+ "chunk": "new-data-profiling",
+ "family": "Time series, tabular & classic ML",
+ "researched": "2026-12-11",
+ "categories": [
+  {
+   "name": "Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)",
+   "family": "Time series, tabular & classic ML",
+   "does": "Tools that scan a dataset and report its shape, distributions, missing values, duplicate rows, correlations and rule violations. They output an interactive HTML report, an in-notebook view, JSON, or a set of pass or fail test results, so a person or a pipeline can see what is wrong with the data before training or analysis.",
+   "uses": [
+    "Profiling a new pandas table to check distributions, missing values and duplicate rows before modelling",
+    "Comparing a training set with a test set, or one subgroup with another, in a single HTML report",
+    "Writing data-quality rules as tests that fail a pipeline run when a column breaks its expectation",
+    "Checking an ML dataset for label errors, outliers and near-duplicates using a model that is already trained",
+    "Browsing a DataFrame interactively in a browser from a notebook or terminal session"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Profiling reports and automated data checks have been established tools for several years, and most of the packages here have releases from 2026. ydata-profiling and Sweetviz generate self-contained HTML reports from a pandas DataFrame, D-Tale gives an interactive browser view of pandas objects, and Great Expectations and Deepchecks are Python packages for checking data against rules and checks. cleanlab is different in kind: it estimates label errors and other dataset problems from a model's predicted probabilities, so it needs a trained model as well as the data. Deepchecks has had no release since December 2024, so its status is stale.",
+   "gap": "Most of the profiling tools here work on in-memory pandas DataFrames, so very large datasets need sampling or another engine. The reports describe problems but do not decide which fixes are right, and no single tool here covers profiling, rule testing and label auditing together.",
+   "watch": [
+    "https://docs.profiling.ydata.ai/latest/",
+    "https://pypi.org/project/sweetviz/",
+    "https://dtale.readthedocs.io/en/latest/",
+    "https://docs.greatexpectations.io",
+    "https://docs.deepchecks.com",
+    "https://docs.cleanlab.ai"
+   ],
+   "entries": [
+    {
+     "name": "ydata-profiling",
+     "org": "YData Labs Inc (PyPI maintainer)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Python package that builds a profile report for a pandas DataFrame. It covers univariate statistics and histograms, multivariate analysis including correlations, missing data and duplicate rows, and an automatic list of alerts for data-quality issues such as high correlation, skewness, constant values and zeros. The output can be an HTML report, JSON or a notebook widget.",
+     "good_at": "Producing one shareable HTML report for a table with a single call, with alerts that point to likely data problems.",
+     "weak_at": "Report generation slows down on wide or very large tables, and the package is built around pandas DataFrames rather than streaming data.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.profiling.ydata.ai/latest/",
+      "repo": "https://github.com/ydataai/ydata-profiling"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sweetviz",
+     "org": "fbdesignpro (Sweetviz project; author listed on PyPI)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-05",
+     "status": "active",
+     "does": "Python library for exploratory data analysis of a pandas DataFrame. It focuses on the target variable and on comparing two datasets, such as training and test data, and it writes a self-contained HTML report or an in-notebook view. It reports missing values, duplicates, frequent values and associations between numeric, categorical and mixed features.",
+     "good_at": "Side-by-side comparison of two datasets or of a dataset with its target, shown in one HTML file that opens without a server.",
+     "weak_at": "The project describes its development as ongoing, and the report is fixed once generated, so it is not a monitoring or testing tool.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/sweetviz/",
+      "repo": "https://github.com/fbdesignpro/sweetviz"
+     },
+     "community_links": []
+    },
+    {
+     "name": "D-Tale",
+     "org": "MAN Alpha Technology (Man Group)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2019-09",
+     "status": "active",
+     "does": "Combines a Flask back-end with a React front-end to open pandas DataFrames, Series and index objects in a browser, so they can be viewed and analysed interactively. It runs from an IPython notebook or a Python or IPython terminal session.",
+     "good_at": "Interactive browsing and quick analysis of a DataFrame during exploration, without writing plotting code.",
+     "weak_at": "It works on pandas objects only, and it runs a local web server, so it is less suited to scripted, repeatable reports.",
+     "people_say": "",
+     "links": {
+      "home": "https://dtale.readthedocs.io/en/latest/",
+      "repo": "https://github.com/man-group/dtale"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Great Expectations",
+     "org": "Great Expectations project (repository under the fivetran GitHub organization)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-12",
+     "status": "active",
+     "does": "Python library for describing what a dataset should look like and checking data against those descriptions. Its PyPI summary reads 'Always know what to expect from your data', and its documentation covers the GX Core Python library.",
+     "good_at": "Turning data-quality rules into checks that can be run again later, for example in a pipeline.",
+     "weak_at": "Setup needs data sources and the expectations defined by the user, so it takes more work than a one-line profile report.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.greatexpectations.io",
+      "repo": "https://github.com/fivetran/great_expectations"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Deepchecks",
+     "org": "Deepchecks (PyPI author)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0-or-later",
+     "released": "2021-10",
+     "status": "stale",
+     "does": "Python package for validating machine learning models and their data. It provides checks for data integrity, distribution mismatches between training and test data, and model performance. Its documentation describes checks that run during development, before deployment and in production.",
+     "good_at": "Running checks for data integrity and for distribution mismatches between training and test data.",
+     "weak_at": "The latest PyPI release is from December 2024, so compatibility with current scikit-learn and pandas versions is not confirmed. The AGPL licence applies to network use as well as distribution, which limits some closed deployments.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.deepchecks.com",
+      "repo": "https://github.com/deepchecks/deepchecks"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cleanlab",
+     "org": "Cleanlab Inc.",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-11",
+     "status": "active",
+     "does": "Open-source Python library for data-centric AI. Given a dataset and predicted probabilities or feature embeddings from an existing model, it flags likely label errors, outliers, near-duplicates and other data issues in text, image, audio and tabular data, and it reports the flagged items.",
+     "good_at": "Finding label errors and suspect examples in a labelled dataset when a model has already been trained on it.",
+     "weak_at": "It needs predicted probabilities or embeddings from a model, so it cannot run on the raw table alone. Its findings are estimates that a person still has to review.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.cleanlab.ai",
+      "repo": "https://github.com/cleanlab/cleanlab"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

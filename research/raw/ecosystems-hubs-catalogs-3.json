@@ -129,7 +129,7 @@
       "nvidia"
      ],
      "licence": "usable through Edge Impulse terms; architecture Apache-2.0",
-     "released": "unknown",
+     "released": "2018-01",
      "status": "maintained",
      "does": "Classic single-shot box detector with a fixed 320x320 input, offered for Linux-class and GPU targets only.",
      "good_at": "Plain bounding boxes for objects that are large in the frame.",
@@ -137,29 +137,6 @@
      "people_say": "The docs steer small-device users to FOMO or YOLO-Pro instead.",
      "links": {
       "home": "https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/object-detection.md"
-     },
-     "community_links": []
-    },
-    {
-     "name": "YOLOv5 custom learning block",
-     "org": "Edge Impulse / Ultralytics",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": null,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "npu"
-     ],
-     "licence": "block code BSD-3-Clause-Clear; the Ultralytics YOLOv5 training code it calls is AGPL-3.0",
-     "released": "2021",
-     "status": "superseded",
-     "does": "Repository that pushes a YOLOv5 training pipeline into your own Edge Impulse organisation as a custom block and converts the result to TFLite.",
-     "good_at": "Lets you keep using YOLOv5-format workflows inside the Studio.",
-     "weak_at": "No longer a built-in block since 2025-02-28; you maintain it yourself, and the AGPL on the underlying trainer is your problem.",
-     "people_say": "The repo README states the removal was due to a new policy on hosting third-party training pipelines; YOLO-Pro was introduced as the in-house replacement.",
-     "links": {
-      "repo": "https://github.com/edgeimpulse/learning-block-yolov5"
      },
      "community_links": []
     },
@@ -503,11 +480,15 @@
      "does": "Reference implementations of official, research and community TensorFlow 2 models with an Orbit training loop.",
      "good_at": "Reading and reusing reference training code for MobileNet-class and detection models.",
      "weak_at": "TensorFlow-only and slow-moving relative to PyTorch ecosystems.",
-     "people_say": "No fresh practitioner threads read.",
+     "people_say": "One thread reports protobuf version conflicts when importing the package on Windows. Another question says it is unclear how to use the official models, such as a TensorFlow version of YOLOv7.",
      "links": {
       "repo": "https://github.com/tensorflow/models"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/72485953",
+      "https://stackoverflow.com/questions/76295686"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PaddleHub",
@@ -761,11 +742,14 @@
      "does": "Detection and segmentation platform with a checkpoint zoo; still receives occasional pushes (October 2026).",
      "good_at": "Research baselines and instance segmentation recipes.",
      "weak_at": "Models are mostly large; slow release cadence.",
-     "people_say": "No commentary read.",
+     "people_say": "One thread reports that a model trained from a custom single-class COCO-format dataset did not detect objects.",
      "links": {
       "repo": "https://github.com/facebookresearch/detectron2"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/69074036"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Wolfram Neural Net Repository",

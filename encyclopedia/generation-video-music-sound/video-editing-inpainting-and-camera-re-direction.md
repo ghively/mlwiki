@@ -18,27 +18,27 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [CamCloneMaster](#camclonemaster) | neural-model | ? | ? | nvidia | not stated on the model card | maintained |
+| [CamCloneMaster](#camclonemaster) | neural-model | 7.5 GB | ≤16 GB | nvidia | not stated on the model card | maintained |
 | [ChronoEdit 14B (fp8)](#chronoedit-14b-fp8) | neural-model | 22 GB | 32 GB class | nvidia, amd | see repo | active |
 | [CLEAR (mask-free video subtitle removal)](#clear-mask-free-video-subtitle-removal) | neural-model | ? | ? | nvidia | Apache-2.0 tag; card says research use and defers to the Wan2.1 community licence | active |
-| [Lucy Edit 1.1 Dev](#lucy-edit-11-dev) | neural-model | ? | ? | nvidia | Lucy Edit Dev non-commercial licence | active |
-| [MiniMax-Remover](#minimax-remover) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 (non-commercial) | maintained |
+| [Lucy Edit 1.1 Dev](#lucy-edit-11-dev) | neural-model | 24 GB | 32 GB class | nvidia | Lucy Edit Dev non-commercial licence | active |
+| [MiniMax-Remover](#minimax-remover) | neural-model | 2.7 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (non-commercial) | maintained |
 | [OpenCV inpainting (Telea and Navier-Stokes)](#opencv-inpainting-telea-and-navier-stokes) | classical-method | 0.1 GB | ≤16 GB | cpu, mcu, browser | Apache-2.0 (OpenCV) | maintained |
 | [ProPainter](#propainter) | neural-model | 7 GB | ≤16 GB | nvidia | NTU S-Lab License 1.0 (non-commercial) | maintained |
-| [ReCamMaster](#recammaster) | neural-model | ? | ? | nvidia | MIT (code); Apache-2.0 on the HF checkpoint | maintained |
+| [ReCamMaster](#recammaster) | neural-model | 3.6 GB | ≤16 GB | nvidia | MIT (code); Apache-2.0 on the HF checkpoint | maintained |
 | [video-subtitle-remover](#video-subtitle-remover) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [VOID (Video Object and Interaction Deletion)](#void-video-object-and-interaction-deletion) | neural-model | 6 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Wan 2.2 VACE Fun A14B (fp8/GGUF)](#wan-22-vace-fun-a14b-fp8gguf) | neural-model | 22 GB | 32 GB class | nvidia, amd | Apache-2.0 | active |
 | [Wan2.1 VACE 1.3B](#wan21-vace-13b) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Wan2.1 VACE 14B (GGUF builds)](#wan21-vace-14b-gguf-builds) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Wan2.2 VACE-Fun A14B](#wan22-vace-fun-a14b) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | active |
-| [DiffuEraser](#diffueraser) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
+| [DiffuEraser](#diffueraser) | neural-model | 10.6 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 
 ## Entries
 
 ### CamCloneMaster
 
-**neural-model** · by Kling AI Research (Kuaishou) · Wan2.1 base plus conditioning params · memory need unknown · runs on nvidia · licence: not stated on the model card · released 2025-10 · maintained
+**neural-model** · by Kling AI Research (Kuaishou) · Wan2.1 base plus conditioning params · needs about 7.5 GB of memory (estimate) · runs on nvidia · licence: not stated on the model card · released 2025-10 · maintained
 
 - **What it does:** Copies the camera movement of a reference video onto new generated content, without needing explicit camera parameters.
 - **Good at:** Reusing a real camera move (for example a handheld dolly) in a generated clip.
@@ -74,7 +74,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 ### Lucy Edit 1.1 Dev
 
-**neural-model** · by Decart · 5B (Wan2.2 5B architecture) params · memory need unknown · runs on nvidia · licence: Lucy Edit Dev non-commercial licence · released 2025-11 · active
+**neural-model** · by Decart · 5B (Wan2.2 5B architecture) params · needs about 24 GB of memory (estimate) · runs on nvidia · licence: Lucy Edit Dev non-commercial licence · released 2025-11 · active
 
 - **What it does:** Open instruction-guided video editor: type an edit such as changing clothing, replacing a character or swapping the scene and it keeps the original motion and composition. GGUF builds and a ComfyUI node exist.
 - **Good at:** Wardrobe, character and scenery changes from plain text, keeping motion.
@@ -86,12 +86,14 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 ### MiniMax-Remover
 
-**neural-model** · by academic (Zi et al.) · simplified video DiT (size not stated) params · memory need unknown · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2025-05 · maintained
+**neural-model** · by academic (Zi et al.) · simplified video DiT (size not stated) params · needs about 2.7 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2025-05 · maintained
 
 - **What it does:** Fast video object remover that needs only 6 steps and no classifier-free guidance after distillation; stresses not regenerating the removed object inside the mask.
 - **Good at:** Quick object removal with few sampling steps.
 - **Weak at:** Non-commercial licence; hardware needs not documented on the card.
+- **What people say:** One thread reports a loader error ('AutoencoderKLWan' is not defined) when running the model in a node-based workflow. A reply says the workflow was not made by the reply's author and points to a Gradio demo instead.
 - **Links:** [Hugging Face](https://huggingface.co/zibojia/minimax-remover) · [Repo](https://github.com/zibojia/MiniMax-Remover) · [Paper](https://arxiv.org/abs/2505.24873) · [Home](https://minimax-remover.github.io)
+- **Discussion:** [1](https://huggingface.co/zibojia/minimax-remover/discussions/1)
 - **Popularity:** 630 GitHub stars · 51 Hugging Face likes · 7 recent downloads · licence on record: cc-by-nc-4.0
 - **Discussions that name it:** [1](https://github.com/zibojia/MiniMax-Remover/issues/17) · [2](https://github.com/zibojia/MiniMax-Remover/issues/47) · [3](https://github.com/zibojia/MiniMax-Remover/issues/32) · [4](https://github.com/zibojia/MiniMax-Remover/issues/18) · [5](https://github.com/zibojia/MiniMax-Remover/issues/33)
 
@@ -120,7 +122,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 ### ReCamMaster
 
-**neural-model** · by Kling AI Research (Kuaishou) · Wan2.1-T2V-1.3B base plus conditioning params · memory need unknown · runs on nvidia · licence: MIT (code); Apache-2.0 on the HF checkpoint · released 2025-04 · maintained
+**neural-model** · by Kling AI Research (Kuaishou) · Wan2.1-T2V-1.3B base plus conditioning params · needs about 3.6 GB of memory (estimate) · runs on nvidia · licence: MIT (code); Apache-2.0 on the HF checkpoint · released 2025-04 · maintained
 
 - **What it does:** Re-renders a single existing video from a new camera path (ten presets: pans, tilts, zooms, arcs) while keeping the content and motion. The public checkpoint is a re-implementation on Wan 2.1 1.3B, not the internal model from the paper.
 - **Good at:** Simple camera moves on short clips.
@@ -165,9 +167,10 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** All-in-one video creation and editing, reference-to-video, inpaint.
 - **Good at:** One model for many edits.
 - **Weak at:** Heavy.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for support for multiple reference images and multiple control inputs, and for higher-resolution output suitable for production. One thread asks for FP32 weights to produce better FP16 and FP8 builds, and the maintainers reply that the FP32 weights were not kept.
 - **Links:** [Hugging Face](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/text-to-video.md#wan22-a14b-t2v-and-i2v)
+- **Discussion:** [1](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/discussions/1) · [2](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/discussions/2)
 - **Popularity:** 132 Hugging Face likes · 427,744 recent downloads · licence on record: apache-2.0
 
 ### Wan2.1 VACE 1.3B
@@ -211,7 +214,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 ### DiffuEraser
 
-**neural-model** · by Alibaba (Li et al.) · Stable Diffusion-based video inpainter params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-01 · stale
+**neural-model** · by Alibaba (Li et al.) · Stable Diffusion-based video inpainter params · needs about 10.6 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-01 · stale
 
 - **What it does:** Video inpainting with a diffusion model that uses ProPainter-style propagation as a prior, aiming for more complete fills and steadier motion than ProPainter alone. ONNX and TensorRT ports exist from third parties.
 - **Good at:** Fills large holes with more plausible texture than flow-only methods.

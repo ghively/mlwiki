@@ -91,7 +91,9 @@ Stan, PyMC and NumPyro are the three engines most people choose between. Stan's 
 - **What it does:** An R package that fits Bayesian generalised multilevel models through Stan using lme4-style formulas.
 - **Good at:** The easiest way for R users to get Stan-quality multilevel models.
 - **Weak at:** R only; needs a C++ toolchain.
+- **What people say:** Users ask how to extract posterior predictive distributions from a brms logistic model, and what the bf() helper does in cumulative ordinal models.
 - **Links:** [Repo](https://github.com/paul-buerkner/brms)
+- **Discussion:** [1](https://stackoverflow.com/questions/47020150) · [2](https://stackoverflow.com/questions/71490829)
 - **Popularity:** 1,444 GitHub stars · licence on record: GPL-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47603281)
 
@@ -190,8 +192,9 @@ Stan, PyMC and NumPyro are the three engines most people choose between. Stan's 
 - **What it does:** Bayesian marketing models on PyMC: media mix modelling, customer lifetime value and buy-till-you-die models.
 - **Good at:** Ready-made, uncertainty-aware marketing analytics.
 - **Weak at:** Narrow domain.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One 2025 question reports that PyMC, PyMC-Marketing and NumPyro need conflicting JAX versions when used in one script.
 - **Links:** [Repo](https://github.com/pymc-labs/pymc-marketing)
+- **Discussion:** [1](https://stackoverflow.com/questions/79721564)
 - **Popularity:** 1,317 GitHub stars · licence on record: Apache-2.0
 
 ### Pyro

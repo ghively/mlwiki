@@ -1,6 +1,6 @@
 # Text-to-image (general)
 
-*Family: [Generation: image, 3D & animation](README.md) · 53 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Generation: image, 3D & animation](README.md) · 55 entries · maturity: moving-fast · researched 2026-12-10*
 
 Turns a text prompt (and sometimes a layout or reference) into a picture; the open field is now mostly 4-12B diffusion transformers with an LLM text encoder.
 
@@ -32,6 +32,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 | [FLUX.2 \[dev\] (Q4_K_M GGUF)](#flux2-dev-q4_k_m-gguf) | neural-model | 22 GB | 32 GB class | nvidia, apple | FLUX \[dev\] non-commercial | active |
 | [FLUX.2 klein 4B](#flux2-klein-4b) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [FLUX.2 klein 9B](#flux2-klein-9b) | neural-model | 12 GB | ≤16 GB | cpu, nvidia, amd, apple | FLUX Non-Commercial License | active |
+| [GLM-Image](#glm-image) | neural-model | 16.6 GB | 32 GB class | nvidia | MIT | active |
 | [HiDream-I1 (Full / Dev / Fast)](#hidream-i1-full--dev--fast) | neural-model | 12 GB | ≤16 GB | nvidia, amd | MIT | maintained |
 | [HiDream-I1-Full (Q8_0 GGUF)](#hidream-i1-full-q8_0-gguf) | neural-model | 20 GB | 32 GB class | nvidia, apple | MIT | active |
 | [HiDream-O1-Image](#hidream-o1-image) | neural-model | 10 GB | ≤16 GB | nvidia | MIT | active |
@@ -50,6 +51,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 | [Ming-Image-0.2-Design](#ming-image-02-design) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [MiniMax-H3-Image](#minimax-h3-image) | neural-model | 12 GB | ≤16 GB | nvidia | MiniMax-H3-Image Community License (not an OSI licence; read before commercial use) | active |
 | [MOSS-Image (Base / SFT)](#moss-image-base--sft) | neural-model | 4 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Nemotron-Labs-Image-30B-A3B](#nemotron-labs-image-30b-a3b) | neural-model | 22.9 GB | 32 GB class | nvidia | NVIDIA open model licence (license_name nvidia-license on the model card) | active |
 | [Nucleus-Image](#nucleus-image) | neural-model | 14 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [OmniGen2](#omnigen2) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Ovis-Image-7B](#ovis-image-7b) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
@@ -192,9 +194,10 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 12B rectified-flow text-to-image transformer, full bf16 weights (23.8 GB GGUF F16 equivalent). Footprint is the diffusion transformer only; text encoder and VAE add several GB, so offload the encoder after prompt encoding on a 24 GB card.
 - **Good at:** Prompt adherence, anatomy and the largest LoRA/ControlNet ecosystem of any open image model.
 - **Weak at:** Non-commercial licence; Q8 (12.7 GB) is nearly as good if memory is tight.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters praise its prompt adherence, saying it still beats some newer local models on that point and gives striking results. One describes using it as the base generator in a multi-stage headshot pipeline with a custom LoRA, while another reports that in their own side-by-side comparison the stock model scored poorly.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-dev) · [Repo](https://huggingface.co/city96/FLUX.1-dev-gguf)
 - **Family** (as declared on Hugging Face): others here built on it: [Hyper-SD](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#hyper-sd), [InfiniteYou (FLUX)](../generation-image-3d-animation/identity-preserving-portraits.md#infiniteyou-flux), [FLUX.1 IP-Adapters (InstantX, XLabs)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-ip-adapters-instantx-xlabs), [FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-controlnet-union-pro-20-and-instantx-union), [FLUX.1 Turbo-Alpha](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#flux1-turbo-alpha), [FLUX.1 Krea \[dev\]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) and 4 more
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46960973) · [2](https://news.ycombinator.com/item?id=46178934) · [3](https://news.ycombinator.com/item?id=45713847) · [4](https://news.ycombinator.com/item?id=47021167) · [5](https://news.ycombinator.com/item?id=48127133)
 - **Popularity:** 16,099 Hugging Face likes · 360,872 recent downloads · licence on record: other
 
 ### FLUX.1-Krea-dev (bf16)
@@ -204,9 +207,10 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Opinionated FLUX.1-dev variant tuned for a less glossy, more photographic look; same 12B size and bf16 footprint.
 - **Good at:** Photographic realism with less over-polished look.
 - **Weak at:** Same non-commercial licence; same memory as FLUX.1-dev.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports hitting a gated-repository access error when trying to download this model and needing to authenticate before it would load.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev)
 - **Family** (as declared on Hugging Face): fine-tuned from [FLUX.1-dev (bf16 transformer)](../generation-image-3d-animation/text-to-image-general.md#flux1-dev-bf16-transformer)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44758552)
 - **Popularity:** 971 Hugging Face likes · 21,668 recent downloads · licence on record: other
 
 ### FLUX.2 \[dev\] (Q4_K_M GGUF)
@@ -216,10 +220,11 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 32B transformer with a large Mistral text encoder; Unsloth Q4_K_M transformer is 20.0 GB (Q5_K_M 23.9 GB, Q6_K 27.4 GB, bf16 64 GB). Encoder must be quantised or offloaded.
 - **Good at:** Highest-fidelity open FLUX with built-in multi-reference editing.
 - **Weak at:** Barely fits 32 GB with the encoder; non-commercial licence.
+- **What people say:** One commenter who runs an image-model comparison site says it trails proprietary models on prompt adherence. Others say it needed a lot of GPU memory and ran slowly at launch, that its licence was a common complaint, and that it was overshadowed by Z-Image Turbo. Some report it runs on a 16 GB MacBook through Draw Things with little effort.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.2-dev) · [Repo](https://huggingface.co/unsloth/FLUX.2-dev-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [FLUX.2 Tiny AutoEncoder](../generation-image-3d-animation/fast-preview-decoders.md#flux2-tiny-autoencoder), [FLUX.2-dev (Q4_K_M GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#flux2-dev-q4_k_m-gguf)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49038190) · [2](https://news.ycombinator.com/item?id=49038315) · [3](https://news.ycombinator.com/item?id=48998203) · [4](https://news.ycombinator.com/item?id=48350304) · [5](https://news.ycombinator.com/item?id=46371297)
 - **Popularity:** 2,635 Hugging Face likes · 295,200 recent downloads · licence on record: other
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49038315) · [2](https://news.ycombinator.com/item?id=48998203) · [3](https://news.ycombinator.com/item?id=49038190)
 
 ### FLUX.2 klein 4B
 
@@ -251,6 +256,17 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **Discussion:** [1](https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary) · [2](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions/135)
 - **Popularity:** 1,917 Hugging Face likes · 77,503 recent downloads · licence on record: other
 
+### GLM-Image
+
+**neural-model** · by Z.ai (zai-org) · 6.9B params · needs about 16.6 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2026-01 · active
+
+- **What it does:** Text-to-image model that pairs an autoregressive stage with a diffusion decoder. It loads through the diffusers library and is published with a text-to-image pipeline.
+- **Good at:** Text rendering inside images and prompts that need a lot of specific factual content, according to the maker's model card.
+- **Weak at:** The maker says inference optimisations for this architecture are still limited, so runtime is high. The card suggests CPU offload on smaller GPUs, which runs slower.
+- **What people say:** Users complain that output quality is weaker than some other image models and that generation is slow. Several ask for ComfyUI support; a reply says the model is served through sglang with an OpenAI-compatible API, and a commenter says that path does not work on macOS. One thread on Ascend NPUs reports a delay of about two minutes before every generation, and a warmup run was suggested.
+- **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-Image) · [Home](https://z.ai/blog/glm-image)
+- **Discussion:** [1](https://huggingface.co/zai-org/GLM-Image/discussions/1) · [2](https://huggingface.co/zai-org/GLM-Image/discussions/14) · [3](https://huggingface.co/zai-org/GLM-Image/discussions/8) · [4](https://huggingface.co/zai-org/GLM-Image/discussions/7)
+
 ### HiDream-I1 (Full / Dev / Fast)
 
 **neural-model** · by HiDream.ai · 17B (+Llama-3.1-8B and CLIP/T5 encoders) params · needs about 12 GB of memory (estimate) · runs on nvidia, amd · licence: MIT · released 2025-04 · maintained
@@ -271,9 +287,10 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 17B sparse-MoE diffusion transformer; Q8_0 GGUF is 18.7 GB (bf16 34 GB). Uses several text encoders including a Llama, which add memory.
 - **Good at:** MIT-licensed, strong prompt following and style range.
 - **Weak at:** Many large text encoders; slower than FLUX.1-dev at equal size.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the model is censored, and maintainers say the training data was filtered and that users must follow the license terms. Some ask for a version without the Llama 3.1 text encoder under a permissive license, and maintainers say there is no short-term plan to replace it. Speed complaints about the hosted demo get a reply that queue time and low-end hardware explain much of the delay.
 - **Links:** [Hugging Face](https://huggingface.co/HiDream-ai/HiDream-I1-Full) · [Repo](https://huggingface.co/city96/HiDream-I1-Full-gguf)
 - **Family** (as declared on Hugging Face): others here built on it: [HiDream-E1.1 (Q8-class)](../generation-image-3d-animation/image-editing-and-inpainting.md#hidream-e11-q8-class)
+- **Discussion:** [1](https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/2) · [2](https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/7) · [3](https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/8) · [4](https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/21)
 - **Popularity:** 1,005 Hugging Face likes · 860 recent downloads · licence on record: mit
 
 ### HiDream-O1-Image
@@ -473,6 +490,17 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **Popularity:** 3,157 GitHub stars · 986 Hugging Face likes · 13,561 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50728671) · [2](https://news.ycombinator.com/item?id=50636865) · [3](https://github.com/OpenMOSS/MOSS-Image/issues/16) · [4](https://github.com/OpenMOSS/MOSS-Image/issues/9)
 
+### Nemotron-Labs-Image-30B-A3B
+
+**neural-model** · by NVIDIA · 30B-A3B (mixture of experts, about 3B active) params · needs about 22.9 GB of memory (estimate) · runs on nvidia · licence: NVIDIA open model licence (license_name nvidia-license on the model card) · released 2026-09 · active
+
+- **What it does:** Text-to-image model from NVIDIA, documented in the model card as Nemotron-Labs-VisualCreation. The official weights are roughly 65 GB in bf16, so local use depends on a community GGUF quantization; the footprint figure is the IQ4_XS GGUF file size (19.07 GB) times 1.2.
+- **Good at:** Agentic visual creation and generation with a language-model backbone, according to the model card.
+- **Weak at:** Too large to run unquantized on consumer hardware. Local use relies on community GGUF builds, whose llama.cpp support was not tested here.
+- **What people say:** Users ask whether the model supports editing with reference images, and a reply says this release has no edit path, with the editing harness planned as a separate release. A demo Space thread reports an error when requesting a 2400-second GPU duration, which is above the maximum allowed.
+- **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B) · [Home](https://huggingface.co/mradermacher/Nemotron-Labs-Image-30B-A3B-GGUF)
+- **Discussion:** [1](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/discussions/2) · [2](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/discussions/1)
+
 ### Nucleus-Image
 
 **neural-model** · by NucleusAI · 17B total / ~2B active (MoE) params · needs about 14 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-04 · active
@@ -519,8 +547,10 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 20.4B MMDiT image model with Qwen2.5-VL text encoder; Q8_0 GGUF transformer is 21.8 GB (Q6_K 16.8 GB, Q4_K_M 13.1 GB). Text encoder adds more unless offloaded.
 - **Good at:** Complex prompts and accurate in-image text, Chinese and English.
 - **Weak at:** Heavy: bf16 is ~41 GB; Q8 plus encoder needs offloading on 24 GB.
+- **What people say:** One commenter argues that for image generation the gap between open models such as Qwen-Image and proprietary ones is small, and that fine-tuning and careful prompting can bring results close to proprietary image models.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen-Image) · [Repo](https://huggingface.co/QuantStack/Qwen-Image-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [InstantX Qwen-Image ControlNet Inpainting](../generation-image-3d-animation/image-editing-and-inpainting.md#instantx-qwen-image-controlnet-inpainting), [Qwen-Image-Layered](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#qwen-image-layered), [Qwen-Image-Lightning (and Edit / 2512 / 2.1 variants)](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#qwen-image-lightning-and-edit--2512--21-variants), [Qwen-Image 20B (Q8_0 GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#qwen-image-20b-q8_0-gguf)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50754224)
 - **Popularity:** 2,685 Hugging Face likes · 403,087 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50730270)
 

@@ -1,6 +1,6 @@
 # Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
 
-*Family: [Agents & safety](README.md) · 12 entries · maturity: mature · researched 2026-12-02*
+*Family: [Agents & safety](README.md) · 11 entries · maturity: mature · researched 2026-12-02*
 
 Deterministic parsers that match a spoken or typed command against hand-written sentence templates or grammars and return an intent plus slots, with no LLM in the loop.
 
@@ -29,7 +29,6 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 | [Vosk grammar-constrained recognition](#vosk-grammar-constrained-recognition) | library | 0.3 GB | ≤16 GB | cpu, phone, mcu | Apache-2.0 | active |
 | [Padatious](#padatious) | neural-model | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | stale |
 | [Rhasspy 2.5, rhasspy-nlu and voice2json](#rhasspy-25-rhasspy-nlu-and-voice2json) | tool-app | 0.3 GB | ≤16 GB | cpu | MIT | superseded |
-| [Snips NLU](#snips-nlu) | neural-model | 0.2 GB | ≤16 GB | cpu | Apache-2.0 | stale |
 
 ## Entries
 
@@ -169,18 +168,6 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 - **Links:** [Repo](https://github.com/rhasspy/rhasspy)
 - **Popularity:** 2,751 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/rhasspy/rhasspy/issues/183) · [2](https://github.com/rhasspy/rhasspy/issues/113) · [3](https://github.com/rhasspy/rhasspy/issues/265) · [4](https://github.com/rhasspy/rhasspy/issues/209) · [5](https://github.com/rhasspy/rhasspy/issues/35)
-
-### Snips NLU
-
-**neural-model** · by Snips (now Sonos) · tiny (CRF plus classifier) params · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2017-02 · stale
-
-- **What it does:** Python library that trains an intent classifier and slot tagger from a small annotated dataset; once the standard offline NLU.
-- **Good at:** Works from few examples; offline.
-- **Weak at:** Not updated since 2023; supports few languages' resources.
-- **Research note (no link, unverified):** Mentioned mainly as a legacy option when migrating to template engines.
-- **Links:** [Repo](https://github.com/snipsco/snips-nlu)
-- **Popularity:** 3,971 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=18553298) · [2](https://news.ycombinator.com/item?id=17883568) · [3](https://news.ycombinator.com/item?id=17704628) · [4](https://news.ycombinator.com/item?id=17180223) · [5](https://news.ycombinator.com/item?id=16696090) · [6](https://github.com/snipsco/snips-nlu/pull/13)
 
 ## Where to watch
 

@@ -478,26 +478,6 @@
      "community_links": []
     },
     {
-     "name": "Mozilla DeepSpeech / Coqui STT",
-     "org": "Mozilla / Coqui",
-     "kind": "neural-model",
-     "params": "about 50M class",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu",
-      "phone"
-     ],
-     "licence": "MPL-2.0",
-     "released": "2017",
-     "status": "superseded",
-     "does": "Early end-to-end CTC recognisers that ran on Raspberry Pi and Android; both projects were wound down and are listed so people recognise the name.",
-     "good_at": "Historic reference; small TFLite builds.",
-     "weak_at": "Unmaintained and well behind current models.",
-     "people_say": "Typically cited today as the thing Moonshine, Vosk and Whisper replaced; no recent thread read.",
-     "links": {},
-     "community_links": []
-    },
-    {
      "name": "faster-whisper",
      "org": "SYSTRAN",
      "kind": "library",
@@ -764,7 +744,7 @@
      "org": "Alibaba (FunAudioLLM)",
      "kind": "neural-model",
      "params": "nano-class (size not stated on the page read)",
-     "footprint_gb": null,
+     "footprint_gb": 2.4,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -1285,7 +1265,7 @@
      "org": "Software Mansion AI Labs",
      "kind": "neural-model",
      "params": "297M",
-     "footprint_gb": null,
+     "footprint_gb": 0.7,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -2003,7 +1983,9 @@
      "good_at": "Near-zero CPU, deterministic, battle-tested for calls.",
      "weak_at": "Less effective than neural suppressors on non-stationary noise.",
      "people_say": "Considered the baseline all neural suppressors are compared against; not sourced from a specific thread.",
-     "links": {},
+     "links": {
+      "home": "https://webrtc.org/"
+     },
      "community_links": []
     },
     {
@@ -2031,29 +2013,6 @@
      "community_links": [
       "https://news.ycombinator.com/item?id=44518350"
      ]
-    },
-    {
-     "name": "DTLN (Dual-signal Transformation LSTM Network)",
-     "org": "Nils Westhausen",
-     "kind": "neural-model",
-     "params": "about 1M",
-     "footprint_gb": 0.01,
-     "runs_on": [
-      "cpu",
-      "phone",
-      "mcu"
-     ],
-     "licence": "MIT",
-     "released": "2020-05",
-     "status": "stale",
-     "does": "A real-time speech-enhancement model of roughly one million parameters that runs on a Raspberry Pi and has TFLite and ONNX exports.",
-     "good_at": "Very small noise suppressor that is simple to deploy; quantised TFLite versions run on embedded boards.",
-     "weak_at": "Last code push in 2023; weaker than DeepFilterNet on hard noise.",
-     "people_say": "About 750 stars and 44 open issues, mostly deployment questions; still a common baseline for embedded denoise.",
-     "links": {
-      "repo": "https://github.com/breizhn/DTLN"
-     },
-     "community_links": []
     },
     {
      "name": "ClearerVoice-Studio (MossFormer2_SE_48K)",

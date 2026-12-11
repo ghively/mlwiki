@@ -132,7 +132,10 @@ Maze/Sokoban/Minesweeper/Wordle solvers and jigsaw solvers were not surveyed bec
 - **What it does:** A collection of small single-player puzzle games with built-in solvers and generators for each puzzle, in C with ports to desktop, Android and the web. Listed from prior knowledge.
 - **Good at:** Reference implementations of puzzle generators and solvers in compact C code.
 - **Weak at:** Not verified; not a general-purpose solver.
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9041257) · [2](https://news.ycombinator.com/item?id=8033310) · [3](https://news.ycombinator.com/item?id=7459729) · [4](https://news.ycombinator.com/item?id=50032063) · [5](https://news.ycombinator.com/item?id=44920288) · [6](https://news.ycombinator.com/item?id=44729235)
+- **What people say:** Commenters praise it as a fantastic set of logic games, ported to nearly every platform and containing a large number of puzzles, though one notes its interface is less polished than some alternatives. One points out that its mines game is always solvable, unlike Windows Minesweeper.
+- **Links:** [Home](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44920288) · [2](https://news.ycombinator.com/item?id=9041257) · [3](https://news.ycombinator.com/item?id=50032063)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=8033310) · [2](https://news.ycombinator.com/item?id=7459729) · [3](https://news.ycombinator.com/item?id=44729235)
 
 ### SWI-Prolog (CLP(FD))
 

@@ -1,7 +1,18 @@
 import json, sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lookup"))
-import index, search  # noqa: E402
+import index, library, search  # noqa: E402
+from unittest import mock  # noqa: E402
+
+
+def only_catalog(test, folder):
+    """Index the test catalog alone: no guides, skills or lineage from the repository."""
+    empty = Path(folder) / "empty"
+    empty.mkdir(exist_ok=True)
+    for name, value in (("GUIDES", empty), ("SKILLS", empty), ("FAMILY", empty / "family.json")):
+        patch = mock.patch.object(library, name, value)
+        patch.start()
+        test.addCleanup(patch.stop) if isinstance(test, unittest.TestCase) else test.addClassCleanup(patch.stop)
 
 CATALOG = {"Speech": {
     "Speech to text": {"does": "turns spoken audio into written text", "state_of_play": "", "gap": "", "entries": [
@@ -17,6 +28,7 @@ class Lookup(unittest.TestCase):
     def setUpClass(cls):
         t = tempfile.TemporaryDirectory()
         cls.addClassCleanup(t.cleanup)
+        only_catalog(cls, t.name)
         src = Path(t.name) / "catalog.json"
         src.write_text(json.dumps(CATALOG))
         cls.db = index.connect(index.build(src, Path(t.name) / "i.db"))

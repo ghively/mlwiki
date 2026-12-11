@@ -1,6 +1,6 @@
 # Tiny text-to-speech
 
-*Family: [Tiny, TinyML & on-device](README.md) · 33 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 34 entries · maturity: moving-fast · researched 2026-12-10*
 
 Reads text aloud with synthetic voices small enough to run in real time on a CPU, a phone, a browser tab or even a microcontroller.
 
@@ -37,7 +37,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 | [Piper](#piper) | neural-model | 0.1 GB | ≤16 GB | cpu, phone, browser, mcu | GPL-3.0 (engine); individual voices carry their own licences | maintained |
 | [Pocket TTS](#pocket-tts) | neural-model | 0.5 GB | ≤16 GB | cpu, apple, browser | CC-BY-4.0 (gated model; prohibited-use terms) | active |
 | [Qwen3-TTS 12Hz 0.6B](#qwen3-tts-12hz-06b) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
-| [Reverb-TTS](#reverb-tts) | neural-model | ? | ? | cpu, nvidia, apple, phone, npu | CC-BY-NC-4.0 (non-commercial) | active |
+| [Reverb-TTS](#reverb-tts) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple, phone, npu | CC-BY-NC-4.0 (non-commercial) | active |
 | [Sesame CSM-1B](#sesame-csm-1b) | neural-model | 4 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 (gated download) | maintained |
 | [Soprano-80M](#soprano-80m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Supertonic 3](#supertonic-3) | neural-model | 0.3 GB | ≤16 GB | cpu, apple, browser, phone | OpenRAIL-family licence (use restrictions); check LICENSE | maintained |
@@ -47,6 +47,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 | [VelvetVoice](#velvetvoice) | neural-model | 0.25 GB | ≤16 GB | cpu, nvidia | CC-BY-4.0 (model); Apache 2.0 (code) | active |
 | [VibeVoice-Realtime 0.5B](#vibevoice-realtime-05b) | neural-model | 2.5 GB | ≤16 GB | nvidia, cpu, apple | MIT | active |
 | [VoxCPM 0.5B](#voxcpm-05b) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
+| [ZONOS3-Mini](#zonos3-mini) | neural-model | 5.6 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
 | [Bark (small)](#bark-small) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [OuteTTS 0.3 500M](#outetts-03-500m) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-SA-4.0 (share-alike) | stale |
 | [Parler-TTS Mini v1](#parler-tts-mini-v1) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
@@ -288,14 +289,14 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 
 ### Reverb-TTS
 
-**neural-model** · by Software Mansion AI Labs · 297M params · memory need unknown · runs on cpu, nvidia, apple, phone, npu · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-11 · active
+**neural-model** · by Software Mansion AI Labs · 297M params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple, phone, npu · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-11 · active
 
 - **What it does:** A pruned and re-trained OmniVoice derivative (28 layers cut to 24) for zero-shot voice cloning in seven languages, with int8/int4 weights and ExecuTorch programs for Apple GPUs, Android Vulkan and Qualcomm NPUs.
 - **Good at:** A phone-targeted cloning model with ready on-device export paths.
 - **Weak at:** Non-commercial licence; masked-diffusion decoding is heavier than the tiny models.
 - **Research note (no link, unverified):** Brand new; the card is vendor-written.
 - **Links:** [Hugging Face](https://huggingface.co/software-mansion/Reverb-TTS) · [Repo](https://github.com/software-mansion-labs/Reverb-TTS)
-- **Family** (as declared on Hugging Face): fine-tuned from [OmniVoice](../speech-audio/voice-cloning-and-expressive-speech.md#omnivoice)
+- **Family** (as declared on Hugging Face): fine-tuned from [OmniVoice](../long-tail-domains/ebook-to-audiobook.md#omnivoice)
 - **Popularity:** 112 GitHub stars · 130 Hugging Face likes · 14,547 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Reverb is a text-to-speech model designed for high-quality voice-cloning.” [source](https://huggingface.co/software-mansion/Reverb-TTS)
 
@@ -365,8 +366,9 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** Text-to-speech for Modern Standard Arabic with English words mixed in, with two synthetic voices (male and female). Runs from PyTorch or as an ONNX graph with Python text front end.
 - **Good at:** Reading Arabic sentences with embedded English terms such as tech and work words, with the Arabic article attached to English words; small enough for CPU use.
 - **Weak at:** English is spoken with an Arabic accent; long all-English sentences are outside training; pauses run longer than in the recordings; the front end depends on a diacritizer that sometimes picks the wrong vowelling.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how it differs from tiny-voca-arabic v2.1. The reply says this version can mix English words into Arabic text.
 - **Links:** [Hugging Face](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
+- **Discussion:** [1](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching/discussions/1)
 
 ### VelvetVoice
 
@@ -407,6 +409,18 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **Discussion:** [1](https://github.com/OpenBMB/VoxCPM/issues/213) · [2](https://github.com/OpenBMB/VoxCPM/issues/125) · [3](https://github.com/OpenBMB/VoxCPM/issues/256) · [4](https://github.com/OpenBMB/VoxCPM/issues/123) · [5](https://github.com/OpenBMB/VoxCPM/issues/15)
 - **Popularity:** 43,521 GitHub stars · 657 Hugging Face likes · 4,970 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Unlike mainstream approaches that convert speech to discrete tokens, VoxCPM uses an end-to-end diffusion autoregressive architecture that directly generates continuous speech representations from text.” [source](https://huggingface.co/openbmb/VoxCPM-0.5B)
+
+### ZONOS3-Mini
+
+**neural-model** · by Zyphra · 100M active params · needs about 5.6 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: Apache-2.0 · released 2026-11 · active
+
+- **What it does:** A compact multilingual text-to-speech model with voice cloning, described by its maker as having 100 million active parameters. It ships as GGUF files for llama.cpp-style runners and as WebGPU shards for an in-browser build.
+- **Good at:** Multilingual speech with voice cloning in a small active-parameter footprint. The maker documents CPU, CUDA, Metal, Vulkan and WebGPU paths, which makes it one of the few cloning-capable TTS models with a browser route.
+- **Weak at:** The voice-cloning path needs a separate speaker encoder file of about 4 GB, which sets the footprint figure above. The maker's real-time claim for phones and laptops is the maker's own and has not been measured here.
+- **What people say:** One thread reports that the model drops straight apostrophes, so contractions are read wrongly, and the maintainers plan a text-normalization fix. Users report uneven Urdu pronunciation even though Urdu is listed as supported, and ask for a fine-tuning recipe to add Persian, which the maintainers say is in progress.
+- **Links:** [Hugging Face](https://huggingface.co/Zyphra/ZONOS3-Mini) · [Paper](https://arxiv.org/abs/2611.16525)
+- **Discussion:** [1](https://huggingface.co/Zyphra/ZONOS3-Mini/discussions/4) · [2](https://huggingface.co/Zyphra/ZONOS3-Mini/discussions/3) · [3](https://huggingface.co/Zyphra/ZONOS3-Mini/discussions/2)
+- **Popularity:** 477 Hugging Face likes · 286,488 recent downloads · licence on record: apache-2.0
 
 ### Bark (small)
 

@@ -1,6 +1,6 @@
 # Book and long-document summarisation
 
-*Family: [Long-tail domains](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
 
 Condenses very long text (chapters, books, reports) into a shorter summary that keeps the main points, using chunking workflows, long-context models or extractive ranking.
 
@@ -34,8 +34,6 @@ No small open model purpose-built and trained for faithful book-length abstracti
 | [BooookScore workflows (hierarchical merging and incremental updating)](#booookscore-workflows-hierarchical-merging-and-incremental-updating) | library | ? | ? | cpu | MIT | stale |
 | [led-large-book-summary](#led-large-book-summary) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 and BSD-3-Clause | stale |
 | [long-t5-tglobal-base-16384-book-summary](#long-t5-tglobal-base-16384-book-summary) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 and BSD-3-Clause (dual tags on the card) | stale |
-| [long-t5-tglobal-xl-16384-book-summary](#long-t5-tglobal-xl-16384-book-summary) | neural-model | 3.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 and BSD-3-Clause | stale |
-| [pegasus-x-large-book-summary](#pegasus-x-large-book-summary) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 and BSD-3-Clause | stale |
 
 ## Entries
 
@@ -59,9 +57,10 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Hybrid attention plus Mamba family with a 262,144-token context in its config, including tiny 90M and 0.5B variants.
 - **Good at:** Very small and long-context-friendly variants.
 - **Weak at:** Custom licence terms.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A long third-party write-up benchmarks Falcon-H1-7B against Falcon3-7B on a single 24 GB GPU and shares a vLLM max-sequences tip. A reply notes that Arabic text uses more tokens with most tokenizers.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [tiiuae/Falcon-H1-7B-Base](https://huggingface.co/tiiuae/Falcon-H1-7B-Base)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct/discussions/4)
 - **Popularity:** 36 Hugging Face likes · 9,059 recent downloads · licence on record: other
 
 ### Gemma 4 26B-A4B-it (UD-Q4_K_M)
@@ -71,9 +70,10 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** MoE multimodal instruction model; only ~4B parameters active per token, so fast for its size.
 - **Good at:** Speed on 32 GB machines, long documents, multilingual text.
 - **Weak at:** All 26B of weights must still fit in memory.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Gemma 4 26B-A4B as a daily driver on a 16 GB RTX 4080, where its mixture-of-experts speed and a quantized KV cache keep a 32k context usable. On a small RISC-V board, one reports only a few tokens per second, though faster than dense models of the same family, at low power.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50337615) · [2](https://news.ycombinator.com/item?id=49151178)
 - **Popularity:** 1,344 Hugging Face likes · 5,271,584 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 31B-it (Q4_K_M)
@@ -83,9 +83,10 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.
 - **Good at:** Long context, multilingual text, image input, strong instruction following.
 - **Weak at:** Needs 20+ GB with context; slower than MoE options.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48560960) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874) · [4](https://news.ycombinator.com/item?id=49527182)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 E4B (instruction-tuned)
@@ -108,8 +109,9 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Hybrid Mamba and transformer MoE model with a 131,072-token context in its config; its memory use grows slowly with context.
 - **Good at:** Long documents with a light KV cache; enterprise-friendly licence.
 - **Weak at:** Less community tooling than Qwen or Gemma.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that mlx-lm benchmarks use about 24 GB of RAM even on a short prompt, and the discussion links the cause to the SSD prefill method, with a pull request that chunks context. Another thread reports that LM Studio ended a session with a model failure, and the maintainers ask for the prompt and settings. One review praises speed on a 24 GB laptop but finds answers too long.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-h-tiny)
+- **Discussion:** [1](https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/1) · [2](https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/2) · [3](https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/7)
 - **Popularity:** 219 Hugging Face likes · 43,104 recent downloads · licence on record: apache-2.0
 
 ### PyTextRank and summa
@@ -132,10 +134,11 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** MoE instruction LLM with long native context; 18.6 GB Q4_K_M file.
 - **Good at:** Fast long-document reading and summarising.
 - **Weak at:** Older than Qwen3.5; no vision.
+- **What people say:** Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=47370701) · [3](https://news.ycombinator.com/item?id=46537097) · [4](https://news.ycombinator.com/item?id=46526698) · [5](https://news.ycombinator.com/item?id=46522661)
 - **Popularity:** 327 Hugging Face likes · 250,136 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=46537097) · [3](https://news.ycombinator.com/item?id=46522661)
 
 ### Qwen3.5-35B-A3B (Q4_K_M)
 
@@ -144,10 +147,12 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** MoE LLM with about 3B active parameters; 22 GB Q4_K_M file.
 - **Good at:** Fast generation on unified memory, long documents.
 - **Weak at:** Leaves little headroom on 32 GB with long context.
+- **What people say:** One commenter finds it fast and reliable for routine copy-and-paste style coding tasks, and suggests it could be a good base for a fine-tune.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5-35B-A3B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-35b-a3b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49483277)
 - **Popularity:** 874 Hugging Face likes · 463,634 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49918498) · [2](https://news.ycombinator.com/item?id=49483277)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49918498)
 
 ### Qwen3.5-4B and Qwen3-4B-Instruct-2507
 
@@ -238,29 +243,6 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **Links:** [Hugging Face](https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary)
 - **Discussion:** [1](https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary/discussions/23)
 - **Popularity:** 136 Hugging Face likes · 479 recent downloads · licence on record: apache-2.0
-
-### long-t5-tglobal-xl-16384-book-summary
-
-**neural-model** · by community (pszemraj) · 2.85B params · needs about 3.5 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 and BSD-3-Clause · released 2022-11 · stale
-
-- **What it does:** Largest LongT5 book-summary model; an 8-bit version is also published to cut memory.
-- **Good at:** Better writing than the base size when you have the memory.
-- **Weak at:** Slow; the same transformers-version caveats.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/pszemraj/long-t5-tglobal-xl-16384-book-summary)
-- **Popularity:** 20 Hugging Face likes · 106 recent downloads · licence on record: apache-2.0
-
-### pegasus-x-large-book-summary
-
-**neural-model** · by community (pszemraj) · 569M params · needs about 2.5 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 and BSD-3-Clause · released 2022-09 · stale
-
-- **What it does:** PEGASUS-X fine-tuned on BookSum for SparkNotes-style summaries of arbitrary long text.
-- **Good at:** Long inputs on a single GPU.
-- **Weak at:** The card suggests trying it in Colab because of size; old base.
-- **Research note (no link, unverified):** The author recommends it as an alternative when the LongT5 model misbehaves.
-- **Links:** [Hugging Face](https://huggingface.co/pszemraj/pegasus-x-large-book-summary)
-- **Family** (as declared on Hugging Face): fine-tuned from [google/pegasus-x-large](https://huggingface.co/google/pegasus-x-large)
-- **Popularity:** 37 Hugging Face likes · 172 recent downloads · licence on record: apache-2.0
 
 ## Where to watch
 

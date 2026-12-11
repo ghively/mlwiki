@@ -1,6 +1,6 @@
 # Raw photo denoise and neural ISP
 
-*Family: [Vision](README.md) · 11 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Vision](README.md) · 10 entries · maturity: moving-fast · researched 2026-12-02*
 
 Removes sensor noise from camera raw files, and in some cases replaces the camera's image-processing pipeline with a neural network.
 
@@ -26,7 +26,6 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 | [Topaz Photo](#topaz-photo) | tool-app | 4 GB | ≤16 GB | nvidia, amd, apple | commercial subscription (closed weights; local rendering on the desktop app) | active |
 | [CycleISP](#cycleisp) | neural-model | 4 GB | ≤16 GB | nvidia | see LICENSE.md in repo (type not shown on the page read) | stale |
 | [Learning to See in the Dark](#learning-to-see-in-the-dark) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | superseded |
-| [nind-denoise](#nind-denoise) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | GPL-3.0 | stale |
 | [PMRID](#pmrid) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, phone | Apache-2.0 | stale |
 | [PyNET](#pynet) | neural-model | 12 GB | ≤16 GB | nvidia | CC BY-NC-SA 4.0 (academic research only) | stale |
 
@@ -98,7 +97,9 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 - **What it does:** Paid desktop app and plugin for AI raw denoise, sharpening, upscaling, face recovery and dust and scratch removal; renders locally or in the cloud.
 - **Good at:** One tool covering denoise, sharpen and upscale for many photographers.
 - **Weak at:** Subscription pricing; closed models; commercial use limited on the personal plan.
+- **What people say:** One commenter says Gigapixel has been superseded by Topaz Photo AI, which bundles its AI photo tools including upscaling, and calls Photo AI and Video AI pretty decent given they were only recently out of beta.
 - **Links:** [Home](https://www.topazlabs.com/topaz-photo)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=36424013)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45400480) · [2](https://news.ycombinator.com/item?id=42021317)
 
 ### CycleISP
@@ -122,18 +123,6 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 - **Research note (no link, unverified):** The author states it probably will not work on other camera sensors and does not support other cameras.
 - **Links:** [Repo](https://github.com/cchen156/Learning-to-See-in-the-Dark)
 - **Popularity:** 5,568 GitHub stars · licence on record: MIT
-
-### nind-denoise
-
-**neural-model** · by Benoit Brummer · UNet and UtNet params · needs about 3 GB of memory (estimate) · runs on nvidia, cpu · licence: GPL-3.0 · released 2019 · stale
-
-- **What it does:** Thesis code for denoising photos with a CNN trained on the Natural Image Noise Dataset; UtNet is recommended over the plain U-Net.
-- **Good at:** Real-photo denoising trained on genuine multi-ISO shots instead of synthetic noise.
-- **Weak at:** Training needs a large GPU and about 30 GB of data; CPU is slow; no GIMP or darktable plugin in this repo.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/trougnouf/nind-denoise)
-- **Popularity:** 60 GitHub stars · licence on record: GPL-3.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “Works with the Natural Image Noise Dataset to apply to real photographs, using a UNet network architecture by default.” [source](https://github.com/trougnouf/nind-denoise)
 
 ### PMRID
 

@@ -188,11 +188,17 @@
      "does": "Self-hosted browser UI that talks to Ollama and any OpenAI-compatible server, with accounts, RAG, tools and agent support; Docker images come in main, slim, cuda and ollama-bundled variants.",
      "good_at": "Multi-user home or team chat front end for a local server; large feature set.",
      "weak_at": "Branding clause in the licence; the full image carries local embedding dependencies so it is heavier than a plain chat page.",
-     "people_say": "Very widely deployed in self-hosting circles; I did not read a specific thread this pass.",
+     "people_say": "Commenters run Open WebUI as the front end for local models, often as a Docker container on a home server with llama.cpp or LiteLLM behind it. One calls a customized setup pretty great, and another says it has replaced most of their conversational cloud use.",
      "links": {
       "repo": "https://github.com/open-webui/open-webui"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50698593",
+      "https://news.ycombinator.com/item?id=50604665",
+      "https://news.ycombinator.com/item?id=50594364",
+      "https://news.ycombinator.com/item?id=50562661"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ollama",
@@ -288,11 +294,15 @@
      "does": "Self-hosted drop-in OpenAI-style API engine that serves LLMs, vision, voice, image and video models on whatever hardware is available.",
      "good_at": "One server covering several modalities behind a familiar API.",
      "weak_at": "Broad scope means many backends of varying maturity.",
-     "people_say": "I did not read a specific practitioner thread for it in this pass.",
+     "people_say": "Users report a Docker error, 'no matching manifest for windows/amd64', when starting LocalAI on Windows. One thread reports a Java LocalAiChatModel client that times out with InterruptedIOException even after the timeout was raised.",
      "links": {
       "repo": "https://github.com/mudler/LocalAI"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77096001",
+      "https://stackoverflow.com/questions/77257074"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Lemonade",
@@ -488,11 +498,15 @@
      "does": "CLI (kit) that bundles weights, datasets, code, prompts and config into a versioned ModelKit stored in any OCI registry, pullable layer by layer; also supports the ModelPack format.",
      "good_at": "Treating a whole ML project (not just weights) as one signed, versioned OCI artifact.",
      "weak_at": "Policy, scanning and audit features belong to the separate commercial Jozu Hub.",
-     "people_say": "No practitioner thread read in this pass.",
+     "people_say": "Commenters describe KitOps as a CNCF project that packages models, datasets and code as OCI artifacts. One says its advantage over plain Docker is that only the dataset or model needed has to be pulled, and one who explored it praises its local dev mode and Python SDK.",
      "links": {
       "repo": "https://github.com/kitops-ml/kitops"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43680735",
+      "https://news.ycombinator.com/item?id=42807185"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ORAS",
@@ -509,11 +523,15 @@
      "does": "General OCI registry client for pushing and pulling arbitrary artifacts (including model files) to and from container registries.",
      "good_at": "Plain, registry-agnostic transport for any file type.",
      "weak_at": "No model awareness; you define the layout and metadata yourself.",
-     "people_say": "No practitioner thread read in this pass.",
+     "people_say": "Commenters say storing arbitrary artifacts in OCI registries is now well supported, and point to ORAS as the tool for it. One built an OpenTofu state backend on ORAS, citing fewer moving parts than a separate state service.",
      "links": {
       "repo": "https://github.com/oras-project/oras"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37226785",
+      "https://news.ycombinator.com/item?id=47269205"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Podman AI Lab",
@@ -1042,11 +1060,14 @@
      "does": "Neural Network Compression Framework whose weight-compression path produces INT4 and INT8 LLMs for OpenVINO and is the backend for Hugging Face Optimum Intel exports such as --weight-format int4.",
      "good_at": "Best route to small LLMs on Intel CPUs, integrated GPUs and NPUs.",
      "weak_at": "Some paths (TorchFX, activation sparsity) are experimental; telemetry is on by default.",
-     "people_say": "No practitioner thread read in this pass.",
+     "people_say": "One thread asks how to exclude specific layers from INT8 quantisation in OpenVINO Workbench, and mentions that NNCF's ignored_scopes parameter did this.",
      "links": {
       "repo": "https://github.com/openvinotoolkit/nncf"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/74371046"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "AMD Quark",
@@ -1283,11 +1304,17 @@
      "does": "PyTorch on-device runtime that exports models to .pte files with backends for XNNPACK CPU, Core ML, Qualcomm, MediaTek, Samsung Exynos, Arm VGF and Vulkan, with LLM runners for C++, Python, Android and Apple and an experimental OpenAI-compatible server.",
      "good_at": "Broadest list of vendor delegates and platform targets from phone down to MCUs; text-generation export with quantisation and speculative decoding.",
      "weak_at": "A .pte is tied to one backend so each target needs its own export; several backends (MLX on iOS, WebGPU, Cortex-M, ESP32) are experimental; depends on torch.export coverage.",
-     "people_say": "Its tracker is dominated by release-tracker threads; I did not read a user thread on LLM deployment.",
+     "people_say": "Several threads report setup and build trouble: an import error from torch.export when exporting Llama on macOS, a CMake generator error in the install script on Windows, and an undefined-symbol link error when building the iOS example in Xcode. One thread asks about a warning that mutated buffers have an uninitialized state in the exported model.",
      "links": {
       "repo": "https://github.com/pytorch/executorch"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79303262",
+      "https://stackoverflow.com/questions/79323285",
+      "https://stackoverflow.com/questions/79670155",
+      "https://stackoverflow.com/questions/79295498"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MLC LLM",
@@ -1431,11 +1458,16 @@
      "does": "Android, iOS and macOS app for trying on-device generative models (Gemma, FunctionGemma 270M, EmbeddingGemma) with chat, audio scribe, image questions, agent skills and benchmarking, running on LiteRT-LM.",
      "good_at": "Quickest way to see what a phone can run; good demos of small function-calling models.",
      "weak_at": "Labelled an experimental beta; Android without Google Play needs a side-loaded APK.",
-     "people_say": "No practitioner thread read in this pass.",
+     "people_say": "One commenter uses it on an M1 Max to try the smaller Gemma models, though the QAT variants were missing at the time. Another used a 2.5 GB Gemma 4 build offline on a long flight and found its answers useful, and a third says the latest version works well.",
      "links": {
       "repo": "https://github.com/google-ai-edge/gallery"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48986384",
+      "https://news.ycombinator.com/item?id=48985020",
+      "https://news.ycombinator.com/item?id=48028641"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PocketPal AI",
@@ -1453,11 +1485,15 @@
      "does": "React Native phone app that runs GGUF models through llama.cpp (llama.rn), Whisper speech input and on-device TTS voices, with Hugging Face search, benchmarks and optional Qualcomm Hexagon or Apple Neural Engine use on supported devices.",
      "good_at": "Free, open, easiest way to run GGUF models on iOS and Android.",
      "weak_at": "Model choice limited by phone memory; web search and remote servers send data off-device when switched on.",
-     "people_say": "No practitioner thread read in this pass.",
+     "people_say": "One commenter calls PocketPal AI a really good app on Android and iOS for running Hugging Face models, and suggests it as a GUI option for people who do not want to use a terminal. Another lists it among established alternatives to a newer phone app.",
      "links": {
       "repo": "https://github.com/a-ghorbani/pocketpal-ai"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44805797",
+      "https://news.ycombinator.com/item?id=49532931"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -1871,11 +1907,15 @@
      "does": "ONNX Runtime toolkit for streaming and offline ASR, TTS, VAD, speaker diarisation and identification, keyword spotting, speech enhancement and source separation with APIs in twelve languages.",
      "good_at": "Widest platform list: Android, iOS, HarmonyOS, Raspberry Pi, Jetson, RISC-V boards and NPUs from Rockchip, Qualcomm, Ascend and others.",
      "weak_at": "Platform coverage varies by feature; models are distributed separately; no microcontroller targets.",
-     "people_say": "No practitioner thread read in this pass.",
+     "people_say": "Commenters use sherpa-onnx as a fully local runtime for speech tasks. One builds a voice-chat project on it, running Kokoro for speech output and Parakeet for transcription with voice activity detection. Another suggests Parakeet and Whisper as small local speech models that run through it.",
      "links": {
       "repo": "https://github.com/k2-fsa/sherpa-onnx"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50782251",
+      "https://news.ycombinator.com/item?id=50287289"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "faster-whisper",
@@ -2441,11 +2481,15 @@
      "does": "KV-cache management layer that stores and reuses cache across requests, sessions and engine instances, offloading to CPU memory, local disk or remote stores and supporting non-prefix reuse (CacheBlend).",
      "good_at": "Cuts repeated prefill work in multi-turn chat and RAG; cache survives an engine crash when run as a daemon.",
      "weak_at": "Aimed at vLLM-style serving rather than single-user local apps.",
-     "people_say": "No practitioner thread read.",
+     "people_say": "One commenter says LMCache, used with sglang or vLLM, helps optimise moving KV cache around, though it still needs an exact token match. Another points to it as the finer-grained option when a backend discards its whole cache.",
      "links": {
       "repo": "https://github.com/LMCache/LMCache"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48978855",
+      "https://news.ycombinator.com/item?id=48978709"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ExLlama cache quantisation",

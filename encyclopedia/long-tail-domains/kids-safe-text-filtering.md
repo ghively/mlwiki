@@ -170,8 +170,9 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **What it does:** Multimodal safety classifier that labels prompts and replies against a hazard taxonomy.
 - **Good at:** Moderating text and images against a configurable policy.
 - **Weak at:** Policy is adult-oriented, not tuned for children; heavy next to 1-4B filters.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report errors running Llama Guard 4 with vLLM and with transformers, including a ZeroDivisionError and a TypeError in the cache code, and one thread says a specific preview build of transformers got the example running. Users ask how to apply custom safety categories, since the category-passing method used with the earlier Llama Guard 3 appears to no longer work as expected. One thread asks whether it can classify image-only inputs, and maintainers say it is not meant for that.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-Guard-4-12B)
+- **Discussion:** [1](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/14) · [2](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/17) · [3](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/21) · [4](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/15)
 - **Popularity:** 141 Hugging Face likes · 169,163 recent downloads · licence on record: other
 
 ### Microsoft Presidio
@@ -196,7 +197,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **Weak at:** Reasoning mode adds latency; licence is NVIDIA's, not OSI.
 - **Research note (no link, unverified):** Under two thousand monthly downloads; used in NeMo Guardrails style stacks, little forum talk.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model)
+- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 4B-it](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#gemma-3-4b-it)
 - **Popularity:** 31 Hugging Face likes · 1,768 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Its primary use case is to serve as a customizable, high-performance classifier to enforce content safety and adherence to specific guidelines.” [source](https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B)
 
@@ -209,7 +210,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **Weak at:** Custom NVIDIA licence and Llama base; heavier than encoder classifiers.
 - **Research note (no link, unverified):** Used mainly in NVIDIA NeMo Guardrails stacks.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 27 Hugging Face likes · 9,188 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Llama-3.1-Nemotron-Safety-Guard-8B-v3 is a multilingual content safety model that moderates human-LLM interaction content and classifies user prompts and LLM responses as safe or unsafe.” [source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)
 
@@ -259,7 +260,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **Weak at:** Responsible-AI licence with use restrictions; 8B for a filter.
 - **What people say:** This text guard has no thread of its own; Hacker News reaction to Roblox's earlier open-sourced voice safety model split between interest and discomfort with always-on moderation of private speech, and commenters noted players invent evasion slang like 'go commit die'.
 - **Links:** [Hugging Face](https://huggingface.co/Roblox/Llama-3.1-8B-Instruct-RobloxGuard-1.0) · [Paper](https://arxiv.org/abs/2512.05339)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=40910304)
 - **Popularity:** 21 Hugging Face likes · 82 recent downloads · licence on record: openrail
 

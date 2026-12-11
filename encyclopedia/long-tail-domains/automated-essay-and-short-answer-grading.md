@@ -86,9 +86,10 @@ No open, bias-audited scorer exists that generalises across prompts and grade le
 - **What it does:** Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.
 - **Good at:** Step-by-step explanations, rubric-style judging, reasoning.
 - **Weak at:** Slow on Apple Silicon versus MoE; thinking mode costs tokens.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-32B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3)
 - **Popularity:** 104 Hugging Face likes · 60,856 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5-27B (Q4_K_M)
@@ -98,8 +99,10 @@ No open, bias-audited scorer exists that generalises across prompts and grade le
 - **What it does:** Dense general LLM; 16.7 GB Q4_K_M file plus context.
 - **Good at:** Reasoning, instruction following, multilingual text.
 - **Weak at:** Slower per token than the A3B MoE variants.
+- **What people say:** One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50789820) · [2](https://news.ycombinator.com/item?id=50755787)
 - **Popularity:** 508 Hugging Face likes · 460,084 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50343478) · [2](https://news.ycombinator.com/item?id=48929708)
 

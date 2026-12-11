@@ -62,7 +62,9 @@
      "good_at": "Cheap, repeatable single-camera calibration with a printed board.",
      "weak_at": "Needs varied board poses to be accurate; weak on very wide fisheye lenses unless a fisheye model is used.",
      "people_say": "No community thread read for this item; it is the baseline that the newer tools above are compared against in their own documentation.",
-     "links": {},
+     "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/"
+     },
      "community_links": []
     },
     {
@@ -970,9 +972,14 @@
      "does": "Iterative Closest Point refines an alignment from a rough start; FPFH features with RANSAC give a rough global alignment first. Still the baseline most pipelines use.",
      "good_at": "Fine alignment of overlapping scans.",
      "weak_at": "ICP needs a good starting pose and fails with little overlap; FPFH+RANSAC is slow on big clouds.",
-     "people_say": "No community thread read for this item.",
-     "links": {},
-     "community_links": []
+     "people_say": "One Stack Overflow question asks how to save and merge two point clouds after Open3D RANSAC and ICP registration.",
+     "links": {
+      "home": "https://www.open3d.org/docs/latest/tutorial/pipelines/global_registration.html"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/76556292"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -1668,7 +1675,9 @@
      "good_at": "Reliable convergence in two-player zero-sum imperfect-information games.",
      "weak_at": "Memory explodes with game size; multiplayer guarantees are weak.",
      "people_say": "ReBeL's README notes CFR-based training is pretty slow.",
-     "links": {},
+     "links": {
+      "paper": "https://arxiv.org/abs/1809.04040"
+     },
      "community_links": []
     }
    ],

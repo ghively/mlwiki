@@ -1,0 +1,206 @@
+{
+ "chunk": "fresh-gaps-0",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)",
+   "entries": [
+    {
+     "params": "n/a",
+     "footprint_gb": null,
+     "people_say": "",
+     "community_links": [],
+     "name": "Deep Agents (deepagents)",
+     "org": "LangChain",
+     "kind": "library",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Agent harness built on LangGraph, with a filesystem, shell access, planning, sub-agent delegation, skills and context management. Self-hosted models are reached through LangChain chat-model integrations, including Ollama, vLLM and llama.cpp.",
+     "good_at": "Long tasks that need file access, shell commands and delegation to sub-agents, and a ready-made terminal coding agent called Deep Agents Code.",
+     "weak_at": "Each local backend needs its own LangChain chat-model integration. Requires Python 3.11 or newer.",
+     "links": {
+      "home": "https://docs.langchain.com/oss/python/deepagents/overview",
+      "repo": "https://github.com/langchain-ai/deepagents"
+     }
+    },
+    {
+     "params": "n/a",
+     "footprint_gb": null,
+     "people_say": "",
+     "community_links": [],
+     "name": "Qwen-Agent",
+     "org": "Alibaba (QwenLM)",
+     "kind": "library",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Agent framework from the Qwen team with function calling, parallel and multi-step tool calls, MCP cookbooks, retrieval, a code interpreter and a Gradio chat GUI. Documented setups use vLLM for GPU serving and Ollama for local CPU or GPU use.",
+     "good_at": "Tool calling with Qwen models, including templates for the QwQ and Qwen3 families.",
+     "weak_at": "The README says the Python code executor is not sandboxed and is meant for local testing only. The latest PyPI release is from February 2026.",
+     "links": {
+      "home": "https://pypi.org/project/qwen-agent/",
+      "repo": "https://github.com/QwenLM/Qwen-Agent"
+     }
+    },
+    {
+     "params": "n/a",
+     "footprint_gb": null,
+     "people_say": "",
+     "community_links": [],
+     "name": "AgentScope",
+     "org": "Alibaba (agentscope-ai)",
+     "kind": "library",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Multi-agent framework built from building blocks for tools (Python functions, MCP servers and skills), models across several providers including Ollama, memory with switchable backends, context compaction, and tool sandboxes that run locally, in Docker or under Bubblewrap.",
+     "good_at": "Putting several agents together with shared tools, memory and sandboxed code execution in one package.",
+     "weak_at": "Requires Python 3.11 or newer. The current PyPI line is 2.x, so older tutorials may not match its API.",
+     "links": {
+      "home": "https://docs.agentscope.io/",
+      "repo": "https://github.com/agentscope-ai/agentscope"
+     }
+    },
+    {
+     "params": "n/a",
+     "footprint_gb": null,
+     "people_say": "",
+     "community_links": [],
+     "name": "Llama Stack",
+     "org": "Meta",
+     "kind": "library",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Open, OpenAI-compatible API server with pluggable providers for inference, vector stores and file search, and a Responses API that runs agentic tool calling with MCP servers. The README describes developing against Ollama and deploying to vLLM with the same API.",
+     "good_at": "One API surface for inference, retrieval and tools, with swappable backends behind it.",
+     "weak_at": "Requires Python 3.12 or newer. Much of its value depends on which provider backend is chosen.",
+     "links": {
+      "home": "https://pypi.org/project/llama-stack/",
+      "repo": "https://github.com/llamastack/llama-stack"
+     }
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)",
+   "entries": [
+    {
+     "params": "n/a",
+     "footprint_gb": null,
+     "people_say": "",
+     "community_links": [],
+     "name": "mcp-use",
+     "org": "mcp-use",
+     "kind": "library",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Python library for connecting any language model to MCP servers and building MCP agents and clients. The same project also publishes a TypeScript version.",
+     "good_at": "Giving a local model tool access to several MCP servers in one agent loop.",
+     "weak_at": "The sandboxed execution of MCP servers described in its docs uses E2B cloud infrastructure, so that feature is not local. Requires Python 3.11 or newer.",
+     "links": {
+      "home": "https://docs.mcp-use.com/",
+      "repo": "https://github.com/mcp-use/mcp-use"
+     }
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)",
+   "entries": [
+    {
+     "params": "n/a",
+     "footprint_gb": null,
+     "people_say": "",
+     "community_links": [],
+     "name": "Cua (cua SDK)",
+     "org": "trycua",
+     "kind": "library",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "SDK for running computer-use agents in sandboxes, with screenshots, command execution in the sandbox and an MCP endpoint served from the sandbox. Sandboxes can be local, direct or in your own cloud. The core is a Rust library with Python bindings.",
+     "good_at": "Giving a computer-use model a sandboxed environment with screenshots and shell commands.",
+     "weak_at": "Some sandbox options are cloud-hosted, so the fully local path depends on choosing the local sandbox. Requires Python 3.10 or newer.",
+     "links": {
+      "home": "https://cua.ai",
+      "repo": "https://github.com/trycua/cua"
+     }
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)",
+   "entries": [
+    {
+     "params": "n/a",
+     "footprint_gb": null,
+     "people_say": "",
+     "community_links": [],
+     "name": "nanobot",
+     "org": "HKUDS",
+     "kind": "tool-app",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Lightweight personal AI assistant framework that connects to chat apps such as Feishu, WeChat, WhatsApp, Email and Mattermost, with MCP presets, memory, and local model presets for Ollama, vLLM and LM Studio.",
+     "good_at": "Running one personal assistant across several chat channels with local model presets.",
+     "weak_at": "Its size and comparison claims come from the project's own documentation. The first PyPI release is from February 2026, so the track record is short. Requires Python 3.11 or newer.",
+     "links": {
+      "home": "https://pypi.org/project/nanobot-ai/",
+      "repo": "https://github.com/HKUDS/nanobot"
+     }
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

@@ -20,7 +20,7 @@ No fully open (permissive and ungated) dermatology foundation model that clearly
 |---|---|---|---|---|---|---|
 | [AutoMorph](#automorph) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Community skin-lesion and OCT classifiers (ISIC, HAM10000, Kermany OCT fine-tunes)](#community-skin-lesion-and-oct-classifiers-isic-ham10000-kermany-oct-fine-tunes) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, browser | varies per repo | maintained |
-| [Derm Foundation](#derm-foundation) | neural-model | ? | ? | cpu, nvidia | Health AI Developer Foundations terms (gated; not a standard open licence) | maintained |
+| [Derm Foundation](#derm-foundation) | neural-model | 1.8 GB | ≤16 GB | cpu, nvidia | Health AI Developer Foundations terms (gated; not a standard open licence) | maintained |
 | [FLAIR (retina vision-language)](#flair-retina-vision-language) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [PanDerm](#panderm) | neural-model | ? | ? | nvidia | see repo (no SPDX licence shown) | maintained |
 | [RETFound (CFP, OCT and DINOv2/DINOv3 variants)](#retfound-cfp-oct-and-dinov2dinov3-variants) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | non-commercial research licence; gated on the Hub (read the repo LICENSE) | active |
@@ -56,7 +56,7 @@ No fully open (permissive and ungated) dermatology foundation model that clearly
 
 ### Derm Foundation
 
-**neural-model** · by Google (Health AI Developer Foundations) · unknown (TensorFlow SavedModel) params · memory need unknown · runs on cpu, nvidia · licence: Health AI Developer Foundations terms (gated; not a standard open licence) · released 2024-11 · maintained
+**neural-model** · by Google (Health AI Developer Foundations) · unknown (TensorFlow SavedModel) params · needs about 1.8 GB of memory (estimate) · runs on cpu, nvidia · licence: Health AI Developer Foundations terms (gated; not a standard open licence) · released 2024-11 · maintained
 
 - **What it does:** Skin-image embedding model: feed it a photo and get a vector for training a small classifier with few labelled images.
 - **Good at:** Strong starting point for custom skin classifiers with little data; runs through TensorFlow Serving.

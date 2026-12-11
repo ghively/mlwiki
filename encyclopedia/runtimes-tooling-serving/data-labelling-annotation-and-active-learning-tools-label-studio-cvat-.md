@@ -69,8 +69,9 @@ No maintained open audio annotation tool matches Label Studio or CVAT for polish
 - **What it does:** Finds likely label errors in any text, image, tabular or audio dataset using a model's predicted probabilities (confident learning), and trains noise-robust models.
 - **Good at:** A one-call label-issue check that works with any classifier, including scikit-learn and XGBoost.
 - **Weak at:** Needs out-of-sample predicted probabilities; flags candidates rather than fixing them.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how to use find_label_issues from cleanlab in AWS SageMaker without the Marketplace route. Another asks how to combine cleanlab with sktime for time series classification under noisy labels.
 - **Links:** [Repo](https://github.com/cleanlab/cleanlab)
+- **Discussion:** [1](https://stackoverflow.com/questions/77744396) · [2](https://stackoverflow.com/questions/66532527)
 - **Popularity:** 11,766 GitHub stars · licence on record: Apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Use cleanlab to automatically: detect data issues (outliers, duplicates, label errors, etc), train robust models, infer consensus + annotator-quality for multi-annotator data, suggest data to (re)label next (active learning).” [source](https://github.com/cleanlab/cleanlab)
 
@@ -106,7 +107,9 @@ No maintained open audio annotation tool matches Label Studio or CVAT for polish
 - **What it does:** Open-source dataset curation and model-analysis tool for computer vision, with an app to browse labels and embeddings, find annotation errors and edge cases, create labels natively or integrate external annotators.
 - **Good at:** Looking at a dataset and model failures together; pip install.
 - **Weak at:** Not primarily an annotation tool; the page did not describe specific active-learning features.
+- **What people say:** Users ask how to back up tags and detections in a FiftyOne dataset, and how to keep the FiftyOne app running after logout. One thread reports a 504 gateway timeout when uploading a large dataset to CVAT.
 - **Links:** [Repo](https://github.com/voxel51/fiftyone)
+- **Discussion:** [1](https://stackoverflow.com/questions/69043904) · [2](https://stackoverflow.com/questions/69020388) · [3](https://stackoverflow.com/questions/69797248)
 - **Popularity:** 11,368 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/voxel51/fiftyone/pull/6610) · [2](https://github.com/voxel51/fiftyone/pull/6683) · [3](https://github.com/voxel51/fiftyone/pull/8286) · [4](https://github.com/voxel51/fiftyone/pull/6594)
 
@@ -130,7 +133,9 @@ No maintained open audio annotation tool matches Label Studio or CVAT for polish
 - **What it does:** An SDK that wraps model code in a web server for Label Studio, with examples for SAM, SAM 2, GroundingDINO, GroundingDINO plus SAM, Ultralytics YOLO, Hugging Face, spaCy, PaddleOCR, EasyOCR, Tesseract and NeMo ASR.
 - **Good at:** Interactive segmentation and pre-annotation using local models.
 - **Weak at:** SAM and GroundingDINO examples are interactive only, not bulk pre-annotation; Whisper is not among the examples.
+- **What people say:** Two threads report connection errors between Label Studio and the ML backend when both run in Docker containers.
 - **Links:** [Repo](https://github.com/HumanSignal/label-studio-ml-backend)
+- **Discussion:** [1](https://stackoverflow.com/questions/75010729) · [2](https://stackoverflow.com/questions/76388620)
 - **Popularity:** 1,117 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/HumanSignal/label-studio-ml-backend/pull/253) · [2](https://github.com/HumanSignal/label-studio-ml-backend/pull/350) · [3](https://github.com/HumanSignal/label-studio-ml-backend/issues/117) · [4](https://github.com/HumanSignal/label-studio-ml-backend/issues/8)
 
@@ -141,7 +146,9 @@ No maintained open audio annotation tool matches Label Studio or CVAT for polish
 - **What it does:** Qt desktop annotator for polygons, rectangles, circles, lines and points with VOC and COCO export and AI-assisted masks through SAM and EfficientSAM, plus YOLO-World and SAM3 text prompts.
 - **Good at:** Simple local polygon labelling.
 - **Weak at:** Version 7 moved to PySide6 and dropped Python 3.10 and 3.11 and the public import surface; the v6.3 line gets only critical fixes.
+- **What people say:** Users ask for a labelme-compatible tool that writes Pascal VOC XML, reporting that labelme did not support that format for them. Another asks what the imageData field in labelme JSON is for when converting VIA annotations.
 - **Links:** [Repo](https://github.com/wkentaro/labelme)
+- **Discussion:** [1](https://stackoverflow.com/questions/32217149) · [2](https://stackoverflow.com/questions/57004792)
 - **Popularity:** 16,355 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/wkentaro/labelme/issues/398)
 

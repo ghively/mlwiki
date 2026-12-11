@@ -38,6 +38,7 @@ Few pretrained PDE surrogates under permissive licences that a non-specialist ca
 - **Good at:** Reliable, verifiable and often fast enough for single runs; no training data needed.
 - **Weak at:** Each new geometry or parameter needs a new solve, which is what surrogates try to avoid.
 - **Research note (no link, unverified):** neural-surrogate papers use classical solvers as ground truth.
+- **Links:** [Home](https://fenicsproject.org/)
 
 ### DeepXDE (PINNs and DeepONet)
 

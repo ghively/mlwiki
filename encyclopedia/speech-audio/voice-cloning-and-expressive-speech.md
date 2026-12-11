@@ -1,6 +1,6 @@
 # Voice cloning and expressive speech
 
-*Family: [Speech & audio](README.md) · 26 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 30 entries · maturity: moving-fast · researched 2026-12-10*
 
 Generates speech in a chosen voice from a short reference clip or text description, often with controllable emotion and style.
 
@@ -25,12 +25,15 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 | [Fish Audio S2 Pro](#fish-audio-s2-pro) | neural-model | 10 GB | ≤16 GB | nvidia | Fish Audio Research License (non-commercial) | active |
 | [Fun-CosyVoice3 0.5B](#fun-cosyvoice3-05b) | neural-model | 2 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Gepard 1.0](#gepard-10) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
+| [GLM-TTS](#glm-tts) | neural-model | 10.7 GB | ≤16 GB | nvidia | MIT | active |
 | [GPT-SoVITS](#gpt-sovits) | neural-model | 3 GB | ≤16 GB | nvidia, cpu, apple | MIT | active |
 | [Higgs Audio V3 TTS](#higgs-audio-v3-tts) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 code; weights non-commercial with a creator grant | active |
 | [IndexTTS-2](#indextts-2) | neural-model | 6 GB | ≤16 GB | nvidia | custom Bilibili model licence (the HF card sets none; read the repo before commercial use) | active |
 | [Kitten TTS 2 (1.7B, cloning)](#kitten-tts-2-17b-cloning) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | Stellon Labs Community License (revenue and funding ceiling) | active |
 | [Llasa-8B (bf16)](#llasa-8b-bf16) | neural-model | 18 GB | 32 GB class | nvidia | CC-BY-NC-4.0 | maintained |
 | [Maya1](#maya1) | neural-model | 7 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
+| [Ming-3.0-tts-0.5B](#ming-30-tts-05b) | neural-model | 3.6 GB | ≤16 GB | nvidia | MIT | active |
+| [MOSS-TTS family](#moss-tts-family) | neural-model | 20.4 GB | 32 GB class | nvidia, cpu | Apache-2.0 | active |
 | [NeuTTS (Air / Nano)](#neutts-air--nano) | neural-model | 0.8 GB | ≤16 GB | cpu, phone, apple | other (gated, check card) | active |
 | [OmniVoice](#omnivoice) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 code; weights licence unclear (one roundup says non-commercial; the card lists none) | active |
 | [OuteTTS 1.0 1B](#outetts-10-1b) | neural-model | 3 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
@@ -38,6 +41,7 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 | [Reverb-TTS](#reverb-tts) | neural-model | 1.5 GB | ≤16 GB | phone, apple, cpu | CC-BY-NC-4.0 (non-commercial) | active |
 | [Sesame CSM-1B](#sesame-csm-1b) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 (gated: accept terms) | maintained |
 | [Spark-TTS 0.5B](#spark-tts-05b) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
+| [TADA-1B](#tada-1b) | neural-model | 2.6 GB | ≤16 GB | nvidia | Llama 3.2 Community License | active |
 | [VoxCPM2](#voxcpm2) | neural-model | 8 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [ZONOS3-Mini](#zonos3-mini) | neural-model | 1.5 GB | ≤16 GB | nvidia, apple, cpu, browser | Apache-2.0 | active |
 | [Step-Audio-EditX](#step-audio-editx) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
@@ -138,6 +142,17 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **Popularity:** 134 Hugging Face likes · 195,641 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Gepard is a text-to-speech model built for real-time conversation.” [source](https://huggingface.co/nineninesix/gepard-1.0)
 
+### GLM-TTS
+
+**neural-model** · by Zhipu AI (zai-org) · needs about 10.7 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-12 · active
+
+- **What it does:** A zero-shot text-to-speech system with a two-stage design: a Llama-style language model produces speech tokens and a flow-matching model turns them into a waveform. It supports voice cloning from a few seconds of prompt audio, streaming inference and phoneme-level control.
+- **Good at:** Emotion and prosody control through reinforcement-learning alignment, hybrid phoneme and text input for pronunciation, and bilingual Chinese and English text.
+- **Weak at:** The model card focuses on Chinese and English mixed text, so other languages are not described.
+- **What people say:** Users ask whether GLM-TTS runs on Windows, and one reply points to a community install script through Pinokio. One thread reports that a file was flagged as suspicious by a scanner, and the reply calls it a false positive.
+- **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-TTS) · [Paper](https://arxiv.org/abs/2512.14291)
+- **Discussion:** [1](https://huggingface.co/zai-org/GLM-TTS/discussions/6) · [2](https://huggingface.co/zai-org/GLM-TTS/discussions/8)
+
 ### GPT-SoVITS
 
 **neural-model** · by RVC-Boss · ~0.3B params · needs about 3 GB of memory (estimate) · runs on nvidia, cpu, apple · licence: MIT · released 2024-01 · active
@@ -195,9 +210,10 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** Llama-based TTS using the X-codec2 speech codec, with zero-shot voice cloning and scaling-oriented training.
 - **Good at:** Expressive TTS and cloning from short reference audio.
 - **Weak at:** Non-commercial licence; needs codec model alongside.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks what the CC 4.0 licence allows for a derivative of Llama, in particular whether quantised builds may be published.
 - **Links:** [Hugging Face](https://huggingface.co/HKUST-Audio/Llasa-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
+- **Discussion:** [1](https://huggingface.co/HKUST-Audio/Llasa-8B/discussions/2)
 - **Popularity:** 97 Hugging Face likes · 594 recent downloads · licence on record: cc-by-nc-4.0
 
 ### Maya1
@@ -210,6 +226,27 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **Research note (no link, unverified):** Well received for voice design at launch.
 - **Links:** [Hugging Face](https://huggingface.co/maya-research/maya1)
 - **Popularity:** 943 Hugging Face likes · 7,568 recent downloads · licence on record: apache-2.0
+
+### Ming-3.0-tts-0.5B
+
+**neural-model** · by inclusionAI (Ant Group) · 0.5B params · needs about 3.6 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2026-09 · active
+
+- **What it does:** A dense 0.5B multilingual speech synthesis model built on a Qwen2.5-0.5B backbone. It supports zero-shot voice cloning from a short reference clip and voice design from a text description of the speaker.
+- **Good at:** Small size with voice cloning and voice design in one checkpoint, and dialect coverage for Sichuanese and Cantonese.
+- **Weak at:** The Hugging Face repository does not include a standalone inference setup. The model card says inference needs a separate code repository.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B) · [Home](https://nomorecoding.github.io/Ming-3.0-tts/)
+
+### MOSS-TTS family
+
+**neural-model** · by OpenMOSS Team with MOSS AI · 8.5B params · needs about 20.4 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2026-02 · active
+
+- **What it does:** An open speech and sound generation family covering long-form speech, multi-speaker dialogue, voice and character design, and environmental sound effects. The 8.5B checkpoint in this entry is stored as four safetensors shards.
+- **Good at:** Long-form narration and multi-speaker dialogue, with a model card that lists a broad set of languages.
+- **Weak at:** It is the largest entry in this group at about 17 GB of bf16 weights, so it needs a GPU-class machine to run comfortably.
+- **What people say:** One thread reports that Persian output is weaker than commercial TTS services, and suggests the language needs more training data.
+- **Links:** [Hugging Face](https://huggingface.co/OpenMOSS-Team/MOSS-TTS) · [Paper](https://arxiv.org/abs/2603.18090) · [Home](https://www.moss-ai.com/models/moss-tts)
+- **Discussion:** [1](https://huggingface.co/OpenMOSS-Team/MOSS-TTS/discussions/3)
 
 ### NeuTTS (Air / Nano)
 
@@ -274,7 +311,7 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **Weak at:** Non-commercial.
 - **Research note (no link, unverified):** 129 likes.
 - **Links:** [Hugging Face](https://huggingface.co/software-mansion/Reverb-TTS)
-- **Family** (as declared on Hugging Face): fine-tuned from [OmniVoice](../speech-audio/voice-cloning-and-expressive-speech.md#omnivoice)
+- **Family** (as declared on Hugging Face): fine-tuned from [OmniVoice](../long-tail-domains/ebook-to-audiobook.md#omnivoice)
 - **Popularity:** 130 Hugging Face likes · 14,547 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Reverb is a text-to-speech model designed for high-quality voice-cloning.” [source](https://huggingface.co/software-mansion/Reverb-TTS)
 
@@ -302,6 +339,17 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **Popularity:** 751 Hugging Face likes · 3,169 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Spark-TTS is an advanced text-to-speech system that uses the power of large language models (LLM) for highly accurate and natural-sounding voice synthesis.” [source](https://huggingface.co/SparkAudio/Spark-TTS-0.5B)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “High-Quality Voice Cloning: Supports zero-shot voice cloning, which means it can replicate a speaker's voice even without specific training data for that voice.” “Bilingual Support: Supports both Chinese and English, and is capable of zero-shot voice cloning for cross-lingual and code-switching scenarios, enabling the model to synthesize speech in multiple languages with high naturalness and accuracy.” [source](https://huggingface.co/SparkAudio/Spark-TTS-0.5B)
+
+### TADA-1B
+
+**neural-model** · by Hume AI · 1B (built on Llama 3.2 1B) params · needs about 2.6 GB of memory (estimate) · runs on nvidia · licence: Llama 3.2 Community License · released 2026-01 · active
+
+- **What it does:** Speech-language model that aligns text tokens one to one with acoustic tokens in a single stream, used here for text-to-speech generation. The Hub collection also holds a codec and a multilingual 3B variant.
+- **Good at:** Keeping text and speech synchronised in one stream, according to the maker's paper summary.
+- **Weak at:** Carries Llama usage terms rather than a plain open-source licence. No quantized build was checked.
+- **What people say:** One thread raises a licensing question, because the TADA models derive from Llama 3.2 and the README may not state that the Llama 3.2 Community License applies alongside MIT. The thread asks for clearer licence wording in the README.
+- **Links:** [Hugging Face](https://huggingface.co/HumeAI/tada-1b) · [Paper](https://arxiv.org/abs/2602.23068)
+- **Discussion:** [1](https://huggingface.co/HumeAI/tada-1b/discussions/3)
 
 ### VoxCPM2
 

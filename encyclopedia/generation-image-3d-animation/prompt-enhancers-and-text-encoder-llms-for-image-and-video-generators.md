@@ -91,10 +91,11 @@ No single open prompt enhancer is validated across image generators; most enhanc
 - **What it does:** MoE chat model; Unsloth Q4_K_M GGUF is 18.6 GB. Usable as a prompt rewriter in front of an image generator.
 - **Good at:** Fast (3B active) prompt expansion.
 - **Weak at:** Cannot co-reside with a 20B image model on 32 GB.
+- **What people say:** Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=47370701) · [3](https://news.ycombinator.com/item?id=46537097) · [4](https://news.ycombinator.com/item?id=46526698) · [5](https://news.ycombinator.com/item?id=46522661)
 - **Popularity:** 327 Hugging Face likes · 250,136 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46526698) · [2](https://news.ycombinator.com/item?id=46522661) · [3](https://news.ycombinator.com/item?id=46537097) · [4](https://news.ycombinator.com/item?id=48566516)
 
 ### T5-XXL and umT5-XXL encoder GGUFs
 

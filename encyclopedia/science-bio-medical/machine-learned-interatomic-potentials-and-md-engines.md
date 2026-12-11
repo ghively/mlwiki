@@ -64,6 +64,7 @@ UMA is gated. Benchmark claims were excluded, so comparisons between potentials 
 - **Good at:** Glue between potentials, optimisers and MD
 - **Weak at:** No GPU engine of its own
 - **Research note (no link, unverified):** Everything above ships an ASE calculator.
+- **Links:** [Home](https://wiki.fysik.dtu.dk/ase/)
 
 ### CHGNet
 

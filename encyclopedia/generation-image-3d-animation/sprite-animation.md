@@ -28,7 +28,7 @@ No open model produces consistent, commercially licensed multi-frame pixel anima
 | [spritehatch](#spritehatch) | tool-app | 12 GB | ≤16 GB | nvidia | MIT | active |
 | [Wan Video Attack Sprite Animation LoRA](#wan-video-attack-sprite-animation-lora) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
 | [Wan2.2 Pixel Animate adapter](#wan22-pixel-animate-adapter) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
-| [Sprite-Sheet-Diffusion](#sprite-sheet-diffusion) | neural-model | ? | ? | nvidia | MIT (community re-host) | stale |
+| [Sprite-Sheet-Diffusion](#sprite-sheet-diffusion) | neural-model | 8.3 GB | ≤16 GB | nvidia | MIT (community re-host) | stale |
 
 ## Entries
 
@@ -159,7 +159,7 @@ No open model produces consistent, commercially licensed multi-frame pixel anima
 
 ### Sprite-Sheet-Diffusion
 
-**neural-model** · by Hsieh, Zhang, Yan (research) · SD 1.5-family UNets (AnimateAnyone style) params · memory need unknown · runs on nvidia · licence: MIT (community re-host) · released 2024-12 · stale
+**neural-model** · by Hsieh, Zhang, Yan (research) · SD 1.5-family UNets (AnimateAnyone style) params · needs about 8.3 GB of memory (estimate) · runs on nvidia · licence: MIT (community re-host) · released 2024-12 · stale
 
 - **What it does:** AnimateAnyone-style weights fine-tuned on game sprite data that animate a character from a pose sequence (arXiv 2412.03685).
 - **Good at:** Pose-guided game-character animation on SD 1.5 hardware.

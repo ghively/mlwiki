@@ -21,7 +21,7 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 | [docTR](#doctr) | library | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Falcon-OCR](#falcon-ocr) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Indra OCR](#indra-ocr) | neural-model | 0.2 GB | ≤16 GB | cpu | Code Apache-2.0; model under Datalab OpenRAIL-M style terms (free for research, personal use and qualifying small startups) | active |
-| [Kervyn-OCR-130M-Preview](#kervyn-ocr-130m-preview) | neural-model | 0.6 GB | ≤16 GB | cpu | Apache-2.0 | early |
+| [Kervyn-OCR-130M-Preview](#kervyn-ocr-130m-preview) | neural-model | 0.6 GB | ≤16 GB | cpu | Apache-2.0 | active |
 | [manga-ocr](#manga-ocr) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [OCRia-nano-1 with LiteParse](#ocria-nano-1-with-liteparse) | neural-model | 0.3 GB | ≤16 GB | cpu, browser | OCRia-nano-1 licence (free for research, personal use and orgs under a revenue and funding threshold; not for competing parsers); LiteParse runner is Apache-2.0 | active |
 | [OCRmyPDF](#ocrmypdf) | tool-app | 0.5 GB | ≤16 GB | cpu | MPL-2.0 | active |
@@ -60,8 +60,9 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 - **What it does:** Early-fusion vision-language model where one Transformer handles image patches and text tokens together, producing plain text, LaTeX formulas or HTML tables by prompt.
 - **Good at:** Smallest learned page-level OCR with prompt-selected outputs; runs on CPU or small GPUs.
 - **Weak at:** Not the accuracy leader; little independent testing.
-- **Research note (no link, unverified):** A 2026 guide uses it to argue useful document OCR does not need billions of parameters.
+- **What people say:** Users ask whether the Arabic variant can be run on premises under its license, and ask for fine-tuning scripts, which the maintainers say are coming. One thread from a PaddleOCR researcher asks the project to credit the PP-DocLayoutV3 layout model it builds on.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-OCR)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-OCR/discussions/17) · [2](https://huggingface.co/tiiuae/Falcon-OCR/discussions/10) · [3](https://huggingface.co/tiiuae/Falcon-OCR/discussions/11)
 - **Popularity:** 180 Hugging Face likes · 5,250 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Falcon OCR is a 270M parameter early-fusion vision-language model for document OCR.” “Falcon OCR takes a different approach: a single Transformer processes image patches and text tokens in a shared parameter space from the first layer, using a hybrid attention mask where image tokens attend bidirectionally and text tokens decode causally conditioned on the image.” [source](https://huggingface.co/tiiuae/Falcon-OCR)
 
@@ -79,7 +80,7 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 
 ### Kervyn-OCR-130M-Preview
 
-**neural-model** · by Kervyn-AI · 0.13B (132.5M) params · needs about 0.6 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2026-12 · early
+**neural-model** · by Kervyn-AI · 0.13B (132.5M) params · needs about 0.6 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2026-12 · active
 
 - **What it does:** Small from-scratch page-to-Markdown model for printed Spanish and English documents: detects 11 region classes and reads each by type (text, table, LaTeX formula), with optional JSON of boxes and confidence.
 - **Good at:** Fully CPU-runnable at 530 MB with no GPU; own tokenizer and weights.
@@ -255,7 +256,9 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 - **What it does:** Packaged CRAFT detector and Keras CRNN recogniser for scene text.
 - **Good at:** Simple API for scene text in TensorFlow projects.
 - **Weak at:** Last push September 2025; TensorFlow-bound.
+- **What people say:** In one OCR comparison on mixed 1960s documents, one commenter ranks keras-ocr near the bottom, well behind the cloud services and especially weak on handwriting. Another, who is the package's developer, suggests it for turning word boxes into paragraphs if a deep-learning approach is acceptable.
 - **Links:** [Repo](https://github.com/faustomorales/keras-ocr)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43048326) · [2](https://news.ycombinator.com/item?id=23273076)
 - **Popularity:** 1,471 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “It provides a high level API for training a text detection and OCR pipeline.” [source](https://github.com/faustomorales/keras-ocr)
 - **Discussions that name it:** [1](https://github.com/faustomorales/keras-ocr/issues/117) · [2](https://github.com/faustomorales/keras-ocr/issues/63)

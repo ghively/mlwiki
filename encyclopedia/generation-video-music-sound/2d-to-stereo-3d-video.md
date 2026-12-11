@@ -18,15 +18,15 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Apple SHARP](#apple-sharp) | neural-model | ? | ? | nvidia, apple | Apple AMLR research licence (non-commercial) | active |
+| [Apple SHARP](#apple-sharp) | neural-model | 3.4 GB | ≤16 GB | nvidia, apple | Apple AMLR research licence (non-commercial) | active |
 | [Depth Anything 3](#depth-anything-3) | neural-model | 2 GB | ≤16 GB | nvidia, apple | Apache-2.0 (Small, Base); other sizes see card | active |
 | [Depth Anything V2](#depth-anything-v2) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu, browser, phone | Apache-2.0 (Small); CC-BY-NC-4.0 (Base, Large, Giant) | maintained |
 | [Depth-image-based rendering (DIBR) with disparity warp and hole filling](#depth-image-based-rendering-dibr-with-disparity-warp-and-hole-filling) | classical-method | 1 GB | ≤16 GB | cpu, nvidia, apple, phone | n/a (technique; OpenCV is Apache-2.0) | maintained |
 | [DepthCrafter](#depthcrafter) | neural-model | 12 GB | ≤16 GB | nvidia | Tencent custom licence ('other' on the Hub) | maintained |
 | [FFmpeg stereo3d / v360 filters](#ffmpeg-stereo3d--v360-filters) | classical-method | 0.5 GB | ≤16 GB | cpu | LGPL/GPL | maintained |
 | [iw3 (nunif)](#iw3-nunif) | tool-app | 4 GB | ≤16 GB | nvidia, apple, cpu, amd | MIT (PyAV wheels may make binaries GPL) | active |
-| [StereoCrafter](#stereocrafter) | neural-model | ? | ? | nvidia | Tencent ARC custom licence ('other' on the Hub) | maintained |
-| [StereoPilot](#stereopilot) | neural-model | ? | ? | nvidia | MIT | active |
+| [StereoCrafter](#stereocrafter) | neural-model | 3.7 GB | ≤16 GB | nvidia | Tencent ARC custom licence ('other' on the Hub) | maintained |
+| [StereoPilot](#stereopilot) | neural-model | 3.4 GB | ≤16 GB | nvidia | MIT | active |
 | [StereoSpace](#stereospace) | neural-model | 8 GB | ≤16 GB | nvidia | CreativeML OpenRAIL-M | active |
 | [Video Depth Anything](#video-depth-anything) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 (Small); CC-BY-NC-4.0 (Base, Large) | maintained |
 
@@ -34,7 +34,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 
 ### Apple SHARP
 
-**neural-model** · by Apple ML Research · single-image Gaussian splat predictor params · memory need unknown · runs on nvidia, apple · licence: Apple AMLR research licence (non-commercial) · released 2025-12 · active
+**neural-model** · by Apple ML Research · single-image Gaussian splat predictor params · needs about 3.4 GB of memory (estimate) · runs on nvidia, apple · licence: Apple AMLR research licence (non-commercial) · released 2025-12 · active
 
 - **What it does:** Predicts a 3D Gaussian splat from one photograph in a single pass so small head-movement stereo views can be rendered; ComfyUI nodes add a stereo viewer.
 - **Good at:** Fast monocular 3D view synthesis with a stereo preview in ComfyUI, FP16 default.
@@ -99,6 +99,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 - **Good at:** Handles every container layout and VR projection, scriptable, CPU only.
 - **Weak at:** Does not create depth or a second view; only repackages existing stereo content.
 - **Research note (no link, unverified):** Standard tooling for repackaging stereo files after conversion.
+- **Links:** [Home](https://ffmpeg.org/ffmpeg-filters.html)
 
 ### iw3 (nunif)
 
@@ -115,7 +116,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 
 ### StereoCrafter
 
-**neural-model** · by Tencent ARC · SVD-based inpainting (about 1.5B) plus DepthCrafter params · memory need unknown · runs on nvidia · licence: Tencent ARC custom licence ('other' on the Hub) · released 2024-09 · maintained
+**neural-model** · by Tencent ARC · SVD-based inpainting (about 1.5B) plus DepthCrafter params · needs about 3.7 GB of memory (estimate) · runs on nvidia · licence: Tencent ARC custom licence ('other' on the Hub) · released 2024-09 · maintained
 
 - **What it does:** A two-step pipeline: DepthCrafter depth, forward-splat to the second eye, then a video-diffusion inpainting model fills disoccluded regions; a v2 (17B, 17 GB at fp8) exists but does not fit 16 GB.
 - **Good at:** Cleaner disocclusion inpainting than classical warping, designed for full-length movie conversion, community GUIs and ComfyUI nodes.
@@ -130,7 +131,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 
 ### StereoPilot
 
-**neural-model** · by Kling Team / HKUST · Wan2.1-1.3B base plus 2.8 GB adapter params · memory need unknown · runs on nvidia · licence: MIT · released 2025-12 · active
+**neural-model** · by Kling Team / HKUST · Wan2.1-1.3B base plus 2.8 GB adapter params · needs about 3.4 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-12 · active
 
 - **What it does:** A feed-forward stereo conversion model that uses a pretrained video DiT to synthesise the second view directly (no depth-warp-inpaint chain), with a domain switcher for parallel and converged formats and the UniStereo dataset.
 - **Good at:** Avoids depth-warp-inpaint artefacts; MIT licence; small base model.

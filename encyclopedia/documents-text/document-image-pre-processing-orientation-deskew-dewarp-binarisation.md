@@ -1,6 +1,6 @@
 # Document image pre-processing (orientation, deskew, dewarp, binarisation)
 
-*Family: [Documents & text](README.md) · 15 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 14 entries · maturity: mature · researched 2026-12-02*
 
 Cleans up a page image before OCR by fixing rotation, skew, page curl and perspective, and separating ink from background.
 
@@ -31,7 +31,6 @@ No single open model does skew, dewarp and illumination correction jointly with 
 | [ScanTailor Advanced](#scantailor-advanced) | tool-app | 0.5 GB | ≤16 GB | cpu | GPL-3.0 | maintained |
 | [Tesseract OSD (orientation and script detection)](#tesseract-osd-orientation-and-script-detection) | classical-method | 0.2 GB | ≤16 GB | cpu, phone, browser | Apache-2.0 | maintained |
 | [UVDoc](#uvdoc) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
-| [DewarpNet](#dewarpnet) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 | [page_dewarp](#page_dewarp) | classical-method | 0.5 GB | ≤16 GB | cpu | MIT | stale |
 
 ## Entries
@@ -196,17 +195,6 @@ No single open model does skew, dewarp and illumination correction jointly with 
 - **Links:** [Hugging Face](https://huggingface.co/PaddlePaddle/UVDoc) · [Repo](https://github.com/PaddlePaddle/PaddleOCR)
 - **Popularity:** 93,646 GitHub stars · 14 Hugging Face likes · 434,498 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50720906)
-
-### DewarpNet
-
-**neural-model** · by Stony Brook CVLab · tens of millions params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released 2019-10 · stale
-
-- **What it does:** Single-image document unwarping using stacked 3D and 2D regression networks, with the Doc3D synthetic training dataset.
-- **Good at:** Established method with permissive code licence and a public dataset.
-- **Weak at:** Superseded by later rectification models; little maintenance.
-- **Research note (no link, unverified):** Mostly cited as the origin of Doc3D data and a historical baseline.
-- **Links:** [Repo](https://github.com/cvlab-stonybrook/DewarpNet)
-- **Popularity:** 629 GitHub stars · licence on record: MIT
 
 ### page_dewarp
 

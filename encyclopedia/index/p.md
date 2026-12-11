@@ -1,6 +1,6 @@
 # P
 
-690 entries. [All letters](../INDEX.md) · [families](../README.md)
+729 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [P-JiT 21K (Linum)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#p-jit-21k-linum) — Tiny / trainable text-to-image
 - [p0f](../security-ops/iot-device-fingerprinting.md#p0f) — IoT device fingerprinting
@@ -13,6 +13,7 @@
 - [Padacioso](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#padacioso) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
 - [Padatious](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#padatious) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
 - [Padatious / Padacioso / Adapt (OVOS and Mycroft intent parsers)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#padatious--padacioso--adapt-ovos-and-mycroft-intent-parsers) — Intent classification (voice assistants)
+- [Paddle Inference](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#paddle-inference) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [PaddleDetection (PP-YOLOE, PicoDet, RT-DETR)](../vision/object-detection.md#paddledetection-pp-yoloe-picodet-rt-detr) — Object detection
 - [PaddleHub](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#paddlehub) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [PaddleOCR (PP-OCR text recognition)](../vision/licence-plate-recognition.md#paddleocr-pp-ocr-text-recognition) — Licence plate recognition
@@ -22,6 +23,7 @@
 - [PaddleOCR (toolkit)](../documents-text/cpu-only-ocr.md#paddleocr-toolkit) — CPU-only OCR
 - [PaddleOCR / docTR / EasyOCR](../vision/visual-anonymisation-and-redaction.md#paddleocr--doctr--easyocr) — Visual anonymisation and redaction
 - [PaddleOCR / Tesseract (text layer)](../vision/screen-and-gui-parsing.md#paddleocr--tesseract-text-layer) — Screen and GUI parsing
+- [PaddleOCR MCP server](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#paddleocr-mcp-server) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [PaddleOCR-VL](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#paddleocr-vl) — Document-management AI (paperless pipelines)
 - [PaddleOCR-VL 1.6](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#paddleocr-vl-16) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
 - [PaddleOCR-VL-1.6](../documents-text/document-ocr-and-parsing-small-vlms.md#paddleocr-vl-16) — Document OCR and parsing (small VLMs)
@@ -30,6 +32,7 @@
 - [PaddleSeg (PP-LiteSeg, PP-MobileSeg, PP-HumanSeg)](../vision/semantic-and-panoptic-segmentation.md#paddleseg-pp-liteseg-pp-mobileseg-pp-humanseg) — Semantic and panoptic segmentation
 - [PaddleX](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#paddlex) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [PaDiM](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#padim) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
+- [Page Assist](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#page-assist) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [page-omr](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#page-omr) — Optical music recognition (sheet music to MusicXML)
 - [page_dewarp](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#page_dewarp) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
 - [Pagefind](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pagefind) — Classic keyword search ranking (BM25)
@@ -47,11 +50,14 @@
 - [Pan-sharpening and interpolation (Orfeo ToolBox, bicubic or Lanczos)](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#pan-sharpening-and-interpolation-orfeo-toolbox-bicubic-or-lanczos) — Satellite super-resolution (SEN2SR, LDSR-S2)
 - [Panako](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#panako) — Audio fingerprinting
 - [panda](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#panda) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
+- [pandas](../time-series-tabular-classic-ml/dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md#pandas) — Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)
 - [PandasAI](../documents-text/table-question-answering-legacy.md#pandasai) — Table question answering (legacy)
 - [Pandera](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#pandera) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
 - [PanDerm](../science-bio-medical/ophthalmology-and-dermatology-image-models.md#panderm) — Ophthalmology and dermatology image models
 - [pandoc](../documents-text/html-to-markdown-conversion.md#pandoc) — HTML to Markdown conversion
+- [Pandoc](../runtimes-tooling-serving/notebooks-and-reproducible-report-generation-jupyter-quarto-papermill-.md#pandoc) — Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)
 - [Pandrator](../long-tail-domains/ebook-to-audiobook.md#pandrator) — Ebook to audiobook
+- [Panel](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#panel) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Pangram EditLens (roberta-large and Llama-3.2-3B)](../documents-text/ai-text-slop-detection.md#pangram-editlens-roberta-large-and-llama-32-3b) — AI-text ("slop") detection
 - [Pangu-Weather](../geospatial-earth-observation/ml-weather-prediction.md#pangu-weather) — ML weather prediction
 - [PANNs (CNN14 and friends)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#panns-cnn14-and-friends) — Music and audio embeddings / similarity
@@ -66,6 +72,7 @@
 - [paperless-gpt](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#paperless-gpt) — Document-management AI (paperless pipelines)
 - [Paperless-ngx](../documents-text/receipt-and-invoice-extraction-to-json.md#paperless-ngx) — Receipt and invoice extraction to JSON
 - [paperless-ngx (with built-in AI features)](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#paperless-ngx-with-built-in-ai-features) — Document-management AI (paperless pipelines)
+- [Papermill](../runtimes-tooling-serving/notebooks-and-reproducible-report-generation-jupyter-quarto-papermill-.md#papermill) — Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)
 - [Papra](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#papra) — Document-management AI (paperless pipelines)
 - [ParadeDB (pg_search)](../retrieval-embeddings/hybrid-search-fusion.md#paradedb-pg_search) — Hybrid search fusion
 - [ParadeDB pg_search](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#paradedb-pg_search) — Classic keyword search ranking (BM25)
@@ -106,6 +113,7 @@
 - [PatchTST](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#patchtst) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [pathfinding (Rust crate)](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#pathfinding-rust-crate) — Pathfinding and classic game AI
 - [PathFinding.js](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#pathfindingjs) — Pathfinding and classic game AI
+- [PathRAG](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#pathrag) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [Patronus Lynx and Glider](../agents-safety/hallucination-and-grounding-checks.md#patronus-lynx-and-glider) — Hallucination and grounding checks
 - [Pattern and dictionary slop linters (FeedHive, SLOP_Detector)](../documents-text/ai-text-slop-detection.md#pattern-and-dictionary-slop-linters-feedhive-slop_detector) — AI-text ("slop") detection
 - [PBR-aware upscalers (e.g. 4x-PBRify)](../generation-image-3d-animation/pbr-texture-and-material-generation.md#pbr-aware-upscalers-eg-4x-pbrify) — PBR texture and material generation
@@ -130,8 +138,9 @@
 - [Peach-9B-8k-Roleplay and Peach-2.0-9B-8k-Roleplay](../mid-size-single-job-llms/creative-writing-and-roleplay.md#peach-9b-8k-roleplay-and-peach-20-9b-8k-roleplay) — Creative writing and roleplay
 - [PedagogicalRL-Qwen3-8B (LoRA adapter)](../long-tail-domains/tutoring-and-question-generation.md#pedagogicalrl-qwen3-8b-lora-adapter) — Tutoring and question generation
 - [Pedalboard](../speech-audio/automatic-mixing-and-mastering.md#pedalboard) — Automatic mixing and mastering
+- [pefile](../security-ops/malware-and-file-scanning-static.md#pefile) — Malware and file scanning (static)
+- [PEFT (Parameter-Efficient Fine-Tuning)](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#peft-parameter-efficient-fine-tuning) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [PEGASUS (xsum, cnn_dailymail, large)](../documents-text/summarization.md#pegasus-xsum-cnn_dailymail-large) — Summarization
-- [pegasus-x-large-book-summary](../long-tail-domains/book-and-long-document-summarisation.md#pegasus-x-large-book-summary) — Book and long-document summarisation
 - [Pelias](../documents-text/address-parsing-and-toponym-normalisation.md#pelias) — Address parsing and toponym normalisation
 - [Pelias](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#pelias) — Geocoding and routing (non-ML infrastructure)
 - [Pelias parser and libpostal-service](../documents-text/address-parsing-and-toponym-normalisation.md#pelias-parser-and-libpostal-service) — Address parsing and toponym normalisation
@@ -142,7 +151,6 @@
 - [PENN (FCNF0++)](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#penn-fcnf0) — Pitch (F0) and vocal melody tracking
 - [PeopleNet (DetectNet_v2 ResNet34)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#peoplenet-detectnet_v2-resnet34) — NVIDIA NGC (Riva, TAO)
 - [Per-identity LoRA training (ai-toolkit, kohya sd-scripts, OneTrainer)](../generation-image-3d-animation/identity-preserving-portraits.md#per-identity-lora-training-ai-toolkit-kohya-sd-scripts-onetrainer) — Identity-preserving portraits
-- [Perceiver IO optical flow](../vision/optical-flow-and-point-tracking.md#perceiver-io-optical-flow) — Optical flow and point tracking
 - [Perception Encoder (PE-Core)](../vision/zero-shot-image-classification-and-image-search-clip.md#perception-encoder-pe-core) — Zero-shot image classification and image search (CLIP)
 - [Perception Encoder (PE-Core)](../vision/image-feature-backbones.md#perception-encoder-pe-core) — Image feature backbones
 - [Perception-LM 3B](../vision/video-question-answering-small-video-llms.md#perception-lm-3b) — Video question answering (small video LLMs)
@@ -153,6 +161,7 @@
 - [Perch 2.0](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#perch-20) — Tiny audio event tagging and denoise
 - [Perch 2.0 (and Perch-Hoplite)](../speech-audio/bioacoustics-birds-bats-wildlife.md#perch-20-and-perch-hoplite) — Bioacoustics (birds, bats, wildlife)
 - [Perch-Hoplite](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#perch-hoplite) — Underwater and marine passive acoustic monitoring
+- [perf (perf_events)](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#perf-perf_events) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
 - [Permify](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#permify) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [PERO-OCR](../documents-text/historical-archival-and-non-latin-script-ocr-htr.md#pero-ocr) — Historical, archival and non-Latin-script OCR/HTR
 - [Perpetual](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#perpetual) — Gradient-boosted trees for tables
@@ -180,8 +189,8 @@
 - [pgvector halfvec and bit types](../retrieval-embeddings/embedding-compression.md#pgvector-halfvec-and-bit-types) — Embedding compression
 - [pgvectorscale](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#pgvectorscale) — Vector indexes and local vector databases
 - [Pgx](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#pgx) — Game-tree search engines (chess, Go)
-- [Pgx](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#pgx) — Reinforcement learning (agents that learn by trial and error)
 - [Pgx](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#pgx) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
+- [Pgx](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#pgx) — Reinforcement learning (agents that learn by trial and error)
 - [phantom-kv](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#phantom-kv) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [Phantom-Wan 1.3B](../generation-video-music-sound/subject-and-identity-preserving-video-generation.md#phantom-wan-13b) — Subject and identity-preserving video generation
 - [Phantom-Wan 14B (GGUF builds)](../generation-video-music-sound/subject-and-identity-preserving-video-generation.md#phantom-wan-14b-gguf-builds) — Subject and identity-preserving video generation
@@ -200,6 +209,7 @@
 - [Phi-4-multimodal-instruct (speech mode)](../speech-audio/speech-to-text-offline-transcription.md#phi-4-multimodal-instruct-speech-mode) — Speech-to-text (offline transcription)
 - [Phi-4-reasoning (14B)](../mid-size-single-job-llms/small-math-reasoners.md#phi-4-reasoning-14b) — Small math reasoners
 - [Phi-4-reasoning-plus](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#phi-4-reasoning-plus) — Competitive-programming reasoners (14B and under, RL-trained)
+- [Phi-4-reasoning-plus](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#phi-4-reasoning-plus) — General-purpose small chat and reasoning LLMs (1-14B)
 - [Phi-4-reasoning-vision (15B)](../vision/small-vision-language-models-image-chat.md#phi-4-reasoning-vision-15b) — Small vision-language models (image chat)
 - [Phi-Ground](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#phi-ground) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [Phikon and Phikon-v2](../science-bio-medical/pathology-and-histology-foundation-models.md#phikon-and-phikon-v2) — Pathology and histology foundation models
@@ -226,6 +236,7 @@
 - [PhotoSort](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#photosort) — Photo culling (bursts, blinks, best shot)
 - [photutils](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#photutils) — Astronomy source detection and light-curve classification
 - [photutils (source detection and segmentation)](../science-bio-medical/galaxy-morphology.md#photutils-source-detection-and-segmentation) — Galaxy morphology
+- [PHP SDK (mcp/sdk)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#php-sdk-mcpsdk) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [PhysicsNeMo](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#physicsnemo) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [PhysioNet 2016 heart sound segmentation and classifier (Springer HSMM)](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#physionet-2016-heart-sound-segmentation-and-classifier-springer-hsmm) — Medical audio: cough, heart and lung sound classification
 - [pi0 / pi0.5 (openpi)](../robotics-games-simulation/robot-vision-language-action-policies.md#pi0--pi05-openpi) — Robot vision-language-action policies
@@ -252,6 +263,7 @@
 - [PIDNet](../vision/semantic-and-panoptic-segmentation.md#pidnet) — Semantic and panoptic segmentation
 - [PIGuard (formerly InjecGuard)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#piguard-formerly-injecguard) — Tiny jailbreak / guard classifiers
 - [PIGuard (InjecGuard)](../agents-safety/prompt-injection-detection.md#piguard-injecguard) — Prompt-injection detection
+- [PII-Tracer](../agents-safety/child-safety-grooming-and-personal-information-detection-roblox-pii-cl.md#pii-tracer) — Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)
 - [PII-Tracer](../documents-text/named-entity-and-relation-extraction.md#pii-tracer) — Named-entity and relation extraction
 - [PII-Tracer](../documents-text/pii-detection-and-scrubbing.md#pii-tracer) — PII detection and scrubbing
 - [Piiranha v1](../documents-text/pii-detection-and-scrubbing.md#piiranha-v1) — PII detection and scrubbing
@@ -275,10 +287,10 @@
 - [Piper](../long-tail-domains/ebook-to-audiobook.md#piper) — Ebook to audiobook
 - [Piper](../tiny-tinyml-on-device/tiny-text-to-speech.md#piper) — Tiny text-to-speech
 - [Piper (Home Assistant app)](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#piper-home-assistant-app) — Home Assistant add-ons and HACS
-- [Piper (piper1-gpl)](../speech-audio/text-to-speech.md#piper-piper1-gpl) — Text-to-speech
 - [Piper (piper1-gpl)](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#piper-piper1-gpl) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
-- [PISA](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pisa) — Classic keyword search ranking (BM25)
+- [Piper (piper1-gpl)](../speech-audio/text-to-speech.md#piper-piper1-gpl) — Text-to-speech
 - [PISA](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#pisa) — Vector indexes and local vector databases
+- [PISA](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pisa) — Classic keyword search ranking (BM25)
 - [PISA and BMP (block-max pruning)](../retrieval-embeddings/sparse-retrieval-encoders.md#pisa-and-bmp-block-max-pruning) — Sparse retrieval encoders
 - [PISCO (mistral, 1.3B variants)](../documents-text/prompt-compression-and-context-pruning.md#pisco-mistral-13b-variants) — Prompt compression and context pruning
 - [Pix2Struct (DocVQA base and large)](../documents-text/document-question-answering-legacy.md#pix2struct-docvqa-base-and-large) — Document question answering (legacy)
@@ -314,6 +326,7 @@
 - [pixelsprite canvas v2](../generation-image-3d-animation/pixel-art-and-sprites.md#pixelsprite-canvas-v2) — Pixel art and sprites
 - [pixelsprite canvas v3](../generation-image-3d-animation/pixel-art-and-sprites.md#pixelsprite-canvas-v3) — Pixel art and sprites
 - [PixelWave FLUX.1-dev](../generation-image-3d-animation/pixel-art-and-sprites.md#pixelwave-flux1-dev) — Pixel art and sprites
+- [Pixtral 12B](../mid-size-single-job-llms/mid-size-vision-language-models.md#pixtral-12b) — Mid-size vision-language models
 - [Pixtral 12B](../vision/small-vision-language-models-image-chat.md#pixtral-12b) — Small vision-language models (image chat)
 - [pke (Python Keyphrase Extraction)](../documents-text/keyword-and-keyphrase-extraction.md#pke-python-keyphrase-extraction) — Keyword and keyphrase extraction
 - [Pl@ntNet MobileNetV4 PlantCLEF 2024 models](../science-bio-medical/species-identification-photos-all-taxa.md#plntnet-mobilenetv4-plantclef-2024-models) — Species identification (photos, all taxa)
@@ -331,13 +344,16 @@
 - [planutils](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#planutils) — Classical AI planning (PDDL planners: Fast Downward)
 - [Platypus and jMetal / jMetalPy](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#platypus-and-jmetal--jmetalpy) — Evolutionary and black-box optimisation
 - [Playground v2.5](../generation-image-3d-animation/text-to-image-general.md#playground-v25) — Text-to-image (general)
+- [Playwright](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#playwright) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
+- [Playwright MCP](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#playwright-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Pleias-RAG-350M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#pleias-rag-350m) — Tiny language models (100-600M)
 - [Plex Media Server markers (intro, credits, ads)](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#plex-media-server-markers-intro-credits-ads) — Media segment markers (intros, credits, ads)
 - [PlexAutoSkip](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#plexautoskip) — Media segment markers (intros, credits, ads)
-- [PLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#plip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [PLIP](../science-bio-medical/pathology-and-histology-foundation-models.md#plip) — Pathology and histology foundation models
+- [PLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#plip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [PLIP and QuiltNet-B-32 (pathology CLIP models)](../science-bio-medical/medical-imaging-zero-shot.md#plip-and-quiltnet-b-32-pathology-clip-models) — Medical imaging zero-shot
 - [PLONK (Around the World in 80 Timesteps)](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#plonk-around-the-world-in-80-timesteps) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [Plotly (plotly.py)](../time-series-tabular-classic-ml/data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md#plotly-plotlypy) — Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)
 - [plpgsql_bm25](../retrieval-embeddings/hybrid-search-fusion.md#plpgsql_bm25) — Hybrid search fusion
 - [pm4py](../time-series-tabular-classic-ml/process-mining-pm4py.md#pm4py) — Process mining (pm4py)
 - [pmdarima](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#pmdarima) — Classic statistical forecasting (ARIMA, ETS, Theta)
@@ -346,6 +362,8 @@
 - [png2svg](../generation-image-3d-animation/image-to-vector-svg.md#png2svg) — Image to vector (SVG)
 - [Pocket TTS](../speech-audio/text-to-speech.md#pocket-tts) — Text-to-speech
 - [Pocket TTS](../tiny-tinyml-on-device/tiny-text-to-speech.md#pocket-tts) — Tiny text-to-speech
+- [PocketFlow](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#pocketflow) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
+- [PocketMCP](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#pocketmcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [PocketPal AI](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#pocketpal-ai) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
 - [PocketSphinx](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#pocketsphinx) — Classic speech recognition (Kaldi-era)
 - [PocketSphinx](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#pocketsphinx) — OS built-in and SDK speech recognition
@@ -353,6 +371,7 @@
 - [PocketSphinx](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#pocketsphinx) — Tiny speech recognition (CPU/phone)
 - [Podly (podcast ad removal)](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#podly-podcast-ad-removal) — Media segment markers (intros, credits, ads)
 - [Podman AI Lab](../runtimes-tooling-serving/oci-and-container-model-registries-docker-model-runner-docker-hub-ai-r.md#podman-ai-lab) — OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)
+- [podman-mcp-server](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#podman-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [POGEMA](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#pogema) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
 - [Point Cloud Library (PCL)](../retrieval-embeddings/3d-point-cloud-encoders.md#point-cloud-library-pcl) — 3D point-cloud encoders
 - [Point Transformer (v1)](../retrieval-embeddings/3d-point-cloud-encoders.md#point-transformer-v1) — 3D point-cloud encoders
@@ -369,9 +388,12 @@
 - [PokerKit](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#pokerkit) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [POLAR (1.8B, 7B)](../agents-safety/judges-and-reward-models.md#polar-18b-7b) — Judges and reward models
 - [Polaris-4B-Preview](../mid-size-single-job-llms/small-math-reasoners.md#polaris-4b-preview) — Small math reasoners
+- [Polars](../time-series-tabular-classic-ml/dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md#polars) — Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)
+- [polars-mcp (r-brink)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#polars-mcp-r-brink) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [polish-reranker (roberta-v3, bge-v2 and others)](../retrieval-embeddings/language-specific-retrieval-models.md#polish-reranker-roberta-v3-bge-v2-and-others) — Language-specific retrieval models
 - [polish-splade and Bielik-SPLADE](../retrieval-embeddings/sparse-retrieval-encoders.md#polish-splade-and-bielik-splade) — Sparse retrieval encoders
 - [Pollux-4B-Judge (Russian)](../agents-safety/judges-and-reward-models.md#pollux-4b-judge-russian) — Judges and reward models
+- [Polyaxon](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#polyaxon) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Polyglot](../documents-text/code-switching-and-token-level-language-identification.md#polyglot) — Code-switching and token-level language identification
 - [Polyglot Tagger (token-level language ID)](../documents-text/language-identification.md#polyglot-tagger-token-level-language-id) — Language identification
 - [PolyGuard (Qwen-Smol 0.5B and larger)](../long-tail-domains/kids-safe-text-filtering.md#polyguard-qwen-smol-05b-and-larger) — Kids-safe text filtering
@@ -379,7 +401,6 @@
 - [PolyLayout](../vision/room-layout-estimation.md#polylayout) — Room layout estimation
 - [PolyLUT](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#polylut) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
 - [Polyphase / sinc resampling (SoX, libsoxr, FFmpeg aresample)](../speech-audio/audio-super-resolution-bandwidth-extension.md#polyphase--sinc-resampling-sox-libsoxr-ffmpeg-aresample) — Audio super-resolution (bandwidth extension)
-- [Polyphonic-TrOMR](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#polyphonic-tromr) — Optical music recognition (sheet music to MusicXML)
 - [pomegranate](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#pomegranate) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [Pony Diffusion V6 XL](../ecosystems-hubs-catalogs/civitai.md#pony-diffusion-v6-xl) — Civitai
 - [Porcupine](../ecosystems-hubs-catalogs/picovoice-proprietary-voice-stack.md#porcupine) — Picovoice (proprietary voice stack)
@@ -397,6 +418,7 @@
 - [PoseLib](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#poselib) — Classic feature detection and image processing (OpenCV)
 - [postflop-solver](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#postflop-solver) — Game-tree search engines (chess, Go)
 - [postflop-solver](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#postflop-solver) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
+- [Postgres MCP Pro (crystaldba postgres-mcp)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#postgres-mcp-pro-crystaldba-postgres-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Postlight Parser (Mercury Parser)](../documents-text/html-to-markdown-conversion.md#postlight-parser-mercury-parser) — HTML to Markdown conversion
 - [potion-base-8M (and 2M / 4M / 32M)](../retrieval-embeddings/static-lookup-table-embeddings.md#potion-base-8m-and-2m--4m--32m) — Static (lookup-table) embeddings
 - [potion-code-16M-v2 / blink-code-16M](../retrieval-embeddings/code-embeddings-and-code-search.md#potion-code-16m-v2--blink-code-16m) — Code embeddings and code search
@@ -405,6 +427,7 @@
 - [potion-retrieval-32M](../retrieval-embeddings/static-lookup-table-embeddings.md#potion-retrieval-32m) — Static (lookup-table) embeddings
 - [potion-science-8M / 32M](../retrieval-embeddings/static-lookup-table-embeddings.md#potion-science-8m--32m) — Static (lookup-table) embeddings
 - [Potrace](../generation-image-3d-animation/image-to-vector-svg.md#potrace) — Image to vector (SVG)
+- [PowerInfer](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#powerinfer) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [PowerToys Text Extractor](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#powertoys-text-extractor) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [POWSM](../speech-audio/phoneme-recognition-pronunciation-assessment-and-phonetic-analysis.md#powsm) — Phoneme recognition, pronunciation assessment and phonetic analysis
 - [PP-Chart2Table](../documents-text/chart-and-figure-to-data-table.md#pp-chart2table) — Chart and figure to data table
@@ -430,6 +453,8 @@
 - [Predbat](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#predbat) — Solar PV and home-energy forecasting
 - [Predbat](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#predbat) — Home statistical sensors (Bayesian, filters)
 - [PreDiff](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#prediff) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
+- [Prefect](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#prefect) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
+- [Prefect](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#prefect) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Presidio](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#presidio) — Classic NLP pipelines
 - [Presidio Image Redactor](../vision/visual-anonymisation-and-redaction.md#presidio-image-redactor) — Visual anonymisation and redaction
 - [Presidio recognisers](../documents-text/rule-based-entity-extraction-dates-quantities-and-regex-fst.md#presidio-recognisers) — Rule-based entity extraction: dates, quantities and regex/FST
@@ -446,6 +471,7 @@
 - [Prithvi-EO-2.0](../geospatial-earth-observation/earth-observation-foundation-models.md#prithvi-eo-20) — Earth-observation foundation models
 - [Prithvi-EO-2.0 (300M) with burn-scar and flood fine-tunes](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#prithvi-eo-20-300m-with-burn-scar-and-flood-fine-tunes) — Land cover, flood and change detection from satellite imagery
 - [Prithvi-EO-2.0-300M-BurnScars](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#prithvi-eo-20-300m-burnscars) — Air quality, wildfire and ocean-wave forecasting
+- [PrivateGPT](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#privategpt) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [ProbLog](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#problog) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
 - [ProbLog](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#problog) — Rule engines and expert systems
 - [Prodigy](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#prodigy) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
@@ -460,6 +486,7 @@
 - [Progressive Transformers for End-to-End Sign Language Production](../long-tail-domains/sign-language-production-text-to-sign-pose-or-avatar.md#progressive-transformers-for-end-to-end-sign-language-production) — Sign language production (text to sign pose or avatar)
 - [Project Gameface](../how-people-use-them-app-level-categories/accessibility-input-voice-control-and-eye-gaze-aac-talon-optikey.md#project-gameface) — Accessibility input: voice control and eye-gaze AAC (Talon, OptiKey)
 - [ProM](../time-series-tabular-classic-ml/process-mining-pm4py.md#prom) — Process mining (pm4py)
+- [Prometheus](../security-ops/observability-stacks-for-metrics-logs-and-traces-prometheus-grafana-lo.md#prometheus) — Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)
 - [Prometheus 2 (7B)](../long-tail-domains/automated-essay-and-short-answer-grading.md#prometheus-2-7b) — Automated essay and short-answer grading
 - [Prometheus 2 (7B) and M-Prometheus (3B, 7B, 14B)](../agents-safety/judges-and-reward-models.md#prometheus-2-7b-and-m-prometheus-3b-7b-14b) — Judges and reward models
 - [Prometheus-Eval (open judge models)](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#prometheus-eval-open-judge-models) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
@@ -473,8 +500,11 @@
 - [Prompt2Sign (SignLLM dataset and tools)](../long-tail-domains/sign-language-production-text-to-sign-pose-or-avatar.md#prompt2sign-signllm-dataset-and-tools) — Sign language production (text to sign pose or avatar)
 - [Prompted small LLM as step monitor (Qwen3.5 4B to 9B, Gemma 4, gpt-oss-safeguard-20b, Granite Guardian)](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#prompted-small-llm-as-step-monitor-qwen35-4b-to-9b-gemma-4-gpt-oss-safeguard-20b-granite-guardian) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
 - [promptfoo](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#promptfoo) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [promptfoo](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#promptfoo) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
+- [Promptfoo (MCP provider and MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#promptfoo-mcp-provider-and-mcp-server) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [PromptIR](../vision/photo-and-footage-restoration-and-colourisation.md#promptir) — Photo and footage restoration and colourisation
 - [Promptist](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#promptist) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [PromptWizard](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#promptwizard) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [ProofMode](../security-ops/content-provenance-and-c2pa-credentials-for-audio-image-and-video-c2pa.md#proofmode) — Content provenance and C2PA credentials for audio, image and video (c2patool, c2pa-rs)
 - [ProPainter](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#propainter) — Video editing, inpainting and camera re-direction
 - [proper-pixel-art](../generation-image-3d-animation/pixel-art-and-sprites.md#proper-pixel-art) — Pixel art and sprites
@@ -506,15 +536,15 @@
 - [Provence (provence-reranker-debertav3-v1)](../documents-text/prompt-compression-and-context-pruning.md#provence-provence-reranker-debertav3-v1) — Prompt compression and context pruning
 - [Provence / open-provence](../retrieval-embeddings/rerankers.md#provence--open-provence) — Rerankers
 - [Prowl](../security-ops/secret-detection-in-code-and-logs.md#prowl) — Secret detection in code and logs
+- [ProxyAI](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#proxyai) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [PRX (Photoroom Experimental)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#prx-photoroom-experimental) — Tiny / trainable text-to-image
 - [PSCC-Net](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#pscc-net) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
 - [PSD2Live](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#psd2live) — 2D puppet rigging (Live2D-style)
 - [pszemraj book-summary family (PEGASUS-X large, LongT5-XL)](../documents-text/summarization.md#pszemraj-book-summary-family-pegasus-x-large-longt5-xl) — Summarization
 - [ptgaze (pytorch_mpiigaze_demo)](../long-tail-domains/gaze-tracking.md#ptgaze-pytorch_mpiigaze_demo) — Gaze tracking
 - [Published TRM / HRM checkpoints](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#published-trm--hrm-checkpoints) — Tiny recursive puzzle solvers
-- [PubMedCLIP](../science-bio-medical/medical-imaging-zero-shot.md#pubmedclip) — Medical imaging zero-shot
-- [PufferLib](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#pufferlib) — Reinforcement learning (agents that learn by trial and error)
 - [PufferLib](../robotics-games-simulation/game-playing-and-npc-agents.md#pufferlib) — Game-playing and NPC agents
+- [PufferLib](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#pufferlib) — Reinforcement learning (agents that learn by trial and error)
 - [PuLID (SDXL and FLUX)](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#pulid-sdxl-and-flux) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [PuLID (SDXL v1.1 and FLUX v0.9.1)](../generation-image-3d-animation/identity-preserving-portraits.md#pulid-sdxl-v11-and-flux-v091) — Identity-preserving portraits
 - [PULSE-7B](../science-bio-medical/biosignals-sleep-ecg-ppg.md#pulse-7b) — Biosignals: sleep, ECG, PPG
@@ -536,6 +566,7 @@
 - [Py-Feat](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#py-feat) — Facial landmarks, blendshapes, expression and blink detection
 - [py-fsrs](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#py-fsrs) — Spaced repetition and knowledge tracing (FSRS, pyKT)
 - [py-readability-metrics](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#py-readability-metrics) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [py-spy](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#py-spy) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
 - [py-tetrad](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#py-tetrad) — Causal discovery: learning cause-and-effect graphs from data
 - [py_entitymatching (Magellan)](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#py_entitymatching-magellan) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
 - [py_trees](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#py_trees) — Pathfinding and classic game AI
@@ -548,15 +579,17 @@
 - [pyannote.audio (speaker-diarization-3.1 and community-1)](../speech-audio/speaker-diarization-who-spoke-when.md#pyannoteaudio-speaker-diarization-31-and-community-1) — Speaker diarization (who spoke when)
 - [pyAudioAnalysis](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#pyaudioanalysis) — Speaker traits (age, gender, emotion from voice)
 - [pybaselines](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#pybaselines) — Spectroscopy and mass-spec machine learning
-- [pybioclip](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#pybioclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [pybioclip](../science-bio-medical/species-identification-photos-all-taxa.md#pybioclip) — Species identification (photos, all taxa)
+- [pybioclip](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#pybioclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [pyBKT](../long-tail-domains/tutoring-and-question-generation.md#pybkt) — Tutoring and question generation
 - [PyBullet (Bullet Physics)](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#pybullet-bullet-physics) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
 - [PyCaret](../time-series-tabular-classic-ml/automl.md#pycaret) — AutoML
 - [pyccd (CCDC continuous change detection)](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#pyccd-ccdc-continuous-change-detection) — Land cover, flood and change detection from satellite imagery
 - [pycma (CMA-ES)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#pycma-cma-es) — Evolutionary and black-box optimisation
+- [PyCoral library](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#pycoral-library) — Luxonis OAK and Coral Edge TPU model zoos
 - [pycox](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#pycox) — Survival analysis and time-to-event models (lifelines, scikit-survival)
 - [PyCrown](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#pycrown) — Tree crowns and aerial wildlife counting
+- [PydanticAI](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#pydanticai) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [pydrums](../generation-video-music-sound/drum-pattern-generation.md#pydrums) — Drum pattern generation
 - [PyEMD](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#pyemd) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
 - [pyFFTW](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#pyfftw) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
@@ -603,9 +636,9 @@
 - [pynini and OpenGrm](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#pynini-and-opengrm) — Text normalisation, inverse text normalisation and truecasing
 - [pynogram](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#pynogram) — Puzzle solvers
 - [PYNQ](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#pynq) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
-- [PyOD](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#pyod) — Classic anomaly detection (isolation forest, LOF)
 - [PyOD](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#pyod) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
 - [PyOD](../security-ops/metric-anomaly-detection.md#pyod) — Metric anomaly detection
+- [PyOD](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#pyod) — Classic anomaly detection (isolation forest, LOF)
 - [Pyomo, PuLP, python-mip and JuMP (modelling layers)](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#pyomo-pulp-python-mip-and-jump-modelling-layers) — Constraint, SAT and optimisation solvers
 - [pyopenjtalk](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#pyopenjtalk) — Grapheme-to-phoneme and phonemizers
 - [pypdfium2](../documents-text/layout-and-table-structure-detection.md#pypdfium2) — Layout and table structure detection
@@ -617,6 +650,8 @@
 - [PyRadiomics](../science-bio-medical/medical-image-segmentation.md#pyradiomics) — Medical image segmentation
 - [Pyramid Flow (miniflux)](../generation-video-music-sound/text-and-image-to-video-generation.md#pyramid-flow-miniflux) — Text and image to video generation
 - [Pyramid Flow (SD3 and miniFLUX)](../generation-video-music-sound/text-to-video.md#pyramid-flow-sd3-and-miniflux) — Text-to-video
+- [PyRCA (sfr-pyrca)](../security-ops/ai-assisted-incident-triage-and-root-cause-analysis-holmesgpt-pyrca-do.md#pyrca-sfr-pyrca) — AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)
+- [PyRCN](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#pyrcn) — Reservoir computing and echo state networks (reservoirpy)
 - [pyreft and pyvene](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#pyreft-and-pyvene) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [pyRiemann](../science-bio-medical/eeg-and-brain-computer-interface-models.md#pyriemann) — EEG and brain-computer-interface models
 - [PyRIT (Python Risk Identification Toolkit)](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#pyrit-python-risk-identification-toolkit) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
@@ -635,8 +670,8 @@
 - [PySceneDetect](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#pyscenedetect) — Media segment markers (intros, credits, ads)
 - [PySceneDetect](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#pyscenedetect) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
 - [pysentimiento models (robertuito, bertweet-base-sentiment-analysis)](../documents-text/sentiment-and-emotion-classification.md#pysentimiento-models-robertuito-bertweet-base-sentiment-analysis) — Sentiment and emotion classification
-- [Pyserini / Anserini](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pyserini--anserini) — Classic keyword search ranking (BM25)
 - [Pyserini / Anserini](../retrieval-embeddings/sparse-retrieval-encoders.md#pyserini--anserini) — Sparse retrieval encoders
+- [Pyserini / Anserini](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pyserini--anserini) — Classic keyword search ranking (BM25)
 - [Pyserini / Lucene](../retrieval-embeddings/learned-sparse-and-lexical-retrieval.md#pyserini--lucene) — Learned sparse and lexical retrieval
 - [PySINDy](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#pysindy) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
 - [pySLAM](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#pyslam) — SLAM (live mapping and localisation)
@@ -649,6 +684,7 @@
 - [pysteps](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#pysteps) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [PySurvival](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#pysurvival) — Survival analysis and time-to-event models (lifelines, scikit-survival)
 - [PyTerrier / Terrier](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pyterrier--terrier) — Classic keyword search ranking (BM25)
+- [pytest-mcp-plugin](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#pytest-mcp-plugin) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [PyTextRank](../documents-text/summarization.md#pytextrank) — Summarization
 - [PyTextRank](../documents-text/keyword-and-keyphrase-extraction.md#pytextrank) — Keyword and keyphrase extraction
 - [PyTextRank](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#pytextrank) — Classic NLP pipelines
@@ -667,10 +703,12 @@
 - [python-OBD](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#python-obd) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
 - [Python-RVO2](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#python-rvo2) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
 - [python-ssdeep](../security-ops/fuzzy-and-similarity-hashing.md#python-ssdeep) — Fuzzy and similarity hashing
+- [python-tlsh](../security-ops/malware-and-file-scanning-static.md#python-tlsh) — Malware and file scanning (static)
 - [PythonRobotics](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#pythonrobotics) — Pathfinding and classic game AI
 - [PyTorch](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#pytorch) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [PyTorch Forecasting](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#pytorch-forecasting) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [PyTorch Forecasting](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#pytorch-forecasting) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [PyTorch FSDP (Fully Sharded Data Parallel, FSDP2 fully_shard)](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#pytorch-fsdp-fully-sharded-data-parallel-fsdp2-fully_shard) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [PyTorch Geometric (PyG)](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#pytorch-geometric-pyg) — Graph ML and graph foundation models
 - [PyTorch Geometric Temporal](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#pytorch-geometric-temporal) — Graph neural network libraries and toolkits
 - [PyTorch Hub](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#pytorch-hub) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
@@ -686,6 +724,7 @@
 - [PyTorch-Wildlife](../long-tail-domains/pet-breed-and-animal-pose.md#pytorch-wildlife) — Pet breed and animal pose
 - [PyTorch-Wildlife (discontinued, now SPARROW)](../science-bio-medical/camera-trap-wildlife-detection.md#pytorch-wildlife-discontinued-now-sparrow) — Camera-trap wildlife detection
 - [pytorch_tabular](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#pytorch_tabular) — Gradient-boosted trees for tables
+- [pyvene](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#pyvene) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [PyVRP](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#pyvrp) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
 - [PyVRP and VROOM](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#pyvrp-and-vroom) — Constraint, SAT and optimisation solvers
 - [PyWavelets](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#pywavelets) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)

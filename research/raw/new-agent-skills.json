@@ -1,0 +1,298 @@
+{
+ "chunk": "new-agent-skills",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Packages reusable procedures as folders with a SKILL.md file (YAML frontmatter plus Markdown instructions) and optional scripts, references and assets, then loads them into a coding or chat agent on demand, or serves them to any client through an MCP server.",
+   "uses": [
+    "Give a coding agent a repeatable procedure, such as a code review checklist or release steps, without pasting it into every chat",
+    "Keep long reference material out of the context window until the agent decides it needs it (progressive disclosure)",
+    "Ship a team's workflows next to the service they describe, and let any MCP client discover them through the Skills extension",
+    "Install and share skill folders across several agent clients that read the same SKILL.md layout",
+    "Bundle helper scripts with instructions so the agent runs a tested command instead of re-deriving it"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Agent Skills is an open format: a skill is a directory whose SKILL.md has a required name and description, and the agentskills.io specification sets limits on name and description length and on folder layout. Clients load only name and description at start, and the full body when a task matches, so the format is built around progressive disclosure. Anthropic's Claude Code and Claude Platform docs describe the same model, and the Codex, Gemini CLI, OpenCode and VS Code docs all read SKILL.md folders. Over MCP, the official Skills extension (io.modelcontextprotocol/skills, SEP-2640 marked Final) defines skills/list, skills/get and skill:// resources, and the MCP client matrix lists it as Partial or unset for most hosts. Several independent Python and Rust servers expose skills as MCP tools, resources or prompts, but their APIs differ, so a server that works with one client may not work with another. For small local models, the spec's guidance to keep SKILL.md short (under 500 lines) matters most; a 2026 arXiv study on small language models in industrial settings reports that routing to the right skill is sensitive to model size. I did not find evidence that Ollama or llama.cpp load SKILL.md natively; a llama.cpp-based Rust SDK does.",
+   "gap": "Licence traps: the Claude Code npm package is proprietary (licence points to its README), so it is not listed as an entry; Cursor and similar hosted editors are excluded for the same reason. The anthropics/skills example repository and the ext-skills spec repository could not be opened from here (GitHub blocked), so their licences are unverified. Several PyPI packages state no licence at all. Nothing here measures how well skills work on small local models; treat that as untested. Skill registries such as skills.sh are discovery sites, and they install code from third parties, so each skill needs a review before it runs.",
+   "watch": [
+    "https://agentskills.io/specification",
+    "https://modelcontextprotocol.io/extensions/skills/overview",
+    "https://modelcontextprotocol.io/community/working-groups/skills-over-mcp",
+    "https://www.anthropic.com/news/skills",
+    "https://skills.sh"
+   ],
+   "entries": [
+    {
+     "name": "skills-ref (Agent Skills reference library)",
+     "org": "Anthropic (PyPI maintainer listed with an Anthropic address)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "Reference Python library for the Agent Skills format, published on PyPI with the agentskills.io site as its homepage.",
+     "good_at": "Official-looking baseline for reading and checking SKILL.md folders against the published format.",
+     "weak_at": "The PyPI page gives no licence and little usage detail; check the repository before relying on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/skills-ref/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Agent Skills MCP Server (agentskills-mcp-server)",
+     "org": "Pratik Panda (individual maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Python MCP server that serves the official Skills extension (io.modelcontextprotocol/skills) on protocol revision 2026-07-28 with skills/list, skills/get and skill:// resources.",
+     "good_at": "Follows the official extension methods, so a client that supports the extension gets discovery and full file retrieval.",
+     "weak_at": "Clients on older protocol revisions see skill:// files only as ordinary resources and cannot call the Skills methods; needs MCP SDK 2.x and Python 3.12 or newer.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/agentskills-mcp-server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "agentskills-modelcontextprotocol",
+     "org": "Pratik Panda (individual maintainer)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "superseded",
+     "does": "Early MCP integration for the Agent Skills format that exposes skills as MCP tools and resources.",
+     "good_at": "Small package for the tools-and-resources style of skill serving.",
+     "weak_at": "Superseded by the newer agentskills-mcp-server, which targets the official extension; do not start new work on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/agentskills-modelcontextprotocol/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skillz",
+     "org": "Eleanor Berger (intellectronica)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "stale",
+     "does": "MCP server that exposes Claude-style skills to any MCP client; per its listing, each skill is registered as an MCP tool and other files in the skill folder become downloadable resources.",
+     "good_at": "Simple one-tool-per-skill model that any MCP client can call without special support.",
+     "weak_at": "Last PyPI release is 0.1.14 from November 2025; its listing describes the project as experimental and recommends running skills in a sandbox.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/skillz/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "skill-mcp-server",
+     "org": "ephemeraldew (individual maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "stale",
+     "does": "MCP server for modular skills, described on PyPI as turning any AI agent into a specialist; the search summary lists tools skill, list_skills and skill_resource.",
+     "good_at": "Very small tool surface (load a skill, list skills, read one resource), easy to reason about.",
+     "weak_at": "Single 0.1.0 release from January 2026 and no licence on the package page.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/skill-mcp-server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "skills-mcp (leezhuuuuu)",
+     "org": "leezhuuuuu (individual maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "MCP server for managing AI agent skills, with a documentation site at skills.leezhu.cn.",
+     "good_at": "Management focus (install and organise skills through MCP), with documentation linked from PyPI.",
+     "weak_at": "Only one release (0.1.2) on PyPI; read the code before using it with skills you did not write.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/skills-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "openskills",
+     "org": "numman-ali (individual maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "stale",
+     "does": "Universal skills loader for AI coding agents that installs and loads Anthropic SKILL.md format skills in other agents, published on npm.",
+     "good_at": "Brings the SKILL.md format to agents that do not load it natively.",
+     "weak_at": "Latest npm release 1.5.0 dates from January 2026; check which agent clients it currently supports before adopting it.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/openskills"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama-cpp-v3-agent-sdk (skills module)",
+     "org": "unknown (crate page does not name an organisation in the fields checked)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Rust SDK for building agents on llama.cpp that loads skills from directories containing a SKILL.md with frontmatter and Markdown instructions, searching project-local and user-global paths.",
+     "good_at": "Keeps the agent loop on a local llama.cpp model, which fits small-model setups.",
+     "weak_at": "Footprint depends on the model loaded; the skills module is one part of a larger SDK; the crate page does not state a release date.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.rs/crate/llama-cpp-v3-agent-sdk/latest"
+     },
+     "community_links": []
+    },
+    {
+     "name": "skill-mcp (Rust crate)",
+     "org": "unknown (crate page does not name an organisation)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (not stated on the docs.rs page checked)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "MCP server implementation for skills, written in Rust, that exposes installed skills as MCP tools and supports stdio transport for use with Claude Code.",
+     "good_at": "Native binary with a small footprint, suitable for stdio-launched servers.",
+     "weak_at": "Licence and release date are not stated on the docs.rs page checked; documentation coverage is partial.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.rs/crate/skill-mcp/latest"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenAI Codex CLI",
+     "org": "OpenAI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Local coding agent CLI that loads SKILL.md skills and reads each skill's name, description and file path at start, then loads the full instructions when it decides to use a skill.",
+     "good_at": "Clear documented skill loading, including a context budget that limits how many skills are listed.",
+     "weak_at": "Its default model is hosted by OpenAI; local-model configuration was not checked here.",
+     "people_say": "One commenter reports that Codex CLI uploads websites created in it to ChatGPT Sites by default, which surprised them. Another describes a setup where Claude Code acts as project manager and Codex as a second engineer that cross-reviews code. A third notes Codex can be pointed at an alternative API.",
+     "links": {
+      "home": "https://developers.openai.com/codex/skills"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50673176",
+      "https://news.ycombinator.com/item?id=47466998",
+      "https://news.ycombinator.com/item?id=47367648"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Gemini CLI",
+     "org": "Google",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Google's open-source terminal agent that discovers skills from several locations in a fixed precedence order and activates them with user approval.",
+     "good_at": "Documents its discovery tiers and approval step, so you can see which skill is loaded and why.",
+     "weak_at": "Model backend is Google-hosted by default; local-model configuration was not checked here.",
+     "people_say": "One commenter says their account began getting an ineligibility error after a free-tier change, and they now use Gemini only as a second opinion. Another says ACP support was not carried over in a migration, which led them to stop using Gemini models.",
+     "links": {
+      "home": "https://geminicli.com/docs/cli/skills/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50730484",
+      "https://news.ycombinator.com/item?id=50694078"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "OpenCode",
+     "org": "OpenCode project (npm package opencode-ai)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Open-source terminal coding agent that reads SKILL.md folders from .opencode/skills and similar locations, with name and description in frontmatter.",
+     "good_at": "Open licence and a simple folder convention; skills can bundle scripts and references.",
+     "weak_at": "The npm package has no homepage field; model provider configuration was not checked here.",
+     "people_say": "",
+     "links": {
+      "home": "https://opencode.ai/docs/skills"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

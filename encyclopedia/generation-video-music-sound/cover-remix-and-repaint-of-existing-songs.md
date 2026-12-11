@@ -20,13 +20,13 @@ No open model that edits the original waveform in place; cover and repaint regen
 |---|---|---|---|---|---|---|
 | [ACE-Step 1.5](#ace-step-15) | neural-model | 4 GB | ≤16 GB | nvidia, amd, apple, cpu | MIT | active |
 | [ACE-Step 1.5 XL (4B DiT)](#ace-step-15-xl-4b-dit) | neural-model | 12 GB | ≤16 GB | nvidia, amd, apple | MIT | active |
-| [MuLaCover](#mulacover) | neural-model | ? | ? | nvidia | weights CC-BY-NC-4.0 plus MODEL_LICENSE (commercial use needs written permission); code Apache-2.0 | active |
+| [MuLaCover](#mulacover) | neural-model | 10.5 GB | ≤16 GB | nvidia | weights CC-BY-NC-4.0 plus MODEL_LICENSE (commercial use needs written permission); code Apache-2.0 | active |
 | [RVC (Retrieval-based Voice Conversion) and Applio](#rvc-retrieval-based-voice-conversion-and-applio) | tool-app | ? | ? | nvidia, amd, apple, cpu | MIT | active |
 | [Seed-VC](#seed-vc) | neural-model | ? | ? | nvidia, apple | GPL-3.0 | active |
 | [Ultimate Vocal Remover and Demucs](#ultimate-vocal-remover-and-demucs) | tool-app | ? | ? | nvidia, amd, apple, cpu | MIT | maintained |
 | [YuE2-3B](#yue2-3b) | neural-model | 11 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 weights with creator permission (companies need a licence); Apache-2.0 code | active |
-| [ACE-Step v1 (3.5B)](#ace-step-v1-35b) | neural-model | ? | ? | nvidia, apple | Apache-2.0 | superseded |
-| [MusicGen Melody](#musicgen-melody) | neural-model | ? | ? | nvidia, cpu | CC-BY-NC-4.0 | superseded |
+| [ACE-Step v1 (3.5B)](#ace-step-v1-35b) | neural-model | 9.2 GB | ≤16 GB | nvidia, apple | Apache-2.0 | superseded |
+| [MusicGen Melody](#musicgen-melody) | neural-model | 7.5 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 | superseded |
 | [YuE (v1, with exllamav2)](#yue-v1-with-exllamav2) | neural-model | 8 GB | ≤16 GB | nvidia | see the YuE-v1 branch of the repo | superseded |
 
 ## Entries
@@ -40,7 +40,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 - **Weak at:** Quality claims are the authors' own; SFT variant can give harsh output at default guidance; many settings to tune.
 - **What people say:** A top-commented issue asks why SFT gives aggressive music; a user answers lowering DiT guidance to about 2 fixes it, since the default 7 suits turbo. Users say each prompt needs different settings.
 - **Links:** [Hugging Face](https://huggingface.co/ACE-Music/Ace-Step1.5) · [Repo](https://github.com/ACE-Music/ACE-Step-1.5) · [Paper](https://arxiv.org/abs/2602.00744) · [Home](https://ace-step.github.io/ace-step-v1.5.github.io)
-- **Family** (as declared on Hugging Face): others here built on it: [acestep.cpp](../generation-video-music-sound/song-generation-with-vocals.md#acestepcpp), [audio.cpp GGUF packages](../ecosystems-hubs-catalogs/hugging-face-hub.md#audiocpp-gguf-packages)
+- **Family** (as declared on Hugging Face): others here built on it: [acestep.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#acestepcpp), [audio.cpp GGUF packages](../ecosystems-hubs-catalogs/hugging-face-hub.md#audiocpp-gguf-packages)
 - **Discussion:** [1](https://github.com/ACE-Music/ACE-Step-1.5/issues/1019)
 - **Popularity:** 15,425 GitHub stars · 997 Hugging Face likes · 107,439 recent downloads · licence on record: mit
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50641138) · [2](https://news.ycombinator.com/item?id=47051106)
@@ -60,7 +60,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 
 ### MuLaCover
 
-**neural-model** · by HeartMuLa · 4B params · memory need unknown · runs on nvidia · licence: weights CC-BY-NC-4.0 plus MODEL_LICENSE (commercial use needs written permission); code Apache-2.0 · released 2026-09 · active
+**neural-model** · by HeartMuLa · 4B params · needs about 10.5 GB of memory (estimate) · runs on nvidia · licence: weights CC-BY-NC-4.0 plus MODEL_LICENSE (commercial use needs written permission); code Apache-2.0 · released 2026-09 · active
 
 - **What it does:** Cover and remix generation from reference audio or from melody and chord MIDI, with new lyrics and a style description. Reference audio is transcribed (melody, harmony, optional drums) rather than copied frame by frame.
 - **Good at:** Changing genre, instrumentation, mood or lyrics while keeping the tune.
@@ -121,7 +121,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 
 ### ACE-Step v1 (3.5B)
 
-**neural-model** · by ACE Studio and StepFun · 3.5B params · memory need unknown · runs on nvidia, apple · licence: Apache-2.0 · released 2025-05 · superseded
+**neural-model** · by ACE Studio and StepFun · 3.5B params · needs about 9.2 GB of memory (estimate) · runs on nvidia, apple · licence: Apache-2.0 · released 2025-05 · superseded
 
 - **What it does:** The first ACE-Step release; open text-to-music with editing features such as repainting and lyric editing. Superseded by 1.5.
 - **Good at:** Established ComfyUI and LoRA ecosystem.
@@ -134,7 +134,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 
 ### MusicGen Melody
 
-**neural-model** · by Meta AudioCraft · 1.5B params · memory need unknown · runs on nvidia, cpu · licence: CC-BY-NC-4.0 · released 2023-06 · superseded
+**neural-model** · by Meta AudioCraft · 1.5B params · needs about 7.5 GB of memory (estimate) · runs on nvidia, cpu · licence: CC-BY-NC-4.0 · released 2023-06 · superseded
 
 - **What it does:** Text-to-music model that also takes a reference melody (from audio) and re-renders it in a prompted style, the earliest widely used open way to remix a tune.
 - **Good at:** Small, easy to run, melody conditioning.

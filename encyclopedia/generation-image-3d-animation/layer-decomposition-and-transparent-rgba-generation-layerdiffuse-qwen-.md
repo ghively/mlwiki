@@ -73,10 +73,12 @@ No small, permissively licensed text-to-RGBA model for FLUX-class or Z-Image-cla
 - **What it does:** Decomposes an image into multiple RGBA layers for layer-wise editing; 20.4B params, Q8 footprint inferred from Qwen-Image GGUF sizes.
 - **Good at:** Layered, independently editable outputs.
 - **Weak at:** Large; GGUF builds not verified here.
+- **What people say:** Commenters mainly describe it as a tool for splitting one image into transparent RGBA layers for editing. One comment links a product built on it.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen-Image-Layered)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen-Image (original / 2512)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-original--2512)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47177583) · [2](https://news.ycombinator.com/item?id=46367440)
 - **Popularity:** 1,185 Hugging Face likes · 122,358 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49786869) · [2](https://news.ycombinator.com/item?id=47177583) · [3](https://news.ycombinator.com/item?id=46367440)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49786869)
 
 ### See-through (LayerDiff 3D + Marigold depth)
 

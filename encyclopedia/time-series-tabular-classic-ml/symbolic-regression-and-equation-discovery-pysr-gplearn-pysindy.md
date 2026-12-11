@@ -1,6 +1,6 @@
 # Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
 
-*Family: [Time series, tabular & classic ML](README.md) · 11 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Time series, tabular & classic ML](README.md) · 9 entries · maturity: moving-fast · researched 2026-12-02*
 
 Searches for a short mathematical formula or a set of differential equations that fits your data, instead of fitting a black-box model.
 
@@ -25,8 +25,6 @@ Pretrained transformers cover only small, clean inputs; there is no widely adopt
 | [PySR](#pysr) | library | 2 GB | ≤16 GB | cpu, apple | Apache-2.0 | active |
 | [SymbolicRegression.jl](#symbolicregressionjl) | library | 2 GB | ≤16 GB | cpu, apple | Apache-2.0 | active |
 | [AI Feynman](#ai-feynman) | classical-method | 2 GB | ≤16 GB | cpu | MIT | stale |
-| [End-to-end symbolic regression with transformers (E2E)](#end-to-end-symbolic-regression-with-transformers-e2e) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | superseded |
-| [NeSymReS (Neural Symbolic Regression that Scales)](#nesymres-neural-symbolic-regression-that-scales) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [pykan (Kolmogorov-Arnold Networks)](#pykan-kolmogorov-arnold-networks) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [TPSR (Transformer-based Planning for Symbolic Regression)](#tpsr-transformer-based-planning-for-symbolic-regression) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 
@@ -117,31 +115,11 @@ Pretrained transformers cover only small, clean inputs; there is no widely adopt
 - **What it does:** Physics-inspired symbolic regression that uses dimensional analysis and symmetries to break a problem into easier parts.
 - **Good at:** Rediscovering physics formulas from clean data; influential method.
 - **Weak at:** Slow and tied to clean, low-noise data; no push since July 2024.
+- **What people say:** One commenter reports unreliable results, saying a small change to a code snippet broke it, and that they had a similar experience with AI Feynman.
 - **Links:** [Repo](https://github.com/SJ001/AI-Feynman) · [Paper](https://arxiv.org/abs/1905.11481)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=37119189)
 - **Popularity:** 789 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48833439) · [2](https://github.com/SJ001/AI-Feynman/issues/26) · [3](https://github.com/SJ001/AI-Feynman/issues/13) · [4](https://github.com/SJ001/AI-Feynman/issues/57) · [5](https://github.com/SJ001/AI-Feynman/issues/50) · [6](https://github.com/SJ001/AI-Feynman/issues/39)
-
-### End-to-end symbolic regression with transformers (E2E)
-
-**neural-model** · by Meta AI (FAIR) · n/a (transformer, tens of millions) params · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2022-04 · superseded
-
-- **What it does:** A transformer that predicts the whole formula including constants, then refines the constants with a numeric optimiser.
-- **Good at:** A baseline for pretrained SR models with accessible training code.
-- **Weak at:** The GitHub repo is archived and has had no push since 2022.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/facebookresearch/symbolicregression) · [Paper](https://arxiv.org/abs/2204.10532)
-- **Popularity:** 132 GitHub stars · licence on record: Apache-2.0
-
-### NeSymReS (Neural Symbolic Regression that Scales)
-
-**neural-model** · by Sapienza University of Rome and collaborators (Biggio, Bendinelli et al.) · n/a (small transformer) params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021-06 · stale
-
-- **What it does:** A transformer pretrained on millions of synthetic equations that proposes a formula from data points in one pass, with pretrained weights on Hugging Face.
-- **Good at:** Fast inference once trained, with downloadable weights for small input dimensions.
-- **Weak at:** Limited to the equation families and sizes it was pretrained on; weak on noisy or high-dimensional data.
-- **Links:** [Hugging Face](https://huggingface.co/TommasoBendinelli/NeuralSymbolicRegressionThatScales) · [Repo](https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales) · [Paper](https://arxiv.org/abs/2106.06427)
-- **Popularity:** 116 GitHub stars · 1 Hugging Face likes · licence on record: mit
-- **Discussions that name it:** [1](https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/9) · [2](https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/2) · [3](https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/19) · [4](https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/6) · [5](https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/14)
 
 ### pykan (Kolmogorov-Arnold Networks)
 

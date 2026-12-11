@@ -1168,30 +1168,6 @@
      ]
     },
     {
-     "name": "DTLN and DTLN-aec",
-     "org": "Nils Westhausen (community)",
-     "kind": "neural-model",
-     "params": "1.8M-10.4M",
-     "footprint_gb": 0.05,
-     "runs_on": [
-      "cpu",
-      "phone",
-      "mcu"
-     ],
-     "licence": "MIT",
-     "released": "2020",
-     "status": "stale",
-     "does": "Dual-signal transformation LSTM network for 16 kHz real-time noise suppression, with a separate echo-cancellation version in three sizes shipped as TFLite and ONNX.",
-     "good_at": "Small enough for embedded and mobile CPU use; open echo-cancelling weights.",
-     "weak_at": "Repos have been idle since 2022-2023; 16 kHz only; quality behind newer models.",
-     "people_say": "Still the open AEC reference that newer Core ML and ONNX conversions cite.",
-     "links": {
-      "repo": "https://github.com/breizhn/DTLN-aec",
-      "paper": "https://arxiv.org/abs/2010.14337"
-     },
-     "community_links": []
-    },
-    {
      "name": "Resemble Enhance",
      "org": "Resemble AI",
      "kind": "neural-model",
@@ -1215,28 +1191,6 @@
      "community_links": [
       "https://news.ycombinator.com/item?id=38641748"
      ]
-    },
-    {
-     "name": "VoiceFixer",
-     "org": "Haohe Liu",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "General speech restoration that handles noise, reverberation, low resolution and clipping at once.",
-     "good_at": "Single model for several degradations including old, band-limited recordings.",
-     "weak_at": "44.1 kHz vocoder gives a slightly synthetic voice; development paused.",
-     "people_say": "Mentioned alongside Resemble Enhance as the older generative option.",
-     "links": {
-      "repo": "https://github.com/haoheliu/voicefixer"
-     },
-     "community_links": []
     },
     {
      "name": "SGMSE+ (score-based diffusion enhancement)",
@@ -1673,28 +1627,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "NU-Wave 2",
-     "org": "MINDs Lab (maum-ai)",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 1,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "BSD-3-Clause",
-     "released": "2022",
-     "status": "stale",
-     "does": "Diffusion neural upsampler for various input rates up to 48 kHz using bandwidth-conditioned layers.",
-     "good_at": "Small and clean research implementation.",
-     "weak_at": "Slower than GAN approaches; idle since 2023; surpassed by newer models.",
-     "people_say": "Mainly cited as a baseline in newer super-resolution papers.",
-     "links": {
-      "repo": "https://github.com/maum-ai/nuwave2"
-     },
-     "community_links": []
-    },
-    {
      "name": "ClearerVoice MossFormer2_SR_48K",
      "org": "Alibaba SpeechLab",
      "kind": "neural-model",
@@ -1764,7 +1696,9 @@
      "good_at": "Lossless-faithful, instant, no GPU; the right choice when you only need a different sample rate.",
      "weak_at": "Cannot restore bandwidth that was never recorded; neural methods are needed for that.",
      "people_say": "Used as the sanity baseline in super-resolution papers and workflows.",
-     "links": {},
+     "links": {
+      "home": "https://ffmpeg.org/"
+     },
      "community_links": []
     }
    ],
@@ -2117,28 +2051,6 @@
       "https://github.com/kkoutini/PaSST/issues/16"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "HTS-AT",
-     "org": "Chen et al.",
-     "kind": "neural-model",
-     "params": "~30M",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022",
-     "status": "stale",
-     "does": "Swin-style hierarchical audio transformer for classification and event detection.",
-     "good_at": "Efficient classification and DESED localisation.",
-     "weak_at": "Single-GPU training; 26 open issues.",
-     "people_say": "Used as the audio encoder in CLAP.",
-     "links": {
-      "repo": "https://github.com/RetroCirce/HTS-Audio-Transformer"
-     },
-     "community_links": []
     }
    ],
    "watch": [

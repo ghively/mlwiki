@@ -136,7 +136,7 @@
      ],
      "licence": "Free; implementations in OpenCV (Apache-2.0)",
      "released": "1988",
-     "status": "mature",
+     "status": "maintained",
      "does": "Single-purpose detectors: corner finders (FAST, Harris, goodFeaturesToTrack) for tracking and calibration, and MSER for stable bright or dark regions such as text or markers.",
      "good_at": "Microsecond-scale corner finding on tiny hardware, building blocks for optical-flow tracking and visual odometry, no weights.",
      "weak_at": "Detect only, with no descriptor; poor invariance to scale change on their own.",
@@ -162,7 +162,7 @@
      ],
      "licence": "Free; implementations in OpenCV (Apache-2.0) and scikit-image (BSD-3-Clause)",
      "released": "1986",
-     "status": "mature",
+     "status": "maintained",
      "does": "Edge maps (Canny, Sobel) and shape voting (Hough lines and circles) that turn pixels into geometric primitives for lane finding, document edges, coin counting and gauge reading.",
      "good_at": "Instant, explainable results on clean images; the textbook starting point for industrial inspection and robot vision.",
      "weak_at": "Thresholds must be hand-tuned per scene and fail on clutter, shadows and noise where small learned segmenters are more reliable.",
@@ -1377,7 +1377,7 @@
      "org": "Meta FAIR",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 3.1,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -1421,7 +1421,7 @@
      "org": "wzzheng (academic)",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 6.0,
      "runs_on": [
       "nvidia"
      ],
@@ -1533,11 +1533,16 @@
      "does": "Real-time monocular, stereo and RGB-D SLAM with loop detection and relocalisation; the base for many forks and for OpenVSLAM.",
      "good_at": "Small and easy to read, still used as a teaching baseline.",
      "weak_at": "No inertial support and no multi-map handling; superseded by ORB-SLAM3.",
-     "people_say": "No thread read for this entry. stella_vslam's README notes that versions earlier than 0.3 of its predecessor should be treated as ORB-SLAM2 derivatives under GPL.",
+     "people_say": "One commenter calls ORB-SLAM2 impressive for mapping 3D surroundings in real time from a moving car. Another notes that it only reconstructs feature points, not surfaces, and a third got a fork running on a Raspberry Pi 3B+ for a robot, though slowly and after a long compile.",
      "links": {
       "repo": "https://github.com/raulmur/ORB_SLAM2"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30679529",
+      "https://news.ycombinator.com/item?id=30679903",
+      "https://news.ycombinator.com/item?id=17315719"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "stella_vslam (OpenVSLAM community fork)",
@@ -1978,7 +1983,7 @@
      "org": "Imperial College London Dyson Robotics Lab",
      "kind": "neural-model",
      "params": "uses MASt3R (689M)",
-     "footprint_gb": null,
+     "footprint_gb": 3.3,
      "runs_on": [
       "nvidia"
      ],
@@ -2437,7 +2442,7 @@
      ],
      "licence": "Free (public methods)",
      "released": "unknown",
-     "status": "mature",
+     "status": "maintained",
      "does": "Compare the current frame to the previous one or to an exponentially averaged background, threshold the difference and group changed pixels into boxes; the basis of most DIY and NVR motion detectors.",
      "good_at": "Near-zero cost, works on microcontrollers and in browsers, easy to explain and tune.",
      "weak_at": "Brightness changes, rain, insects, IR switching and wind all trigger it; no object understanding.",
@@ -2513,11 +2518,14 @@
      "does": "Pixel-level change detectors that combine colour and local binary similarity patterns with self-adjusting thresholds; strong pre-deep-learning references for tough scenes.",
      "good_at": "Handle illumination change and camouflage better than basic mixture models, available in BGSLibrary for OpenCV 4.",
      "weak_at": "Heavier on CPU than MOG2 and no longer developed.",
-     "people_say": "No forum thread read for this entry.",
+     "people_say": "One Stack Overflow question asks how to feed a six-channel image, made from a frame and its SuBSENSE background, into a Keras CNN, after OpenCV could not save such an image.",
      "links": {
       "repo": "https://github.com/andrewssobral/bgslibrary"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/60425531"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Motion (the motion daemon)",
@@ -2656,7 +2664,7 @@
      ],
      "licence": "Apache-2.0 (OpenCV)",
      "released": "1981",
-     "status": "mature",
+     "status": "maintained",
      "does": "Sparse (pyramidal Lucas-Kanade tracking of corners) and dense (Farneback polynomial expansion) estimates of how pixels move between two frames.",
      "good_at": "CPU-only motion vectors for tracking, stabilisation and speed estimation.",
      "weak_at": "Breaks under large motion, occlusion and textureless areas where learned flow does better.",
@@ -2768,7 +2776,7 @@
      "org": "Meta FAIR / Oxford VGG",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 0.1,
      "runs_on": [
       "nvidia",
       "cpu"

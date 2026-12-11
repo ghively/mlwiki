@@ -30,7 +30,7 @@ Almost no drafter exists for non-Qwen, non-Gemma, non-Liquid families at 7-14B e
 | [mlx-lm speculative decoding](#mlx-lm-speculative-decoding) | library | 0.1 GB | ≤16 GB | apple | MIT | active |
 | [PARD and PARD2 drafters (Qwen3-0.6B, Llama-3.2-1B, PARD2-Qwen3-8B)](#pard-and-pard2-drafters-qwen3-06b-llama-32-1b-pard2-qwen3-8b) | neural-model | 2 GB | ≤16 GB | nvidia, amd, cpu | MIT | maintained |
 | [Qwen3.5 / Qwen3.6 built-in MTP heads (Unsloth MTP GGUFs)](#qwen35--qwen36-built-in-mtp-heads-unsloth-mtp-ggufs) | neural-model | 3.3 GB | ≤16 GB | nvidia, amd, apple, cpu | Apache-2.0 | active |
-| [Qwen4-35B-A3B-Dflash2](#qwen4-35b-a3b-dflash2) | neural-model | 0.8 GB | ≤16 GB | nvidia | Unknown (not stated on the model card) | active |
+| [Qwen4-35B-A3B-Dflash2](#qwen4-35b-a3b-dflash2) | neural-model | 0.8 GB | ≤16 GB | nvidia | apache-2.0 | active |
 | [Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)](#same-family-small-draft-models-qwen3-06b-for-qwen3-qwen35-08b-for-qwen35-llama-32-1b-for-llama-31-8b) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 (Qwen); Llama community licence (Llama) | maintained |
 | [Medusa and Lookahead decoding](#medusa-and-lookahead-decoding) | neural-model | 5 GB | ≤16 GB | nvidia | Apache-2.0 | superseded |
 | [Mistral-Small-3.1-DRAFT-0.5B (vocab-transplanted draft)](#mistral-small-31-draft-05b-vocab-transplanted-draft) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | stale |
@@ -188,13 +188,14 @@ Almost no drafter exists for non-Qwen, non-Gemma, non-Liquid families at 7-14B e
 
 ### Qwen4-35B-A3B-Dflash2
 
-**neural-model** · by RadixArk · 395M params · needs about 0.8 GB of memory (estimate) · runs on nvidia · licence: Unknown (not stated on the model card) · released 2026-12 · active
+**neural-model** · by RadixArk · 395M params · needs about 0.8 GB of memory (estimate) · runs on nvidia · licence: apache-2.0 · released 2026-12 · active
 
 - **What it does:** A draft model that proposes several tokens in parallel, which the larger Qwen4-35B-A3B target model then verifies, speeding up generation in SGLang. It has five causal attention layers and ships as one BF16 safetensors file; the target model must be served alongside it.
 - **Good at:** Raising output speed for the Qwen4-35B-A3B target on SGLang, with strong acceptance on math and coding prompts and weaker acceptance on multi-turn chat.
 - **Weak at:** It cannot generate useful text alone, needs the target model and an SGLang build with Qwen4 support, and acceptance quality at the full configured context length is not established.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users asked for a license file, which the authors added as Apache-2.0. One thread points to a llama.cpp pull request for support, and another reports a port to the Gufo engine on AMD Strix Halo hardware.
 - **Links:** [Hugging Face](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
+- **Discussion:** [1](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/1) · [2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/7) · [3](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/5) · [4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/4)
 
 ### Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)
 

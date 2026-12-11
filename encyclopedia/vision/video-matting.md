@@ -133,8 +133,9 @@ No small, permissively licensed, mask-free video matting model has appeared sinc
 - **What it does:** Real-time 4K matting that uses a photo of the empty background as a hint, popular for fixed-camera streams.
 - **Good at:** Clean edges for locked-off cameras.
 - **Weak at:** Needs a clean plate and a static camera.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter notes that a fixed background is an easier problem and points to this 2020 project as capable of high-resolution real-time matting.
 - **Links:** [Repo](https://github.com/PeterL1n/BackgroundMattingV2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50256768)
 - **Popularity:** 7,219 GitHub stars · licence on record: MIT
 
 ### CorridorKey (v1)

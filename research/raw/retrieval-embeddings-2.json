@@ -1641,7 +1641,7 @@
      "org": "Tencent AI Lab (OpenMuQ)",
      "kind": "neural-model",
      "params": "large (not stated on the card)",
-     "footprint_gb": null,
+     "footprint_gb": 3.2,
      "runs_on": [
       "nvidia",
       "cpu",
@@ -2130,11 +2130,15 @@
      "does": "Fast Levenshtein, Jaro-Winkler and token-set string similarity in Python.",
      "good_at": "Cheap near-duplicate matching of command lines at log scale.",
      "weak_at": "Pure string distance.",
-     "people_say": "A default first pass before reaching for embeddings.",
+     "people_say": "Commenters describe it as a clean C and Python integration whose algorithms are easy to check against published pseudocode, and say it is a lot faster than fuzzywuzzy, which it can be swapped in for.",
      "links": {
       "repo": "https://github.com/rapidfuzz/RapidFuzz"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41187129",
+      "https://news.ycombinator.com/item?id=26259678"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TLSH and ssdeep (fuzzy hashes)",

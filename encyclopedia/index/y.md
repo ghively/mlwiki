@@ -1,7 +1,8 @@
 # Y
 
-67 entries. [All letters](../INDEX.md) · [families](../README.md)
+68 entries. [All letters](../INDEX.md) · [families](../README.md)
 
+- [YaCy](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#yacy) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [yahoo/open_nsfw](../vision/nsfw-image-detection.md#yahooopen_nsfw) — NSFW image detection
 - [YAKE](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#yake) — Bookmark and note auto-tagging
 - [YAKE](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#yake) — Classic NLP pipelines
@@ -11,15 +12,17 @@
 - [YAMNet](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#yamnet) — Tiny audio event tagging and denoise
 - [yanekyuk bert-uncased-keyword-extractor](../documents-text/keyword-and-keyphrase-extraction.md#yanekyuk-bert-uncased-keyword-extractor) — Keyword and keyphrase extraction
 - [YaneuraOu](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#yaneuraou) — Game-tree search engines (chess, Go)
+- [YARA](../security-ops/malware-and-file-scanning-static.md#yara) — Malware and file scanning (static)
 - [YARA](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara) — Detection-rule generation (Sigma, YARA, Suricata)
 - [YARA and YARA-X](../security-ops/malware-classification.md#yara-and-yara-x) — Malware classification
 - [yara-signator](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara-signator) — Detection-rule generation (Sigma, YARA, Suricata)
-- [YARA-X](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara-x) — Detection-rule generation (Sigma, YARA, Suricata)
 - [YARA-X](../security-ops/malware-and-file-scanning-static.md#yara-x) — Malware and file scanning (static)
+- [YARA-X](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara-x) — Detection-rule generation (Sigma, YARA, Suricata)
 - [yarGen](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yargen) — Detection-rule generation (Sigma, YARA, Suricata)
 - [YASA](../science-bio-medical/biosignals-sleep-ecg-ppg.md#yasa) — Biosignals: sleep, ECG, PPG
 - [YaTC (Yet Another Traffic Classifier)](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#yatc-yet-another-traffic-classifier) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
 - [Yauaa (User-Agent Analyzer)](../documents-text/rule-based-entity-extraction-dates-quantities-and-regex-fst.md#yauaa-user-agent-analyzer) — Rule-based entity extraction: dates, quantities and regex/FST
+- [ydata-profiling](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#ydata-profiling) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [YDF / Yggdrasil Decision Forests](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#ydf--yggdrasil-decision-forests) — Gradient-boosted trees for tables
 - [yfinance](../time-series-tabular-classic-ml/financial-candlestick-models.md#yfinance) — Financial candlestick models
 - [YingLong](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#yinglong) — Time-series foundation models (zero-shot forecasting)
@@ -42,9 +45,7 @@
 - [YOLOv10 and YOLOv12 (academic forks)](../vision/object-detection.md#yolov10-and-yolov12-academic-forks) — Object detection
 - [yolov11n-car-damage](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#yolov11n-car-damage) — Car damage and vehicle diagnostics
 - [YOLOv13](../vision/object-detection.md#yolov13) — Object detection
-- [YOLOv5 custom learning block](../ecosystems-hubs-catalogs/edge-impulse.md#yolov5-custom-learning-block) — Edge Impulse
 - [YOLOv5-seg](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#yolov5-seg) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
-- [YOLOv6 (and YOLOv6Lite)](../vision/object-detection.md#yolov6-and-yolov6lite) — Object detection
 - [YOLOv8 building and solar-panel segmenters](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#yolov8-building-and-solar-panel-segmenters) — Aerial building and feature segmentation
 - [YOLOv8 human detection (thermal)](../vision/thermal-and-infrared-image-analysis.md#yolov8-human-detection-thermal) — Thermal and infrared image analysis
 - [YOLOv8-face / YOLO5Face](../vision/visual-anonymisation-and-redaction.md#yolov8-face--yolo5face) — Visual anonymisation and redaction

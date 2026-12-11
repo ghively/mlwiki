@@ -1,0 +1,837 @@
+{
+ "chunk": "new-agent-frameworks",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Python and TypeScript libraries that give a language model tools, memory, state and a control loop, so it can call functions, pass work between steps or agents, and keep going until a task is done.",
+   "uses": [
+    "Route a request through a fixed graph of steps with branches, retries and a saved state that survives a restart.",
+    "Let a small model call typed Python functions with validated arguments and return structured results.",
+    "Run a small team of role-based agents that hand tasks to each other on one machine.",
+    "Build retrieval-augmented question answering over local documents with an indexed pipeline.",
+    "Write an agent whose actions are short generated code snippets instead of JSON tool calls."
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "A few large frameworks are widely used for local work: LangGraph and LlamaIndex, plus Haystack for document pipelines. Newer, smaller ones such as PydanticAI, smolagents, Agno and AWS Strands are easier to read and start with. Most of them reach a local model either through a dedicated Ollama provider or through an OpenAI-compatible endpoint served by llama.cpp, vLLM or a similar server, so one agent definition can often run against a local server or a hosted API. Microsoft has placed AutoGen in maintenance mode and named Microsoft Agent Framework as its successor; the community AG2 project continues the original AutoGen line. Practitioner reports say small local models handle one or two tool calls reliably but lose track in long chains, especially when tool descriptions are vague, so shorter chains and a single tool per step are the common workaround. Release cadence is fast, so pin versions before copying examples.",
+   "gap": "Few frameworks publish tool-call reliability figures for small local models, and their docs rarely say which local models were tested, so reliability has to be measured per project. Licence information was not confirmed for smolagents and CrewAI in this pass, and several package indexes leave the licence field blank; check the LICENSE file in each repository. Tracing, evaluation and deployment features are hosted products for some frameworks, and the open-source package does not include them. Multi-agent coordination with small models still depends heavily on prompt and tool-description quality, and no framework solves that automatically.",
+   "watch": [
+    "https://docs.langchain.com/oss/python/langgraph/overview",
+    "https://docs.llamaindex.ai/en/stable/",
+    "https://huggingface.co/docs/smolagents/index",
+    "https://ai.pydantic.dev/",
+    "https://openai.github.io/openai-agents-python/",
+    "https://aka.ms/agent-framework"
+   ],
+   "entries": [
+    {
+     "name": "LangGraph",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "active",
+     "does": "A low-level framework that models an agent as a graph of nodes sharing a checkpointed state, so loops, branches and pauses for human input are explicit. Local models are reached through LangChain chat-model integrations such as langchain-ollama, which is published on PyPI.",
+     "good_at": "Long-running, stateful workflows with explicit control flow and saved checkpoints.",
+     "weak_at": "Steeper learning curve than higher-level agent helpers, and model wiring is delegated to LangChain integrations.",
+     "people_say": "Users report that Llama 3.2 served through Ollama returns only tool-call output once tools are bound in LangGraph, and ask how to raise the recursion limit and how to stream LLM tokens from a custom node. One thread reports a Mermaid render timeout for a node named 'A'.",
+     "links": {
+      "home": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "repo": "https://github.com/langchain-ai/langgraph"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/79110089",
+      "https://stackoverflow.com/questions/78337975",
+      "https://stackoverflow.com/questions/78354163",
+      "https://stackoverflow.com/questions/79575640"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "LlamaIndex",
+     "org": "LlamaIndex (run-llama)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-02",
+     "status": "active",
+     "does": "A data and retrieval framework that builds indexes over documents and exposes them as query engines and agent workflows. It works with local LLM and embedding providers through its integration packages.",
+     "good_at": "Retrieval pipelines over local files, with many ready-made readers and vector store integrations.",
+     "weak_at": "Broad surface area makes simple tasks verbose, and the split into many integration packages makes version pinning important.",
+     "people_say": "Threads ask how to pair an open-source embedding model with a different response LLM instead of the default OpenAI embeddings, and why query answers are slow on a small document set. Another asks how to extract the context string used for a response.",
+     "links": {
+      "home": "https://docs.llamaindex.ai/en/stable/",
+      "repo": "https://github.com/run-llama/llama_index"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/76372225",
+      "https://stackoverflow.com/questions/76101760",
+      "https://stackoverflow.com/questions/77015671"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "smolagents",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A compact library where the agent writes and runs short Python code as its action instead of emitting JSON tool calls. Its docs show local models through Transformers and through Ollama.",
+     "good_at": "Small, readable code base with direct documented support for local Transformers models and Ollama.",
+     "weak_at": "Executing model-written code needs a sandbox, and the code-first style can be harder to debug in multi-agent pipelines.",
+     "people_say": "One commenter who benchmarked several local models says smolagents avoids structured function calling by having the model write code, which helped one model's tool-calling reliability a lot in their tests. Another recommends smolagents as a lightweight option next to heavier frameworks.",
+     "links": {
+      "home": "https://huggingface.co/docs/smolagents/index",
+      "repo": "https://pypi.org/project/smolagents/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47816239",
+      "https://news.ycombinator.com/item?id=46308757"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "PydanticAI",
+     "org": "Pydantic",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-05",
+     "status": "active",
+     "does": "An agent framework in which tool arguments and final outputs are validated against Pydantic models. Its model providers include Ollama and OpenAI-compatible endpoints, as listed in its docs.",
+     "good_at": "Typed tool inputs and outputs, so malformed arguments from a small model are caught at the boundary.",
+     "weak_at": "Less built-in orchestration than graph-based frameworks; multi-agent patterns are written by hand.",
+     "people_say": "",
+     "links": {
+      "home": "https://ai.pydantic.dev/",
+      "repo": "https://github.com/pydantic/pydantic-ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CrewAI",
+     "org": "CrewAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "active",
+     "does": "A role-based multi-agent framework in which agents with roles and goals run as a crew over a list of tasks, in sequence or under a manager agent. Its LLM connection docs list Ollama and a section on OpenAI-compatible local servers.",
+     "good_at": "Quick setup for role-based teams, with many example crews in its documentation.",
+     "weak_at": "Multi-agent runs make many model calls, which is slow on local hardware, and small models often need explicit task descriptions.",
+     "people_say": "One commenter reports that CrewAI can run a tool up to three times for one action when retries occur, and points to an open issue on the topic.",
+     "links": {
+      "home": "https://docs.crewai.com",
+      "repo": "https://pypi.org/pypi/crewai/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50723915"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "AG2",
+     "org": "AG2 community project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "A community continuation of the original AutoGen line, offering conversable agents, group chat and code execution. Its docs describe connecting to local model servers through its LLM configuration.",
+     "good_at": "Keeps the AutoGen conversation model alive as an open community project with an active release history.",
+     "weak_at": "API changes across major versions mean older examples often need rewriting.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.ag2.ai",
+      "repo": "https://pypi.org/pypi/ag2/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AutoGen (Microsoft)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "superseded",
+     "does": "Microsoft's multi-agent conversation framework. Press coverage and the project's own notice say it is now in maintenance mode, with Microsoft Agent Framework as the successor.",
+     "good_at": "Large body of earlier examples and a proven group-chat model.",
+     "weak_at": "No new features are planned, so new projects should start from Microsoft Agent Framework or AG2.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/pypi/autogen-agentchat/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Microsoft Agent Framework",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Microsoft's successor to Semantic Kernel and AutoGen, a Python and .NET SDK for single agents and multi-agent workflows. Local-model support depends on which provider connector is configured; this pass did not check the full provider list.",
+     "good_at": "Single SDK that brings together the Semantic Kernel and AutoGen lines, with governance features in its documentation.",
+     "weak_at": "Newer and moving quickly, so APIs may change; check the provider list before assuming a local server is supported.",
+     "people_say": "One commenter links reports that the Microsoft Agent Framework PyPI package was compromised and says the repository was offline at the time. Others say they would use it because it is open source, or suggest it for orchestrating MCP tools built in C#.",
+     "links": {
+      "home": "https://aka.ms/agent-framework",
+      "repo": "https://pypi.org/pypi/agent-framework-core/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50542273",
+      "https://news.ycombinator.com/item?id=47696015",
+      "https://news.ycombinator.com/item?id=49251807"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Semantic Kernel",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "maintained",
+     "does": "Microsoft's SDK for adding plugins, planners and memory to model calls in C#, Python and Java. Press coverage says Microsoft will ship bug and security fixes but no new features, with Agent Framework as the path forward.",
+     "good_at": "Mature plugin and connector model for applications that already use Microsoft tooling.",
+     "weak_at": "No new feature work is planned, and its newer agent abstractions live in Microsoft Agent Framework.",
+     "people_say": "One commenter says Semantic Kernel is no longer getting updates because Microsoft has replaced it with Agent Framework.",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/semantic-kernel/overview/",
+      "repo": "https://pypi.org/pypi/semantic-kernel/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50448683"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Haystack",
+     "org": "deepset",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-11",
+     "status": "active",
+     "does": "A pipeline framework in which components such as retrievers, generators and file converters are wired into graphs, and agents can be built on the same components. Its docs include an Ollama integration page.",
+     "good_at": "Document conversion, retrieval and question-answering pipelines with explicit components.",
+     "weak_at": "Pipeline abstractions add boilerplate for small single-purpose agents.",
+     "people_say": "One commenter calls Haystack a popular framework for building agents. A commenter from a competing RAG framework suggests it fits projects centred on agents and LLMs more than on retrieval.",
+     "links": {
+      "home": "https://haystack.deepset.ai/overview/intro",
+      "repo": "https://pypi.org/pypi/haystack-ai/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48200543",
+      "https://news.ycombinator.com/item?id=38370678"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Agno",
+     "org": "Agno Inc.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A Python framework for single agents and teams with built-in memory, knowledge bases and tool use. Its local-model options were not checked in this pass.",
+     "good_at": "Agents with memory and knowledge in one package, under a permissive licence.",
+     "weak_at": "Smaller set of third-party examples than the largest frameworks in the sources checked.",
+     "people_say": "One commenter argues Agno is lean, with a base Agent class in a single file and few required dependencies. Another built an autonomous, Docker-sandboxed agent on Claude with Agno that adds its own capabilities. A third says that after switching a client project to Agno, the API for some objects was hard to find.",
+     "links": {
+      "home": "https://docs.agno.com",
+      "repo": "https://pypi.org/pypi/agno/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44160405",
+      "https://news.ycombinator.com/item?id=47329087",
+      "https://news.ycombinator.com/item?id=47561818"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "OpenAI Agents SDK",
+     "org": "OpenAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A lightweight agent SDK with handoffs, guardrails and tool use. Its model docs describe setting a default OpenAI-compatible client, so it can point at a local server such as one served by llama.cpp or vLLM.",
+     "good_at": "Small surface and clear handoff model; works with any OpenAI-compatible endpoint the user configures.",
+     "weak_at": "Tracing export is built around OpenAI's platform, and this pass did not confirm the local-only tracing setting.",
+     "people_say": "One 2025 thread reports that tools and subagents stop being called once output_type (structured outputs) is set. Another asks about a 'No existing trace found' error when following the JavaScript SDK tracing guide.",
+     "links": {
+      "home": "https://openai.github.io/openai-agents-python/",
+      "repo": "https://pypi.org/pypi/openai-agents/json"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/79769419",
+      "https://stackoverflow.com/questions/79679844"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Google Agent Development Kit (ADK)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "An agent toolkit with agents, workflows and tool use. Its documentation includes model pages for Ollama and vLLM alongside hosted Gemini.",
+     "good_at": "Structured agent and workflow definitions with documented local model providers.",
+     "weak_at": "Examples and deployment tooling lean toward Google services, so a local setup needs the Ollama or vLLM page.",
+     "people_say": "One commenter says it is fun to play with, open source, and works with both cloud-hosted and locally run models.",
+     "links": {
+      "home": "https://google.github.io/adk-docs/",
+      "repo": "https://pypi.org/pypi/google-adk/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45846425"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Strands Agents",
+     "org": "Amazon Web Services",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "A model-driven SDK in which the model chooses tools and loops until it finishes, with provider integrations that include llama.cpp and Ollama according to its site.",
+     "good_at": "Short code for a tool-using agent, with local providers documented.",
+     "weak_at": "Some examples target AWS services, so a fully local setup needs the local provider pages.",
+     "people_say": "One commenter calls Strands Agents a fantastic solution, describing it as a hands-on harness for people who like tinkering. Another notes that Strands is an AWS product and that AWS uses it internally.",
+     "links": {
+      "home": "https://strandsagents.com",
+      "repo": "https://pypi.org/pypi/strands-agents/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50561966",
+      "https://news.ycombinator.com/item?id=50440676"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Mastra",
+     "org": "Mastra",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A TypeScript framework for agents, workflows and tools. Local-model support was not checked in this pass.",
+     "good_at": "TypeScript-first agent and workflow code for Node applications.",
+     "weak_at": "Local model setup not verified here; check its provider documentation before relying on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://mastra.ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BeeAI Framework",
+     "org": "i-am-bee (BeeAI project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "active",
+     "does": "An agent framework in Python and TypeScript with a provider layer that its site says supports Ollama alongside hosted APIs.",
+     "good_at": "Provider switching with a documented Ollama option.",
+     "weak_at": "Pre-1.0 version number, so interfaces may still change.",
+     "people_say": "One commenter names BeeAI as one of two open-source agent frameworks they find interesting, and argues most real agent use cases are closer to workflows.",
+     "links": {
+      "home": "https://framework.beeai.dev/",
+      "repo": "https://pypi.org/pypi/beeai-framework/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43338196"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "CAMEL",
+     "org": "CAMEL-AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "A research-oriented multi-agent framework with role-playing societies, data-generation pipelines and tool use. Its docs include cookbooks that use local models, which were not run in this pass.",
+     "good_at": "Multi-agent experiments and synthetic data generation.",
+     "weak_at": "Oriented toward research workflows; production hardening needs more work from the user.",
+     "people_say": "One commenter reports building a desktop app with CAMEL as its multi-agent framework. Another shares a Colab demo in which CAMEL's role-playing agents plan travel.",
+     "links": {
+      "home": "https://docs.camel-ai.org",
+      "repo": "https://pypi.org/pypi/camel-ai/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44736135",
+      "https://news.ycombinator.com/item?id=42851312"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Letta",
+     "org": "Letta",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Stateful agents with long-term memory, cross-listed from the memory category. Its PyPI package describes Letta Code, a terminal agent.",
+     "good_at": "Agents that keep state across sessions.",
+     "weak_at": "Memory behaviour depends on the model used for memory operations.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.letta.com",
+      "repo": "https://pypi.org/pypi/letta/json"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Tools that treat a prompt as a program with typed inputs and outputs, then tune its instructions or examples against a metric instead of by hand.",
+   "uses": [
+    "Tune the instruction and few-shot examples of a local model's classifier against a labelled set.",
+    "Improve a multi-step extraction pipeline by optimising each module's prompt with a reflection model.",
+    "Get schema-valid JSON from a small model using Pydantic models with automatic retries.",
+    "Constrain generated text with a grammar or regex so a local model cannot emit invalid structure.",
+    "Compare prompt variants automatically before changing an agent in production."
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "DSPy is the most widely used framework here, with optimisers such as MIPROv2, which searches instructions and demonstrations together, and GEPA, which reflects on failed traces and evolves candidate prompts. TextGrad and AdalFlow take a different route: they pass natural-language feedback backward through a workflow as if it were a gradient, and AdalFlow also covers prompt and few-shot tuning in one API. Constraint tools such as Guidance and LMQL control the output token by token, which helps small models that otherwise drift from a required format; LMQL's last PyPI release is from 2023. APE and OPRO are research methods rather than installable products, and both have a model propose and score candidate prompts. Each optimiser run makes many model calls, so on local hardware the cost is GPU time rather than API fees, and the quality of the evaluation metric matters more than the choice of optimiser.",
+   "gap": "There is no standard metric for prompt quality, so results depend entirely on the evaluation set written for each task. Most optimiser results are reported with cloud models, and documentation for small local models is thin. Several constraint and optimiser projects are only lightly maintained, and LMQL and PromptWizard have not released since 2023. Licence details were not confirmed for Guidance, LMQL and PromptWizard in this pass.",
+   "watch": [
+    "https://dspy.ai",
+    "https://gepa-ai.github.io/gepa",
+    "https://adalflow.sylph.ai",
+    "https://arxiv.org/abs/2507.19457"
+   ],
+   "entries": [
+    {
+     "name": "DSPy",
+     "org": "Stanford (DSPy project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "A framework that writes a model pipeline as declarative modules with typed signatures, then compiles it by optimising instructions and examples against a metric. Optimisers include MIPROv2, and GEPA is available in the same package.",
+     "good_at": "Repeatable tuning of multi-step pipelines against a metric; models can be swapped with less prompt rewriting.",
+     "weak_at": "Learning curve for the module and signature model, and optimiser runs make many model calls.",
+     "people_say": "One commenter, who says they helped create DSPy, calls a recent security application of DSPy with GEPA the most exciting of their work. Another describes DSPy as working like a compiler: a task is defined as a typed signature with examples or a metric, and the framework manages how it is run. A third says they were long skeptical of the group's approach of using LLMs to optimize LLMs.",
+     "links": {
+      "home": "https://dspy.ai",
+      "repo": "https://pypi.org/pypi/dspy/json",
+      "paper": "https://arxiv.org/abs/2310.03714"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50777696",
+      "https://news.ycombinator.com/item?id=50602301",
+      "https://news.ycombinator.com/item?id=50343731"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "GEPA",
+     "org": "gepa-ai project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A prompt optimiser that reflects in natural language on evaluation traces and keeps a Pareto set of candidate prompts. It ships inside DSPy and as a standalone package on PyPI.",
+     "good_at": "Improves a prompt from a modest number of labelled examples by reading its failures.",
+     "weak_at": "Needs a reflection model and a scoring function, and results depend on how good those are.",
+     "people_say": "",
+     "links": {
+      "home": "https://gepa-ai.github.io/gepa",
+      "repo": "https://pypi.org/pypi/gepa/json",
+      "paper": "https://arxiv.org/abs/2507.19457"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TextGrad",
+     "org": "Zou group (Stanford)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "stale",
+     "does": "Frames model feedback as textual gradients that flow backward through a computation graph to update prompts and other text variables.",
+     "good_at": "Optimising a whole chain of prompts with a single feedback signal.",
+     "weak_at": "Depends on a strong feedback model; the latest PyPI release is from March 2025.",
+     "people_say": "One commenter argues that automated optimizers such as TextGrad or DSPy are the real way to engineer prompts. Another says they are studying TextGrad's papers for a similar project.",
+     "links": {
+      "repo": "https://pypi.org/pypi/textgrad/json",
+      "paper": "https://arxiv.org/abs/2406.07496"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45134956",
+      "https://news.ycombinator.com/item?id=44179464"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "AdalFlow",
+     "org": "SylphAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-07",
+     "status": "active",
+     "does": "A PyTorch-style library in which prompts and few-shot examples are parameters that an optimiser tunes, covering chatbot, retrieval and agent pipelines. Its paper describes the LLM-AutoDiff method.",
+     "good_at": "One API for zero-shot prompt tuning and few-shot tuning across chat, retrieval and agent workflows.",
+     "weak_at": "Fewer third-party examples than DSPy in the sources checked.",
+     "people_say": "One commenter reports building an open-source product on AdalFlow, with automatic prompt optimization planned. Another says a method discussed in the thread was implemented in AdalFlow.",
+     "links": {
+      "home": "https://adalflow.sylph.ai",
+      "repo": "https://pypi.org/pypi/adalflow/json",
+      "paper": "https://arxiv.org/abs/2501.16673"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42966648",
+      "https://news.ycombinator.com/item?id=42861816"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Guidance",
+     "org": "guidance-ai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "2022-11",
+     "status": "active",
+     "does": "A template language that interleaves fixed text with generation and constrains the output with grammars or regular expressions, so a model writes only valid structure.",
+     "good_at": "Guaranteeing output structure from a local model at decode time.",
+     "weak_at": "Licence not confirmed in this pass; template syntax is a separate language to learn.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/guidance/",
+      "repo": "https://pypi.org/pypi/guidance/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LMQL",
+     "org": "unknown",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "A query language that mixes Python with constraints such as regular expressions and types inside text generation, for local or hosted models.",
+     "good_at": "Expressing constrained generation as readable queries.",
+     "weak_at": "Latest PyPI release is from October 2023, and its docs host did not resolve in this pass.",
+     "people_say": "",
+     "links": {
+      "home": "https://lmql.ai",
+      "repo": "https://pypi.org/pypi/lmql/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PromptWizard",
+     "org": "unknown",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "A package that generates, mutates and evaluates candidate prompts for a task with an LLM, and writes results to a JSON file.",
+     "good_at": "Automatic generation and scoring of prompt candidates from a task description.",
+     "weak_at": "Latest PyPI release is from November 2023; its documentation was not reviewed in this pass.",
+     "people_say": "One commenter cites the paper's cost comparison and says the best choice depends on the problem.",
+     "links": {
+      "repo": "https://pypi.org/pypi/promptwizard/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44185426"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Instructor",
+     "org": "567 Labs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "active",
+     "does": "Wraps a model client so responses are parsed into Pydantic models, and validation errors trigger automatic retries. Cross-listed from the structured-output category.",
+     "good_at": "Reliable typed outputs from any OpenAI-compatible local server.",
+     "weak_at": "Not an optimiser; it enforces shape but does not tune the prompt.",
+     "people_say": "One commenter reports using Instructor to force model output into a predefined Pydantic model, and says the output is guaranteed to fit that model.",
+     "links": {
+      "home": "https://python.useinstructor.com/",
+      "repo": "https://pypi.org/pypi/instructor/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46349308"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "APE (Automatic Prompt Engineer)",
+     "org": "academic (paper authors)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "2022-11",
+     "status": "superseded",
+     "does": "A method in which a model proposes many instruction candidates for a task, then scores them on examples and keeps the best. It is the basis of later automatic instruction search.",
+     "good_at": "Simple idea that works with any model that can be prompted.",
+     "weak_at": "Research method rather than a maintained package; later optimisers such as MIPROv2 and GEPA are generally used instead.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2211.01910"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OPRO (Large Language Models as Optimizers)",
+     "org": "academic (paper authors)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "2023-09",
+     "status": "superseded",
+     "does": "A method in which a model reads the history of past prompts and their scores, then writes better candidates in natural language.",
+     "good_at": "Explains the search in plain language, which makes it easy to audit.",
+     "weak_at": "Research method without a standard package; quality depends on the scoring set.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2309.03409"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "why": "The catalog had no category for general-purpose agent libraries, although several have local-server support documented."
+  },
+  {
+   "name": "Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "why": "Prompt optimisers and constrained-generation languages were not covered by any existing category."
+  }
+ ]
+}

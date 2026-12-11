@@ -38,10 +38,12 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** A general-purpose computer algebra system forked from Axiom in 2007, with a typed algebra library in the Spad language and strong symbolic integration (Risch algorithm).
 - **Good at:** Closed-form symbolic integration and a large, typed algebra library.
 - **Weak at:** Unusual language and small community.
+- **What people say:** One commenter, citing a symbolic integration test corpus, reports that FriCAS fails far more integrals than the systems it was compared with. Another mentions it as a good open example of a Common Lisp-based maths system, alongside Maxima.
 - **Links:** [Repo](https://github.com/FriCAS/FriCAS)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566449) · [2](https://news.ycombinator.com/item?id=49212594)
 - **Popularity:** 400 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “FriCAS_ is a general purpose computer algebra system (CAS).” [source](https://github.com/FriCAS/FriCAS)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=6776712) · [2](https://news.ycombinator.com/item?id=49212594) · [3](https://github.com/fricas/fricas/issues/221)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=6776712) · [2](https://github.com/fricas/fricas/issues/221)
 
 ### GAP
 
@@ -50,8 +52,9 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** A computer algebra system for discrete mathematics with a focus on computational group theory, with a programming language and large data libraries of algebraic objects.
 - **Good at:** Groups, representations, rings and combinatorial structures.
 - **Weak at:** Specialised; not a general-purpose calculus system.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter who works with GAP reports running it as a CPU-heavy application on a laptop and hopes to drop the Windows build in favour of requiring bash. Another describes GAP as one of the prominent systems in its field, alongside PARI/GP for number theory.
 - **Links:** [Repo](https://github.com/gap-system/gap)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=12067246) · [2](https://news.ycombinator.com/item?id=13333395)
 - **Popularity:** 1,027 GitHub stars · licence on record: GPL-2.0
 
 ### Mathics3
@@ -61,9 +64,11 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** An open Mathematica-style kernel in Python that implements many Wolfram Language built-ins, with a command-line REPL and a Model Context Protocol server for AI agents.
 - **Good at:** Running Wolfram-style notebooks and expressions without a Wolfram licence.
 - **Weak at:** Compatibility with the full Wolfram Language is partial; completeness is not stated on the repo page.
+- **What people say:** Commenters call it a rough but usable self-hosted Mathematica alternative, with a Django front-end. Another says that getting it running in browser notebooks such as Pyodide and marimo is still a little new and wobbly.
 - **Links:** [Repo](https://github.com/Mathics3/mathics-core)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=42853936) · [2](https://news.ycombinator.com/item?id=42909100)
 - **Popularity:** 1,236 GitHub stars · licence on record: GPL-3.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42853936) · [2](https://news.ycombinator.com/item?id=38990349)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=38990349)
 
 ### Maxima
 
@@ -105,13 +110,15 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** A computer algebra system for polynomial computations, focused on commutative and non-commutative algebra, algebraic geometry and singularity theory.
 - **Good at:** Algebraic geometry and polynomial ideal work.
 - **Weak at:** Specialist syntax; narrow scope.
+- **What people say:** One commenter says Singular is often under-credited when Sage uses it for Gröbner bases, and calls building a system like it hard work.
 - **Links:** [Repo](https://github.com/Singular/Singular)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=26531466)
 - **Popularity:** 334 GitHub stars
 - **Discussions that name it:** [1](https://github.com/Singular/Singular/issues/1017)
 
 ### Symbolica
 
-**library** · by Symbolica · needs about 0.2 GB of memory (estimate) · runs on cpu, browser · licence: source-available with its own licence; the repo page does not state terms, see symbolica.io · released unknown · active
+**library** · by Symbolica · needs about 0.2 GB of memory (estimate) · runs on cpu, browser · licence: source-available with its own licence; the repo page does not state terms, see symbolica.io · released 2023-06 · active
 
 - **What it does:** A high-performance computer algebra library for Python and Rust for large expressions, exact polynomial arithmetic, pattern matching and optimised numerical code generation.
 - **Good at:** Very large symbolic expressions in physics-style computations.

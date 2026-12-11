@@ -28,11 +28,17 @@
      "does": "Dense 32B LLM; the 19.8 GB Q4_K_M GGUF is the standard 32 GB-class quantised build (plus ~1-2 GB context).",
      "good_at": "Reasoning and general chat on a 24 GB GPU or 32 GB Mac.",
      "weak_at": "Little headroom for long context on 24 GB.",
-     "people_say": "no thread read",
+     "people_say": "One thread reports that the dense 32B build seems less capable than the 30B MoE model, and a reply asks whether a low context length caused looping. Users ask whether dynamic (UD) quants beat standard quants at the same size, and replies differ. Some report gibberish output in LM Studio that was resolved by a reupload and a runtime change, and others hit a Jinja template parse error with a workaround prompt.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/8",
+      "https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/6",
+      "https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/3",
+      "https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-30B-A3B (Q4_K_M GGUF)",
@@ -52,11 +58,15 @@
      "does": "MoE LLM; 18.6 GB Q4_K_M GGUF with only ~3B active params, so fast even partly on CPU.",
      "good_at": "Speed per GB; good test model for quant and offload tooling.",
      "weak_at": "Weaker than dense 32B on hard tasks.",
-     "people_say": "no thread read",
+     "people_say": "On an 8 GB M1 Air one commenter reports only a few tokens per second from this model, and another reports good speeds on a used server with a P40 GPU and CPU offload.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50679137",
+      "https://news.ycombinator.com/item?id=50611398"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-Coder-30B-A3B-Instruct (Q4_K_M GGUF)",
@@ -76,11 +86,15 @@
      "does": "Coding-tuned MoE; 18.6 GB Q4_K_M GGUF.",
      "good_at": "Local coding agents on 32 GB machines.",
      "weak_at": "General chat is weaker than the base instruct model.",
-     "people_say": "no thread read",
+     "people_say": "One commenter criticises it as an outdated non-reasoning model with a weak score on an independent index and a high hallucination rate. Another uses it as the coding agent in a two-model setup, with a planning model directing it through vLLM.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50181243",
+      "https://news.ycombinator.com/item?id=48522459"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -111,11 +125,15 @@
      "does": "Dense vision-language model; 19.8 GB Q4_K_M plus the mmproj projector and image-token budget.",
      "good_at": "Document and screenshot understanding.",
      "weak_at": "Large image budgets push it past 24 GB.",
-     "people_say": "no thread read",
+     "people_say": "Users ask whether the F32 or F16 vision projector file helps, and replies say BF16 or F16 is enough. A llama.cpp error with all projector files turned out to come from a wrong model filename, and the projector files worked once the right model was used.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF/discussions/1",
+      "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-VL-30B-A3B-Instruct (Q4_K_M + mmproj)",
@@ -135,11 +153,15 @@
      "does": "MoE vision-language model; 18.6 GB Q4_K_M plus mmproj.",
      "good_at": "Fast VLM on 32 GB Macs.",
      "weak_at": "Less accurate than the dense 32B.",
-     "people_say": "no thread read",
+     "people_say": "One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46130801",
+      "https://news.ycombinator.com/item?id=46008969"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 3 27B IT QAT (Q4_0 GGUF)",
@@ -159,11 +181,15 @@
      "does": "Quantisation-aware-trained 27B VLM; Q4_0 GGUF is 15.6 GB, ~17 GB with mmproj and context.",
      "good_at": "QAT keeps quality at Q4; fits a 24 GB GPU with room.",
      "weak_at": "Gemma licence terms, not OSI open.",
-     "people_say": "no thread read",
+     "people_say": "One commenter likes it for README generation. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.",
      "links": {
       "hf": "https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45778011",
+      "https://news.ycombinator.com/item?id=45775449"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 31B IT (Q4_K_M GGUF)",
@@ -183,11 +209,16 @@
      "does": "Dense Gemma 4 multimodal model; 18.3 GB Q4_K_M GGUF.",
      "good_at": "Strong dense model for 24 GB GPUs and 32 GB Macs.",
      "weak_at": "Needs a runtime build that supports Gemma 4 and its MTP drafter correctly.",
-     "people_say": "no thread read",
+     "people_say": "One commenter used it for a camera task at very low cost, but found it missed distant objects at lower resolution, which pushed the setup to costlier settings. Another reports slow generation on an M1 Max laptop, and a third points to a possible chat-template problem.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49527182",
+      "https://news.ycombinator.com/item?id=49100850",
+      "https://news.ycombinator.com/item?id=48727874"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 26B-A4B IT (UD-Q4_K_M GGUF)",
@@ -207,11 +238,15 @@
      "does": "MoE Gemma 4; UD-Q4_K_M GGUF is 16.9 GB, ~19 GB with context.",
      "good_at": "Fast MoE on 24 GB GPUs; fits with long context.",
      "weak_at": "Quantising KV cache can disable MTP speculative decoding.",
-     "people_say": "no thread read",
+     "people_say": "One commenter uses it as a daily driver on a 16 GB RTX 4080, valuing its speed as a mixture-of-experts model. On a RISC-V single-board computer another reports that it runs slowly but efficiently, at low power.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50337615",
+      "https://news.ycombinator.com/item?id=49151178"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -264,11 +299,14 @@
      "does": "20B image diffusion transformer; Q8_0 GGUF is 22.4 GB (Q4 and Nunchaku SVDQuant fit under 16 GB).",
      "good_at": "Accurate in-image text rendering at near-lossless quality.",
      "weak_at": "Q8 needs a 24 GB card; smaller quants trade quality.",
-     "people_say": "no thread read",
+     "people_say": "One commenter finds this model has much better prompt understanding than a smaller model, but its images look unnaturally smooth, so they prefer that smaller model as a refiner after it.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen-Image-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46175068"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Wan2.2 T2V/I2V A14B (Q8_0 GGUF, two experts)",
@@ -286,11 +324,16 @@
      "does": "Video model with high-noise and low-noise 14B experts; each Q8_0 GGUF is 15.4 GB, swapped in turn, plus T5 and VAE.",
      "good_at": "Open video at high quality on 24 GB via offload (ComfyUI, Wan2GP).",
      "weak_at": "Slow; expert swapping needs system RAM.",
-     "people_say": "no thread read",
+     "people_say": "Users ask what the high-noise and low-noise expert files do, and replies say the high-noise model sets layout and motion while the low-noise model refines detail, so both are needed. Several beginners report that the GGUF files do not show up in ComfyUI, and replies point to installing the ComfyUI-GGUF node and using its GGUF loader nodes.",
      "links": {
       "hf": "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/2",
+      "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/1",
+      "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LTX-2.3 22B (UD-Q4_K_M GGUF)",
@@ -308,11 +351,16 @@
      "does": "Audio-video generation transformer; UD-Q4_K_M GGUF is 16.5 GB, plus text encoder and VAE. The fp8 build is 29 GB and misses this band.",
      "good_at": "Joint audio and video clips on 24 GB.",
      "weak_at": "Needs quantised build; high-res runs need offload.",
-     "people_say": "no thread read",
+     "people_say": "Users ask what changed when the UD GGUF dev builds were re-uploaded, and one thread reports glitch frames and overexposed skin texture in the UD dev output at high frame counts. Others ask whether the GGUF can do image-to-video and share ComfyUI workflows.",
      "links": {
       "hf": "https://huggingface.co/unsloth/LTX-2.3-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/16",
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/7",
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/8"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -342,11 +390,15 @@
      "does": "Omni model taking text, image, audio and video in; ggml-org GGUF Q4_K_M is 18.6 GB plus audio/vision projectors.",
      "good_at": "Speech-in understanding and multimodal chat in one local model.",
      "weak_at": "llama.cpp audio support is newer than text; speech output not covered by GGUF.",
-     "people_say": "no thread read",
+     "people_say": "A company that deploys it for low-latency speech-to-speech describes it as one of the leading open speech models. Another notes that the open weights are slightly behind the closed Flash variant.",
      "links": {
       "hf": "https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46279196",
+      "https://news.ycombinator.com/item?id=46222530"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -375,7 +427,10 @@
      "good_at": "Character and style LoRAs for FLUX on a consumer card.",
      "weak_at": "Nvidia only; 24 GB is near the floor.",
      "people_say": "no thread read",
-     "links": {},
+     "links": {
+      "repo": "https://github.com/ostris/ai-toolkit",
+      "home": "https://replicate.com/ostris/flux-dev-lora-trainer/readme"
+     },
      "community_links": []
     },
     {
@@ -394,7 +449,10 @@
      "good_at": "Video LoRA training on a 24 GB GPU.",
      "weak_at": "Slow; needs lots of system RAM.",
      "people_say": "no thread read",
-     "links": {},
+     "links": {
+      "repo": "https://github.com/kohya-ss/musubi-tuner/releases",
+      "home": "https://civitai.com/articles/17740"
+     },
      "community_links": []
     }
    ],

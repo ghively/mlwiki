@@ -1817,7 +1817,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "research-only",
+     "status": "active",
      "does": "Pixel-space (no VAE) text-to-image diffusion model trained from scratch for about US$21K of compute on 660M samples, released as a research artefact.",
      "good_at": "Shows how cheaply a decent 1 MP model can be trained, fully open weights and code.",
      "weak_at": "Cannot write text (text images were deliberately filtered out), needs long 50-80 word captions, 50 sampling steps, rough edges per the authors.",
@@ -2836,7 +2836,7 @@
      ],
      "licence": "FLUX Non-Commercial License",
      "released": "2026-11",
-     "status": "research-only",
+     "status": "active",
      "does": "Fine-tune of FLUX.2 klein base 9B that turns the image editor into a generalist visual perception model: semantic, instance and referring segmentation, depth and surface-normal estimation by generating the answer as an image.",
      "good_at": "One generative model for many perception tasks, open recipe.",
      "weak_at": "Non-commercial, much slower than purpose-built segmenters and depth models.",
@@ -3400,7 +3400,7 @@
      "org": "Ubisoft La Forge",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.3,
      "runs_on": [
       "nvidia"
      ],
@@ -3868,11 +3868,14 @@
      "does": "Tileable material generator with sketch, text, image and palette inputs.",
      "good_at": "MIT, controllable.",
      "weak_at": "Old, small.",
-     "people_say": "Little discussion.",
+     "people_say": "One thread asks whether a ComfyUI extension built for the older MatForger repo works with this model, and the author replies that the architecture is the same and the successor StableMaterials should be compatible.",
      "links": {
       "hf": "https://huggingface.co/gvecchio/MatFuse"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/gvecchio/MatFuse/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ubisoft Generative Base Material (texture stage)",

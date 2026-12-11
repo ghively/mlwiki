@@ -1,28 +1,43 @@
 # Hailo Model Zoo and Raspberry Pi AI HAT
 
-*Family: [Ecosystems, hubs & catalogs](README.md) · 3 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Ecosystems, hubs & catalogs](README.md) · 8 entries · maturity: moving-fast · researched 2026-12-02*
 
-Pre-trained, pre-compiled vision models and a compiler toolchain for Hailo NPU accelerators sold as Raspberry Pi AI Kit and AI HAT boards.
+Hailo's model zoo, generative-AI model set and reference applications for Hailo accelerators, including the Hailo-8, Hailo-8L and Hailo-10H modules used in Raspberry Pi AI HAT boards and in some camera NVR systems.
 
-**Uses:** Raspberry Pi camera detection; Frigate NVR object detection; edge pose and face recognition
+**Uses:** Raspberry Pi camera detection; Frigate NVR object detection; edge pose and face recognition; Running a compiled Whisper model on a Hailo-10H board for speech-to-text; Serving a Hailo-10H LLM through a local Ollama-style server; Using the Frigate NVR object detector on a Hailo-8 or Hailo-8L module; Running the reference applications in hailo-apps as a starting point for a camera or voice pipeline
 
 ## State of play
 
-Hailo's model zoo ships ONNX/TensorFlow models plus compiled HEF binaries, driven by the hailomz CLI. Hailo-8 and 8L support lives on the older v2.x branch while master targets Hailo-10 and Hailo-15. The accelerators are vision-first: Hailo staff say most users pair them with cameras, and a user who bought one for audio and text found the zoo has no NLP models and BERT is out of scope, though YAMNet and Whisper can be coerced through with model-specific patches. The newer AI HAT+ 2 uses the Hailo-10H for generative models. The compile-your-own-model workflow needs calibration data and often model edits.
+Hailo's zoo covers vision models for Hailo-8 and Hailo-8L, and its newer generative set targets the Hailo-10H with a list that includes LLMs, vision-language models and speech models. Hailo's model explorer lists the Hailo-10H builds, several of which are also available for the earlier modules. The community GenAI repository provides precompiled models and a Hailo-Ollama server, while hailo-apps holds reference Python applications, including a GenAI folder for LLM, VLM and speech workflows. Frigate can use Hailo-8 and Hailo-8L modules as an object detector, and it selects the right build from the Hailo CLI. The Raspberry Pi AI HAT line uses these modules, so most hobby users reach the stack through the Pi.
 
 ## What's still missing
 
-No open audio or text models ship in the Hailo zoo.
+Generative models for the Hailo-10H are compiled by Hailo, so users cannot easily bring their own model, and only some models exist for the Hailo-8 family. Install steps have been reported as fragile in community forum threads (for example, a 2026 report that a GenAI package did not install on a Raspberry Pi with a Hailo-10H), so check the current README before following old guides. Licences for individual compiled models are not always stated in the listing; the GenAI repository is MIT-licensed according to its listing. Tool and model versions move quickly.
 
 ## At a glance
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
+| [Frigate object detector (Hailo backend)](#frigate-object-detector-hailo-backend) | tool-app | ? | ? | npu | unknown (check the Frigate repository) | active |
 | [Hailo Model Zoo (hailo_model_zoo)](#hailo-model-zoo-hailo_model_zoo) | library | ? | ? | npu | MIT | active |
+| [Hailo Model Zoo GenAI (hailo_model_zoo_genai)](#hailo-model-zoo-genai-hailo_model_zoo_genai) | tool-app | ? | ? | npu | MIT (per the repository listing) | active |
+| [hailo-apps reference application suite](#hailo-apps-reference-application-suite) | tool-app | ? | ? | npu | unknown (check the repository) | active |
+| [Qwen3-4B-Instruct (Hailo-10H build)](#qwen3-4b-instruct-hailo-10h-build) | neural-model | ? | ? | npu | unknown (check the Hailo model listing) | active |
 | [Raspberry Pi AI HAT+ and AI HAT+ 2 (Hailo-8L/8/10H boards)](#raspberry-pi-ai-hat-and-ai-hat-2-hailo-8l810h-boards) | tool-app | ? | ? | npu, cpu | Hardware; Hailo runtime is proprietary, rpicam-apps are BSD | active |
 | [Raspberry Pi IMX500 AI camera model zoo](#raspberry-pi-imx500-ai-camera-model-zoo) | library | ? | ? | npu | Mixed per model: Apache-2.0, BSD-3-Clause, MIT, AGPL-3.0, Apple sample code | maintained |
+| [Whisper-Medium (Hailo-10H build)](#whisper-medium-hailo-10h-build) | neural-model | ? | ? | npu | unknown (check the Hailo model listing) | active |
 
 ## Entries
+
+### Frigate object detector (Hailo backend)
+
+**tool-app** · by community (Frigate project) · memory need unknown · runs on npu · licence: unknown (check the Frigate repository) · released unknown · active
+
+- **What it does:** The Frigate NVR detection stage running on a Hailo-8 or Hailo-8L module, which the integration detects through the Hailo CLI.
+- **Good at:** Moves camera object detection off the host CPU, through a documented configuration.
+- **Weak at:** Detector choice and supported models follow Frigate's own release notes; configuration is manual.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://docs.frigate.video/configuration/object_detectors/)
 
 ### Hailo Model Zoo (hailo_model_zoo)
 
@@ -37,6 +52,38 @@ No open audio or text models ship in the Hailo zoo.
 - **Popularity:** 728 GitHub stars · licence on record: MIT
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The master branch is intended for Hailo-10 and Hailo-15 devices only.” [source](https://github.com/hailo-ai/hailo_model_zoo)
 - **Discussions that name it:** [1](https://github.com/hailo-ai/hailo_model_zoo/pull/41)
+
+### Hailo Model Zoo GenAI (hailo_model_zoo_genai)
+
+**tool-app** · by Hailo · memory need unknown · runs on npu · licence: MIT (per the repository listing) · released unknown · active
+
+- **What it does:** Precompiled generative models and example applications for the Hailo-10H, with a Hailo-Ollama server that exposes them through an Ollama-style interface.
+- **Good at:** Ready-to-run compiled LLM, vision-language and speech models without compiling them yourself.
+- **Weak at:** Limited to models Hailo has compiled; builds for Linux and Windows follow different steps.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/hailo-ai/hailo_model_zoo_genai) · [Home](https://hailo.ai/products/hailo-software/model-explorer/generative-ai/)
+- **Popularity:** 120 GitHub stars · licence on record: MIT
+
+### hailo-apps reference application suite
+
+**tool-app** · by Hailo · memory need unknown · runs on npu · licence: unknown (check the repository) · released unknown · active
+
+- **What it does:** Reference Python applications for Hailo devices, including a GenAI folder for LLM, VLM and speech workflows on the Hailo-10H.
+- **Good at:** Working examples of camera and voice pipelines to copy and adapt.
+- **Weak at:** Installation depends on the Hailo software versions on the device, and not every example works on every module.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/hailo-ai/hailo-apps) · [Home](https://hailo.ai/products/hailo-software/model-explorer/generative-ai/)
+- **Popularity:** 544 GitHub stars · licence on record: MIT
+
+### Qwen3-4B-Instruct (Hailo-10H build)
+
+**neural-model** · by Hailo · 4B params · memory need unknown · runs on npu · licence: unknown (check the Hailo model listing) · released unknown · active
+
+- **What it does:** A text-only instruction-tuned chat model compiled for the Hailo-10H and listed in Hailo's model explorer.
+- **Good at:** Chat and text generation on a low-power accelerator instead of the host CPU.
+- **Weak at:** Text only on this build; context length and speed depend on the compiled configuration.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://hailo.ai/products/hailo-software/model-explorer/generative-ai/)
 
 ### Raspberry Pi AI HAT+ and AI HAT+ 2 (Hailo-8L/8/10H boards)
 
@@ -62,9 +109,24 @@ No open audio or text models ship in the Hailo zoo.
 - **Popularity:** 155 GitHub stars
 - **Discussions that name it:** [1](https://github.com/raspberrypi/imx500-models/pull/6) · [2](https://github.com/raspberrypi/imx500-models/pull/4)
 
+### Whisper-Medium (Hailo-10H build)
+
+**neural-model** · by Hailo · 769M params · memory need unknown · runs on npu · licence: unknown (check the Hailo model listing) · released unknown · active
+
+- **What it does:** Speech-to-text model compiled for the Hailo-10H, with multilingual transcription and translation of speech to English.
+- **Good at:** Offloads transcription from the host CPU to the accelerator.
+- **Weak at:** Only the Hailo-10H build is compiled; other Whisper sizes and the original weights need separate conversion.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://hailo.ai/products/hailo-software/model-explorer/generative-ai/)
+
 ## Where to watch
 
 - hailo-ai GitHub
 - community.hailo.ai
 - r/raspberry_pi
 - Frigate discussions
+- <https://github.com/hailo-ai/hailo_model_zoo>
+- <https://github.com/hailo-ai/hailo_model_zoo_genai>
+- <https://github.com/hailo-ai/hailo-apps>
+- <https://hailo.ai/products/hailo-software/model-explorer/generative-ai/>
+- <https://community.hailo.ai/tag/hailo10h>

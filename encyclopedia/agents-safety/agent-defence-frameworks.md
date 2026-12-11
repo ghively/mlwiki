@@ -113,6 +113,7 @@ No by-design defence (CaMeL, FIDES, Progent) is packaged and supported for produ
 - **Good at:** Very low latency, handles both prompt and response sides.
 - **Weak at:** A reviewer found misses in some non-English text and on attacks placed mid-way in long text, false alarms on quoted or documented injection strings, and scores that shift when a response is appended.
 - **What people say:** A Hugging Face forum reviewer called the English prompt-side result a sound baseline but said the task definition and evaluation need fixing before scaling up.
+- **Links:** [Hugging Face](https://huggingface.co/DeshwalX/electra-small-prompt-injection-v1)
 - **Discussion:** [1](https://discuss.huggingface.co/t/i-trained-a-prompt-injection-classifier-using-a-14m-parameter-discriminator/177768)
 
 ### Galvanize-3
@@ -174,7 +175,7 @@ No by-design defence (CaMeL, FIDES, Progent) is packaged and supported for produ
 - **Weak at:** Training code is non-commercial; weights are gated; defends the model, not the whole system; security gains still depend on the attack suite used.
 - **What people say:** Practitioner reports are thin and mostly come from GitHub issues: one user could not reproduce the paper's results on the latest AgentDojo version and saw very different numbers, and another hit a TypeError when running the setup script from the README steps. The Hacker News comments are unrelated to this model.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/Meta-SecAlign-8B) · [Repo](https://github.com/facebookresearch/Meta_SecAlign)
-- **Family** (as declared on Hugging Face): adapter on [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): adapter on [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://github.com/facebookresearch/Meta_SecAlign/issues/5) · [2](https://github.com/facebookresearch/Meta_SecAlign/issues/3)
 - **Popularity:** 76 GitHub stars · 23 Hugging Face likes · 554 recent downloads · licence on record: llama3.1
 

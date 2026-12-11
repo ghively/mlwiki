@@ -951,7 +951,7 @@
      "org": "MuLa Labs (HeartMuLa)",
      "kind": "neural-model",
      "params": "Whisper-based (size not stated on the card)",
-     "footprint_gb": null,
+     "footprint_gb": 3.7,
      "runs_on": [
       "nvidia",
       "apple",
@@ -1345,27 +1345,6 @@
       "https://github.com/kobimusic/dettato/issues/6"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "ADTLib",
-     "org": "Carl Southall et al.",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "BSD-2-Clause",
-     "released": "2016",
-     "status": "stale",
-     "does": "Earlier open automatic drum transcription library detecting kick, snare and hi-hat onsets.",
-     "good_at": "Permissively licensed and simple.",
-     "weak_at": "Only three classes; old code (last push 2024-04).",
-     "people_say": "Superseded in practice by ADTOF and newer models.",
-     "links": {
-      "repo": "https://github.com/CarlSouthall/ADTLib"
-     },
-     "community_links": []
     },
     {
      "name": "Demucs drums stem and the MSST training toolkit",

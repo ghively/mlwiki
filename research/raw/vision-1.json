@@ -664,14 +664,16 @@
      "does": "A 51M-parameter vision model (about 22 MB in 2-bit) that writes scene descriptions, boxes, masks, Latin-script OCR and label decisions for phones and wearables.",
      "good_at": "Extreme size: structured scene extraction on a phone NPU or CPU in a browser sandbox; seven-language descriptions.",
      "weak_at": "OCR only for Latin scripts; not a conversational VLM; brand new with no independent testing yet.",
-     "people_say": "Too new for community reviews; it shot to over 100k downloads within weeks.",
+     "people_say": "One thread asks whether the model can be fine-tuned; a reply says it was reportedly possible but no fine-tuning code has been released.",
      "links": {
       "hf": "https://huggingface.co/Cactus-Compute/mirage",
       "home": "https://cactuscompute.com/blog/mirage",
       "repo": "https://github.com/cactus-compute/cactus"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/Cactus-Compute/mirage/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LFM3-Omni-2B",
@@ -745,11 +747,16 @@
      "does": "MoE VLM with MoonViT encoder and Thinking variants; its MoonViT also lives inside NVIDIA's LocateAnything.",
      "good_at": "Fast generation for its quality because only 3B are active; MIT.",
      "weak_at": "Needs the whole 16B in memory; limited quant support; overtaken by Qwen3.5.",
-     "people_say": "Little recent discussion found.",
+     "people_say": "Users ask which prompt reproduces ScreenSpot-Pro grounding, since the model returns a point instead of a box, and one thread reports a KeyError on 'eager' attention that was fixed in the main branch. Another reports benchmark scores (MMMU, MMStar) below the official numbers when run with lmms-eval, with many English-prompt outputs in Chinese.",
      "links": {
       "hf": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/1",
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/5",
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/32"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Llama 3.2 Vision 11B",
@@ -1040,11 +1047,15 @@
      "does": "Mistral's first open vision model: a 12B decoder with a from-scratch vision encoder that handles images at native size and aspect ratio.",
      "good_at": "Multi-image prompts, charts and documents, English and European languages.",
      "weak_at": "Older; newer 4-9B models (Qwen3-VL, Gemma 4) match it at lower memory. Ships in Mistral's own format, not plain transformers.",
-     "people_say": "Still has 700 Hub likes and runs in vLLM and llama.cpp; no forum thread read in this pass.",
+     "people_say": "Two commenters compare it with other models. One says Pixtral handles long context better than Gemma 3 12B but is weaker at natural language. Another notes it understands images rather than generating them, and that it benchmarks below Qwen2-VL.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Pixtral-12B-2409"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45179776",
+      "https://news.ycombinator.com/item?id=41517292"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mistral Small 3.2 24B (vision)",
@@ -1895,28 +1906,6 @@
      "community_links": []
     },
     {
-     "name": "GIT base VQAv2 / TextVQA",
-     "org": "Microsoft",
-     "kind": "neural-model",
-     "params": "0.18B",
-     "footprint_gb": 0.8,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022-12",
-     "status": "stale",
-     "does": "Generative image-to-text transformer fine-tuned on VQAv2 and TextVQA.",
-     "good_at": "Tiny MIT-licensed VQA.",
-     "weak_at": "Old, low download counts, little support.",
-     "people_say": "Rarely discussed now.",
-     "links": {
-      "hf": "https://huggingface.co/microsoft/git-base-vqav2"
-     },
-     "community_links": []
-    },
-    {
      "name": "BLIP-2 (OPT-2.7B, Flan-T5-XL)",
      "org": "Salesforce",
      "kind": "neural-model",
@@ -2002,28 +1991,6 @@
      "people_say": "No community thread found.",
      "links": {
       "hf": "https://huggingface.co/unum-cloud/uform-gen2-dpo"
-     },
-     "community_links": []
-    },
-    {
-     "name": "LXMERT / VisualBERT VQA heads",
-     "org": "UNC / UCLA (research)",
-     "kind": "neural-model",
-     "params": "0.1-0.2B",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0 / not clearly stated on the Hub",
-     "released": "2019",
-     "status": "superseded",
-     "does": "Region-feature (Faster R-CNN) based VQA transformers from the pre-CLIP era.",
-     "good_at": "Historic baselines only.",
-     "weak_at": "Need an external detector for region features; essentially unused.",
-     "people_say": "No active discussion.",
-     "links": {
-      "hf": "https://huggingface.co/uclanlp/visualbert-vqa"
      },
      "community_links": []
     },
@@ -2683,7 +2650,7 @@
      ],
      "licence": "BSD-3-Clause (scikit-image and scikit-learn)",
      "released": "1996",
-     "status": "mature",
+     "status": "maintained",
      "does": "Hand-built texture descriptors (LBP, Haralick, Gabor) fed into a classic classifier; no GPU or training set of millions needed.",
      "good_at": "Works on a few hundred labelled images of textures, surfaces and materials, runs on a microcontroller.",
      "weak_at": "Fails on object-level semantics and clutter; features need tuning per domain.",
@@ -3738,29 +3705,6 @@
      ]
     },
     {
-     "name": "NanoDet-Plus",
-     "org": "RangiLyu",
-     "kind": "neural-model",
-     "params": "1.2M-2.4M (0.98 MB int8)",
-     "footprint_gb": 0.02,
-     "runs_on": [
-      "cpu",
-      "phone",
-      "npu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2020-10",
-     "status": "stale",
-     "does": "Ultra-light anchor-free detector, under a megabyte quantized, for mobile and Raspberry Pi class CPUs.",
-     "good_at": "Very small and fast on ARM CPUs.",
-     "weak_at": "Last push August 2024 and surpassed by YOLO nano and RT-DETR small models.",
-     "people_say": "Still cited in embedded projects for its size.",
-     "links": {
-      "repo": "https://github.com/RangiLyu/nanodet"
-     },
-     "community_links": []
-    },
-    {
      "name": "PaddleDetection (PP-YOLOE, PicoDet, RT-DETR)",
      "org": "Baidu PaddlePaddle",
      "kind": "library",
@@ -4031,51 +3975,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "YOLOv6 (and YOLOv6Lite)",
-     "org": "Meituan",
-     "kind": "neural-model",
-     "params": "0.55M-140M",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "nvidia",
-      "cpu",
-      "phone"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2022-06",
-     "status": "stale",
-     "does": "Industrial-focused single-stage detector with N-L sizes plus very small YOLOv6Lite mobile variants; segmentation added in 2023.",
-     "good_at": "Quantization-friendly; mobile Lite models are tiny.",
-     "weak_at": "No dated update since September 2023; GPL-3.0 copyleft.",
-     "people_say": "Repo has 5.9k stars but 256 open issues, which suggests it is no longer actively triaged.",
-     "links": {
-      "repo": "https://github.com/meituan/YOLOv6"
-     },
-     "community_links": []
-    },
-    {
-     "name": "DAMO-YOLO",
-     "org": "Alibaba DAMO (tinyvision)",
-     "kind": "neural-model",
-     "params": "1.4M-42M",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Detector found by neural architecture search, with Ns, Nm, Nl light models and T to L general models.",
-     "good_at": "Permissive licence and tiny light variants.",
-     "weak_at": "Last dated update April 2023; releases page is empty.",
-     "people_say": "Apache-2.0 is the main reason people choose it over Ultralytics in licence threads; development has stopped.",
-     "links": {
-      "repo": "https://github.com/tinyvision/DAMO-YOLO"
-     },
-     "community_links": []
-    },
-    {
      "name": "Detectron2",
      "org": "Meta AI",
      "kind": "library",
@@ -4114,11 +4013,14 @@
      "does": "Catalog of prebuilt, device-optimised vision models (YOLO, RF-DETR, D-FINE, OWLv2, SAM 2/3, Mask2Former) compiled for Snapdragon phones, PCs and IoT NPUs.",
      "good_at": "Ready-compiled models for Snapdragon NPUs; covers classification, detection, segmentation, pose and depth.",
      "weak_at": "Only useful on Qualcomm silicon; model licences are the original ones.",
-     "people_say": "Repo lists Samsung Galaxy S21-S25, Xiaomi and Snapdragon X Elite targets; no forum thread read in this pass.",
+     "people_say": "One thread asks how to get a .tflite file from Qualcomm AI Hub models, reporting that the export command offers no tflite target.",
      "links": {
       "repo": "https://github.com/qualcomm/ai-hub-models"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78909848"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenVINO Open Model Zoo",
@@ -4682,13 +4584,15 @@
      "does": "A 51M model that returns boxes, attributes and masks for described objects on phones and wearables.",
      "good_at": "Absolute size.",
      "weak_at": "New and untested independently.",
-     "people_say": "No independent reports yet.",
+     "people_say": "One thread asks whether the model can be fine-tuned; a reply says it was reportedly possible but no fine-tuning code has been released.",
      "links": {
       "hf": "https://huggingface.co/Cactus-Compute/mirage",
       "home": "https://cactuscompute.com/blog/mirage"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/Cactus-Compute/mirage/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Autodistill",
@@ -4951,12 +4855,16 @@
      "does": "YOLOv8-seg trained on SA-1B to emulate SAM's segment-everything mode at CNN speed, with text and box prompts via CLIP.",
      "good_at": "Very fast everything-segmentation on CPUs and NPUs (Qualcomm and ExecuTorch builds).",
      "weak_at": "AGPL-3.0; lower mask quality than SAM; repository last pushed July 2024.",
-     "people_say": "Still cited for edge deployment where SAM is too heavy.",
+     "people_say": "One commenter reports using FastSAM to split UI screenshots into segments before a language model describes each one, and says this works quite well. Another suggests FastSAM or a YOLO model as a simpler alternative to a heavier tool for finding faces.",
      "links": {
       "repo": "https://github.com/CASIA-LMC-Lab/FastSAM",
       "hf": "https://huggingface.co/qualcomm/FastSam-S"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40370833",
+      "https://news.ycombinator.com/item?id=40900200"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Segment Anything (SAM 1: ViT-B, L, H)",

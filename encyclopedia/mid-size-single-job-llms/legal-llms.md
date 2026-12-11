@@ -1,6 +1,6 @@
 # Legal LLMs
 
-*Family: [Mid-size single-job LLMs](README.md) · 15 entries · maturity: unsolved · researched 2026-12-02*
+*Family: [Mid-size single-job LLMs](README.md) · 16 entries · maturity: unsolved · researched 2026-12-10*
 
 Language models tuned for legal text to classify court documents, summarise and draft with legal vocabulary, or answer questions about statutes and cases.
 
@@ -26,6 +26,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 | [LegalEvolver-Qwen3-8B](#legalevolver-qwen3-8b) | neural-model | 5.5 GB | ≤16 GB | cpu, nvidia, apple, amd | not stated on the card | active |
 | [LegalOne-8B (and LegalOne-R1-8B)](#legalone-8b-and-legalone-r1-8b) | neural-model | 5.5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT | active |
 | [LegalParam](#legalparam) | neural-model | 2.2 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 tag (gated download) | active |
+| [Mizan-27B Turkish Legal LLM (Q4_K_M GGUF)](#mizan-27b-turkish-legal-llm-q4_k_m-gguf) | neural-model | 19.9 GB | 32 GB class | cpu, nvidia, amd, apple | cc-by-nc-4.0 | active |
 | [qwen-32B-legal (Q4_K_M)](#qwen-32b-legal-q4_k_m) | neural-model | 21.5 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | maintained |
 | [calme-2.3-legalkit-8b](#calme-23-legalkit-8b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Llama 3.1 licence | stale |
 | [Lawma 8B (also 360M and 135M)](#lawma-8b-also-360m-and-135m) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT | stale |
@@ -108,7 +109,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **Weak at:** Narrow task and language; no licence declared; research artefact.
 - **Research note (no link, unverified):** GGUFs were uploaded by mradermacher within days.
 - **Links:** [Hugging Face](https://huggingface.co/yxy919/LegalEvolver-Qwen3-8B) · [Repo](https://github.com/yxy-919/LegalEvolver)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 3 GitHub stars · 512 recent downloads
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This release supports research in legal retrieval and judgment prediction using Chinese criminal-case benchmarks.” [source](https://huggingface.co/yxy919/LegalEvolver-Qwen3-8B)
 
@@ -136,6 +137,17 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **Family** (as declared on Hugging Face): fine-tuned from [bharatgenai/Param-1-2.9B-Instruct](https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct)
 - **Popularity:** 11 Hugging Face likes · 64 recent downloads · licence on record: apache-2.0
 
+### Mizan-27B Turkish Legal LLM (Q4_K_M GGUF)
+
+**neural-model** · by AlicanKiraz0 (community) · 27B params · needs about 19.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: cc-by-nc-4.0 · released 2026-08 · active
+
+- **What it does:** A Turkish legal-domain model built on Qwen3.6-27B and distributed as a Q4_K_M GGUF file.
+- **Good at:** Turkish legal text at a size that fits a 24 GB GPU or a 32 GB unified-memory machine.
+- **Weak at:** The licence is non-commercial. This review did not check its legal output against Turkish sources.
+- **What people say:** One thread reports that the GGUF failed to load in LM Studio with a missing-tensor error, and the maintainer says a corrected file was published on the main branch. Users ask what data the fine-tune used, and the discussion gives only a brief description.
+- **Links:** [Hugging Face](https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF)
+- **Discussion:** [1](https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF/discussions/1) · [2](https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF/discussions/3)
+
 ### qwen-32B-legal (Q4_K_M)
 
 **neural-model** · by community (Nina2811aw) · 32B params · needs about 21.5 GB of memory (estimate) · runs on nvidia, apple, amd, cpu · licence: Apache-2.0 · released 2026-03 · maintained
@@ -156,7 +168,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **Weak at:** Old; no independent testing.
 - **Research note (no link, unverified):** 23 likes, tens of downloads for the base weights and about 1K for the GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/MaziyarPanahi/calme-2.3-legalkit-8b)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 23 Hugging Face likes · 66 recent downloads · licence on record: llama3.1
 
 ### Lawma 8B (also 360M and 135M)

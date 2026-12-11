@@ -562,11 +562,16 @@
      "does": "A survival library with a single PyPI release in April 2019 that bundled linear, tree and neural survival models.",
      "good_at": "Was a broad single-package option; now mainly seen in older tutorials.",
      "weak_at": "No release since 2019; dependencies are old, so use lifelines, scikit-survival or pycox.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "Users ask how to get point predictions, such as expected survival times, from a Cox model, since predict_survival returns survival curves, and how to interpret its output array. One thread reports an installation error on macOS whose compiler output includes Python C API deprecation notes.",
      "links": {
       "home": "https://pypi.org/project/pysurvival/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/67120861",
+      "https://stackoverflow.com/questions/65589991",
+      "https://stackoverflow.com/questions/77016718"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -820,11 +825,14 @@
      "does": "An early Python implementation of the conformal prediction framework for classification and regression, which many later libraries borrowed from.",
      "good_at": "A readable reference implementation.",
      "weak_at": "No push since March 2021; use MAPIE or crepes.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "One thread reports a 'data must be 1-dimensional' exception when calibrating an inductive conformal predictor on a pandas DataFrame.",
      "links": {
       "repo": "https://github.com/donlnz/nonconformist"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/62535931"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Fortuna (AWS)",
@@ -837,7 +845,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2022-11",
      "status": "superseded",
      "does": "A JAX-based uncertainty library with Bayesian and conformal methods for deep networks.",
      "good_at": "Joined calibration, conformal and Bayesian approaches under one roof for JAX users.",
@@ -1038,11 +1046,14 @@
      "does": "Attribution methods for PyTorch models (integrated gradients, layer and neuron attributions, saliency) for vision, text and tabular networks.",
      "good_at": "The standard toolkit for explaining PyTorch networks; works with the tabular deep nets above.",
      "weak_at": "Deep-model attribution only; explanations can be hard to validate.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "One thread reports an error when using Captum integrated gradients to find influential words in a BERT text classifier.",
      "links": {
       "repo": "https://github.com/meta-pytorch/captum"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79247672"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "DALEX",
@@ -1059,12 +1070,16 @@
      "does": "A model-agnostic toolbox for exploring a model: variable importance, partial dependence, break-down plots, fairness checks, with a Python and an R version.",
      "good_at": "A coherent explanation workflow with a book-length guide from the authors; also an R twin.",
      "weak_at": "GPL licence; less mindshare than SHAP.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "Two threads ask how to get SHAP beeswarm-style contribution plots for ranger random forest models in R. The askers say DALEX and related packages produced only simpler plots.",
      "links": {
       "repo": "https://github.com/ModelOriented/DALEX",
       "home": "https://pypi.org/project/dalex/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/65391767",
+      "https://stackoverflow.com/questions/65005700"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Shapash",
@@ -1081,12 +1096,17 @@
      "does": "Wraps SHAP and LIME into a web app and report that business users can read, with plain-language labels for features.",
      "good_at": "Presenting explanations to non-technical users with minimal code.",
      "weak_at": "Depends on SHAP underneath; opinionated layout.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "Users ask how to export SHAP local explanations to a DataFrame and how to publish a Shapash web app on the public internet. A pip install on Windows fails with an access-denied (WinError 5) error on permissions.",
      "links": {
       "repo": "https://github.com/MAIF/shapash",
       "home": "https://pypi.org/project/shapash/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/73339138",
+      "https://stackoverflow.com/questions/71599628",
+      "https://stackoverflow.com/questions/76565782"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OmniXAI",
@@ -1165,16 +1185,20 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2008",
      "status": "stale",
      "does": "Fits a sparse linear model over rules extracted from a tree ensemble, giving a short list of readable if-then rules.",
      "good_at": "Readable rule sets with decent accuracy; also available inside imodels.",
      "weak_at": "No push since 2023; imodels is the maintained route.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "Users ask how to read the rules and linear terms that RuleFit outputs for a binary classifier, and how to get per-rule interpretations and variable importance from the H2O implementation.",
      "links": {
       "repo": "https://github.com/christophM/rulefit"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/75089762",
+      "https://stackoverflow.com/questions/79557805"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -1389,12 +1413,15 @@
      "does": "Causal discovery and effect estimation for time series (PCMCI and relatives).",
      "good_at": "Time-series causal discovery with conditional-independence tests.",
      "weak_at": "GPL licence; tests can be slow for many variables or lags.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "One thread asks why a tuple index out of range error appears when generating time series with the tigramite toy structural causal process functions.",
      "links": {
       "repo": "https://github.com/jakobrunge/tigramite",
       "home": "https://pypi.org/project/tigramite/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78131881"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "scikit-uplift",
@@ -1433,12 +1460,16 @@
      "does": "Uplift modelling with a transformed-outcome approach and Qini-style evaluation.",
      "good_at": "Historic reference for the transformed-outcome method.",
      "weak_at": "Archived on GitHub; no release since 2019.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "Users ask whether pylift supports more than one treatment in uplift modelling. One thread reports that installing pylift in a Jupyter notebook fails after a git clone command is run as a notebook cell.",
      "links": {
       "repo": "https://github.com/wayfair/pylift",
       "home": "https://pypi.org/project/pylift/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/56433557",
+      "https://stackoverflow.com/questions/69151609"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "CausalNex",
@@ -2217,12 +2248,15 @@
      "does": "Physics-inspired symbolic regression that uses dimensional analysis and symmetries to break a problem into easier parts.",
      "good_at": "Rediscovering physics formulas from clean data; influential method.",
      "weak_at": "Slow and tied to clean, low-noise data; no push since July 2024.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "One commenter reports unreliable results, saying a small change to a code snippet broke it, and that they had a similar experience with AI Feynman.",
      "links": {
       "repo": "https://github.com/SJ001/AI-Feynman",
       "paper": "https://arxiv.org/abs/1905.11481"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37119189"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Deep Symbolic Optimization (DSO)",
@@ -2248,53 +2282,6 @@
       "https://github.com/dso-org/deep-symbolic-optimization/issues/62"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "NeSymReS (Neural Symbolic Regression that Scales)",
-     "org": "Sapienza University of Rome and collaborators (Biggio, Bendinelli et al.)",
-     "kind": "neural-model",
-     "params": "n/a (small transformer)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-06",
-     "status": "stale",
-     "does": "A transformer pretrained on millions of synthetic equations that proposes a formula from data points in one pass, with pretrained weights on Hugging Face.",
-     "good_at": "Fast inference once trained, with downloadable weights for small input dimensions.",
-     "weak_at": "Limited to the equation families and sizes it was pretrained on; weak on noisy or high-dimensional data.",
-     "people_say": "No community thread was read for this entry.",
-     "links": {
-      "repo": "https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales",
-      "hf": "https://huggingface.co/TommasoBendinelli/NeuralSymbolicRegressionThatScales",
-      "paper": "https://arxiv.org/abs/2106.06427"
-     },
-     "community_links": []
-    },
-    {
-     "name": "End-to-end symbolic regression with transformers (E2E)",
-     "org": "Meta AI (FAIR)",
-     "kind": "neural-model",
-     "params": "n/a (transformer, tens of millions)",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-04",
-     "status": "superseded",
-     "does": "A transformer that predicts the whole formula including constants, then refines the constants with a numeric optimiser.",
-     "good_at": "A baseline for pretrained SR models with accessible training code.",
-     "weak_at": "The GitHub repo is archived and has had no push since 2022.",
-     "people_say": "No community thread was read for this entry.",
-     "links": {
-      "repo": "https://github.com/facebookresearch/symbolicregression",
-      "paper": "https://arxiv.org/abs/2204.10532"
-     },
-     "community_links": []
     },
     {
      "name": "TPSR (Transformer-based Planning for Symbolic Regression)",
@@ -2528,12 +2515,16 @@
      "does": "A how-to-guide-driven entity matching toolkit with blocking, feature generation and machine-learning matchers on pandas.",
      "good_at": "Careful end-to-end workflow with debugging tools.",
      "weak_at": "Last release February 2024; pandas-bound scale.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "Several threads report a PyQt4 ImportError when using the labelling step, and a ModuleNotFoundError for py_entitymatching when installed in PyCharm.",
      "links": {
       "repo": "https://github.com/anhaidgroup/py_entitymatching",
       "home": "https://pypi.org/project/py-entitymatching/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/41944134",
+      "https://stackoverflow.com/questions/69162951"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "pyJedAI",
@@ -2573,11 +2564,15 @@
      "does": "Very fast fuzzy string metrics (Levenshtein, Jaro-Winkler, token set ratio) in C++ with a Python API, used as the comparison step in many matching pipelines.",
      "good_at": "The quick way to compare names and addresses at scale; a building block for custom linkage.",
      "weak_at": "String similarity only; no blocking, clustering or learning.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "Commenters describe it as a clean C and Python integration whose algorithms are easy to check against published pseudocode, and say it is a lot faster than fuzzywuzzy, which it can be swapped in for.",
      "links": {
       "repo": "https://github.com/rapidfuzz/RapidFuzz"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41187129",
+      "https://news.ycombinator.com/item?id=26259678"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "libpostal",
@@ -2811,12 +2806,16 @@
      "does": "Builds nonlinear features (products, ratios, powers, logs) with physical units awareness and selects a sparse set for a linear model.",
      "good_at": "Interpretable, formula-like features that keep a linear model readable.",
      "weak_at": "Last release July 2024; slower on many features.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "Users report a ValueError ('truth value of an array with more than one element') when calling AutoFeatRegressor on NumPy inputs. One thread asks why negative values cause problems when scoring autofeat output with SelectKBest and chi2.",
      "links": {
       "repo": "https://github.com/cod3licious/autofeat",
       "home": "https://pypi.org/project/autofeat/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/64596532",
+      "https://stackoverflow.com/questions/64576838"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "featurewiz",
@@ -2833,12 +2832,15 @@
      "does": "One-line feature selection and engineering using SULOV and recursive XGBoost, aimed at quick tabular baselines.",
      "good_at": "Minimal-code way to prune features and add simple engineered ones.",
      "weak_at": "Last release February 2025; opinionated pipeline.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "One thread reports an AttributeError ('Adam' object has no attribute 'get_weights') in Keras cross-validation that began after featurewiz was installed with conda.",
      "links": {
       "repo": "https://github.com/AutoViML/featurewiz",
       "home": "https://pypi.org/project/featurewiz/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/74761791"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "CAAFE",

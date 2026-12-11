@@ -199,7 +199,9 @@
      "good_at": "Already in the pipeline if you use spaCy; parser boundaries handle some unpunctuated text.",
      "weak_at": "Parser-based splitting is slow compared with dedicated splitters and inherits parser errors.",
      "people_say": "Common default in spaCy-based stacks; people swap in pySBD or SaT when spaCy splits wrongly.",
-     "links": {},
+     "links": {
+      "home": "https://spacy.io"
+     },
      "community_links": []
     },
     {
@@ -383,7 +385,9 @@
      "good_at": "Extremely small and fast; the default document-level ID in many data pipelines.",
      "weak_at": "No span or token-level output; limited to 176 languages.",
      "people_say": "No threads read in this pass; GlotLID positions itself as the wider-coverage successor.",
-     "links": {},
+     "links": {
+      "home": "https://fasttext.cc/docs/en/language-identification.html"
+     },
      "community_links": []
     }
    ],
@@ -668,28 +672,6 @@
       "https://github.com/Babelscape/rebel/issues/23"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "ReFinED",
-     "org": "Amazon Science",
-     "kind": "neural-model",
-     "params": "single Transformer; not stated",
-     "footprint_gb": 4,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "Single-pass mention detection, fine-grained typing (1,000+ classes) and disambiguation against Wikipedia/Wikidata; a variant also tags numbers and dates.",
-     "good_at": "Speed on web-scale text; permissive licence; GPU optional (the README times AIDA test at about 30 seconds on CPU).",
-     "weak_at": "Last news entry is November 2022; English-only; 18 open issues.",
-     "people_say": "The README claims it is cheap enough for web-scale processing; there is little recent discussion and the repo appears dormant.",
-     "links": {
-      "repo": "https://github.com/amazon-science/ReFinED"
-     },
-     "community_links": []
     },
     {
      "name": "SpEL",
@@ -1059,27 +1041,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "neuralcoref",
-     "org": "Hugging Face",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2018",
-     "status": "superseded",
-     "does": "spaCy 2.x extension giving English coreference with a pretrained model.",
-     "good_at": "Historically easy to install for spaCy 2.",
-     "weak_at": "Archived; tied to old spaCy and Python; English only.",
-     "people_say": "Repository is archived and read-only.",
-     "links": {
-      "repo": "https://github.com/huggingface/neuralcoref"
-     },
-     "community_links": []
-    },
-    {
      "name": "Inline coreference Qwen fine-tunes (lattice-nlp)",
      "org": "lattice-nlp (community)",
      "kind": "neural-model",
@@ -1254,28 +1215,6 @@
      "people_say": "About 250 stars; 5 open issues; people use it as a reference implementation.",
      "links": {
       "repo": "https://github.com/achernodub/targer"
-     },
-     "community_links": []
-    },
-    {
-     "name": "roberta-argument (chkla)",
-     "org": "community (chkla)",
-     "kind": "neural-model",
-     "params": "about 125M",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "not listed",
-     "released": "2021",
-     "status": "stale",
-     "does": "RoBERTa classifier that tags a sentence as an argument type.",
-     "good_at": "Quick sentence-level argument detection.",
-     "weak_at": "Training data domain unknown from listing.",
-     "people_say": "Modest use with 16 likes.",
-     "links": {
-      "hf": "https://huggingface.co/chkla/roberta-argument"
      },
      "community_links": []
     },
@@ -1506,7 +1445,9 @@
      "good_at": "Long texts, small corpora, interpretable results.",
      "weak_at": "Topic confounds and short texts.",
      "people_say": "Stylo and faststylometry both build on this family.",
-     "links": {},
+     "links": {
+      "home": "https://cran.r-project.org/package=stylo"
+     },
      "community_links": []
     },
     {
@@ -1809,7 +1750,9 @@
      "good_at": "Mixing rules with part-of-speech and dictionary lookups; combining with statistical NER.",
      "weak_at": "Not a normaliser: you write the value conversion yourself.",
      "people_say": "Common complement to Duckling or dateparser in spaCy stacks.",
-     "links": {},
+     "links": {
+      "home": "https://spacy.io/usage/rule-based-matching"
+     },
      "community_links": []
     }
    ],

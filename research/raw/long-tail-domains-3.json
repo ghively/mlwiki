@@ -844,12 +844,15 @@
      "does": "A non-local means denoiser in OpenCV for gray and colour images and image sequences, a permissively licensed classical option you can call in one line.",
      "good_at": "Dependency-free denoise inside any OpenCV pipeline; fine for light noise and for preprocessing before OCR or detection.",
      "weak_at": "Softens fine detail and needs a hand-tuned strength.",
-     "people_say": "No substantial fresh community discussion found.",
+     "people_say": "Users report that the output looks unchanged after calling fastNlMeansDenoising on a grayscale image, and ask whether a faster alternative such as Gaussian blur would work for real-time use.",
      "links": {
       "repo": "https://github.com/opencv/opencv"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://stackoverflow.com/questions/37915358",
+      "https://stackoverflow.com/questions/36254219"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Intel Open Image Denoise (OIDN)",
@@ -1135,29 +1138,6 @@
       "https://news.ycombinator.com/item?id=46466134"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "MIRNet and MIRNet-v2",
-     "org": "Syed Waqas Zamir et al. (Inception Institute)",
-     "kind": "neural-model",
-     "params": "~6M (MIRNet-v2)",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "custom academic licence (GitHub shows no standard licence); treat as non-commercial",
-     "released": "2020",
-     "status": "stale",
-     "does": "Multi-scale residual network for denoising, low-light enhancement and deblurring; the Keras example port made it the common tutorial model for low-light enhancement.",
-     "good_at": "Joint low-light and denoise in one small network; easy Keras tutorial path.",
-     "weak_at": "Superseded by Restormer, NAFNet and Retinexformer; repository untouched since 2024-04.",
-     "people_say": "Mostly encountered through the keras-io low-light tutorial (dozens of Hub likes) rather than fresh discussion.",
-     "links": {
-      "repo": "https://github.com/swz30/MIRNetv2",
-      "hf": "https://huggingface.co/keras-io/lowlight-enhance-mirnet"
-     },
-     "community_links": []
     },
     {
      "name": "CAREamics (Noise2Void, N2V2, CARE)",
@@ -1601,28 +1581,6 @@
       "https://github.com/Walter0807/MotionBERT/issues/16"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "OpenPifPaf",
-     "org": "VITA lab, EPFL (Sven Kreiss)",
-     "kind": "neural-model",
-     "params": "small (ResNet / ShuffleNet backbones)",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "AGPL-3.0-or-later (commercial terms offered separately)",
-     "released": "2019-02",
-     "status": "stale",
-     "does": "Bottom-up pose estimator that predicts body, foot and animal keypoints with part-association fields, built for crowded scenes.",
-     "good_at": "Many people in one frame without a person detector.",
-     "weak_at": "No push since 2024-08; AGPL licence; outclassed in speed by RTMO and YOLO pose.",
-     "people_say": "Still cited in research and some sports tools but rarely chosen for new fitness apps.",
-     "links": {
-      "repo": "https://github.com/openpifpaf/openpifpaf"
-     },
-     "community_links": []
     }
    ],
    "watch": [
@@ -3384,33 +3342,6 @@
       "hf": "https://huggingface.co/WintsWorks/gemma-4-e4b-tutor-GGUF"
      },
      "community_links": []
-    },
-    {
-     "name": "T5 question generation (valhalla, patil-suraj, iarfmoose, mrm8488)",
-     "org": "community",
-     "kind": "neural-model",
-     "params": "60M (small) to 220M (base)",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "MIT (valhalla and the question_generation repo); others Apache-2.0 or unstated",
-     "released": "2020",
-     "status": "stale",
-     "does": "Fine-tuned T5 models that extract answer spans and write questions from a passage (answer-aware and end-to-end), the classic cheap quiz generators.",
-     "good_at": "CPU-only generation of simple factual questions from a paragraph.",
-     "weak_at": "Factual short questions only, brittle pipelines and English; fine-tuned on SQuAD so distractors and higher-order questions are not covered.",
-     "people_say": "The pipeline repo's most discussed issues are crashes when the extracted answer text no longer matches the sentence because of whitespace or encoding changes, a fragility many users hit.",
-     "links": {
-      "hf": "https://huggingface.co/valhalla/t5-base-qg-hl",
-      "repo": "https://github.com/patil-suraj/question_generation"
-     },
-     "community_links": [
-      "https://github.com/patil-suraj/question_generation/issues/11",
-      "https://github.com/patil-suraj/question_generation/issues/78"
-     ]
     },
     {
      "name": "MQAG and distractor models (potsawee T5-large, BART, T5 distractors)",

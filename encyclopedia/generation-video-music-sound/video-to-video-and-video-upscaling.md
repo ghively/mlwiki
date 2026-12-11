@@ -1,6 +1,6 @@
 # Video-to-video and video upscaling
 
-*Family: [Generation: video, music & sound](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Generation: video, music & sound](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-10*
 
 Restores, upscales or re-renders existing video: super-resolution, denoising, style or object editing, camera-path changes.
 
@@ -23,10 +23,12 @@ No open model yet restores very long footage without large system RAM or flicker
 | [FlashVSR v1.1](#flashvsr-v11) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Kandinsky 6.0 VSR 2.0 (distilled 2-step)](#kandinsky-60-vsr-20-distilled-2-step) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | active |
 | [Lanczos / bicubic resampling (FFmpeg scale, libplacebo)](#lanczos--bicubic-resampling-ffmpeg-scale-libplacebo) | classical-method | 1 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | LGPL/GPL (FFmpeg); LGPL (libplacebo) | maintained |
-| [Lucy Edit Dev](#lucy-edit-dev) | neural-model | ? | ? | nvidia | Lucy Edit Dev non-commercial licence | maintained |
+| [Lucy Edit Dev](#lucy-edit-dev) | neural-model | 24 GB | 32 GB class | nvidia | Lucy Edit Dev non-commercial licence | maintained |
+| [Minimax H3 Latent Upscaler (2D and 3D conv variants)](#minimax-h3-latent-upscaler-2d-and-3d-conv-variants) | neural-model | 0.8 GB | ≤16 GB |  | Apache-2.0 | active |
 | [Open-H3-Regenerate-2K](#open-h3-regenerate-2k) | neural-model | ? | ? | nvidia | Mixed: MiniMax H3 Community License for refiner, VAE and base; other parts under their own licences | active |
 | [Real-ESRGAN (video via ffmpeg / ncnn)](#real-esrgan-video-via-ffmpeg--ncnn) | neural-model | 2 GB | ≤16 GB | nvidia, amd, apple, cpu, phone | BSD-3-Clause | maintained |
 | [ReCamMaster](#recammaster) | neural-model | 12 GB | ≤16 GB | nvidia | MIT (code) / Apache-2.0 (Hub model) | maintained |
+| [RelayVSR (streaming 2x and 4x video super-resolution)](#relayvsr-streaming-2x-and-4x-video-super-resolution) | neural-model | 6.2 GB | ≤16 GB |  | Apache-2.0 | active |
 | [SeedVR2 (3B and 7B)](#seedvr2-3b-and-7b) | neural-model | 10 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [Video2X](#video2x) | tool-app | 2 GB | ≤16 GB | nvidia, amd, cpu | AGPL-3.0 | maintained |
 | [Waifu2x-Extension-GUI](#waifu2x-extension-gui) | tool-app | 2 GB | ≤16 GB | nvidia, amd, cpu | Free for personal use only (custom licence; not open source) | active |
@@ -93,12 +95,13 @@ No open model yet restores very long footage without large system RAM or flicker
 - **Good at:** Predictable, no hallucination, essentially free in CPU/GPU cost, stable for batch pipelines.
 - **Weak at:** Cannot recover detail; looks soft at 2x or more and shows ringing on sharp edges.
 - **What people say:** In the Anime4K Hacker News thread commenters compare every neural upscaler against plain bilinear or pixel-doubling, which is why Lanczos/bicubic stays the control baseline.
+- **Links:** [Home](https://ffmpeg.org/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=20698721)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43225542) · [2](https://news.ycombinator.com/item?id=14715096)
 
 ### Lucy Edit Dev
 
-**neural-model** · by Decart AI · 5B (Wan2.2 5B base) params · memory need unknown · runs on nvidia · licence: Lucy Edit Dev non-commercial licence · released 2025-09 · maintained
+**neural-model** · by Decart AI · 5B (Wan2.2 5B base) params · needs about 24 GB of memory (estimate) · runs on nvidia · licence: Lucy Edit Dev non-commercial licence · released 2025-09 · maintained
 
 - **What it does:** Instruction-guided video editor: give it a clip and a text prompt and it changes outfits, accessories, objects or style while keeping the original motion and composition; 81 frames at 480x832.
 - **Good at:** Clothing and accessory swaps; keeps motion and framing; small 5B backbone so it should fit 16 GB with offload.
@@ -106,6 +109,17 @@ No open model yet restores very long footage without large system RAM or flicker
 - **Research note (no link, unverified):** Card read directly: the authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best.
 - **Links:** [Hugging Face](https://huggingface.co/decart-ai/Lucy-Edit-Dev)
 - **Popularity:** 371 Hugging Face likes · 186 recent downloads · licence on record: other
+
+### Minimax H3 Latent Upscaler (2D and 3D conv variants)
+
+**neural-model** · by LBH-123-AI (community) · 0.18B (2D v1) and 0.35B (3D v1) params · needs about 0.8 GB of memory (estimate) · licence: Apache-2.0 · released 2026-08 · active
+
+- **What it does:** Upscales video in the MiniMax-H3 latent space, so it works on H3 latents rather than on decoded pixels. The 2D variant offers six selectable sharpness tiers, and a 3D variant is also released.
+- **Good at:** Very small footprint and a choice of sharpness tiers in the 2D variant.
+- **Weak at:** It only acts on MiniMax-H3 latents, so it does nothing alone. It is a community release, and the companion ComfyUI node is the documented way to run it.
+- **What people say:** Users ask for a sample ComfyUI workflow, and the author shares one that needs custom nodes. One user reports faster and sharper results than an 8-step native run, while another reports a VRAM spike that nearly halts generation for a 15-second video. Others report shape mismatch errors when a reference image is added, and one commenter says the face looks less clear than the original.
+- **Links:** [Hugging Face](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler)
+- **Discussion:** [1](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/discussions/4) · [2](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/discussions/8) · [3](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/discussions/6) · [4](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/discussions/3)
 
 ### Open-H3-Regenerate-2K
 
@@ -143,6 +157,17 @@ No open model yet restores very long footage without large system RAM or flicker
 - **Links:** [Hugging Face](https://huggingface.co/KlingTeam/ReCamMaster-Wan2.1) · [Repo](https://github.com/KlingAIResearch/ReCamMaster)
 - **Discussion:** [1](https://github.com/KlingAIResearch/ReCamMaster/issues/11) · [2](https://github.com/KlingAIResearch/ReCamMaster/issues/23) · [3](https://github.com/KlingAIResearch/ReCamMaster/issues/42) · [4](https://github.com/KlingAIResearch/ReCamMaster/issues/26) · [5](https://github.com/KlingAIResearch/ReCamMaster/issues/48) · [6](https://github.com/KlingAIResearch/ReCamMaster/issues/25)
 - **Popularity:** 1,911 GitHub stars · 23 Hugging Face likes · licence on record: apache-2.0
+
+### RelayVSR (streaming 2x and 4x video super-resolution)
+
+**neural-model** · by kopper (community author); ComfyUI files repackaged by Comfy-Org · about 5B reference generator (adapted from Wan2.2 TI2V 5B) plus a light VSR network params · needs about 6.2 GB of memory (estimate) · licence: Apache-2.0 · released 2026-10 · active
+
+- **What it does:** Streaming video super-resolution that uses a large generative model to produce sparse reference frames and a lightweight network to upscale the rest of the video. The ComfyUI repackage ships int8 files for a 4x model and a 2x variant.
+- **Good at:** Streaming operation, because the heavy generator only runs on sparse reference frames rather than on every frame.
+- **Weak at:** The reference generator is a 5B model, so a full run needs more than the quantized file alone. Hardware support is not listed on the model card.
+- **What people say:** One user asks for a workflow to run the model, and a reply points to a ComfyUI pull request.
+- **Links:** [Hugging Face](https://huggingface.co/kopper/RelayVSR)
+- **Discussion:** [1](https://huggingface.co/kopper/RelayVSR/discussions/2)
 
 ### SeedVR2 (3B and 7B)
 

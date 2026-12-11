@@ -1,6 +1,6 @@
 # Document OCR and parsing (small VLMs)
 
-*Family: [Documents & text](README.md) · 48 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 50 entries · maturity: moving-fast · researched 2026-12-02*
 
 Turns a page image or PDF into structured text (Markdown, HTML tables, LaTeX math, sometimes JSON with boxes and reading order) using one compact vision-language model instead of a chain of separate OCR tools.
 
@@ -21,7 +21,9 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 | [Chandra OCR 2](#chandra-ocr-2) | neural-model | 5 GB | ≤16 GB | nvidia, apple | OpenRAIL-M style (modified); free for research, personal use and organisations under a revenue and funding threshold, not for competing with Datalab's API | active |
 | [DeepSeek-OCR-2](#deepseek-ocr-2) | neural-model | 4 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | maintained |
 | [Docling](#docling) | library | 3 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
+| [Dolphin-v2](#dolphin-v2) | neural-model | 9 GB | ≤16 GB | nvidia | Qwen Research License Agreement (LICENSE file in the repository; research and non-commercial terms). No licence field on the model card. | active |
 | [dots.mocr](#dotsmocr) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
+| [Falcon-OCR](#falcon-ocr) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [FireRed-OCR](#firered-ocr) | neural-model | 2.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)](#gemma-3-27b-it-qat-q4_0--q5_k_m) | neural-model | 19 GB | 32 GB class | nvidia, apple, amd, cpu | Gemma | active |
 | [GLM-OCR](#glm-ocr) | neural-model | 1.5 GB | ≤16 GB | nvidia, amd, apple, cpu, browser | MIT | active |
@@ -107,6 +109,16 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **How it works, from the project's page** (picked by a model, not rewritten): “Docling simplifies document processing by parsing diverse formats — including advanced PDF understanding — and providing seamless integrations with the generative AI ecosystem.” [source](https://github.com/docling-project/docling)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50711685) · [2](https://news.ycombinator.com/item?id=50232417) · [3](https://github.com/docling-project/docling/issues/3910)
 
+### Dolphin-v2
+
+**neural-model** · by ByteDance · 3.8B params · needs about 9 GB of memory (estimate) · runs on nvidia · licence: Qwen Research License Agreement (LICENSE file in the repository; research and non-commercial terms). No licence field on the model card. · released 2025-12 · active
+
+- **What it does:** A universal document parsing vision-language model built on a Qwen2.5-VL architecture. It classifies a page as digital-born or photographed, lays out its elements, and parses text, tables, formulas and code blocks into structured output.
+- **Good at:** Mixed digital and photographed pages in one model, with a two-stage layout-then-parse design; the model card lists 21 element categories, including code blocks and formulas.
+- **Weak at:** Licence terms are unclear for commercial use. The model card does not report independent evaluation, and no local test was run for this entry.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ByteDance/Dolphin-v2)
+
 ### dots.mocr
 
 **neural-model** · by dots studio (rednote-hilab) · 3.0B params · needs about 4 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: MIT · released 2026-03 · active
@@ -118,6 +130,18 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **Links:** [Hugging Face](https://huggingface.co/dots-studio/dots.mocr) · [Repo](https://github.com/rednote-hilab/dots.mocr) · [Paper](https://arxiv.org/abs/2603.13032v1)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49365625) · [2](https://news.ycombinator.com/item?id=45640594)
 - **Popularity:** 427 GitHub stars · 204 Hugging Face likes · 58,491 recent downloads · licence on record: mit
+
+### Falcon-OCR
+
+**neural-model** · by Technology Innovation Institute (TII) · 270M params · needs about 1.3 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2026-02 · maintained
+
+- **What it does:** A 270M-parameter early-fusion vision-language model for document OCR. Given a page image it outputs plain text, LaTeX for formulas or HTML for tables, and switches task by prompt.
+- **Good at:** Very small footprint for a document VLM. The model card says version 1.5 (updated 2026-09) targets complex tables, handwriting and degraded or historical scans.
+- **Weak at:** Multi-page and layout-heavy pages are not described on the model card. Figures come from the model card only; no local test was run for this entry.
+- **What people say:** Users ask whether the Arabic variant can be run on premises under its license, and ask for fine-tuning scripts, which the maintainers say are coming. One thread from a PaddleOCR researcher asks the project to credit the PP-DocLayoutV3 layout model it builds on.
+- **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-OCR) · [Paper](https://arxiv.org/pdf/2603.27365)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-OCR/discussions/17) · [2](https://huggingface.co/tiiuae/Falcon-OCR/discussions/10) · [3](https://huggingface.co/tiiuae/Falcon-OCR/discussions/11)
+- **Popularity:** 180 Hugging Face likes · 5,250 recent downloads · licence on record: apache-2.0
 
 ### FireRed-OCR
 
@@ -139,9 +163,10 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses this quantised build for README generation and likes it. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45778011) · [2](https://news.ycombinator.com/item?id=45775449)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
 
 ### GLM-OCR
@@ -347,9 +372,10 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter building a streaming voice pipeline says they use this model as the LLM and that it works well for their use case. Another comment says it works well as the LLM after switching from Nemotron 3.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46752256) · [2](https://news.ycombinator.com/item?id=46742667)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### MonkeyOCR v2
@@ -359,8 +385,9 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Compact multilingual parser (17 languages) with a 0.1B ViT and 0.6B LLM exposed through a /parse endpoint; the B model has DFlash acceleration and CPU inference was added in August.
 - **Good at:** Very small, Apache licence, CLI plus FastAPI server.
 - **Weak at:** Self-reported results only; little third-party testing.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether it can be served with vLLM or SGLang, and a reply says yes, after registering the model with the server.
 - **Links:** [Hugging Face](https://huggingface.co/zenosai/MonkeyOCRv2-B-Parsing)
+- **Discussion:** [1](https://huggingface.co/zenosai/MonkeyOCRv2-B-Parsing/discussions/4)
 - **Popularity:** 21 Hugging Face likes · 47,950 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The current release has been evaluated on document parsing, document understanding, text recognition, formula recognition, text detection, document tampering detection, and overlapping-text segmentation.” “Beyond these evaluated tasks, the encoder may also be useful for text-rich scenarios such as scientific papers, historical documents, medical reports, charts and tables, and remote-sensing maps or reports.” [source](https://huggingface.co/zenosai/MonkeyOCRv2-B-Parsing)
 
@@ -499,8 +526,9 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** 4B-class end-to-end model that goes beyond transcription to chart understanding, document QA and key-information extraction in 192 languages from one prompt-driven backbone.
 - **Good at:** Understanding tasks (charts, KIE, DocQA) in the same model as parsing; GGUF builds from llama.cpp maintainers.
 - **Weak at:** Heavier than the 1B-class leaders; about 9.5 GB in BF16.
-- **Research note (no link, unverified):** A 2026 guide calls it the pick when you want extraction and understanding, not just transcription.
+- **What people say:** Users ask which transformers and vLLM versions to pin, and a maintainer explains that vLLM's default skip_special_tokens setting drops the grounding coordinate tokens from the output. One serve run fails with a tuple-division TypeError that a newer vLLM release resolves. Users also ask how to run it under Ollama or llama.cpp, one thread reports that a GGUF build does not accept images, and another reports weak Hindi and English recognition on handwriting-style images.
 - **Links:** [Hugging Face](https://huggingface.co/baidu/Qianfan-OCR) · [Paper](https://arxiv.org/abs/2603.13398)
+- **Discussion:** [1](https://huggingface.co/baidu/Qianfan-OCR/discussions/8) · [2](https://huggingface.co/baidu/Qianfan-OCR/discussions/15) · [3](https://huggingface.co/baidu/Qianfan-OCR/discussions/2) · [4](https://huggingface.co/baidu/Qianfan-OCR/discussions/7)
 - **Popularity:** 881 Hugging Face likes · 15,737 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Qianfan-OCR is a 4B-parameter end-to-end document intelligence model developed by the Baidu Qianfan Team.” “It unifies document parsing, layout analysis, and document understanding within a single vision-language architecture.” [source](https://huggingface.co/baidu/Qianfan-OCR)
 
@@ -511,9 +539,10 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** MoE vision-language model; only 3B parameters active so it reads pages much faster than a dense 32B at similar memory.
 - **Good at:** Fast page-to-Markdown and table extraction on 24 GB cards or 32 GB Macs.
 - **Weak at:** Less accurate than the dense 32B on hard layouts.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-VL-32B-Instruct (Q4_K_M)
@@ -548,9 +577,10 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Thai and English document OCR models; the 2B is fine-tuned from Infinity-Parser2-Flash and a 0.8B GGUF exists.
 - **Good at:** Thai documents, which general OCR models handle poorly.
 - **Weak at:** Language-specific.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that a Thai abbreviation is read as a different word when it follows Thai text, because the language prior overrides the image.
 - **Links:** [Hugging Face](https://huggingface.co/typhoon-ai/typhoon-ocr2-2b)
 - **Family** (as declared on Hugging Face): fine-tuned from [Infinity-Parser2-Flash](../documents-text/document-ocr-and-parsing-small-vlms.md#infinity-parser2-flash)
+- **Discussion:** [1](https://huggingface.co/typhoon-ai/typhoon-ocr2-2b/discussions/1)
 - **Popularity:** 20 Hugging Face likes · 3,058 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Typhoon OCR V2 2B is a document parser for Thai and English.” [source](https://huggingface.co/typhoon-ai/typhoon-ocr2-2b)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The model answers free-form questions about a document and also handles document classification, key-information extraction to JSON and chart-to-data tasks.” [source](https://huggingface.co/typhoon-ai/typhoon-ocr2-2b)
@@ -663,9 +693,10 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Earlier 32B vision-language model with document parsing and structured JSON output trained in.
 - **Good at:** Invoices, forms, charts to JSON.
 - **Weak at:** Superseded by Qwen3-VL-32B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter ran the MLX 4-bit build locally with mlx-vlm and called its image description output very impressive.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/Qwen_Qwen2.5-VL-32B-Instruct-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen2.5-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct)
+- **Family** (as declared on Hugging Face): quantized from [Qwen2.5-VL-32B-Instruct](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen25-vl-32b-instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43466028)
 - **Popularity:** 8 Hugging Face likes · 76,358 recent downloads · licence on record: apache-2.0
 
 ### SmolDocling-256M-preview

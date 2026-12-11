@@ -26,14 +26,14 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 | [Fast-dLLM v2 (1.5B and 7B)](#fast-dllm-v2-15b-and-7b) | neural-model | 1.5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [FLUNG 8B](#flung-8b) | neural-model | 18 GB | 32 GB class | nvidia | CC BY-NC 4.0 (non-commercial research use) | active |
 | [LFM2.5-Encoder-350M-Diffusion](#lfm25-encoder-350m-diffusion) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple, phone | LFM Open Licence 1.0 (custom) | active |
-| [LLaDA-8B Core ML port (mlboydaisuke)](#llada-8b-core-ml-port-mlboydaisuke) | neural-model | ? | ? | apple, phone | Apache-2.0 | active |
+| [LLaDA-8B Core ML port (mlboydaisuke)](#llada-8b-core-ml-port-mlboydaisuke) | neural-model | 6.3 GB | ≤16 GB | apple, phone | Apache-2.0 | active |
 | [LLaDA-8B-Instruct](#llada-8b-instruct) | neural-model | 5.5 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [LLaDA-MoE-7B-A1B-Instruct](#llada-moe-7b-a1b-instruct) | neural-model | 4.5 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | maintained |
 | [LLaDA2.1-mini (and 2.0-mini)](#llada21-mini-and-20-mini) | neural-model | 10 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [Nemotron-Labs-Diffusion (3B, 8B, 14B)](#nemotron-labs-diffusion-3b-8b-14b) | neural-model | 2.5 GB | ≤16 GB | nvidia, cpu | NVIDIA Open Model License | active |
 | [SDAR (1.7B, 4B, 8B, 30B-A3B)](#sdar-17b-4b-8b-30b-a3b) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Stable-DiffCoder-8B-Instruct](#stable-diffcoder-8b-instruct) | neural-model | 5.5 GB | ≤16 GB | nvidia, cpu | MIT | active |
-| [W1-4B-dLLM-Base](#w1-4b-dllm-base) | neural-model | ? | ? | cpu, nvidia, amd, apple | not stated on card | early |
+| [W1-4B-dLLM-Base](#w1-4b-dllm-base) | neural-model | 9 GB | ≤16 GB | cpu, nvidia, amd, apple | not stated on card | active |
 | [WeDLM-8B-Instruct](#wedlm-8b-instruct) | neural-model | 5.5 GB | ≤16 GB | nvidia | Apache-2.0 (card); GitHub lists 'other' | maintained |
 | [CoDA-1.7B-Instruct](#coda-17b-instruct) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 (non-commercial) | stale |
 
@@ -126,8 +126,9 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 - **What it does:** Chat and general text generation by drafting 128-token blocks as noise and refining them in parallel, rather than one token at a time.
 - **Good at:** Math, code and instruction following at open-source diffusion-model level; decodes several tokens per forward pass.
 - **Weak at:** Not for commercial or production use; the authors describe it as a research artifact.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether it can be used for LaTeX editing and code fixing, and the authors reply that it was post-trained for chat and can be prompted for both.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/flung-8b)
+- **Discussion:** [1](https://huggingface.co/black-forest-labs/flung-8b/discussions/4)
 
 ### LFM2.5-Encoder-350M-Diffusion
 
@@ -144,7 +145,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 
 ### LLaDA-8B Core ML port (mlboydaisuke)
 
-**neural-model** · by mlboydaisuke (community) · 8B params · memory need unknown · runs on apple, phone · licence: Apache-2.0 · released 2026-06 · active
+**neural-model** · by mlboydaisuke (community) · 8B params · needs about 6.3 GB of memory (estimate) · runs on apple, phone · licence: Apache-2.0 · released 2026-06 · active
 
 - **What it does:** Core ML conversion of LLaDA-8B for Apple devices, one of the few diffusion LMs outside CUDA/PyTorch stacks.
 - **Good at:** Running a diffusion LM on-device on Apple silicon.
@@ -233,7 +234,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 
 ### W1-4B-dLLM-Base
 
-**neural-model** · by WhaletechAI · 4B params · memory need unknown · runs on cpu, nvidia, amd, apple · licence: not stated on card · released 2026-04 · early
+**neural-model** · by WhaletechAI · 4B params · needs about 9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: not stated on card · released 2026-04 · active
 
 - **What it does:** Base 4B diffusion language model from a new lab, with a 31B-A3B preview sibling (MIT) announced in 2026-07.
 - **Good at:** Another from-scratch dLLM at a small size.
@@ -262,8 +263,9 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 - **What it does:** Lightweight code diffusion model with bidirectional context for completion and infilling.
 - **Good at:** Tiny code-diffusion experiments.
 - **Weak at:** Non-commercial, a v0 release.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports gibberish output from a Swift/MLX reimplementation and asks whether the weights are corrupted; the maintainer asks for the transformers version and suggests an older release.
 - **Links:** [Hugging Face](https://huggingface.co/Salesforce/CoDA-v0-Instruct) · [Paper](https://huggingface.co/papers/2510.03270)
+- **Discussion:** [1](https://huggingface.co/Salesforce/CoDA-v0-Instruct/discussions/5)
 - **Popularity:** 60 Hugging Face likes · 306 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Welcome to CoDA, Salesforce AI Research's diffusion-based language model designed for powerful code generation and bidirectional context understanding, presented in the paper CoDA: Coding LM via Diffusion Adaptation.” “CoDA leverages discrete diffusion processes to enable understanding of both past and future tokens, making it uniquely suited for code completion and generation tasks where context flows in both directions.” [source](https://huggingface.co/Salesforce/CoDA-v0-Instruct)
 

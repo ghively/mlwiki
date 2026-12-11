@@ -1,6 +1,6 @@
 # Summarization
 
-*Family: [Documents & text](README.md) · 40 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 39 entries · maturity: moving-fast · researched 2026-12-02*
 
 Shortens a document, transcript or conversation into a faithful, readable summary, either by picking key sentences (extractive) or by writing new text (abstractive).
 
@@ -49,7 +49,6 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 | [textsum](#textsum) | library | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [bart-large-cnn-samsum](#bart-large-cnn-samsum) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple | MIT | stale |
 | [BertSum / bert-extractive-summarizer](#bertsum--bert-extractive-summarizer) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [BigBird-Pegasus (arXiv, PubMed)](#bigbird-pegasus-arxiv-pubmed) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [DistilBART-CNN-12-6](#distilbart-cnn-12-6) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 | stale |
 | [Falconsai text_summarization (T5-small)](#falconsai-text_summarization-t5-small) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, phone, browser | Apache-2.0 | stale |
 | [Flan-T5 (base, large)](#flan-t5-base-large) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | superseded |
@@ -133,9 +132,10 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses this quantised build for README generation and likes it. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45778011) · [2](https://news.ycombinator.com/item?id=45775449)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
 
 ### Gemma 4 12B-it (QAT q4_0)
@@ -290,9 +290,10 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter building a streaming voice pipeline says they use this model as the LLM and that it works well for their use case. Another comment says it works well as the LLM after switching from Nemotron 3.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46752256) · [2](https://news.ycombinator.com/item?id=46742667)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### Phi-4-mini-instruct
@@ -302,8 +303,9 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Compact MIT-licensed instruct model aimed at reasoning and instruction following.
 - **Good at:** Short-document summaries and extraction on CPU or small GPUs.
 - **Weak at:** Older than the 2026 families; weaker on multilingual input.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report load failures tied to the rope scaling config, including a ValueError in Hugging Face Inference Endpoints, and one reports a similar error in llama.cpp. Others report an ImportError for LossKwargs with some transformers versions, and a SageMaker TGI deployment failing its health check.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Phi-4-mini-instruct)
+- **Discussion:** [1](https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/1) · [2](https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/22) · [3](https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/39) · [4](https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/30)
 - **Popularity:** 889 Hugging Face likes · 300,316 recent downloads · licence on record: mit
 
 ### PyTextRank
@@ -340,9 +342,10 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** MoE general model; fast on Macs and 24 GB GPUs.
 - **Good at:** Summarisation, schema extraction, query rewriting at speed.
 - **Weak at:** Weaker reasoning than dense 32B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=47370701) · [3](https://news.ycombinator.com/item?id=46537097) · [4](https://news.ycombinator.com/item?id=46526698) · [5](https://news.ycombinator.com/item?id=46522661)
 - **Popularity:** 327 Hugging Face likes · 250,136 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-32B (Q4_K_M)
@@ -352,9 +355,10 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Dense general model with thinking mode, usable for summarisation, extraction and rewriting.
 - **Good at:** Long document summaries, JSON extraction.
 - **Weak at:** Dense 32B is slower than the A3B MoE.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3)
 - **Popularity:** 80 Hugging Face likes · 123,282 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-4B-Instruct-2507
@@ -442,8 +446,9 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** BART-large-CNN further tuned on the SAMSum chat-summary dataset; a standard example in Hugging Face and SageMaker tutorials.
 - **Good at:** Messenger-style conversation summaries.
 - **Weak at:** Short chat only; not meant for long documents.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report a truncated final sentence when a max length is set, and an 'index out of range' error on large inputs. Others ask how to load the model offline behind a firewall, which a reply answers by saving the repository to a local directory.
 - **Links:** [Hugging Face](https://huggingface.co/philschmid/bart-large-cnn-samsum)
+- **Discussion:** [1](https://huggingface.co/philschmid/bart-large-cnn-samsum/discussions/8) · [2](https://huggingface.co/philschmid/bart-large-cnn-samsum/discussions/12) · [3](https://huggingface.co/philschmid/bart-large-cnn-samsum/discussions/5)
 - **Popularity:** 268 Hugging Face likes · 44,574 recent downloads · licence on record: mit
 
 ### BertSum / bert-extractive-summarizer
@@ -453,21 +458,10 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** BERT-based extractive summarizers (PreSumm for training, bert-extractive-summarizer as an easy wrapper that clusters sentence embeddings).
 - **Good at:** Embedding-aware sentence selection that keeps source wording.
 - **Weak at:** Both repos have had no meaningful updates since 2023-2024; small LLMs have taken over.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says a publisher's team integrated BertSum into an internal summarisation library and described it as state of the art at the time.
 - **Links:** [Repo](https://github.com/dmmiller612/bert-extractive-summarizer)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=22256256)
 - **Popularity:** 1,451 GitHub stars · licence on record: MIT
-
-### BigBird-Pegasus (arXiv, PubMed)
-
-**neural-model** · by Google · 576M params · needs about 1.3 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2021 · stale
-
-- **What it does:** Sparse-attention PEGASUS fine-tuned on scientific papers, handling inputs of a few thousand tokens.
-- **Good at:** Abstract-style summaries of scientific papers.
-- **Weak at:** Domain-limited to arXiv/PubMed style and no longer maintained.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/google/bigbird-pegasus-large-arxiv) · [Paper](https://arxiv.org/abs/2007.14062)
-- **Popularity:** 69 Hugging Face likes · 4,532 recent downloads · licence on record: apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “BigBird, is a sparse-attention based transformer which extends Transformer based models, such as BERT to much longer sequences.” [source](https://huggingface.co/google/bigbird-pegasus-large-arxiv)
 
 ### DistilBART-CNN-12-6
 
@@ -513,8 +507,9 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** AllenAI's 16K-token LED fine-tuned on BookSum; AllenAI also published LED checkpoints for arXiv and PubMed.
 - **Good at:** Long-input abstractive summaries where a long-context seq2seq is wanted.
 - **Weak at:** Heavier than LongT5-base and superseded by LLMs with longer context.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask about the hardware needed to run it, and one reports out-of-memory errors when partitioning training across four V100 GPUs with DeepSpeed. Another reports that summaries of financial reports get key numbers wrong after fine-tuning, and asks for workarounds.
 - **Links:** [Hugging Face](https://huggingface.co/pszemraj/led-large-book-summary) · [Paper](https://arxiv.org/abs/2004.05150)
+- **Discussion:** [1](https://huggingface.co/pszemraj/led-large-book-summary/discussions/1) · [2](https://huggingface.co/pszemraj/led-large-book-summary/discussions/20) · [3](https://huggingface.co/pszemraj/led-large-book-summary/discussions/19)
 - **Popularity:** 121 Hugging Face likes · 4,557 recent downloads · licence on record: apache-2.0
 
 ### MEETING_SUMMARY (BART-large fine-tune)
@@ -524,8 +519,9 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** BART-large tuned on dialogue and meeting-style data; sibling checkpoints combine SAMSum, DialogSum and AMI.
 - **Good at:** Short dialogue and meeting-chat summaries on CPU.
 - **Weak at:** Short context, no speaker or action-item structure, outclassed by LFM2-Transcript and 4B+ LLMs.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report a token-length error on inputs longer than the model's 1024-token limit, including one where the same text works in the hosted inference API. Users also ask how to lengthen summaries, and a reply says the output length would need retraining.
 - **Links:** [Hugging Face](https://huggingface.co/knkarthick/MEETING_SUMMARY)
+- **Discussion:** [1](https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/12) · [2](https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/6) · [3](https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/9) · [4](https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/2)
 - **Popularity:** 199 Hugging Face likes · 52,135 recent downloads · licence on record: apache-2.0
 
 ### mT5 multilingual XL-Sum

@@ -1,6 +1,6 @@
 # Scene-level image-to-3D (multi-object)
 
-*Family: [Generation: image, 3D & animation](README.md) · 9 entries · maturity: early · researched 2026-12-02*
+*Family: [Generation: image, 3D & animation](README.md) · 11 entries · maturity: early · researched 2026-12-10*
 
 Reconstructs a whole scene or several objects (with layout and pose) from one image, rather than a single isolated object.
 
@@ -20,11 +20,13 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 |---|---|---|---|---|---|---|
 | [ComfyUI-SAM3DObjects](#comfyui-sam3dobjects) | tool-app | 12 GB | ≤16 GB | nvidia | other (wrapper; weights keep the SAM Licence) | active |
 | [Fast-SAM3D](#fast-sam3d) | neural-model | ? | ? | nvidia | MIT (code) | active |
+| [HY-WorldMirror 2.0 (HY-World 2.0 reconstruction stage)](#hy-worldmirror-20-hy-world-20-reconstruction-stage) | neural-model | 6.1 GB | ≤16 GB | nvidia | Tencent HY-World 2.0 community licence (not valid in the EU, UK and South Korea) | active |
+| [LingBot-Map](#lingbot-map) | neural-model | 5.6 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [MIDI-3D](#midi-3d) | neural-model | 15 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [PartCrafter (multi-part / multi-object generation)](#partcrafter-multi-part--multi-object-generation) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | maintained |
 | [SAM 3D Objects](#sam-3d-objects) | neural-model | 16 GB | ≤16 GB | nvidia | SAM Licence (custom; gated on HF) | active |
-| [SAM 3D Objects for Apple silicon (MLX bf16)](#sam-3d-objects-for-apple-silicon-mlx-bf16) | neural-model | ? | ? | apple | SAM Licence | active |
-| [SAM 3D Objects GGUF (sam-3d-objects-ggml)](#sam-3d-objects-gguf-sam-3d-objects-ggml) | neural-model | ? | ? | cpu, nvidia, amd | inherits the SAM Licence for weights | active |
+| [SAM 3D Objects for Apple silicon (MLX bf16)](#sam-3d-objects-for-apple-silicon-mlx-bf16) | neural-model | 9.4 GB | ≤16 GB | apple | SAM Licence | active |
+| [SAM 3D Objects GGUF (sam-3d-objects-ggml)](#sam-3d-objects-gguf-sam-3d-objects-ggml) | neural-model | 5.4 GB | ≤16 GB | cpu, nvidia, amd | inherits the SAM Licence for weights | active |
 | [sam3d.cpp](#sam3dcpp) | library | ? | ? | cpu, amd, nvidia | Apache-2.0 for the code; weights not relicensed (SAM Licence) | active |
 | [SceneGen](#scenegen) | neural-model | 16 GB | ≤16 GB | nvidia | MIT | maintained |
 
@@ -54,6 +56,28 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 - **Links:** [Repo](https://github.com/wlfeng0509/Fast-SAM3D)
 - **Popularity:** 206 GitHub stars
 - **Discussions that name it:** [1](https://github.com/wlfeng0509/Fast-SAM3D/issues/13) · [2](https://github.com/wlfeng0509/Fast-SAM3D/issues/7) · [3](https://github.com/wlfeng0509/Fast-SAM3D/issues/6) · [4](https://github.com/wlfeng0509/Fast-SAM3D/issues/8) · [5](https://github.com/wlfeng0509/Fast-SAM3D/issues/3)
+
+### HY-WorldMirror 2.0 (HY-World 2.0 reconstruction stage)
+
+**neural-model** · by Tencent Hunyuan · about 1.2B params · needs about 6.1 GB of memory (estimate) · runs on nvidia · licence: Tencent HY-World 2.0 community licence (not valid in the EU, UK and South Korea) · released 2026-04 · active
+
+- **What it does:** Feed-forward reconstruction model that takes multi-view images or a casual video and predicts depth, normals, camera parameters, point clouds and 3D Gaussian splat attributes in one pass. It is the reconstruction stage of the HY-World 2.0 world-model release, which also covers panorama and world generation stages.
+- **Good at:** Turning a set of photos or a video into a 3D scene in one forward pass, with several output types together. The model card says it supports a range of input resolutions.
+- **Weak at:** The licence excludes the EU, UK and South Korea. The maker recommends CUDA 12.8 and Python 3.11 or newer, so it is a CUDA-first install.
+- **What people say:** Users ask how the model is so small and for a runnable demo; a reply attributes the small size to long training runs. A broken link to the model folder returned a 404 page until the maintainers fixed it.
+- **Links:** [Hugging Face](https://huggingface.co/tencent/HY-World-2.0) · [Paper](https://arxiv.org/abs/2604.14268)
+- **Discussion:** [1](https://huggingface.co/tencent/HY-World-2.0/discussions/3) · [2](https://huggingface.co/tencent/HY-World-2.0/discussions/1) · [3](https://huggingface.co/tencent/HY-World-2.0/discussions/7)
+
+### LingBot-Map
+
+**neural-model** · by Robbyant Team · unknown params · needs about 5.6 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-04 · active
+
+- **What it does:** Feed-forward geometric transformer for streaming 3D reconstruction. It builds a 3D model of a scene from a live or long video sequence, using a paged key-value cache so inference stays steady over long sequences.
+- **Good at:** Streaming reconstruction of long video sequences in one pass, with an Apache-2.0 licence. The model card describes a streaming design with a trajectory memory.
+- **Weak at:** It reconstructs the geometry of a space rather than generating new objects. The model card gives its speed only for a fixed low input resolution, so higher-resolution use will be slower.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/robbyant/lingbot-map) · [Paper](https://arxiv.org/abs/2604.14141)
+- **Popularity:** 374 Hugging Face likes · 29,541 recent downloads · licence on record: apache-2.0
 
 ### MIDI-3D
 
@@ -98,7 +122,7 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 
 ### SAM 3D Objects for Apple silicon (MLX bf16)
 
-**neural-model** · by mlx-community · bf16 MLX conversion params · memory need unknown · runs on apple · licence: SAM Licence · released 2026-09 · active
+**neural-model** · by mlx-community · bf16 MLX conversion params · needs about 9.4 GB of memory (estimate) · runs on apple · licence: SAM Licence · released 2026-09 · active
 
 - **What it does:** An MLX bf16 conversion of SAM 3D Objects so it can run on Apple-silicon Macs with unified memory.
 - **Good at:** Gives Mac users a route without CUDA.
@@ -110,7 +134,7 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 
 ### SAM 3D Objects GGUF (sam-3d-objects-ggml)
 
-**neural-model** · by Asher-1 (community) · SAM 3D Objects stages in GGUF f16 / q8_0 / q4_k params · memory need unknown · runs on cpu, nvidia, amd · licence: inherits the SAM Licence for weights · released 2026-09 · active
+**neural-model** · by Asher-1 (community) · SAM 3D Objects stages in GGUF f16 / q8_0 / q4_k params · needs about 5.4 GB of memory (estimate) · runs on cpu, nvidia, amd · licence: inherits the SAM Licence for weights · released 2026-09 · active
 
 - **What it does:** A ggml/GGUF conversion of SAM 3D Objects with quantised stage files (for example the structure generator shrinks from about 3.0 GB at f16 to about 0.9 GB at q4_k) and Vulkan or CPU inference, with a CUDA PBR step.
 - **Good at:** Trims memory so SAM 3D can run on smaller or non-CUDA GPUs; exports Gaussian PLY and textured GLB.

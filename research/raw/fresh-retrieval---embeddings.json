@@ -1,0 +1,259 @@
+{
+ "chunk": "fresh-retrieval---embeddings",
+ "family": "Retrieval & embeddings",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Vector indexes and local vector databases",
+   "entries": [
+    {
+     "name": "zvec",
+     "org": "Alibaba (zvec project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A vector database engine with a native C++ backend and Python bindings, published on PyPI by the zvec project. It is a library-level engine that a local application can call directly.",
+     "good_at": "Installs with pip and offers a native C++ core behind a Python interface.",
+     "weak_at": "Short public release history, since the first PyPI release dates from April 2026, so it has less track record than the long-established engines in this category.",
+     "people_say": "One commenter suggests it as a good fit for a local corpus, since it runs in-process with no separate server.",
+     "links": {
+      "home": "https://zvec.org",
+      "repo": "https://github.com/alibaba/zvec"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48681548"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Milvus Lite",
+     "org": "Zilliz (Milvus project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "The lightweight local edition of the Milvus vector database, published on PyPI and described there as intended for local development and testing. Its 3.0 line began in May 2026, and the 3.2 line was current on PyPI at the time of writing.",
+     "good_at": "Local development and testing without running a Milvus cluster.",
+     "weak_at": "Its PyPI description positions it for development and testing rather than large production clusters, which need the full Milvus deployment.",
+     "people_say": "Commenters describe Milvus Lite as an in-process, SQLite-like option that is easy to run locally, including with LlamaIndex.",
+     "links": {
+      "home": "https://pypi.org/project/milvus-lite/",
+      "repo": "https://github.com/milvus-io/milvus-lite"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37771042",
+      "https://news.ycombinator.com/item?id=40535007"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Text embeddings",
+   "entries": [
+    {
+     "name": "granite-embedding-311m-multilingual-r2",
+     "org": "IBM Granite",
+     "kind": "neural-model",
+     "params": "311M",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A multilingual text embedding model from the IBM Granite line, in its second revision, published on Hugging Face under an Apache-2.0 licence. It is the larger of the two multilingual r2 text models.",
+     "good_at": "Covers a long list of languages in one compact model, as listed on its model card.",
+     "weak_at": "Text only, so it does not embed images or audio.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "zembed-1",
+     "org": "ZeroEntropy",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 9.7,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A 4B multilingual embedding model built on a Qwen3-4B base and distilled from the maker's reranker zerank-2. Its model card describes output at several vector sizes and quantization down to binary vectors.",
+     "good_at": "Multilingual retrieval with flexible output dimensions and compressed vectors, as described on its model card.",
+     "weak_at": "Its model card reports the maker's own evaluations, and the technical report is listed there as coming soon, so the claims are not checked independently in this entry.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/zeroentropy/zembed-1-embedding"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Harrier-OSS-v1 (27B)",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19.9,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "active",
+     "does": "The largest size in the Microsoft harrier-oss-v1 multilingual embedding family, a decoder-only model with last-token pooling and normalized output. Community GGUF builds exist, and a Q4_K_M build is about 16.6 GB on disk.",
+     "good_at": "Multilingual text embeddings across a wide language list on its model card, including retrieval and reranking-style tasks.",
+     "weak_at": "The full-precision weights are about 54 GB, so a quantized build is needed on a 24 to 32 GB machine.",
+     "people_say": "One thread reports that the 27B model fails to load in sentence-transformers v5, while the 0.6B and 270M models load. The reporter traces it to a tokenizer configuration difference that makes the Gemma3 processor load without the image settings it needs.",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/harrier-oss-v1-27b"
+     },
+     "community_links": [
+      "https://huggingface.co/microsoft/harrier-oss-v1-27b/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "KaLM-Embedding-V2.5 (multilingual mini instruct)",
+     "org": "KaLM-Embedding project",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 2.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A compact English and Chinese embedding model based on Qwen2.5-0.5B, published with an arXiv technical report and used through the sentence-transformers interface.",
+     "good_at": "A small footprint for English and Chinese retrieval and similarity tasks.",
+     "weak_at": "Covers English and Chinese only, so other languages need a broader multilingual model.",
+     "people_say": "One thread asks how this release relates to the earlier v2 model, and the maintainers reply that v2.5 was obtained by further training on top of v2.",
+     "links": {
+      "hf": "https://huggingface.co/KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5",
+      "paper": "https://arxiv.org/abs/2506.20923"
+     },
+     "community_links": [
+      "https://huggingface.co/KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Rerankers",
+   "entries": [
+    {
+     "name": "CLM-v0.1-8B (Contrastive Language Model)",
+     "org": "Contrastive-LM",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 19.7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A scorer that adds two small projection heads on a frozen Qwen3-8B encoder and ranks candidate actions or tool calls for a given state using contrastive similarity. It is served through a companion Python package together with a separate vLLM encoder server.",
+     "good_at": "Ranking many candidate actions for one state, where action and state embeddings are encoded separately and can be reused.",
+     "weak_at": "Built for agent action ranking rather than general document search, and it needs a second model server running alongside it.",
+     "people_say": "One thread asks why the model uses Qwen3-8B as its base, and the reply clarifies that Qwen3-8B serves only as a frozen encoder.",
+     "links": {
+      "hf": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
+      "home": "https://contrastive-lm.notion.site"
+     },
+     "community_links": [
+      "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Multimodal embeddings (text + image + audio)",
+   "entries": [
+    {
+     "name": "Ovis-Omni-Embedding-3B",
+     "org": "ATH-MaaS",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 13.3,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A 3B universal embedding model initialized from Qwen2.5-Omni-3B that maps text, images, visual documents, video and audio into one vector space for any-to-any retrieval.",
+     "good_at": "One encoder for several input types, including audio, as described on its model card.",
+     "weak_at": "Recent release from a small maker, so long-run adoption is not yet established.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Visual document retrieval",
+   "entries": [
+    {
+     "name": "WeMM-Embedding (2B / 9B)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "params": "2B / 9B",
+     "footprint_gb": 22.6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Universal multimodal embedding models built on Qwen3.5 that accept text, images, video, visual documents and interleaved inputs and return normalized vectors, 2048 dimensions for the 2B model and 4096 for the 9B model. Audio input is not supported. The footprint shown is for the 9B model at bf16.",
+     "good_at": "Text, image, video and document inputs in one embedding space, as described on the model card.",
+     "weak_at": "No audio input. The 9B model needs about 19 GB for bf16 weights alone.",
+     "people_say": "One thread asks why the card pins SGLang 0.5.9, and the maintainers reply that it is the minimum verified version and newer releases also work.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/WeMM-Embedding-9B"
+     },
+     "community_links": [
+      "https://huggingface.co/tencent/WeMM-Embedding-9B/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

@@ -27,12 +27,17 @@
      "does": "Two-expert MoE video DiT (high-noise then low-noise) plus UMT5-XXL encoder; experts load one at a time.",
      "good_at": "Strongest open prompt following and motion at 480p-720p; huge LoRA and ComfyUI ecosystem.",
      "weak_at": "Slow; needs expert swapping to fit; 5s clips.",
-     "people_say": "no thread read",
+     "people_say": "Users ask what the high-noise and low-noise expert files do, and replies say the high-noise model sets layout and motion while the low-noise model refines detail, so both are needed. Several beginners report that the GGUF files do not show up in ComfyUI, and replies point to installing the ComfyUI-GGUF node and using its GGUF loader nodes.",
      "links": {
       "hf": "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF",
       "repo": "https://github.com/Wan-Video/Wan2.2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/2",
+      "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/3",
+      "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "HunyuanVideo 13B (fp8)",
@@ -50,11 +55,17 @@
      "does": "Dual-stream video DiT with an LLaVA-LLaMA3 text encoder; fp8 transformer 13.2 GB plus fp8 encoder 9.1 GB.",
      "good_at": "Cinematic look, good physics and people.",
      "weak_at": "Older than Wan 2.2/HunyuanVideo 1.5; licence excludes EU/UK/SK.",
-     "people_say": "no thread read",
+     "people_say": "Users ask whether the model runs on Apple hardware, and replies say MPS support is missing, that it is very slow, and that very large memory is needed. Another thread reports a missing EmptyHunyuanLatentVideo node in ComfyUI, which was fixed by updating ComfyUI, and users ask when the image-to-video model will be released. A diffusers load fails with a missing config.json, and a revision workaround is offered.",
      "links": {
       "hf": "https://huggingface.co/tencent/HunyuanVideo"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tencent/HunyuanVideo/discussions/13",
+      "https://huggingface.co/tencent/HunyuanVideo/discussions/24",
+      "https://huggingface.co/tencent/HunyuanVideo/discussions/29",
+      "https://huggingface.co/tencent/HunyuanVideo/discussions/27"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LTX-Video 13B 0.9.8 (fp8)",
@@ -72,12 +83,18 @@
      "does": "Fast latent video DiT, fp8 checkpoint 15.7 GB plus T5-XXL; bf16 is 28.6 GB, over the band.",
      "good_at": "Much faster than Wan at similar size; multiscale upsampling.",
      "weak_at": "Less coherent on complex motion.",
-     "people_say": "no thread read",
+     "people_say": "Several threads report that diffusers fails to load the 0.9.7 checkpoints with a tensor shape mismatch, and users say the GGUF and fp8 variants hit the same error. A tokenizer loading error is fixed by installing sentencepiece, and ComfyUI users report missing LTX nodes that appear only after following the custom node's install instructions. One thread reports running the smaller 2B model on a small laptop GPU.",
      "links": {
       "hf": "https://huggingface.co/Lightricks/LTX-Video",
       "repo": "https://github.com/Lightricks/LTX-Video"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Lightricks/LTX-Video/discussions/82",
+      "https://huggingface.co/Lightricks/LTX-Video/discussions/112",
+      "https://huggingface.co/Lightricks/LTX-Video/discussions/96",
+      "https://huggingface.co/Lightricks/LTX-Video/discussions/98"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mochi 1 preview (10B, bf16 with offload)",
@@ -139,11 +156,14 @@
      "does": "Distilled Lite model, 26.6 GB repo in bf16, runs on 24 GB with offload; footprint estimated.",
      "good_at": "Fast few-step generation.",
      "weak_at": "Params and footprint not verified.",
-     "people_say": "no thread read",
+     "people_say": "One detailed thread reports that the Diffusers checkpoint stores a duplicate copy of the vocoder inside the audio VAE, so each load downloads and discards it and prints a long warning. The commenter says the embedded tensors match the separate vocoder files and that the diffusers releases checked do not use them.",
      "links": {
       "hf": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LongCat-Video 13.6B (quantized)",
@@ -161,11 +181,15 @@
      "does": "Unified T2V/I2V/continuation DiT; checkpoint is shipped large (about 54 GB), so run a fp8 or GGUF quant.",
      "good_at": "Minutes-long coherent continuation.",
      "weak_at": "Official repo is unquantized; footprint is an estimate.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks how to run the model on Apple's MPS backend, since the autocast code casts to float32 which MPS does not support, and a reply suggests dropping the fp32 casting with minor impact expected. Another reports that torchrun fails on Windows without libuv, and a workaround disables libuv and runs with python instead. A comment notes that a ComfyUI wrapper branch works.",
      "links": {
       "hf": "https://huggingface.co/meituan-longcat/LongCat-Video"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/meituan-longcat/LongCat-Video/discussions/5",
+      "https://huggingface.co/meituan-longcat/LongCat-Video/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -197,11 +221,17 @@
      "does": "Image-conditioned two-expert Wan 2.2.",
      "good_at": "Best open image fidelity and camera motion at 720p.",
      "weak_at": "Slow; two experts.",
-     "people_say": "no thread read",
+     "people_say": "Users ask how to call the GGUF files programmatically rather than through ComfyUI, and one reply says the ComfyUI plugin is the main route. Beginners ask where the workflow is, what the Q-level names mean and how to choose one, and a reply says Q8_0 is effectively indistinguishable from higher-precision weights. One thread reports a LowNoise file that would not download from the browser link, which was fixed by using the download arrow in the Files tab.",
      "links": {
       "hf": "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/discussions/5",
+      "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/discussions/6",
+      "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/discussions/12",
+      "https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/discussions/10"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Wan 2.1 I2V 14B 480P/720P (fp8)",
@@ -220,11 +250,16 @@
      "does": "fp8 about 16 GB plus UMT5 and CLIP vision.",
      "good_at": "Mature LoRA support.",
      "weak_at": "Superseded by 2.2.",
-     "people_say": "no thread read",
+     "people_say": "Users ask for image-to-video support on macOS through MLX, and replies point to a third-party macOS app and a community port. Some ask for the minimum hardware requirements, and one reports the model working on low VRAM. A thread notes that the repository is missing a requirements file.",
      "links": {
       "hf": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/discussions/2",
+      "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/discussions/5",
+      "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "HunyuanVideo I2V 13B (fp8)",
@@ -242,11 +277,15 @@
      "does": "Image-to-video variant of HunyuanVideo.",
      "good_at": "Good style retention.",
      "weak_at": "Heavy; regional licence limits.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether the image-to-video script accepts several reference images so that characters stay consistent across scenes, and no answer is recorded. Another asks when a Diffusers-format release will arrive, and the reply points to a community-hosted version.",
      "links": {
       "hf": "https://huggingface.co/tencent/HunyuanVideo-I2V"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tencent/HunyuanVideo-I2V/discussions/7",
+      "https://huggingface.co/tencent/HunyuanVideo-I2V/discussions/5"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LTX-Video 13B I2V (fp8)",
@@ -264,11 +303,17 @@
      "does": "Same checkpoints handle image conditioning.",
      "good_at": "Speed.",
      "weak_at": "Drift on long clips.",
-     "people_say": "no thread read",
+     "people_say": "Several threads report that diffusers fails to load the 0.9.7 checkpoints with a tensor shape mismatch, and users say the GGUF and fp8 variants hit the same error. A tokenizer loading error is fixed by installing sentencepiece, and ComfyUI users report missing LTX nodes that appear only after following the custom node's install instructions. One thread reports running the smaller 2B model on a small laptop GPU.",
      "links": {
       "hf": "https://huggingface.co/Lightricks/LTX-Video"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Lightricks/LTX-Video/discussions/82",
+      "https://huggingface.co/Lightricks/LTX-Video/discussions/112",
+      "https://huggingface.co/Lightricks/LTX-Video/discussions/96",
+      "https://huggingface.co/Lightricks/LTX-Video/discussions/98"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -296,11 +341,17 @@
      "does": "Joint audio-video DiT; fp4 checkpoint 20 GB, fp8 27 GB, plus Gemma text encoder.",
      "good_at": "Synchronized dialogue and sound.",
      "weak_at": "fp4 wants Blackwell; tight on 24 GB.",
-     "people_say": "no thread read",
+     "people_say": "Users say the license is not open source because it restricts large companies, and some replies defend the limits. Several threads report unreliable image-to-video output, with one saying it fails most of the time and another saying it works reliably. Users share example prompts and settings, some report out-of-memory errors on high-end cards, and a request for separate VAE and vocoder files was later met by the repository.",
      "links": {
       "hf": "https://huggingface.co/Lightricks/LTX-2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Lightricks/LTX-2/discussions/33",
+      "https://huggingface.co/Lightricks/LTX-2/discussions/34",
+      "https://huggingface.co/Lightricks/LTX-2/discussions/6",
+      "https://huggingface.co/Lightricks/LTX-2/discussions/11"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LTX-2.3 22B distilled (GGUF Q4_0)",
@@ -319,11 +370,17 @@
      "does": "Updated joint audio-video model; unsloth GGUF distilled Q4_0 is 12.7 GB, plus Gemma encoder and VAE.",
      "good_at": "Runs in ComfyUI on 24 GB cards.",
      "weak_at": "Quant quality loss; footprint estimated.",
-     "people_say": "no thread read",
+     "people_say": "Users ask what changed when the GGUF dev files were re-uploaded, and one reply says only the metadata formatting changed for the non-UD files. One thread reports glitch frames and over-bright skin texture in the UD dev GGUFs, and maintainers ask for workflows to investigate. Users ask whether the GGUF build supports image-to-video, and one shares a working workflow.",
      "links": {
       "hf": "https://huggingface.co/unsloth/LTX-2.3-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/16",
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/7",
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/6",
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/8"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -353,11 +410,14 @@
      "does": "Audio-driven video from image plus speech.",
      "good_at": "Expressive cinematic characters.",
      "weak_at": "Slow.",
-     "people_say": "no thread read",
+     "people_say": "Users share workflows built around the GGUF loaders, including one that sets the video length from the audio length.",
      "links": {
       "hf": "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "InfiniteTalk (Wan 2.1 14B base)",
@@ -375,11 +435,15 @@
      "does": "Sparse-frame audio-to-video dubbing with unlimited length.",
      "good_at": "Long talking videos, body motion follows speech.",
      "weak_at": "Heavy for 24 GB without quant.",
-     "people_say": "no thread read",
+     "people_say": "Users ask for a working Hugging Face demo they could duplicate, since local runs need large resources. Others ask whether ComfyUI workflows exist for video-to-video or image-to-talking tasks, and the brief replies do not describe a working setup.",
      "links": {
       "hf": "https://huggingface.co/MeiGen-AI/InfiniteTalk"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/MeiGen-AI/InfiniteTalk/discussions/7",
+      "https://huggingface.co/MeiGen-AI/InfiniteTalk/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LongCat-Video-Avatar (quantized)",
@@ -397,11 +461,16 @@
      "does": "Avatar extension of LongCat-Video with GGUF ports.",
      "good_at": "Long avatar clips.",
      "weak_at": "Footprint estimated.",
-     "people_say": "no thread read",
+     "people_say": "Users ask for a ComfyUI workflow, and one says that finding a basic test workflow was frustrating. Several commenters say the model needs about 64 GB or more of VRAM and ask whether Apple Silicon machines are practical. Another asks for the model to be extended beyond talking heads to general human actions.",
      "links": {
       "hf": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5/discussions/3",
+      "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5/discussions/2",
+      "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -431,11 +500,15 @@
      "does": "Character animation and replacement from a driving video; bf16 34.5 GB, int8 18.4 GB.",
      "good_at": "Motion transfer with identity hold.",
      "weak_at": "bf16 out of band.",
-     "people_say": "no thread read",
+     "people_say": "Users ask whether the repository covers only video-to-video, since they could not find text-to-video or image-to-video files. Another asks which VAE it expects, and a reply says the Wan 2.1 VAE is used. One comment says the setups never worked for them.",
      "links": {
       "hf": "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/discussions/35",
+      "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/discussions/28"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Wan 2.2 Fun Control/Camera 14B (fp8)",
@@ -454,11 +527,16 @@
      "does": "Pose, depth and camera-trajectory control; fp8 about 14-15 GB per expert.",
      "good_at": "Controlled motion.",
      "weak_at": "Two experts to swap.",
-     "people_say": "no thread read",
+     "people_say": "Users report that image-to-video runs fail with a channel-count mismatch in the default ComfyUI workflow, and the thread with several reports shows no confirmed fix. A 404 error occurs when cloning the repackaged files because an audio encoder filename differs from the one the workflow requests. One user reports a multi-part video hanging on rented GPUs after the first part.",
      "links": {
       "hf": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/discussions/3",
+      "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/discussions/11",
+      "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/discussions/19"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -487,11 +565,15 @@
      "does": "All-in-one video creation and editing, reference-to-video, inpaint.",
      "good_at": "One model for many edits.",
      "weak_at": "Heavy.",
-     "people_say": "no thread read",
+     "people_say": "Users ask for support for multiple reference images and multiple control inputs, and for higher-resolution output suitable for production. One thread asks for FP32 weights to produce better FP16 and FP8 builds, and the maintainers reply that the FP32 weights were not kept.",
      "links": {
       "hf": "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/discussions/1",
+      "https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ChronoEdit 14B (fp8)",
@@ -541,12 +623,17 @@
      "does": "Lyrics-to-song LM, around 16-24 GB at bf16; quantized ports run less.",
      "good_at": "Full songs with vocals.",
      "weak_at": "Slow; long sessions need 24 GB.",
-     "people_say": "no thread read",
+     "people_say": "Users ask why the output has low fidelity, and one asks whether the model would need retraining to improve it. Several ask for quantized builds, and community exl2 ports are linked. Users ask how to fine-tune the model, and one thread shares a tutorial for local installation.",
      "links": {
       "hf": "https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot",
       "repo": "https://github.com/multimodal-art-projection/YuE"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot/discussions/8",
+      "https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot/discussions/7",
+      "https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot/discussions/6"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -575,11 +662,17 @@
      "does": "Text-video-to-audio foley; MLX 8-bit port exists.",
      "good_at": "Synced sound effects for video.",
      "weak_at": "Heavy encoders; footprint estimated.",
-     "people_say": "no thread read",
+     "people_say": "Users asked for ComfyUI support, and a community custom node was released. Several threads report background music in the output even when prompts say no music, and maintainers say a negative prompt such as background music reduces it. Users ask for a safetensors release and a fine-tuning script, and the replies say only inference is currently available.",
      "links": {
       "hf": "https://huggingface.co/tencent/HunyuanVideo-Foley"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/1",
+      "https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/5",
+      "https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/3",
+      "https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

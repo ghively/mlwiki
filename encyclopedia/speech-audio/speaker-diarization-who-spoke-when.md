@@ -1,6 +1,6 @@
 # Speaker diarization (who spoke when)
 
-*Family: [Speech & audio](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-10*
 
 Splits a recording into time segments and labels which speaker is talking in each, without knowing the speakers in advance.
 
@@ -22,6 +22,7 @@ No open model combines a commercial-friendly licence, more than eight speakers, 
 | [DiariZen](#diarizen) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | MIT code; weights CC-BY-NC-4.0 (non-commercial); diarizen-meeting-base is MIT | active |
 | [diart (online diarization)](#diart-online-diarization) | library | 1.5 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [FluidAudio (Swift / Core ML diarization)](#fluidaudio-swift--core-ml-diarization) | library | 0.5 GB | ≤16 GB | apple, phone | Apache-2.0 (models MIT or Apache-2.0 per card) | active |
+| [MOSS-Transcribe-Diarize](#moss-transcribe-diarize) | neural-model | 1.1 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Nemotron-3-Diarization](#nemotron-3-diarization) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, phone | OpenMDW-1.1 (commercial use allowed) | active |
 | [NVIDIA NeMo clustering / MSDD diarizer (with TitaNet)](#nvidia-nemo-clustering--msdd-diarizer-with-titanet) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 toolkit; model cards mostly CC-BY-4.0 | maintained |
 | [pyannote.audio (speaker-diarization-3.1 and community-1)](#pyannoteaudio-speaker-diarization-31-and-community-1) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT (3.1); CC-BY-4.0 (community-1); both gated behind accepting conditions on Hugging Face | active |
@@ -88,6 +89,18 @@ No open model combines a commercial-friendly licence, more than eight speakers, 
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44546863)
 - **Popularity:** 3,352 GitHub stars · 44 Hugging Face likes · 46,578 recent downloads · licence on record: other
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48948979) · [2](https://news.ycombinator.com/item?id=49100991) · [3](https://news.ycombinator.com/item?id=50015975)
+
+### MOSS-Transcribe-Diarize
+
+**neural-model** · by OpenMOSS Team (MOSI.AI) · 0.9B params · needs about 1.1 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-05 · active
+
+- **What it does:** End-to-end model that transcribes long multi-speaker recordings in a single pass. It adds speaker labels, timestamps and acoustic event tags, accepts recordings up to 90 minutes long and supports custom hotword prompts.
+- **Good at:** Long-form transcripts with speaker turns in one pass, across more than 50 languages according to the model card.
+- **Weak at:** Speaker labels are anonymous (S01 style), so the model does not name speakers. The card documents CUDA-based serving.
+- **What people say:** One commenter reports it outperformed the other models they tried, especially on noisy audio. Another runs a community MLX port, since the lab released none.
+- **Links:** [Hugging Face](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) · [Paper](https://arxiv.org/abs/2601.01554)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48895704) · [2](https://news.ycombinator.com/item?id=48898359)
+- **Popularity:** 539 Hugging Face likes · 118,571 recent downloads · licence on record: apache-2.0
 
 ### Nemotron-3-Diarization
 

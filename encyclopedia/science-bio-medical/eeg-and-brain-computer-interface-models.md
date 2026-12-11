@@ -54,7 +54,9 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **What it does:** Cross-language library that streams, parses and does basic filtering for dozens of EEG, EMG and ECG headsets (OpenBCI, Muse and others).
 - **Good at:** One API across consumer and research headsets; bindings for many languages.
 - **Weak at:** Acquisition and basic analysis rather than modelling.
+- **What people say:** One reviewer of its Java wrapper reports that it leaks file handles and does not check the result of a file delete call. Other commenters ask whether particular headsets, such as Biosemi and Neurosky, are supported.
 - **Links:** [Repo](https://github.com/brainflow-dev/brainflow)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=27740157) · [2](https://news.ycombinator.com/item?id=27740652) · [3](https://news.ycombinator.com/item?id=32847236)
 - **Popularity:** 1,810 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “BrainFlow is a library intended to obtain, parse and analyze EEG, EMG, ECG, and other kinds of data from biosensors.” [source](https://github.com/brainflow-dev/brainflow)
 - **Discussions that name it:** [1](https://github.com/brainflow-dev/brainflow/pull/342) · [2](https://github.com/brainflow-dev/brainflow/pull/716) · [3](https://github.com/brainflow-dev/brainflow/issues/327) · [4](https://github.com/brainflow-dev/brainflow/issues/150)
@@ -80,6 +82,7 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **Good at:** Tiny, explainable, runs on a microcontroller-class device.
 - **Weak at:** Mostly binary tasks; sensitive to artifacts and subject differences.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://mne.tools/1.4/generated/mne.decoding.CSP.html)
 
 ### EEGNet
 
@@ -138,8 +141,9 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **What it does:** The standard Python toolbox for EEG and MEG: I/O, filtering, epoching, ICA artifact removal, source estimation and decoding (CSP, scikit-learn pipelines).
 - **Good at:** Reads almost every format; classical decoding included; excellent docs; the base for most EEG ML projects.
 - **Weak at:** Not a deep-learning framework; steep learning curve for newcomers.
-- **Research note (no link, unverified):** Most EEG models on the Hub assume MNE-style data.
+- **What people say:** One thread asks whether a 3D NumPy array of epochs should be loaded as RawArray or EpochsArray in MNE.
 - **Links:** [Repo](https://github.com/mne-tools/mne-python)
+- **Discussion:** [1](https://stackoverflow.com/questions/31954245)
 - **Popularity:** 3,624 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46111573) · [2](https://news.ycombinator.com/item?id=45801799) · [3](https://github.com/mne-tools/mne-python/pull/3310) · [4](https://github.com/mne-tools/mne-python/pull/2710) · [5](https://github.com/mne-tools/mne-python/pull/2154) · [6](https://github.com/mne-tools/mne-python/pull/3728)
 

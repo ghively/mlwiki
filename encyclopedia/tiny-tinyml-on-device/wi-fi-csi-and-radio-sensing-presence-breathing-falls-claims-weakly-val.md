@@ -18,7 +18,7 @@ No independently validated open model for breathing, fall detection or pose; no 
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [CSI-BERT2](#csi-bert2) | neural-model | ? | ? | cpu, nvidia | unknown (check card) | maintained |
+| [CSI-BERT2](#csi-bert2) | neural-model | 30 MB | ≤16 GB | cpu, nvidia | apache-2.0 | maintained |
 | [CSIKit](#csikit) | library | 0.2 GB | ≤16 GB | cpu | MIT | active |
 | [ESPectre](#espectre) | library | 0 MB | ≤16 GB | mcu | GPL-3.0 (commercial licence also offered) | active |
 | [Espressif esp-csi](#espressif-esp-csi) | library | 0 MB | ≤16 GB | mcu | Apache-2.0 | maintained |
@@ -34,7 +34,7 @@ No independently validated open model for breathing, fall detection or pose; no 
 
 ### CSI-BERT2
 
-**neural-model** · by RS2002 (academic) · unknown (BERT-style) params · memory need unknown · runs on cpu, nvidia · licence: unknown (check card) · released 2025-08 · maintained
+**neural-model** · by RS2002 (academic) · unknown (BERT-style) params · needs about 30 MB of memory (estimate) · runs on cpu, nvidia · licence: apache-2.0 · released 2025-08 · maintained
 
 - **What it does:** A BERT-style model for Wi-Fi CSI sequences hosted on Hugging Face with a linked arXiv paper; one of the few CSI checkpoints on the Hub.
 - **Good at:** Pretrained sequence representation experiments on CSI data.
@@ -90,7 +90,9 @@ No independently validated open model for breathing, fall detection or pose; no 
 - **What it does:** Firmware patch to extract CSI from Broadcom Wi-Fi chips such as the Raspberry Pi's built-in radio, with community decoders (nexcsi, picsi) and a visualiser.
 - **Good at:** Cheap CSI capture on Raspberry Pi 4 and phone-class Broadcom chips for research.
 - **Weak at:** Chip- and firmware-version specific; tooling is research-grade.
+- **What people say:** One thread asks how to stream Nexmon CSI captures live from a phone to a PC over USB instead of writing tcpdump captures to a file.
 - **Links:** [Repo](https://github.com/seemoo-lab/nexmon_csi)
+- **Discussion:** [1](https://stackoverflow.com/questions/76502973)
 - **Popularity:** 485 GitHub stars
 - **Discussions that name it:** [1](https://github.com/seemoo-lab/nexmon_csi/issues/137) · [2](https://github.com/seemoo-lab/nexmon_csi/issues/350) · [3](https://github.com/seemoo-lab/nexmon_csi/issues/133)
 
@@ -125,7 +127,9 @@ No independently validated open model for breathing, fall detection or pose; no 
 - **What it does:** Academic tool for extracting CSI from the ESP32 in active and passive modes. Last push July 2024.
 - **Good at:** Research data collection with documented setups.
 - **Weak at:** Not updated for newer ESP-IDF and chips.
+- **What people say:** One commenter suggests it as a route to Wi-Fi sensing with minimal hardware and full local control.
 - **Links:** [Repo](https://github.com/StevenMHernandez/ESP32-CSI-Tool) · [Home](https://stevenmhernandez.github.io/ESP32-CSI-Tool/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44430707)
 - **Popularity:** 591 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The purpose of this project is to allow for the collection of Channel State Information (CSI) from the ESP32 Wi-Fi enabled microcontroller.” [source](https://github.com/StevenMHernandez/ESP32-CSI-Tool)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45436360) · [2](https://github.com/StevenMHernandez/ESP32-CSI-Tool/issues/45)
@@ -149,9 +153,11 @@ No independently validated open model for breathing, fall detection or pose; no 
 - **What it does:** The original CSI extraction tool for the Intel 5300 Wi-Fi card on Linux, behind much of the older published CSI work. Last push March 2022.
 - **Good at:** Reproducing older papers; richest historical dataset support.
 - **Weak at:** Needs an old Intel 5300 card and an old kernel; superseded by ESP32 and PicoScenes/FeitCSI setups.
+- **What people say:** One commenter suggests it for channel state information work, and another notes that it was early public firmware for Wi-Fi sensing research.
 - **Links:** [Repo](https://github.com/dhalperi/linux-80211n-csitool)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=12355443) · [2](https://news.ycombinator.com/item?id=29901979)
 - **Popularity:** 323 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=12355443) · [2](https://news.ycombinator.com/item?id=13645609) · [3](https://news.ycombinator.com/item?id=29901979)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=13645609)
 
 ### SenseFi / WiFi-CSI-Sensing-Benchmark
 

@@ -135,7 +135,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 
 ### NanoEdge AI Studio
 
-**tool-app** · by STMicroelectronics · needs about 0 MB of memory (estimate) · runs on mcu · licence: ST proprietary freeware desktop tool (closed source, generates a static library) · released unknown · active
+**tool-app** · by STMicroelectronics · needs about 0 MB of memory (estimate) · runs on mcu · licence: ST proprietary freeware desktop tool (closed source, generates a static library) · released 2020-02 · active
 
 - **What it does:** Desktop AutoML tool that benchmarks many small classical and neural models on your sensor data and emits a compact library for an STM32 or other MCU, with anomaly detection, classification and regression modes.
 - **Good at:** Very small generated libraries and no-code workflow for vibration, motion and current signals.
@@ -144,7 +144,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 
 ### Scikit Digital Health (SKDH)
 
-**library** · by Pfizer open source · needs about 0.5 GB of memory (estimate) · runs on cpu · licence: MIT · released unknown · maintained
+**library** · by Pfizer open source · needs about 0.5 GB of memory (estimate) · runs on cpu · licence: MIT · released 2022-03 · maintained
 
 - **What it does:** Python package for reading wearable IMU files and running ready-made algorithms for gait, sit-to-stand, sleep and activity.
 - **Good at:** Clinically oriented, interpretable algorithms with file readers for Axivity and GeneActiv.
@@ -208,7 +208,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 
 ### tsai (timeseriesAI)
 
-**library** · by community · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released unknown · maintained
+**library** · by community · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2020-04 · maintained
 
 - **What it does:** A PyTorch and fastai library of time-series deep-learning models (InceptionTime, ROCKET variants, transformers, PatchTST) for classification, regression and forecasting.
 - **Good at:** Fast experiments with many architectures on sensor windows using one API.

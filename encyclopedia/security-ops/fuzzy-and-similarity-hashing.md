@@ -119,7 +119,9 @@ No standard fuzzy hash for semantic or function-level similarity; that is the te
 - **What it does:** Simhash implementation with a fast near-duplicate lookup structure.
 - **Good at:** Quick Hamming-distance near-duplicate lookup for text and feature bags.
 - **Weak at:** Last push 2023; not designed for binary files.
+- **What people say:** One thread reports an import failure after installing simhash-py directly from its GitHub repository.
 - **Links:** [Repo](https://github.com/seomoz/simhash-py)
+- **Discussion:** [1](https://stackoverflow.com/questions/46253804)
 - **Popularity:** 423 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/seomoz/simhash-py/issues/24) · [2](https://github.com/seomoz/simhash-py/issues/32) · [3](https://github.com/seomoz/simhash-py/pull/27) · [4](https://github.com/seomoz/simhash-py/issues/44)
 

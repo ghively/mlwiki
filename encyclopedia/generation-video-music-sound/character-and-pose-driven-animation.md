@@ -27,7 +27,7 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 | [Wan 2.2 Fun Control/Camera 14B (fp8)](#wan-22-fun-controlcamera-14b-fp8) | neural-model | 22 GB | 32 GB class | nvidia, apple, amd | Apache-2.0 | active |
 | [Wan-Animate-2](#wan-animate-2) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
 | [Wan2.2-Animate-14B](#wan22-animate-14b) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
-| [Wan2.2-Fun Control (5B and A14B)](#wan22-fun-control-5b-and-a14b) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Wan2.2-Fun Control (5B and A14B)](#wan22-fun-control-5b-and-a14b) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [MimicMotion](#mimicmotion) | neural-model | ? | ? | nvidia | other (see model card) | superseded |
 | [StableAnimator](#stableanimator) | neural-model | ? | ? | nvidia | Apache-2.0 | superseded |
 | [UniAnimate-DiT](#unianimate-dit) | neural-model | 14 GB | ≤16 GB | nvidia | not stated in the README (check repo) | stale |
@@ -107,9 +107,10 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Character animation and replacement from a driving video; bf16 34.5 GB, int8 18.4 GB.
 - **Good at:** Motion transfer with identity hold.
 - **Weak at:** bf16 out of band.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the repository covers only video-to-video, since they could not find text-to-video or image-to-video files. Another asks which VAE it expects, and a reply says the Wan 2.1 VAE is used. One comment says the setups never worked for them.
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B)
 - **Family** (as declared on Hugging Face): quantized from [Wan-AI/Wan2.2-I2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B); others here built on it: [ChronoEdit 14B (fp8)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#chronoedit-14b-fp8)
+- **Discussion:** [1](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/discussions/35) · [2](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/discussions/28)
 - **Popularity:** 1,314 Hugging Face likes · 229,121 recent downloads · licence on record: apache-2.0
 
 ### Wan 2.2 Fun Control/Camera 14B (fp8)
@@ -119,9 +120,10 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Pose, depth and camera-trajectory control; fp8 about 14-15 GB per expert.
 - **Good at:** Controlled motion.
 - **Weak at:** Two experts to swap.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that image-to-video runs fail with a channel-count mismatch in the default ComfyUI workflow, and the thread with several reports shows no confirmed fix. A 404 error occurs when cloning the repackaged files because an audio encoder filename differs from the one the workflow requests. One user reports a multi-part video hanging on rented GPUs after the first part.
 - **Links:** [Hugging Face](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2-Animate 14B](../generation-video-music-sound/image-to-video.md#wan22-animate-14b)
+- **Discussion:** [1](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/discussions/3) · [2](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/discussions/11) · [3](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/discussions/19)
 - **Popularity:** 1,053 Hugging Face likes · 11,337,672 recent downloads · licence on record: apache-2.0
 
 ### Wan-Animate-2
@@ -151,7 +153,7 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 
 ### Wan2.2-Fun Control (5B and A14B)
 
-**neural-model** · by Alibaba PAI · 5B and 14B params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-08 · maintained
+**neural-model** · by Alibaba PAI · 5B and 14B params · needs about 12 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-08 · maintained
 
 - **What it does:** Control models for Wan 2.2 that follow pose, depth or edge videos (and a camera-control variant), a general way to drive character motion without a dedicated animation model. The A14B Control has GGUF builds.
 - **Good at:** Flexible conditioning with several control types.

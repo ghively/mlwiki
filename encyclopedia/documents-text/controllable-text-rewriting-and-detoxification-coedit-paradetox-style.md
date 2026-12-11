@@ -1,6 +1,6 @@
 # Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
 
-*Family: [Documents & text](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 12 entries · maturity: moving-fast · researched 2026-12-02*
 
 Rewrites a sentence under an instruction or constraint (fix grammar, simplify, make formal, paraphrase, remove toxicity) while preserving meaning.
 
@@ -29,7 +29,6 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 | [CoEdIT (large / xl / xxl)](#coedit-large--xl--xxl) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-4.0, non-commercial | stale |
 | [CoEdIT-small (community port)](#coedit-small-community-port) | neural-model | 0.5 GB | ≤16 GB | cpu, phone, browser, apple, nvidia | Apache-2.0 per card (training dataset licence not stated) | stale |
 | [GECToR](#gector) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
-| [MUSS](#muss) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | CC-BY-NC, non-commercial | superseded |
 | [T5 grammar-correction fine-tunes (vennify, pszemraj)](#t5-grammar-correction-fine-tunes-vennify-pszemraj) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, browser | CC-BY-NC-SA-4.0 (vennify t5-base); CC-BY-NC-SA-4.0 or Apache-2.0 (pszemraj flan-t5-large-grammar-synthesis) | stale |
 
 ## Entries
@@ -53,9 +52,10 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses this quantised build for README generation and likes it. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45778011) · [2](https://news.ycombinator.com/item?id=45775449)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
 
 ### Minibase Detoxify-Language-Small
@@ -78,9 +78,10 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter building a streaming voice pipeline says they use this model as the LLM and that it works well for their use case. Another comment says it works well as the LLM after switching from Nemotron 3.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46752256) · [2](https://news.ycombinator.com/item?id=46742667)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### ParaDetox detoxifiers (bart-base-detox, t5-paranmt-detox)
@@ -128,9 +129,10 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** T5-base paraphraser, one of the most downloaded paraphrase models, with an ONNX port for browsers.
 - **Good at:** Quick local paraphrase with diverse outputs.
 - **Weak at:** Not meaning-controlled; no formal or tone control.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a CPU and CUDA device mismatch error, which a reply resolved with device-placement code. Users report that parameters sent to a hosted inference endpoint are not applied, and ask for the exact generation settings behind the demo, since the model card gives no ranges. A citation request was answered in the discussion.
 - **Links:** [Hugging Face](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base)
 - **Family** (as declared on Hugging Face): fine-tuned from [google-t5/t5-base](https://huggingface.co/google-t5/t5-base)
+- **Discussion:** [1](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/15) · [2](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/12) · [3](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/4) · [4](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/2)
 - **Popularity:** 197 Hugging Face likes · 11,236 recent downloads · licence on record: openrail
 
 ### CoEdIT (large / xl / xxl)
@@ -170,17 +172,6 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **Popularity:** 982 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=35330092) · [2](https://github.com/grammarly/gector/issues/163) · [3](https://github.com/grammarly/gector/issues/11)
 
-### MUSS
-
-**neural-model** · by Meta (FAIR) · BART-large based (English, French, Spanish, Portuguese) params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: CC-BY-NC, non-commercial · released 2021-04 · superseded
-
-- **What it does:** Unsupervised multilingual sentence simplification trained on mined paraphrases, with controllable simplification parameters.
-- **Good at:** Simplification in four languages without parallel data.
-- **Weak at:** Repository archived in October 2023; non-commercial; pre-LLM approach.
-- **Links:** [Repo](https://github.com/facebookresearch/muss)
-- **Popularity:** 97 GitHub stars
-- **Discussions that name it:** [1](https://github.com/facebookresearch/muss/issues/34) · [2](https://github.com/facebookresearch/muss/issues/5)
-
 ### T5 grammar-correction fine-tunes (vennify, pszemraj)
 
 **neural-model** · by community · T5-base (about 0.22B) and Flan-T5-large (0.78B) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia, browser · licence: CC-BY-NC-SA-4.0 (vennify t5-base); CC-BY-NC-SA-4.0 or Apache-2.0 (pszemraj flan-t5-large-grammar-synthesis) · released 2022 · stale
@@ -188,8 +179,9 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Community T5 models that take a sentence and return a corrected one. vennify/t5-base-grammar-correction is among the most downloaded grammar models on Hugging Face.
 - **Good at:** Easy drop-in grammar fixing with transformers or in-browser runtimes.
 - **Weak at:** Licence tags vary and several are non-commercial; short-sentence training; may over-rewrite.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to extract the types and locations of grammar errors with this model, and a reply suggests a rule-based checker such as LanguageTool instead. One thread reports that the model flags word choices, such as synonyms, as spelling errors.
 - **Links:** [Hugging Face](https://huggingface.co/vennify/t5-base-grammar-correction)
+- **Discussion:** [1](https://huggingface.co/vennify/t5-base-grammar-correction/discussions/1) · [2](https://huggingface.co/vennify/t5-base-grammar-correction/discussions/9)
 - **Popularity:** 187 Hugging Face likes · 331,981 recent downloads · licence on record: cc-by-nc-sa-4.0
 
 ## Where to watch

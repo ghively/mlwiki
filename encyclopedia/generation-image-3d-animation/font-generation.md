@@ -70,7 +70,7 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 
 ### FontForge
 
-**tool-app** · by FontForge project · needs about 0.2 GB of memory (estimate) · runs on cpu, apple · licence: GPL-3.0 · released unknown · active
+**tool-app** · by FontForge project · needs about 0.2 GB of memory (estimate) · runs on cpu, apple · licence: GPL-3.0 · released 2004-03 · active
 
 - **What it does:** Free font editor that creates and converts OpenType, TrueType and UFO fonts; the usual last step after tracing or generating glyphs.
 - **Good at:** Mature, scriptable, supports many formats; active development with thousands of commits.
@@ -84,7 +84,7 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 
 ### fontTools
 
-**library** · by fontTools community · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released unknown · active
+**library** · by fontTools community · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released 2002-09 · active
 
 - **What it does:** Python library to read, edit and write font files; used to build and subset the fonts that generators produce.
 - **Good at:** Foundation of Python font tooling; also used by clovaai font models to read fonts.

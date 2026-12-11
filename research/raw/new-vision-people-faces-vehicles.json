@@ -272,7 +272,7 @@
      "org": "Meta Superintelligence Labs",
      "kind": "neural-model",
      "params": "checkpoints 1.7 GB (ViT-H) and 2.1 GB (DINOv3)",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "nvidia"
      ],
@@ -297,7 +297,7 @@
      "org": "NVIDIA (NVlabs)",
      "kind": "neural-model",
      "params": "checkpoints ~3.5 GB body, 3.4 GB hand/ViTPose, 0.2 GB motion",
-     "footprint_gb": null,
+     "footprint_gb": 8.6,
      "runs_on": [
       "nvidia"
      ],
@@ -915,7 +915,9 @@
      "good_at": "Needs no extra model beyond any landmark detector; trivial to run in real time on cheap hardware.",
      "weak_at": "Thresholds depend on the person, camera angle and landmark model; glasses and head tilt cause false alarms; can be improved with MediaPipe blendshape eyeBlink scores.",
      "people_say": "Developers asking for blink triggers on MediaPipe web demos are pointed at landmark-based eye ratios, and liveness (blink-to-prove-human) use cases are common but spoofable.",
-     "links": {},
+     "links": {
+      "paper": "http://vision.fe.uni-lj.si/cvww2016/proceedings/papers/05.pdf"
+     },
      "community_links": [
       "https://github.com/google-ai-edge/mediapipe/issues/2313"
      ]
@@ -1768,28 +1770,6 @@
       "https://github.com/PaddlePaddle/PaddleOCR/issues/2123"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "understand.ai anonymizer",
-     "org": "understand.ai",
-     "kind": "neural-model",
-     "params": "two segmentation-style networks",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2019",
-     "status": "superseded",
-     "does": "Archived tool that obfuscated faces and licence plates in street-scene images using two detection models.",
-     "good_at": "A reference design for plate and face blurring on driving data.",
-     "weak_at": "Archived and unmaintained since 2022.",
-     "people_say": "Still found in older dataset-release pipelines; newer work uses YuNet, SCRFD or EgoBlur.",
-     "links": {
-      "repo": "https://github.com/understand-ai/anonymizer"
-     },
-     "community_links": []
     },
     {
      "name": "Haar and HOG classical face detectors (OpenCV, dlib)",
@@ -2790,28 +2770,6 @@
      },
      "community_links": [],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "FireNET and YOLOv5 fire detection repos",
-     "org": "Moses Olafenwa; spacewalk01",
-     "kind": "neural-model",
-     "params": "small CNN; YOLOv5s",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT code (YOLOv5 weights AGPL)",
-     "released": "2019",
-     "status": "stale",
-     "does": "Early open fire detectors for video and camera streams, widely copied in tutorials.",
-     "good_at": "Simple starting points.",
-     "weak_at": "Old frameworks, no smoke class in the original FireNET, unmaintained since 2023-2024.",
-     "people_say": "Still ranked in tutorials but largely replaced by YOLO11-class models.",
-     "links": {
-      "repo": "https://github.com/OlafenwaMoses/FireNET"
-     },
-     "community_links": []
     },
     {
      "name": "Colour and motion rule-based flame and smoke detection",

@@ -90,7 +90,7 @@ No licence-clean, small open face encoder: nearly every strong adapter depends o
 
 ### FLUX.2 klein 4B
 
-**neural-model** · by Black Forest Labs · 4B params · needs about 13 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 (the 9B variant is under a different licence) · released unknown · active
+**neural-model** · by Black Forest Labs · 4B params · needs about 13 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 (the 9B variant is under a different licence) · released 2026-01 · active
 
 - **What it does:** Rectified-flow transformer for text-to-image and multi-reference editing in one model; runs in about 13 GB on RTX 3090/4070-class cards, with fp8 and GGUF builds.
 - **Good at:** Commercial-friendly licence; reference images can be supplied for editing so a face can be carried across images.
@@ -157,7 +157,7 @@ No licence-clean, small open face encoder: nearly every strong adapter depends o
 
 ### UniPortrait
 
-**neural-model** · by hejunjie9666 · adapter params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released unknown · maintained
+**neural-model** · by hejunjie9666 · adapter params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2024-08 · maintained
 
 - **What it does:** Customizes one or several identities in the same image with a face-aware adapter, targeting multi-person scenes.
 - **Good at:** Multi-ID composition that InstantID and PuLID lack.

@@ -125,12 +125,14 @@ No OS-level offline speech recogniser ships on desktop Linux; Windows built-in d
 
 ### Picovoice Leopard
 
-**library** · by Picovoice · memory need unknown · runs on cpu, phone, browser · licence: repo listed as Apache-2.0 but every user needs a Picovoice AccessKey checked online and usage limits apply after a trial; effectively proprietary freemium · released unknown · active
+**library** · by Picovoice · memory need unknown · runs on cpu, phone, browser · licence: repo listed as Apache-2.0 but every user needs a Picovoice AccessKey checked online and usage limits apply after a trial; effectively proprietary freemium · released 2022-01 · active
 
 - **What it does:** On-device speech-to-text SDK for Linux, macOS, Windows, Android, iOS, browsers and Raspberry Pi in English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.
 - **Good at:** Small commercial-grade SDK with broad platform coverage.
 - **Weak at:** Needs an AccessKey validated against Picovoice servers and has trial limits, so it is not freely redistributable.
+- **What people say:** Commenters describe Leopard as a fully on-device speech-to-text engine. One developer used it in an Express.js app for transcription, and another wrote a tutorial on creating subtitle files with its Python SDK.
 - **Links:** [Repo](https://github.com/Picovoice/leopard)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=31435437) · [2](https://news.ycombinator.com/item?id=32666871)
 - **Popularity:** 486 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=30618648) · [2](https://news.ycombinator.com/item?id=40275546)
 

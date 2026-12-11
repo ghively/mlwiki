@@ -121,7 +121,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-06",
      "status": "stale",
      "does": "A Python binding to the Timefold solver, descended from OptaPy. Development of the beta was halted according to a project announcement.",
      "good_at": "Was a way to use constraint-style planning from Python.",
@@ -280,11 +280,16 @@
      "does": "A solver-independent constraint modelling language that compiles to FlatZinc so that many solvers (Gecode, Chuffed, CBC and others) can be tried on the same model.",
      "good_at": "Trying several solvers on scheduling and rostering models without rewriting; good for teaching and prototyping.",
      "weak_at": "Not a routing engine; performance depends on the chosen back-end solver.",
-     "people_say": "No community threads were read for this entry.",
+     "people_say": "Commenters are generally positive. One long-time user says it has come a long way since the 0.6 era, and another says they prefer it for combinatorial problems, illustrating with a small puzzle model. A commenter also describes it as popular among optimisation researchers.",
      "links": {
       "repo": "https://github.com/MiniZinc/libminizinc"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8433847",
+      "https://news.ycombinator.com/item?id=9609542",
+      "https://news.ycombinator.com/item?id=9679700"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -464,11 +469,15 @@
      "does": "A Python probabilistic logic programming system: logic programs where facts carry probabilities, with marginal inference given evidence and learning from interpretations, via weighted model counting.",
      "good_at": "Mixing rules with uncertainty in small to medium relational models.",
      "weak_at": "Exact inference scales poorly with program size; the code base shows little recent activity.",
-     "people_say": "Widely cited in academic probabilistic-logic work; no forum threads were read.",
+     "people_say": "Users ask how to write a constraint that exactly one element of a list is true in ProbLog or Prolog. One thread asks why a path probability computed by ProbLog differs from a hand calculation on a small probabilistic graph.",
      "links": {
       "repo": "https://github.com/ML-KULeuven/problog"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/36012947",
+      "https://stackoverflow.com/questions/53598659"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Nemo",
@@ -508,11 +517,14 @@
      "does": "A Datalog-based language for neurosymbolic programming: logical rules combined with probabilistic or differentiable facts, usable standalone or inside PyTorch training through scallopy.",
      "good_at": "Training neural perception models together with logical rules, for example counting objects by category.",
      "weak_at": "Building needs Rust nightly and the project is small (a few dozen commits shown on the repo page).",
-     "people_say": "No community threads were read for this entry.",
+     "people_say": "One commenter places it in the Dyna lineage of weighted logic programming, but as a variant built for differentiable neurosymbolic learning and end-to-end training with neural networks, whereas Dyna is a more general framework.",
      "links": {
       "repo": "https://github.com/scallop-lang/scallop"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44930671"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -688,11 +700,16 @@
      "does": "An open SMT solver, fifth in the CVC family, usable as a standalone binary or a library with Python and Java APIs.",
      "good_at": "Strings, quantifiers and proof production; frequently used inside proof assistants.",
      "weak_at": "Fewer ready-made integrations than Z3.",
-     "people_say": "No community threads were read for this entry.",
+     "people_say": "Comparisons with Z3 are mixed. One software verification user finds Z3 consistently but noticeably better than cvc5 on their problems, while a logic designer says Z3 struggles with larger problems and cvc5 does much better on complex ones. Another commenter suggests cvc5 is less popular mainly because few people mention it.",
      "links": {
       "repo": "https://github.com/cvc5/cvc5"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47816313",
+      "https://news.ycombinator.com/item?id=47815522",
+      "https://news.ycombinator.com/item?id=47821602"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Goedel-Prover-V2-8B",
@@ -929,11 +946,15 @@
      "does": "A computer algebra system for discrete mathematics with a focus on computational group theory, with a programming language and large data libraries of algebraic objects.",
      "good_at": "Groups, representations, rings and combinatorial structures.",
      "weak_at": "Specialised; not a general-purpose calculus system.",
-     "people_say": "No forum threads read for this entry.",
+     "people_say": "One commenter who works with GAP reports running it as a CPU-heavy application on a laptop and hopes to drop the Windows build in favour of requiring bash. Another describes GAP as one of the prominent systems in its field, alongside PARI/GP for number theory.",
      "links": {
       "repo": "https://github.com/gap-system/gap"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=12067246",
+      "https://news.ycombinator.com/item?id=13333395"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FriCAS",
@@ -950,11 +971,15 @@
      "does": "A general-purpose computer algebra system forked from Axiom in 2007, with a typed algebra library in the Spad language and strong symbolic integration (Risch algorithm).",
      "good_at": "Closed-form symbolic integration and a large, typed algebra library.",
      "weak_at": "Unusual language and small community.",
-     "people_say": "No forum threads read for this entry.",
+     "people_say": "One commenter, citing a symbolic integration test corpus, reports that FriCAS fails far more integrals than the systems it was compared with. Another mentions it as a good open example of a Common Lisp-based maths system, alongside Maxima.",
      "links": {
       "repo": "https://github.com/FriCAS/FriCAS"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48566449",
+      "https://news.ycombinator.com/item?id=49212594"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Singular",
@@ -971,11 +996,14 @@
      "does": "A computer algebra system for polynomial computations, focused on commutative and non-commutative algebra, algebraic geometry and singularity theory.",
      "good_at": "Algebraic geometry and polynomial ideal work.",
      "weak_at": "Specialist syntax; narrow scope.",
-     "people_say": "No forum threads read for this entry.",
+     "people_say": "One commenter says Singular is often under-credited when Sage uses it for Gröbner bases, and calls building a system like it hard work.",
      "links": {
       "repo": "https://github.com/Singular/Singular"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=26531466"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mathics3",
@@ -992,11 +1020,15 @@
      "does": "An open Mathematica-style kernel in Python that implements many Wolfram Language built-ins, with a command-line REPL and a Model Context Protocol server for AI agents.",
      "good_at": "Running Wolfram-style notebooks and expressions without a Wolfram licence.",
      "weak_at": "Compatibility with the full Wolfram Language is partial; completeness is not stated on the repo page.",
-     "people_say": "No forum threads read for this entry.",
+     "people_say": "Commenters call it a rough but usable self-hosted Mathematica alternative, with a Django front-end. Another says that getting it running in browser notebooks such as Pyodide and marimo is still a little new and wobbly.",
      "links": {
       "repo": "https://github.com/Mathics3/mathics-core"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42853936",
+      "https://news.ycombinator.com/item?id=42909100"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Symbolica",
@@ -1009,7 +1041,7 @@
       "browser"
      ],
      "licence": "source-available with its own licence; the repo page does not state terms, see symbolica.io",
-     "released": "unknown",
+     "released": "2023-06",
      "status": "active",
      "does": "A high-performance computer algebra library for Python and Rust for large expressions, exact polynomial arithmetic, pattern matching and optimised numerical code generation.",
      "good_at": "Very large symbolic expressions in physics-style computations.",
@@ -1195,7 +1227,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-12",
      "status": "stale",
      "does": "Evolution Through Large Models: quality-diversity search (MAP-Elites variants) with LLM mutation and crossover for code and text, with local Hugging Face Transformers support.",
      "good_at": "Reference implementation of LLM-mutation quality-diversity ideas.",
@@ -1291,11 +1323,14 @@
      "does": "A Python graph library implemented in Rust, created as a faster replacement for NetworkX inside Qiskit's circuit compiler, with typed graph classes and many shortest-path algorithms.",
      "good_at": "Faster graph operations in Python while staying permissively licensed.",
      "weak_at": "API is not a drop-in NetworkX replacement and algorithm coverage is smaller.",
-     "people_say": "No community threads read.",
+     "people_say": "One commenter says rustworkx is older and much more mature than PyGraphina, with a larger collection of graph algorithms.",
      "links": {
       "repo": "https://github.com/Qiskit/rustworkx"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46194450"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Leiden algorithm",
@@ -1447,11 +1482,14 @@
      "does": "Graph machine learning on SciPy sparse matrices with a scikit-learn-style API.",
      "good_at": "Light-weight clustering, ranking and embedding on sparse graphs.",
      "weak_at": "Smaller algorithm set than NetworkX or igraph.",
-     "people_say": "No community threads read.",
+     "people_say": "One commenter reports using it for work on a graph far larger than networkx could handle, alongside two other libraries, and notes that these tools cope with such graphs through sparse CSR representations.",
      "links": {
       "repo": "https://github.com/sknetwork-team/scikit-network"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25638228"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "graph-tool",

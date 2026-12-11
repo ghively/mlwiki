@@ -51,7 +51,9 @@ No open model handles regional species well out of the box without fine-tuning; 
 - **What it does:** Free software and models that classify European mammals and birds in camera-trap photos and videos.
 - **Good at:** Regional specialisation for European fauna.
 - **Weak at:** Facts here come from general knowledge: the research could not read the project page, so size, licence and species list are unverified.
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=37841232)
+- **What people say:** One commenter is adding it to their home security software, and suggests that Jetson-class GPU hardware would let users run larger models.
+- **Links:** [Hugging Face](https://huggingface.co/Addax-Data-Science/Deepfaune_v1.3) · [Home](https://www.deepfaune.cnrs.fr/en)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=37841232)
 
 ### MegaDetector (MDv5 and the MDv1000 family)
 
@@ -73,10 +75,12 @@ No open model handles regional species well out of the box without fine-tuning; 
 - **What it does:** Python package with utilities to run MegaDetector, post-process results, find repeat detections and prepare data for review tools like Timelapse.
 - **Good at:** Scriptable batch runs and repeat-false-positive elimination.
 - **Weak at:** Requires comfort with the command line.
+- **What people say:** One commenter says MegaDetector is widely used by conservationists but rather technical to set up, which led them to build a GUI. Another is building an AI-assisted tool to sort camera-trap images.
 - **Links:** [Repo](https://github.com/agentmorris/MegaDetector)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=33258456) · [2](https://news.ycombinator.com/item?id=26223199)
 - **Popularity:** 354 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “MegaDetector is an AI model that identifies animals, people, and vehicles in camera trap images (which also makes it useful for eliminating blank images).” [source](https://github.com/agentmorris/MegaDetector)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=33258456) · [2](https://news.ycombinator.com/item?id=29759749) · [3](https://news.ycombinator.com/item?id=28718194) · [4](https://github.com/agentmorris/MegaDetector/issues/64)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=29759749) · [2](https://news.ycombinator.com/item?id=28718194) · [3](https://github.com/agentmorris/MegaDetector/issues/64)
 
 ### Motion and background-subtraction triggers
 

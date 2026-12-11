@@ -832,11 +832,15 @@
      "does": "Widely used VTuber app that plays Live2D models with webcam or phone tracking and a plugin API; psd2live and others export to its format.",
      "good_at": "Mature tracking and plugin ecosystem.",
      "weak_at": "Proprietary; I did not read its pricing or licence terms in this pass.",
-     "people_say": "No threads read in this pass.",
+     "people_say": "Commenters describe VTube Studio as the standard for face-tracked 2D avatars, often paired with an iPhone for motion capture, though 2D avatars usually need commissioned art. One says it does not support 3D avatars, and another notes that its API asks the user to approve the first connection before commands run.",
      "links": {
       "repo": "https://github.com/DenchiSoft/VTubeStudio"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42415908",
+      "https://news.ycombinator.com/item?id=31989949"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Live2D Cubism Editor and SDK",
@@ -854,7 +858,9 @@
      "good_at": "Industry standard with a large model and tutorial ecosystem.",
      "weak_at": "Proprietary format and SDK terms; PSD2Live's README stresses it is not affiliated and tells users to check Live2D terms before commercial release.",
      "people_say": "Auto-rig projects explicitly route around the editor but still depend on it to validate output.",
-     "links": {},
+     "links": {
+      "home": "https://www.live2d.com/en/cubism/"
+     },
      "community_links": [
       "https://github.com/tsunehimatoi/psd2live"
      ]
@@ -1320,7 +1326,7 @@
      "org": "MCG-NJU (NeurIPS 2024)",
      "kind": "neural-model",
      "params": "VFIMamba-S and VFIMamba",
-     "footprint_gb": null,
+     "footprint_gb": 0.3,
      "runs_on": [
       "nvidia"
      ],
@@ -1632,11 +1638,14 @@
      "does": "Collection of differentiable-rendering vectorisers: image vectorisation (DiffVG, LIVE, CLIPasso, CLIPascene) and text-to-SVG (VectorFusion, DiffSketcher, SVGDreamer, Word-As-Image).",
      "good_at": "One place to run many research vectorisers.",
      "weak_at": "Stable Diffusion based methods need model downloads; xFormers install issues; layout pipeline unfinished.",
-     "people_say": "No community reports read.",
+     "people_say": "One commenter suggests PyTorch-SVGRender as a self-hosted option that can run on your own GPU, though they were not sure runnable weights had been released for the newest follow-up model.",
      "links": {
       "repo": "https://github.com/ximinng/PyTorch-SVGRender"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43787091"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "png2svg",
@@ -1744,7 +1753,7 @@
       "apple"
      ],
      "licence": "GPL-3.0",
-     "released": "unknown",
+     "released": "2004-03",
      "status": "active",
      "does": "Free font editor that creates and converts OpenType, TrueType and UFO fonts; the usual last step after tracing or generating glyphs.",
      "good_at": "Mature, scriptable, supports many formats; active development with thousands of commits.",
@@ -1771,7 +1780,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2002-09",
      "status": "active",
      "does": "Python library to read, edit and write font files; used to build and subset the fonts that generators produce.",
      "good_at": "Foundation of Python font tooling; also used by clovaai font models to read fonts.",
@@ -2208,7 +2217,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-08",
      "status": "maintained",
      "does": "Customizes one or several identities in the same image with a face-aware adapter, targeting multi-person scenes.",
      "good_at": "Multi-ID composition that InstantID and PuLID lack.",
@@ -2229,7 +2238,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0 (the 9B variant is under a different licence)",
-     "released": "unknown",
+     "released": "2026-01",
      "status": "active",
      "does": "Rectified-flow transformer for text-to-image and multi-reference editing in one model; runs in about 13 GB on RTX 3090/4070-class cards, with fp8 and GGUF builds.",
      "good_at": "Commercial-friendly licence; reference images can be supplied for editing so a face can be carried across images.",
@@ -2673,7 +2682,7 @@
      "org": "Ant Group",
      "kind": "neural-model",
      "params": "motion-space diffusion with ONNX/TensorRT",
-     "footprint_gb": null,
+     "footprint_gb": 5.8,
      "runs_on": [
       "nvidia"
      ],
@@ -2727,11 +2736,14 @@
      "does": "Talking-head video from a reference portrait, audio and optional keypoint video, with balanced conditioning so audio is not drowned out by pose; peak about 8 GB on a V100 with --save_gpu_memory.",
      "good_at": "Works in three modes (fixed face, video-driven, retarget); training code released Oct 2024.",
      "weak_at": "Naive retargeting; slow on long audio (about 2,600 s for 31 s); English works best; checkpoints are research-only.",
-     "people_say": "No fresh community reports read.",
+     "people_say": "One commenter says V-Express appeared to be a fully working open-source release when it came out, noting it was linked from discussion of the EMO project.",
      "links": {
       "repo": "https://github.com/tencent-ailab/V-Express"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40698979"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Hallo",

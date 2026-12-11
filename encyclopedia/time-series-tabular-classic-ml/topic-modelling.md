@@ -1,6 +1,6 @@
 # Topic modelling
 
-*Family: [Time series, tabular & classic ML](README.md) · 22 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Time series, tabular & classic ML](README.md) · 21 entries · maturity: moving-fast · researched 2026-12-02*
 
 Discover and label the themes in a pile of documents without predefined categories, either with probabilistic models like LDA or by clustering document embeddings.
 
@@ -38,7 +38,6 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 | [Turftopic](#turftopic) | library | 2 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [BTM (Biterm Topic Model)](#btm-biterm-topic-model) | library | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | stale |
 | [CorEx topic model](#corex-topic-model) | library | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | stale |
-| [Embedded Topic Model (ETM)](#embedded-topic-model-etm) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [GuidedLDA and lda (Gibbs LDA)](#guidedlda-and-lda-gibbs-lda) | library | 0.5 GB | ≤16 GB | cpu | MPL-2.0 | stale |
 
 ## Entries
@@ -309,18 +308,6 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **Popularity:** 647 GitHub stars · licence on record: Apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “For speed reasons, this version of the CorEx topic model works only on binary data and produces binary latent factors.” [source](https://github.com/gregversteeg/corex_topic)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=28670667) · [2](https://github.com/gregversteeg/corex_topic/issues/35) · [3](https://github.com/gregversteeg/corex_topic/issues/34)
-
-### Embedded Topic Model (ETM)
-
-**neural-model** · by Adji Dieng, Francisco Ruiz, David Blei · small params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2019-07 · stale
-
-- **What it does:** Topic model that represents words and topics in an embedding space to cope with big vocabularies.
-- **Good at:** Interpretable topics with large vocabularies and rare words.
-- **Weak at:** Reference code untouched since 2023; superseded in practice by embedding-clustering tools.
-- **What people say:** Most-commented GitHub issues: "Example Code for Use" (7 comments); "Preprocessing" (7 comments); "Is that true that a lot of repeated topics appear?" (7 comments).
-- **Links:** [Repo](https://github.com/adjidieng/ETM) · [Paper](https://huggingface.co/papers/1907.04907)
-- **Discussion:** [1](https://github.com/adjidieng/ETM/issues/4) · [2](https://github.com/adjidieng/ETM/issues/1)
-- **Popularity:** 559 GitHub stars · licence on record: MIT
 
 ### GuidedLDA and lda (Gibbs LDA)
 

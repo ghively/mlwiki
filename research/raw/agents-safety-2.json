@@ -2486,7 +2486,10 @@
      "people_say": "A Hugging Face forum reviewer called the English prompt-side result a sound baseline but said the task definition and evaluation need fixing before scaling up.",
      "community_links": [
       "https://discuss.huggingface.co/t/i-trained-a-prompt-injection-classifier-using-a-14m-parameter-discriminator/177768"
-     ]
+     ],
+     "links": {
+      "hf": "https://huggingface.co/DeshwalX/electra-small-prompt-injection-v1"
+     }
     },
     {
      "name": "Qwen3Guard-Gen (0.6B, 4B, 8B)",

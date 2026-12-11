@@ -18,7 +18,7 @@ No open, pre-trained behavioural fraud or UEBA model that transfers across produ
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [adaptive-classifier/fraud-detection](#adaptive-classifierfraud-detection) | neural-model | 1 GB | ≤16 GB | cpu | unknown | active |
+| [adaptive-classifier/fraud-detection](#adaptive-classifierfraud-detection) | neural-model | 1 GB | ≤16 GB | cpu | apache-2.0 | active |
 | [FingerprintJS (open-source library)](#fingerprintjs-open-source-library) | library | 50 MB | ≤16 GB | browser | MIT (the commercial Fingerprint Identification platform is closed-source) | active |
 | [Fraud Detection Handbook](#fraud-detection-handbook) | library | 2 GB | ≤16 GB | cpu | code GPL-3.0; text and images CC BY-SA 4.0 | maintained |
 | [OpenUBA](#openuba) | tool-app | 16 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
@@ -34,7 +34,7 @@ No open, pre-trained behavioural fraud or UEBA model that transfers across produ
 
 ### adaptive-classifier/fraud-detection
 
-**neural-model** · by adaptive-classifier (community) · small text encoder (not stated) params · needs about 1 GB of memory (estimate) · runs on cpu · licence: unknown · released 2025-07 · active
+**neural-model** · by adaptive-classifier (community) · small text encoder (not stated) params · needs about 1 GB of memory (estimate) · runs on cpu · licence: apache-2.0 · released 2025-07 · active
 
 - **What it does:** Multilingual text classifier for fraud with continuous learning; typical of Hub fraud models that classify messages rather than score behaviour.
 - **Good at:** Small and updateable.

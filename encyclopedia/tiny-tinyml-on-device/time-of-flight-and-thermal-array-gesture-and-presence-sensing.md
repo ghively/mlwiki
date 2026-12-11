@@ -86,7 +86,9 @@ No open pretrained gesture or people-counting models for MLX90640/AMG8833, and n
 - **What it does:** The runtime most ToF/thermal gesture CNNs are exported to when not using a vendor SDK; runs int8 models in tens of kilobytes of RAM.
 - **Good at:** Deploying small quantized CNNs trained on 8x8 or 32x24 frames to Cortex-M and ESP32 boards.
 - **Weak at:** Limited operator set; no training tooling of its own.
+- **What people say:** Users ask how to convert a .tflite file into a C source array on Windows without xxd, whether ops such as Flatten are supported, and how to create interpreter objects without a default constructor. One thread reports a crash when running a custom model.
 - **Links:** [Repo](https://github.com/tensorflow/tflite-micro)
+- **Discussion:** [1](https://stackoverflow.com/questions/73301347) · [2](https://stackoverflow.com/questions/57885835) · [3](https://stackoverflow.com/questions/62580548)
 - **Popularity:** 3,174 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “TensorFlow Lite for Microcontrollers is designed to run deep learning models on bare-metal systems, DSPs, and microcontrollers with limited memory (tens to hundreds of kilobytes).” [source](https://github.com/tensorflow/tflite-micro)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “TensorFlow Lite for Microcontrollers is designed to run deep learning models on bare-metal systems, DSPs, and microcontrollers with limited memory (tens to hundreds of kilobytes).” [source](https://github.com/tensorflow/tflite-micro)

@@ -1,6 +1,6 @@
 # Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 
-*Family: [Runtimes, tooling & serving](README.md) · 10 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Runtimes, tooling & serving](README.md) · 10 entries · maturity: moving-fast · researched 2026-12-10*
 
 Run speech recognition, text-to-speech, voice conversion and music generation locally in lightweight C++ or ONNX runtimes instead of Python stacks.
 
@@ -23,9 +23,9 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 | [faster-whisper](#faster-whisper) | library | 1 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [kokoro-onnx](#kokoro-onnx) | library | 0.5 GB | ≤16 GB | cpu, apple, nvidia | MIT | maintained |
 | [Piper (piper1-gpl)](#piper-piper1-gpl) | library | 0.2 GB | ≤16 GB | cpu, phone | GPL-3.0 | maintained |
-| [Qwen-Audio-3.1-Jev-Tiny](#qwen-audio-31-jev-tiny) | neural-model | 2 GB | ≤16 GB | nvidia | CC BY-NC-SA 4.0 | active |
 | [Qwen3-Omni-30B-A3B-Instruct (Q4_K_M GGUF)](#qwen3-omni-30b-a3b-instruct-q4_k_m-gguf) | neural-model | 21 GB | 32 GB class | nvidia, apple, cpu | Apache-2.0 | active |
 | [sherpa-onnx](#sherpa-onnx) | library | 0.2 GB | ≤16 GB | cpu, phone, browser, npu, nvidia | Apache-2.0 | active |
+| [vLLM-Omni](#vllm-omni) | library | ? | ? | nvidia | Apache-2.0 | active |
 | [whisper.cpp](#whispercpp) | library | 0.3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser, npu | MIT | active |
 | [TTS.cpp](#ttscpp) | library | 3 GB | ≤16 GB | cpu, apple | MIT (a binary with eSpeak NG enabled becomes GPL-3.0-or-later) | stale |
 
@@ -93,17 +93,6 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **Popularity:** 6,500 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/OHF-Voice/piper1-gpl/issues/7) · [2](https://github.com/OHF-Voice/piper1-gpl/issues/81) · [3](https://github.com/OHF-Voice/piper1-gpl/issues/16)
 
-### Qwen-Audio-3.1-Jev-Tiny
-
-**neural-model** · by FunAudioLLM (Qwen Audio) · 0.93B params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: CC BY-NC-SA 4.0 · released 2026-11-30 · active
-
-- **What it does:** Takes audio plus a natural-language question and returns a structured decision rather than text. It offers three interfaces: choosing from candidate categories with probabilities, judging whether a proposition about the audio is true (0 to 1), and rating an ordered attribute such as quality on a level scale. It supports whole-file and streaming analysis in 160 ms steps.
-- **Good at:** Yes/no audio questions, picking the most prominent sound from a list, and rating ordered qualities such as speech quality, including frame-by-frame streaming decisions.
-- **Weak at:** It does not generate text responses. Streaming recomputes the causal prefix and does not promise real-time latency. Non-commercial licence limits use.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny)
-- **Popularity:** 15 Hugging Face likes · 833 recent downloads · licence on record: cc-by-nc-sa-4.0
-
 ### Qwen3-Omni-30B-A3B-Instruct (Q4_K_M GGUF)
 
 **neural-model** · by Qwen · 30B MoE (3B active) params · needs about 21 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 · released 2025-09 · active
@@ -111,8 +100,10 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** Omni model taking text, image, audio and video in; ggml-org GGUF Q4_K_M is 18.6 GB plus audio/vision projectors.
 - **Good at:** Speech-in understanding and multimodal chat in one local model.
 - **Weak at:** llama.cpp audio support is newer than text; speech output not covered by GGUF.
+- **What people say:** A company that deploys it for low-latency speech-to-speech describes it as one of the leading open speech models. Another notes that the open weights are slightly behind the closed Flash variant.
 - **Links:** [Hugging Face](https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-Omni-30B-A3B-Instruct (4-bit estimate)](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#qwen3-omni-30b-a3b-instruct-4-bit-estimate)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46279196) · [2](https://news.ycombinator.com/item?id=46222530)
 - **Popularity:** 24 Hugging Face likes · 114,410 recent downloads
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49749708) · [2](https://news.ycombinator.com/item?id=46222499)
 
@@ -123,9 +114,22 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** ONNX Runtime toolkit for streaming and offline ASR, TTS, VAD, speaker diarisation and identification, keyword spotting, speech enhancement and source separation with APIs in twelve languages.
 - **Good at:** Widest platform list: Android, iOS, HarmonyOS, Raspberry Pi, Jetson, RISC-V boards and NPUs from Rockchip, Qualcomm, Ascend and others.
 - **Weak at:** Platform coverage varies by feature; models are distributed separately; no microcontroller targets.
+- **What people say:** Commenters use sherpa-onnx as a fully local runtime for speech tasks. One builds a voice-chat project on it, running Kokoro for speech output and Parakeet for transcription with voice activity detection. Another suggests Parakeet and Whisper as small local speech models that run through it.
 - **Links:** [Repo](https://github.com/k2-fsa/sherpa-onnx)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50782251) · [2](https://news.ycombinator.com/item?id=50287289)
 - **Popularity:** 16,401 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50287289) · [2](https://news.ycombinator.com/item?id=47331039)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47331039)
+
+### vLLM-Omni
+
+**library** · by vLLM project · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-12 · active
+
+- **What it does:** A vLLM extension that serves omni-modality models taking and producing text, image, video, audio and speech, plus text-to-speech models. It exposes a vllm-omni serve command and an offline Python interface.
+- **Good at:** Serving several modalities through one vLLM-based stack with one command.
+- **Weak at:** Footprint depends on the model served, so no single memory figure applies. Its usual target is GPU serving rather than a laptop.
+- **What people say:** One commenter says open-source omni-serving stacks, naming vLLM-Omni, are often too slow for production real-time voice and can have playback issues.
+- **Links:** [Repo](https://github.com/vllm-project/vllm-omni) · [Paper](https://arxiv.org/pdf/2602.02204) · [Home](https://pypi.org/project/vllm-omni/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49389953)
 
 ### whisper.cpp
 

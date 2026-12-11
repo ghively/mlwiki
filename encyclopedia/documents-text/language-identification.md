@@ -25,7 +25,7 @@ Short-text and code-switched identification is still weak, romanised text is lar
 | [langdetect](#langdetect) | library | 50 MB | ≤16 GB | cpu | Apache-2.0 | maintained |
 | [langid.py and py3langid](#langidpy-and-py3langid) | library | 50 MB | ≤16 GB | cpu | BSD (langid.py); BSD-3-Clause (py3langid) | maintained |
 | [Lingua (lingua-py, lingua-rs, lingua-go)](#lingua-lingua-py-lingua-rs-lingua-go) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | active |
-| [OpenLID-v3](#openlid-v3) | neural-model | ? | ? | cpu, mcu, browser | GPL-3.0 | active |
+| [OpenLID-v3](#openlid-v3) | neural-model | 1.5 GB | ≤16 GB | cpu, mcu, browser | GPL-3.0 | active |
 | [Polyglot Tagger (token-level language ID)](#polyglot-tagger-token-level-language-id) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Small embeddable detectors (ELD, whichlang, whatlang-rs, TinyLD)](#small-embeddable-detectors-eld-whichlang-whatlang-rs-tinyld) | library | 30 MB | ≤16 GB | cpu, browser, phone | Apache-2.0 (ELD); others permissive, check each repo | active |
 | [xlm-roberta-base-language-detection](#xlm-roberta-base-language-detection) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, browser | MIT | maintained |
@@ -128,7 +128,7 @@ Short-text and code-switched identification is still weak, romanised text is lar
 
 ### OpenLID-v3
 
-**neural-model** · by HPLT project (University of Oslo and partners) · fastText, 256-dim character n-grams params · memory need unknown · runs on cpu, mcu, browser · licence: GPL-3.0 · released 2026-02 · active
+**neural-model** · by HPLT project (University of Oslo and partners) · fastText, 256-dim character n-grams params · needs about 1.5 GB of memory (estimate) · runs on cpu, mcu, browser · licence: GPL-3.0 · released 2026-02 · active
 
 - **What it does:** A fastText detector for about 194-299 language varieties (the card is inconsistent) trained on openly licensed data, with a precision focus on closely related languages; v3 improves on v2.
 - **Good at:** Open data lineage; precise on closely related languages; ensembling with GlotLID raises precision.

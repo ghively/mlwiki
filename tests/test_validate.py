@@ -34,6 +34,16 @@ class Validate(unittest.TestCase):
     def test_unsafe_link(self):
         self.assertFlags(changed(lambda es: es[0].update(community_links=["javascript:1"])), "unsafe link")
 
+    def test_unknown_status_and_kind(self):
+        self.assertFlags(changed(lambda es: es[0].update(status="early")), "unknown status")
+        self.assertFlags(changed(lambda es: es[0].update(kind="model")), "unknown kind")
+        self.assertEqual(validate.problems(OLD, changed(lambda es: es[0].update(status="stale", kind="library")), []), [])
+
+    def test_unknown_maturity(self):
+        new = copy.deepcopy(OLD)
+        new["a.json"]["categories"][0]["maturity"] = "growing"
+        self.assertFlags(new, "unknown maturity")
+
     def test_secret_or_private_address(self):
         for s in ("key sk-ant-abc123def456ghi789", "host at 192.168.1.20"):
             self.assertFlags(changed(lambda es: es[0].update(people_say=s)), "sensitive")

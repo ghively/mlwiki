@@ -92,11 +92,18 @@
      "does": "Python bindings and an OpenAI-compatible server for llama.cpp. Vision works through chat handlers (LLaVA, Moondream, MiniCPM-V 2.6, Qwen2.5-VL, Gemma 4) and a generic mtmd handler for projector GGUFs.",
      "good_at": "Embedding a local VLM in Python code with JSON mode and function calling.",
      "weak_at": "Each vision model needs its own handler or the generic mtmd one; it follows llama.cpp rather than leading it.",
-     "people_say": "No thread read in this pass; the README now lists Gemma 4, CUDA 13 and ROCm 7.2 wheels, which suggests it still tracks llama.cpp releases.",
+     "people_say": "Commenters use llama-cpp-python for constrained generation with grammar files, for multi-model harnesses that switch models quickly, and for offline demo apps. One flags CVE-2024-34359, a remote-code-execution bug in the library's handling of crafted GGUF files, and advises checksum verification for community checkpoints.",
      "links": {
       "repo": "https://github.com/abetlen/llama-cpp-python"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49813156",
+      "https://news.ycombinator.com/item?id=49276630",
+      "https://news.ycombinator.com/item?id=47713340",
+      "https://news.ycombinator.com/item?id=47170009",
+      "https://news.ycombinator.com/item?id=46031464"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "KoboldCpp",
@@ -117,11 +124,15 @@
      "does": "A single-executable llama.cpp fork with a bundled web UI; vision works by loading an MMProj file in the launcher or passing --mmproj.",
      "good_at": "Zero-install use on Windows, Linux and Apple Silicon, with Termux and Raspberry Pi source builds.",
      "weak_at": "Image token settings are not documented on the README page; you need the matching projector for the model.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Commenters are generally positive about the wider ecosystem. One likes koboldcpp with its koboldlite front end and its presets for text, voice, music and images, though with a jack-of-all-trades risk. Another reports that a model needed prodding before it would use the web search being tested in KoboldCPP.",
      "links": {
       "repo": "https://github.com/LostRuins/koboldcpp"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50252072",
+      "https://news.ycombinator.com/item?id=49732549"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ollama",
@@ -141,11 +152,17 @@
      "does": "A local model runner with a CLI and REST API and a model library; vision models such as MiniCPM-V are pulled from its library and bundle their projector.",
      "good_at": "Easiest one-command start; hides the mmproj file entirely.",
      "weak_at": "Hides the image-token knobs, so budgeting is harder than in llama-server; the repo page did not describe its own vision engine.",
-     "people_say": "No thread read in this pass; MiniCPM-V's README lists Ollama as a supported deployment path.",
+     "people_say": "Commenters are split on Ollama. Some value its ease of switching models, and one says that is the main reason they keep using it. Others dismiss it as a thin wrapper around an outdated vendored copy of llama.cpp. One reverted to an older release to get reproducible output.",
      "links": {
       "repo": "https://github.com/ollama/ollama"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49447305",
+      "https://news.ycombinator.com/item?id=44578802",
+      "https://news.ycombinator.com/item?id=44431010",
+      "https://news.ycombinator.com/item?id=45380609"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "mistral.rs",
@@ -164,11 +181,16 @@
      "does": "A Rust inference engine with CLI, Python SDK and OpenAI-compatible server handling text, image, video and audio input, with in-situ quantization of Hugging Face weights and GGUF, GPTQ, AWQ, HQQ and FP8 support.",
      "good_at": "Loading vision models straight from Hugging Face weights without a separate projector file, and Metal PagedAttention.",
      "weak_at": "Large open-issue and open-PR backlog; smaller community than llama.cpp.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Commenters describe mistral.rs as a full inference library written in Rust that, like llama.cpp, supports many model families and hardware backends rather than only Mistral models. Some question its name, since it does not explain the link to Mistral AI, and one says the website was unreachable when they tried it.",
      "links": {
       "repo": "https://github.com/EricLBuehler/mistral.rs"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46956428",
+      "https://news.ycombinator.com/item?id=46956127",
+      "https://news.ycombinator.com/item?id=43840925"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MLX-VLM",
@@ -186,11 +208,17 @@
      "does": "Runs and fine-tunes vision-language, OCR and audio models on Apple Silicon with MLX, with an OpenAI-compatible server, continuous batching, prefix caching, KV-cache quantization and speculative decoding.",
      "good_at": "Mac-native VLM and OCR models (Qwen, Gemma 4, PaliGemma, Molmo, DeepSeek-OCR, PaddleOCR-VL and others) with 4-bit conversion built in.",
      "weak_at": "Mac-first; an optional CUDA backend exists but is newer. Memory budgeting is up to you.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Users run it on Macs with their own harnesses, and one asks how the speed of its multi-token-prediction draft setup compares with Ollama's MLX backend. Another wishes it supported audio and omni models, and another is waiting on a pending branch for a newer model.",
      "links": {
       "repo": "https://github.com/Blaizzy/mlx-vlm"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50013940",
+      "https://news.ycombinator.com/item?id=49373391",
+      "https://news.ycombinator.com/item?id=50264968",
+      "https://news.ycombinator.com/item?id=48999012"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "vLLM multimodal inputs",
@@ -259,11 +287,15 @@
      "does": "A compiler-based deployment engine (MLCEngine) with an OpenAI-compatible API for iOS, Android, WebGPU, Vulkan, CUDA, ROCm and Metal.",
      "good_at": "Running the same model in a browser tab, on a phone GPU and on a desktop.",
      "weak_at": "The repo page does not mention vision-language support, so check per model; the compile step adds friction.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One commenter says it has been mostly abandoned since NVIDIA acquired OctoAI in late 2024. Another notes its catch is that models must be defined and compiled with TVM, so only listed architectures work.",
      "links": {
       "repo": "https://github.com/mlc-ai/mlc-llm"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49547311",
+      "https://news.ycombinator.com/item?id=42501857"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LiteRT-LM",
@@ -283,11 +315,15 @@
      "does": "Google's on-device LLM framework with Python, Kotlin and C++ APIs, vision and audio input, tool calling, GPU and NPU acceleration and MTP speculative drafters; examples use Gemma 4 E4B and Gemma 3n E2B.",
      "good_at": "Phones and Raspberry Pi-class devices with Gemma-family models.",
      "weak_at": "Swift and JavaScript APIs are early preview; Python 3.10 support ends after 0.20.0.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One commenter reports running a Gemma model locally on a Mac with the command-line tool and its GPU backend. Another argues that for an iOS app, MLX Swift is a better fit than generalist frameworks such as llama.cpp and LiteRT-LM.",
      "links": {
       "repo": "https://github.com/google-ai-edge/LiteRT-LM"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48416486",
+      "https://news.ycombinator.com/item?id=49435608"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MiniCPM-V",
@@ -308,11 +344,15 @@
      "does": "A vision-language family designed for phones and edge chips, using 4x and 16x visual token compression so an image costs few tokens. Ships GGUF, int4, AWQ and GPTQ builds and llama.cpp and Ollama guides.",
      "good_at": "Cheap per-image token cost, OCR variants (MiniCPM-OCR), and broad chip support including Rockchip.",
      "weak_at": "The 35B-A3B variant will not fit 16 GB at usable quantization on most machines; the 1B variant is the practical small one.",
-     "people_say": "No thread read in this pass; the README states a phone decoding claim for the MoE variant that I could not verify.",
+     "people_say": "One commenter tested 13 models for generating alt-text and found MiniCPM-V reliable but prone to missing some details. Another says local vision models including MiniCPM-V seemed resistant to a basic prompt-injection test.",
      "links": {
       "repo": "https://github.com/OpenBMB/MiniCPM-V"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42920904",
+      "https://news.ycombinator.com/item?id=43162341"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PrismML Bonsai-demo vision setup",
@@ -675,11 +715,15 @@
      "does": "GUI and CLI trainer for full fine-tune, LoRA and embeddings on Flux, Qwen Image, Z-Image, Chroma, SD 1.5 to 3.5, SDXL, PixArt, Sana and HunyuanVideo.",
      "good_at": "A single desktop app covering many image models.",
      "weak_at": "The README gives no VRAM figures; AGPL licence matters if you build services on it.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One commenter says it used to be the industry standard for a solid local LoRA trainer, though many people now use CivitAI's online training tools. Another calls it an easy option.",
      "links": {
       "repo": "https://github.com/Nerogar/OneTrainer"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48358079",
+      "https://news.ycombinator.com/item?id=44137806"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SimpleTuner",
@@ -698,11 +742,15 @@
      "does": "Fine-tuning kit for image, video and audio diffusion models (LTX Video, Wan, Hunyuan Video, Sana Video, ACE-Step, Flux, Qwen Image and about 40 more) with a web UI, LoRA, LyCORIS and DeepSpeed or FSDP2.",
      "good_at": "States VRAM tiers: under 2B models need 12 GB+, 2B to 8B LoRA 16 GB+, 12B+ LoRA 24 GB+; also verified on AMD 7900 XTX and Apple M3 Max.",
      "weak_at": "Several supported models carry non-commercial or conditional licences.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Setup reports are mixed. One says it depends on DeepSpeed, which does not work on Windows, so another toolkit is the better choice there. Another found it easy enough to train a LoRA without learning the underlying Python libraries.",
      "links": {
       "repo": "https://github.com/bghira/SimpleTuner"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44130971",
+      "https://news.ycombinator.com/item?id=44129221"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "finetrainers",
@@ -908,12 +956,16 @@
      "does": "A 40 TOPS accelerator with 8 GB of onboard memory that supports LLM, VLM and speech workloads, with example apps in hailo-apps.",
      "good_at": "The Hailo option for small generative models on a Pi 5.",
      "weak_at": "Smaller model and example set than GPU runtimes; compile-side tooling is vendor-gated.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One commenter reports that Hailo's Raspberry Pi examples had not been updated for this HAT and that model files would not load, and says an earlier Hailo board needed a kernel module recompiled before it worked. Another doubts that the vision workloads it is advertised for need dedicated silicon, since software computer vision already handles them.",
      "links": {
       "repo": "https://github.com/hailo-ai/hailo-apps",
       "home": "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46629987",
+      "https://news.ycombinator.com/item?id=46630326"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "HailoRT and PCIe driver",
@@ -1226,11 +1278,15 @@
      "does": "On-device runtime that continues TensorFlow Lite (now in maintenance mode) with GPU acceleration through ML Drift and NPU delegates on Qualcomm, MediaTek, Google Tensor and, on desktop, Broadcom and Intel.",
      "good_at": "A common runtime target across phone and edge vendors; Raspberry Pi and Intel NPU (via OpenVINO) guides were published in 2026.",
      "weak_at": "Apple Neural Engine support is listed as coming soon; Linux and Windows NPU support is limited.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Users ask how to convert PyTorch models to quantized LiteRT format. One thread reports that the ai-edge-litert nightly package needed for the conversion was not installable on Windows, and that the Colab notebook crashed at the ai_edge_torch import. Another asks how to call TFLite model signatures after moving to the Play Services InterpreterApi, which exposes no runSignature method.",
      "links": {
       "repo": "https://github.com/google-ai-edge/LiteRT"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79710042",
+      "https://stackoverflow.com/questions/79914968"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qualcomm AI Hub Models",
@@ -1248,11 +1304,14 @@
      "does": "About 300 models optimized for Snapdragon devices (vision, audio, generative and multimodal) with export through Qualcomm AI Engine Direct, LiteRT and ONNX.",
      "good_at": "Ready-made phone and Snapdragon X deployments.",
      "weak_at": "Tied to Qualcomm hardware and its toolchain.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One thread asks how to get a .tflite file from Qualcomm AI Hub models, reporting that the export command offers no tflite target.",
      "links": {
       "repo": "https://github.com/quic/ai-hub-models"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78909848"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Axelera Metis and Voyager SDK",
@@ -1342,11 +1401,15 @@
      "does": "An SDK that wraps model code in a web server for Label Studio, with examples for SAM, SAM 2, GroundingDINO, GroundingDINO plus SAM, Ultralytics YOLO, Hugging Face, spaCy, PaddleOCR, EasyOCR, Tesseract and NeMo ASR.",
      "good_at": "Interactive segmentation and pre-annotation using local models.",
      "weak_at": "SAM and GroundingDINO examples are interactive only, not bulk pre-annotation; Whisper is not among the examples.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Two threads report connection errors between Label Studio and the ML backend when both run in Docker containers.",
      "links": {
       "repo": "https://github.com/HumanSignal/label-studio-ml-backend"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/75010729",
+      "https://stackoverflow.com/questions/76388620"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "CVAT Community",
@@ -1466,11 +1529,15 @@
      "does": "Qt desktop annotator for polygons, rectangles, circles, lines and points with VOC and COCO export and AI-assisted masks through SAM and EfficientSAM, plus YOLO-World and SAM3 text prompts.",
      "good_at": "Simple local polygon labelling.",
      "weak_at": "Version 7 moved to PySide6 and dropped Python 3.10 and 3.11 and the public import surface; the v6.3 line gets only critical fixes.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Users ask for a labelme-compatible tool that writes Pascal VOC XML, reporting that labelme did not support that format for them. Another asks what the imageData field in labelme JSON is for when converting VIA annotations.",
      "links": {
       "repo": "https://github.com/wkentaro/labelme"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/32217149",
+      "https://stackoverflow.com/questions/57004792"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "doccano",
@@ -1534,11 +1601,16 @@
      "does": "Open-source dataset curation and model-analysis tool for computer vision, with an app to browse labels and embeddings, find annotation errors and edge cases, create labels natively or integrate external annotators.",
      "good_at": "Looking at a dataset and model failures together; pip install.",
      "weak_at": "Not primarily an annotation tool; the page did not describe specific active-learning features.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Users ask how to back up tags and detections in a FiftyOne dataset, and how to keep the FiftyOne app running after logout. One thread reports a 504 gateway timeout when uploading a large dataset to CVAT.",
      "links": {
       "repo": "https://github.com/voxel51/fiftyone"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/69043904",
+      "https://stackoverflow.com/questions/69020388",
+      "https://stackoverflow.com/questions/69797248"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "cleanlab",
@@ -1555,11 +1627,15 @@
      "does": "Finds likely label errors in any text, image, tabular or audio dataset using a model's predicted probabilities (confident learning), and trains noise-robust models.",
      "good_at": "A one-call label-issue check that works with any classifier, including scikit-learn and XGBoost.",
      "weak_at": "Needs out-of-sample predicted probabilities; flags candidates rather than fixing them.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One thread asks how to use find_label_issues from cleanlab in AWS SageMaker without the Marketplace route. Another asks how to combine cleanlab with sktime for time series classification under noisy labels.",
      "links": {
       "repo": "https://github.com/cleanlab/cleanlab"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77744396",
+      "https://stackoverflow.com/questions/66532527"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "modAL",

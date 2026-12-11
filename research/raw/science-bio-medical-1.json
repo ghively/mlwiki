@@ -543,7 +543,9 @@
      "good_at": "Sensitive family detection with well understood statistics; runs in tiny memory.",
      "weak_at": "Slower than MMseqs2 for huge searches; no learned embeddings.",
      "people_say": "No thread read; still the reference method that new protein language models are compared against in papers.",
-     "links": {},
+     "links": {
+      "home": "http://hmmer.org/"
+     },
      "community_links": []
     },
     {
@@ -632,7 +634,7 @@
      "org": "Baker Lab with NVIDIA",
      "kind": "neural-model",
      "params": "436M",
-     "footprint_gb": null,
+     "footprint_gb": 2.1,
      "runs_on": [
       "nvidia"
      ],
@@ -729,7 +731,7 @@
      "org": "Boltz (MIT and others)",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 5.2,
      "runs_on": [
       "nvidia",
       "apple",
@@ -807,7 +809,7 @@
      "org": "OpenFold consortium (AlQuraishi Lab)",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 14.5,
      "runs_on": [
       "nvidia"
      ],
@@ -855,7 +857,7 @@
      "org": "Microsoft Research",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 0.2,
      "runs_on": [
       "nvidia"
      ],
@@ -1552,31 +1554,6 @@
      ]
     },
     {
-     "name": "PubMedCLIP",
-     "org": "Eslami et al. (community release by flaviagiammarino)",
-     "kind": "neural-model",
-     "params": "about 150M (ViT-B/32)",
-     "footprint_gb": 0.7,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple",
-      "browser"
-     ],
-     "licence": "MIT",
-     "released": "2021-12",
-     "status": "stale",
-     "does": "CLIP fine-tuned on medical figures and captions from PubMed.",
-     "good_at": "Plain transformers CLIP loading; tiny.",
-     "weak_at": "Older and weaker than BiomedCLIP or MedSigLIP.",
-     "people_say": "No thread read; about 3 million Hub downloads.",
-     "links": {
-      "hf": "https://hf.co/flaviagiammarino/pubmed-clip-vit-base-patch32",
-      "paper": "https://arxiv.org/abs/2112.13906"
-     },
-     "community_links": []
-    },
-    {
      "name": "MedSigLIP-448",
      "org": "Google (Health AI Developer Foundations)",
      "kind": "neural-model",
@@ -1842,7 +1819,7 @@
      "org": "Microsoft",
      "kind": "neural-model",
      "params": "not stated on the Hub card",
-     "footprint_gb": null,
+     "footprint_gb": 5.4,
      "runs_on": [
       "nvidia"
      ],
@@ -1905,11 +1882,15 @@
      "does": "Self-configuring segmentation framework that analyses your dataset and builds a U-Net pipeline end to end.",
      "good_at": "Strong default for supervised medical segmentation; TotalSegmentator is built on it.",
      "weak_at": "Needs labelled training data; README gives no VRAM numbers.",
-     "people_say": "No thread read.",
+     "people_say": "A medical imaging user calls nnU-Net the current gold standard for 3D volume segmentation, and says SAM 2 was not competitive with it in their tests. Another reports using a trained nnU-Net model for MRI segmentation in a cortical surface reconstruction pipeline.",
      "links": {
       "repo": "https://github.com/MIC-DKFZ/nnUNet"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45989026",
+      "https://news.ycombinator.com/item?id=45870903"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MONAI and MONAI Model Zoo",
@@ -2063,12 +2044,16 @@
      "does": "Whole-slide pathology model that turns UNI-style tile features into a slide vector and can write reports.",
      "good_at": "Slide-level retrieval and zero-shot classification.",
      "weak_at": "Non-commercial, no derivatives.",
-     "people_say": "Around 80,000 downloads, the same licence trap as UNI and CONCH.",
+     "people_say": "Users ask how to load CONCH v1.5 with TITAN, since CONCH v1 features and the 768-dimensional TITAN input do not match. Other threads report a 403 error from the gated repository after access was granted, even with a token logged in, and ask whether the text encoder can produce text features; maintainers point to the built-in encoder and a zero-shot demo.",
      "links": {
       "hf": "https://huggingface.co/MahmoodLab/TITAN"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/MahmoodLab/TITAN/discussions/1",
+      "https://huggingface.co/MahmoodLab/TITAN/discussions/5",
+      "https://huggingface.co/MahmoodLab/TITAN/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Cellpose",
@@ -2308,11 +2293,15 @@
      "does": "Reads, writes and plots PhysioNet waveform and annotation files and offers resampling and QRS detection.",
      "good_at": "Direct physionet:// reads of public ECG datasets such as MIT-BIH.",
      "weak_at": "Data I/O, not modelling.",
-     "people_say": "No thread read.",
+     "people_say": "Users report a Python 2.7 'non-ASCII character' SyntaxError when importing wfdb's processing module on macOS. Another asks how to read an EEG .rec file that has no .hea header.",
      "links": {
       "repo": "https://github.com/MIT-LCP/wfdb-python"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/54388973",
+      "https://stackoverflow.com/questions/75663099"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "YASA",
@@ -2375,11 +2364,14 @@
      "does": "Standard Python package for EEG, MEG, sEEG and ECoG: loading, preprocessing, source estimation, time-frequency analysis and decoding.",
      "good_at": "De facto base layer for EEG; large documentation.",
      "weak_at": "Needs Python 3.11 or newer; steep learning curve.",
-     "people_say": "No thread read.",
+     "people_say": "One thread asks whether a 3D NumPy array of epochs should be loaded as RawArray or EpochsArray in MNE.",
      "links": {
       "repo": "https://github.com/mne-tools/mne-python"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/31954245"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Braindecode",
@@ -2430,7 +2422,7 @@
      "org": "Peking University Digital Health",
      "kind": "neural-model",
      "params": "not stated in README",
-     "footprint_gb": null,
+     "footprint_gb": 0.9,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -3264,11 +3256,15 @@
      "does": "Python package with utilities to run MegaDetector, post-process results, find repeat detections and prepare data for review tools like Timelapse.",
      "good_at": "Scriptable batch runs and repeat-false-positive elimination.",
      "weak_at": "Requires comfort with the command line.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter says MegaDetector is widely used by conservationists but rather technical to set up, which led them to build a GUI. Another is building an AI-assisted tool to sort camera-trap images.",
      "links": {
       "repo": "https://github.com/agentmorris/MegaDetector"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33258456",
+      "https://news.ycombinator.com/item?id=26223199"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PyTorch-Wildlife (discontinued, now SPARROW)",
@@ -3308,9 +3304,15 @@
      "does": "Free software and models that classify European mammals and birds in camera-trap photos and videos.",
      "good_at": "Regional specialisation for European fauna.",
      "weak_at": "Facts here come from general knowledge: I could not read the project page, so size, licence and species list are unverified.",
-     "people_say": "No thread read.",
-     "links": {},
-     "community_links": []
+     "people_say": "One commenter is adding it to their home security software, and suggests that Jetson-class GPU hardware would let users run larger models.",
+     "links": {
+      "home": "https://www.deepfaune.cnrs.fr/en",
+      "hf": "https://huggingface.co/Addax-Data-Science/Deepfaune_v1.3"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37841232"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Motion and background-subtraction triggers",
@@ -3763,7 +3765,9 @@
      "good_at": "Standard Python pipeline step before statmorph; well documented.",
      "weak_at": "Not a classifier; facts here are from general knowledge, not a page I read.",
      "people_say": "No thread read.",
-     "links": {},
+     "links": {
+      "home": "https://pypi.org/project/photutils/"
+     },
      "community_links": []
     },
     {

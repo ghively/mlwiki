@@ -441,28 +441,6 @@
      ]
     },
     {
-     "name": "NeuralLog",
-     "org": "LogIntelligence",
-     "kind": "neural-model",
-     "params": "small transformer on BERT embeddings",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "Log anomaly detection without a parsing step: embeds raw log messages with a BERT-style encoder and classifies sequences with a transformer, avoiding parser errors.",
-     "good_at": "Skips template mining and copes with out-of-vocabulary words.",
-     "weak_at": "Supervised (needs labelled anomalies); last pushed mid-2023.",
-     "people_say": "No community thread read; it is a regular comparison baseline in later papers.",
-     "links": {
-      "repo": "https://github.com/LogIntelligence/NeuralLog"
-     },
-     "community_links": []
-    },
-    {
      "name": "LogLLM",
      "org": "Wei Guan et al. (guanwei49)",
      "kind": "neural-model",
@@ -793,7 +771,9 @@
      "good_at": "Tiny, dependable, and the default choice when you build features yourself.",
      "weak_at": "No notion of time; you must engineer window features.",
      "people_say": "PyOD users repeatedly ask what to do with IForest when the training window has no true anomalies, a common situation with metrics.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+     },
      "community_links": [
       "https://github.com/yzhao062/pyod/issues/482"
      ]
@@ -947,11 +927,15 @@
      "does": "A real-time metrics anomaly detection system with multi-algorithm ensembles and pattern recognition, reading from Graphite, InfluxDB, Prometheus or VictoriaMetrics, with no per-metric thresholds.",
      "good_at": "Long production history ('11 years' per its own repo description) and runs on a small VPS with no GPU.",
      "weak_at": "Heavy setup; documentation lives separately; Etsy's original repository was archived in 2016.",
-     "people_say": "No forum thread read.",
+     "people_say": "One commenter who evaluated anomaly detectors advises against trying to install Skyline, suggesting that re-implementing its ensemble of simple detectors would get most of the way there. Another, comparing it with the Banshee tool, calls Skyline great work but says its algorithms are simple and its web app a basic results viewer.",
      "links": {
       "repo": "https://github.com/earthgecko/skyline"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8847128",
+      "https://news.ycombinator.com/item?id=10994553"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Luminol",
@@ -968,11 +952,14 @@
      "does": "A small Python library for anomaly detection and correlation of time series, handy for finding what else moved at the same moment.",
      "good_at": "Simple API, correlation of series around an anomaly.",
      "weak_at": "Little development in recent years.",
-     "people_say": "No thread read.",
+     "people_say": "One thread asks for a working anomaly-detection example, reporting that example 1 from the README fails.",
      "links": {
       "repo": "https://github.com/linkedin/luminol"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/42068309"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "grafana/augurs",
@@ -2091,50 +2078,6 @@
      "community_links": []
     },
     {
-     "name": "dgaNN",
-     "org": "bfilar",
-     "kind": "neural-model",
-     "params": "small CNN/LSTM variants",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2020-10",
-     "status": "stale",
-     "does": "PyTorch implementations of several deep-learning DGA classifiers.",
-     "good_at": "PyTorch alternative to the Keras models.",
-     "weak_at": "Single-author repo from 2020; GPL-3.0.",
-     "people_say": "No thread read.",
-     "links": {
-      "repo": "https://github.com/bfilar/dgaNN"
-     },
-     "community_links": []
-    },
-    {
-     "name": "hmaccelerate/DGA_Detection",
-     "org": "hmaccelerate",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2018-11",
-     "status": "stale",
-     "does": "DGA detection with classical ML and deep learning, a typical hobby/research baseline under an MIT licence.",
-     "good_at": "Permissive licence for experiments.",
-     "weak_at": "Last pushed in 2019.",
-     "people_say": "No thread read.",
-     "links": {
-      "repo": "https://github.com/hmaccelerate/DGA_Detection"
-     },
-     "community_links": []
-    },
-    {
      "name": "Hub BERT DGA fine-tunes",
      "org": "community (victoriamgdln, YangYang-Research, vishnun0027)",
      "kind": "neural-model",
@@ -2549,28 +2492,6 @@
      "community_links": []
     },
     {
-     "name": "URLTran",
-     "org": "bfilar",
-     "kind": "neural-model",
-     "params": "BERT-base scale",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "none declared",
-     "released": "2022",
-     "status": "stale",
-     "does": "A PyTorch and Hugging Face implementation of URLTran: transformers for phishing URL detection.",
-     "good_at": "Shows the transformer approach end to end.",
-     "weak_at": "No licence, last pushed in 2022.",
-     "people_say": "No thread read.",
-     "links": {
-      "repo": "https://github.com/bfilar/URLTran"
-     },
-     "community_links": []
-    },
-    {
      "name": "Lexical URL features plus random forest or gradient boosting",
      "org": "community",
      "kind": "classical-method",
@@ -2717,7 +2638,7 @@
       "cpu"
      ],
      "licence": "Freeware for personal, non-commercial use only; closed source",
-     "released": "unknown",
+     "released": "2003-06",
      "status": "active",
      "does": "Identifies files by matching against a database of user-trained binary definitions (22,881 types per its site in January 2026), with a Python 3 version and a Windows installer; definitions update separately.",
      "good_at": "Very wide coverage of obscure formats, with a probability list rather than a single guess.",
@@ -2743,11 +2664,14 @@
      "does": "A Java toolkit that detects file types and extracts metadata and text from over a thousand formats; common behind document-search pipelines.",
      "good_at": "Detection plus extraction in one step; server mode for pipelines.",
      "weak_at": "Needs a JVM; heavier than a magic library.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "One commenter calls Apache Tika combined with OCR an excellent pairing.",
      "links": {
       "repo": "https://github.com/apache/tika"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9778312"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Siegfried",
@@ -2806,11 +2730,16 @@
      "does": "A firmware analysis tool that scans binary blobs for embedded files, filesystems and compressed data by signature and can extract them.",
      "good_at": "Finding what is inside a firmware image.",
      "weak_at": "Signature scans produce false positives on random data.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "Commenters praise it as a useful tool for files embedded inside other files, which works decently well on most such formats. One warns that extracting everything it finds from larger files can produce far more matches than expected, and another used it in a forensic analysis of a phone.",
      "links": {
       "repo": "https://github.com/ReFirmLabs/binwalk"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=28505610",
+      "https://news.ycombinator.com/item?id=22261463",
+      "https://news.ycombinator.com/item?id=22256389"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Magic-number libraries (file-type, infer, mimetype, filetype.py, puremagic)",
@@ -2845,16 +2774,21 @@
       "cpu"
      ],
      "licence": "GPL-3.0 per GitHub",
-     "released": "unknown",
+     "released": "2003-11",
      "status": "active",
      "does": "Reads and writes metadata and identifies the format of a very wide range of media and document files.",
      "good_at": "The deepest metadata reader; identifies by content and extension.",
      "weak_at": "Perl, not a security classifier.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "Commenters use it to strip metadata from photos with a single command, and one used it to pull data out of an iPhoto library. One found that a GPS-removal command also altered a protected thumbnail offset.",
      "links": {
       "repo": "https://github.com/exiftool/exiftool"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8641575",
+      "https://news.ycombinator.com/item?id=9346195",
+      "https://news.ycombinator.com/item?id=8558687"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Guesslang and vscode-languagedetection",
@@ -2991,11 +2925,14 @@
      "does": "A 20-million-sample malware dataset with features, labels and baseline models: feed-forward network checkpoints and LightGBM models; the roughly 8 TB of binaries are disarmed (headers altered to prevent execution) and no benign files are provided.",
      "good_at": "Large, labelled, with the models published.",
      "weak_at": "The repo was last pushed in 2021 and has no benign binaries; data terms need reading before use.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "One thread asks how to list and process the roughly 13 million keys under one prefix of the public SOREL-20M S3 bucket efficiently.",
      "links": {
       "repo": "https://github.com/sophos/SOREL-20M"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/75759423"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MalConv and MalConv2",
@@ -3030,7 +2967,7 @@
       "apple"
      ],
      "licence": "GPL-2.0 (UnRAR loaded separately)",
-     "released": "unknown",
+     "released": "2002-05",
      "status": "active",
      "does": "The open-source antivirus engine: signature matching with a database updated through freshclam, with clamd as a daemon for mail and file-server scanning; runs on Linux, macOS and Windows and in Docker.",
      "good_at": "Free, ubiquitous in mail gateways, trivial to integrate, still actively developed.",

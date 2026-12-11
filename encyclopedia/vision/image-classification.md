@@ -27,7 +27,7 @@ Little independent comparison of 2024-2026 efficient backbones on small custom d
 | [EfficientViT, RepViT, TinyViT, EdgeNeXt](#efficientvit-repvit-tinyvit-edgenext) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, phone, npu | Apache-2.0 (EfficientViT, RepViT, TinyViT); MIT (EdgeNeXt) | maintained |
 | [fastai](#fastai) | library | 1 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [Linear or logistic head on frozen embeddings (scikit-learn)](#linear-or-logistic-head-on-frozen-embeddings-scikit-learn) | classical-method | 0.1 GB | ≤16 GB | cpu, nvidia, apple, browser | BSD-3-Clause (scikit-learn) | active |
-| [Local Binary Patterns and texture features + SVM or random forest](#local-binary-patterns-and-texture-features--svm-or-random-forest) | classical-method | 10 MB | ≤16 GB | cpu, mcu | BSD-3-Clause (scikit-image and scikit-learn) | mature |
+| [Local Binary Patterns and texture features + SVM or random forest](#local-binary-patterns-and-texture-features--svm-or-random-forest) | classical-method | 10 MB | ≤16 GB | cpu, mcu | BSD-3-Clause (scikit-image and scikit-learn) | maintained |
 | [MediaPipe Image Classifier (EfficientNet-Lite, MobileNet)](#mediapipe-image-classifier-efficientnet-lite-mobilenet) | library | 50 MB | ≤16 GB | cpu, phone, browser, npu | Apache-2.0 | active |
 | [MobileNetV3 (timm)](#mobilenetv3-timm) | neural-model | 50 MB | ≤16 GB | cpu, phone, mcu, browser, nvidia, npu | Apache-2.0 | maintained |
 | [MobileNetV4 (conv small/medium/large)](#mobilenetv4-conv-smallmediumlarge) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, apple, phone, npu | Apache-2.0 | active |
@@ -153,7 +153,7 @@ Little independent comparison of 2024-2026 efficient backbones on small custom d
 
 ### Local Binary Patterns and texture features + SVM or random forest
 
-**classical-method** · by community (scikit-image, scikit-learn) · needs about 10 MB of memory (estimate) · runs on cpu, mcu · licence: BSD-3-Clause (scikit-image and scikit-learn) · released 1996 · mature
+**classical-method** · by community (scikit-image, scikit-learn) · needs about 10 MB of memory (estimate) · runs on cpu, mcu · licence: BSD-3-Clause (scikit-image and scikit-learn) · released 1996 · maintained
 
 - **What it does:** Hand-built texture descriptors (LBP, Haralick, Gabor) fed into a classic classifier; no GPU or training set of millions needed.
 - **Good at:** Works on a few hundred labelled images of textures, surfaces and materials, runs on a microcontroller.

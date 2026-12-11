@@ -1,0 +1,146 @@
+{
+ "chunk": "fresh-gaps-1",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)",
+   "entries": [
+    {
+     "name": "gptme",
+     "org": "gptme project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (PyPI licence_expression field)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Terminal AI agent that runs shell commands and Python, browses the web, edits files and can use a local model through Ollama or any OpenAI-compatible server.",
+     "good_at": "Works in plain terminals, over SSH and in CI jobs. Recent releases add sandboxed Python and shell execution through Docker or Wasmtime.",
+     "weak_at": "Local quality depends entirely on the model behind the server, and a small local model may struggle with multi-step tool use. Requires Python 3.11.5 or newer and below 3.16.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/gptme/gptme",
+      "home": "https://gptme.org"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)",
+   "entries": [
+    {
+     "name": "A2UI (Google agent-to-UI protocol)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the Google Developers Blog post)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Declarative format in which an agent sends JSON that describes a user interface, and the client draws it from a pre-approved component catalogue rather than running code supplied by the agent.",
+     "good_at": "The client only renders components it already trusts, so the agent does not ship executable UI code.",
+     "weak_at": "A format, not a runtime. The launch post describes format v0.8, and the sources read do not settle the current release status, so check the project's own release notes before relying on a version.",
+     "people_say": "",
+     "links": {
+      "home": "https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)",
+   "entries": [
+    {
+     "name": "LobeChat",
+     "org": "LobeHub",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (per the npm package metadata; the repository licence was not read)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Self-hosted chat workspace that can connect many model providers, MCP tools, memory and a knowledge base, according to the project site.",
+     "good_at": "Broad feature set in one app, covering model providers, MCP tool connections, memory and a knowledge base.",
+     "weak_at": "A large application with many features, so it is heavier to run than a single-purpose desktop chat client. The licence conflicts across comparison pages, so the repository LICENSE file should be read before redistributing.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/lobehub/lobe-chat",
+      "home": "https://lobehub.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Chatbox",
+     "org": "Chatbox AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0 for the Community Edition (per the repository listing on awesome.ecosyste.ms); the official build is not open source",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop chat client for Windows, macOS and Linux that can connect to a local Ollama server as well as to hosted model APIs.",
+     "good_at": "A native desktop app, with a published guide for connecting it to an Ollama server on another machine.",
+     "weak_at": "Only the Community Edition is open source. The official GitHub repository could not be opened from the session used for this check, so the licence comes from a listing.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/chatboxai/chatbox",
+      "home": "https://chatboxai.app"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Page Assist",
+     "org": "n4ze3m",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT License (Mozilla Add-ons listing)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Browser extension that uses locally running AI models to assist with web browsing, with a web UI for chatting with those models.",
+     "good_at": "Installs as a browser add-on, with no separate server application to set up for basic use.",
+     "weak_at": "Built around the browser session, so it is not a general agent or tool host. The listing was last updated on 2026-12-07.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/n4ze3m/page-assist",
+      "home": "https://addons.mozilla.org/firefox/addon/page-assist"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

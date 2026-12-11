@@ -77,9 +77,10 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Korean, English and Spanish 32B reasoning/chat; Q4_K_M GGUF is 19.3 GB.
 - **Good at:** Korean language work with a hybrid reasoning mode.
 - **Weak at:** Restrictive licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that on long outputs the model sometimes collapses into repeating a single token. Maintainers ask for the input and output needed to reproduce it.
 - **Links:** [Hugging Face](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0.1-32B)
-- **Family** (as declared on Hugging Face): fine-tuned from [LGAI-EXAONE/EXAONE-4.0-32B](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B)
+- **Family** (as declared on Hugging Face): fine-tuned from [EXAONE 4.0 32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#exaone-40-32b)
+- **Discussion:** [1](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0.1-32B/discussions/1)
 - **Popularity:** 28 Hugging Face likes · 8,266 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The EXAONE 4.0 models can be used as agents with their tool calling capabilities.” [source](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0.1-32B)
 
@@ -128,10 +129,12 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Multilingual dense Gemma 4; Q4_K_M GGUF is 18.3 GB.
 - **Good at:** Broad language coverage.
 - **Weak at:** Slower than the 26B-A4B MoE.
+- **What people say:** Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-31B-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-4-31B](https://huggingface.co/google/gemma-4-31B); others here built on it: [Gemma 4 31B-it (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48560960) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874) · [4](https://news.ycombinator.com/item?id=49527182)
 - **Popularity:** 4,430 Hugging Face likes · 5,096,160 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49527182) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48886223) · [4](https://news.ycombinator.com/item?id=48727874)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48886223)
 
 ### Gemma-SEA-LION-v3-9B-IT
 
@@ -140,9 +143,10 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Gemma-2-9B tuned for Southeast Asian languages (Burmese, Filipino, Indonesian, Javanese, Khmer, Lao, Malay, Sundanese, Tamil, Thai, Vietnamese and others). The same group now ships SEA-LION v4 on Gemma 4 and Qwen bases.
 - **Good at:** Southeast Asian language coverage not found in general models.
 - **Weak at:** Older Gemma 2 base; newer v4 builds are 27B to 30B and too big.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the README asked users to edit softcapping keys in config.json before running the model; the maintainers replied that the section is outdated and the patch is not needed with current vLLM.
 - **Links:** [Hugging Face](https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT)
 - **Family** (as declared on Hugging Face): fine-tuned from [aisingapore/Gemma-SEA-LION-v3-9B](https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B); superseded by [aisingapore/Qwen-SEA-LION-v4.5-27B-IT](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT)
+- **Discussion:** [1](https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT/discussions/2)
 - **Popularity:** 13 Hugging Face likes · 3,339 recent downloads · licence on record: mit
 
 ### Inkling-2-Mini GSQ-RCO GGUF
@@ -152,9 +156,10 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Provides non-uniform GGUF quantizations of Inkling-2-Mini at four sizes (IQ2_S, Q2_K_XL, IQ3_XXS, IQ3_S), with each tensor assigned its own quantization type by a gradient-based search under a size budget. Includes a vision projector and a draft model for speculative decoding.
 - **Good at:** Keeping quality close to the base model at low bit-widths; the IQ3_S build is described as closest to the base model.
 - **Weak at:** Needs about 9 to 11 GB for the builds listed, and the card gives no notes on languages or other limits beyond the benchmarks it omits.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for multi-token prediction draft support, and one reply reports faster decoding when pairing a draft model with the IQ3_S quant. Some report endless reasoning loops at IQ3_S, and others ask for larger quants, which the maintainers say falls outside the release's aim of running on small hardware.
 - **Links:** [Hugging Face](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Inkling 2 Mini](../ecosystems-hubs-catalogs/hugging-face-hub.md#inkling-2-mini)
+- **Discussion:** [1](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/discussions/2) · [2](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/discussions/9) · [3](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/discussions/6) · [4](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/discussions/15)
 - **Popularity:** 470 Hugging Face likes · 261,617 recent downloads · licence on record: apache-2.0
 
 ### Kanana-2-3B-instruct (and 1.3B)
@@ -255,8 +260,9 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** A 2B text-completion model optimised for ten Indian languages with a token-efficient tokenizer; it is a base model to fine-tune, not a chat model.
 - **Good at:** Indic language token efficiency and a tiny footprint.
 - **Weak at:** Not instruction-tuned; larger Sarvam models (30B, 105B) are too big.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks which chat template to use when fine-tuning this base model for instruction following and multi-turn chat; a reply supplies a template.
 - **Links:** [Hugging Face](https://huggingface.co/sarvamai/sarvam-1)
+- **Discussion:** [1](https://huggingface.co/sarvamai/sarvam-1/discussions/1)
 - **Popularity:** 157 Hugging Face likes · 4,726 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “Sarvam-1 is a 2-billion parameter language model specifically optimized for Indian languages.” [source](https://huggingface.co/sarvamai/sarvam-1)
 

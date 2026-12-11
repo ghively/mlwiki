@@ -201,7 +201,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-12",
      "status": "maintained",
      "does": "A command-line estimator that reads Safetensors, GGUF and ONNX metadata with HTTP range requests and tells you how much memory a Hub model needs, with an optional KV-cache estimate and a --gpu-memory fit check; no weights are downloaded.",
      "good_at": "Answering 'will this fit in 16 GB' before a multi-gigabyte download (uvx hf-mem --model-id <id>).",
@@ -225,7 +225,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "active",
      "does": "Lets you build compute kernels and load prebuilt ones from the Hub at run time instead of compiling them locally.",
      "good_at": "Avoids long source builds of attention and quantization kernels when trying a new model.",
@@ -416,7 +416,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2025-10",
-     "status": "active",
+     "status": "superseded",
      "does": "A pretrained time-series forecasting model that predicts new series without training, including with extra covariates.",
      "good_at": "Zero-shot forecasting on CPU; the autogluon mirror shows about 80 million downloads, most likely automated pipeline pulls.",
      "weak_at": "Forecasts only; no explanations; very long horizons need care.",
@@ -1180,7 +1180,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "A species classifier for motion-triggered wildlife camera-trap images, with Keras and PyTorch variations (v4.0.0 to v4.0.2).",
      "good_at": "Triage of camera-trap photos by species on a modest machine.",
@@ -3243,11 +3243,15 @@
      "does": "Google's on-device ML runtime that replaces TensorFlow Lite, with model conversion and GPU and NPU delegates; the base LiteRT-LM is built on.",
      "good_at": "Vision, audio and small NLP models on Android and iOS; sample apps and recipes are in litert-samples.",
      "weak_at": "Conversion pipelines are model specific.",
-     "people_say": "No thread read for LiteRT alone.",
+     "people_say": "Users ask how to convert PyTorch models to quantized LiteRT format. One thread reports that the ai-edge-litert nightly package needed for the conversion was not installable on Windows, and that the Colab notebook crashed at the ai_edge_torch import. Another asks how to call TFLite model signatures after moving to the Play Services InterpreterApi, which exposes no runSignature method.",
      "links": {
       "repo": "https://github.com/google-ai-edge/LiteRT"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79710042",
+      "https://stackoverflow.com/questions/79914968"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Google AI Edge Gallery",
@@ -3264,11 +3268,16 @@
      "does": "A gallery app that lets people try on-device ML and GenAI use cases and run models locally on a phone.",
      "good_at": "Fastest way to try Gemma and other LiteRT-LM bundles on a phone; about 25.5 thousand GitHub stars.",
      "weak_at": "A showcase, not a general chat client.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter uses it on an M1 Max to try the smaller Gemma models, though the QAT variants were missing at the time. Another used a 2.5 GB Gemma 4 build offline on a long flight and found its answers useful, and a third says the latest version works well.",
      "links": {
       "repo": "https://github.com/google-ai-edge/gallery"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48986384",
+      "https://news.ycombinator.com/item?id=48985020",
+      "https://news.ycombinator.com/item?id=48028641"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "wllama",
@@ -3337,7 +3346,9 @@
      "good_at": "Broadest operator coverage for browser inference; custom operators such as fused attention.",
      "weak_at": "Models must be exported to ONNX first.",
      "people_say": "No thread read; its link is shown only via the Transformers.js release notes.",
-     "links": {},
+     "links": {
+      "home": "https://onnxruntime.ai/docs/tutorials/web/"
+     },
      "community_links": []
     },
     {
@@ -3358,11 +3369,17 @@
      "does": "PyTorch's on-device runtime for mobile, embedded and edge devices.",
      "good_at": "PyTorch-native export to phones and microcontrollers.",
      "weak_at": "Smaller model catalog than LiteRT.",
-     "people_say": "No thread read.",
+     "people_say": "Several threads report setup and build trouble: an import error from torch.export when exporting Llama on macOS, a CMake generator error in the install script on Windows, and an undefined-symbol link error when building the iOS example in Xcode. One thread asks about a warning that mutated buffers have an uninitialized state in the exported model.",
      "links": {
       "repo": "https://github.com/pytorch/executorch"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79303262",
+      "https://stackoverflow.com/questions/79323285",
+      "https://stackoverflow.com/questions/79670155",
+      "https://stackoverflow.com/questions/79295498"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TensorFlow.js",
@@ -3380,11 +3397,16 @@
      "does": "The older WebGL-accelerated JavaScript ML library that hosts MediaPipe, MoveNet, BlazeFace and toxicity models.",
      "good_at": "Mature ecosystem of tiny pre-trained models.",
      "weak_at": "Last push in June 2026; most new work happens in Transformers.js and LiteRT.",
-     "people_say": "No thread read.",
+     "people_say": "Commenters describe TensorFlow.js as large (one says 10MB+) with a steep learning curve, and one says its API feels unfamiliar to people coming from PyTorch. One commenter adds that it and other browser options are not yet efficient enough for lightweight text tasks.",
      "links": {
       "repo": "https://github.com/tensorflow/tfjs"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47254889",
+      "https://news.ycombinator.com/item?id=46812588",
+      "https://news.ycombinator.com/item?id=46366671"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "WebNN (W3C Web Neural Network API)",
@@ -3403,11 +3425,16 @@
      "does": "A draft browser API that lets pages use NPUs, GPUs and CPUs for neural networks; the TF.js-based polyfill is archived.",
      "good_at": "Potential access to NPUs from the browser.",
      "weak_at": "Not a stable standard; limited browser support.",
-     "people_say": "No thread read.",
+     "people_say": "Commenters mention WebNN mostly as a target for hands-on projects, such as one developer implementing the spec on a personal browser-engine branch and another planning to use it in a spreadsheet app. One commenter says WebNN has not gone anywhere and is too restrictive, and prefers ONNX Runtime Web, which has more models and WebGPU support.",
      "links": {
       "repo": "https://github.com/webmachinelearning/webnn"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47149618",
+      "https://news.ycombinator.com/item?id=46276146",
+      "https://news.ycombinator.com/item?id=46518011"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Xenova all-MiniLM-L6-v2 (ONNX)",
@@ -3448,11 +3475,17 @@
      "does": "ONNX text-to-speech weights (86 MB q8f16, 155 MB q4f16) for in-browser TTS.",
      "good_at": "Natural English TTS in a tab; about 1 million downloads.",
      "weak_at": "Fixed voices.",
-     "people_say": "No thread read.",
+     "people_say": "Users ask how to convert the ONNX model to fp16, and one reports that the converted model then produced broken output. Others ask how to use the model in other languages, such as Spanish, and whether Indian accents can be added; one reply says a Spanish phonemizer for JavaScript is still needed. One thread traced a voice-file load error to a corrupted download.",
      "links": {
       "hf": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/discussions/9",
+      "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/discussions/6",
+      "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/discussions/11",
+      "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/discussions/10"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Whisper tiny.en (Transformers.js)",
@@ -3705,11 +3738,15 @@
      "does": "Self-hosted engine with OpenAI and Anthropic-compatible APIs and over 80 installable backends (llama.cpp, vLLM, whisper.cpp and its own).",
      "good_at": "Wide modality coverage in one server; pulls from HF, Ollama and OCI registries.",
      "weak_at": "Large surface area; backends are separate images that pull on demand.",
-     "people_say": "About 50.7k stars; used as the all-in-one self-hosting option.",
+     "people_say": "Users report a Docker error, 'no matching manifest for windows/amd64', when starting LocalAI on Windows. One thread reports a Java LocalAiChatModel client that times out with InterruptedIOException even after the timeout was raised.",
      "links": {
       "repo": "https://github.com/mudler/LocalAI"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77096001",
+      "https://stackoverflow.com/questions/77257074"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Lemonade",

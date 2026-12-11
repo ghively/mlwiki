@@ -32,7 +32,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 | [Kimera-VIO](#kimera-vio) | library | 2 GB | ≤16 GB | cpu | BSD-2-Clause | maintained |
 | [KISS-ICP](#kiss-icp) | library | 1 GB | ≤16 GB | cpu | MIT | active |
 | [LIO-SAM](#lio-sam) | library | 2 GB | ≤16 GB | cpu | BSD-3-Clause | maintained |
-| [MASt3R-SLAM](#mast3r-slam) | neural-model | ? | ? | nvidia | CC BY-NC-SA 4.0 (non-commercial; MASt3R checkpoints have their own notice) | maintained |
+| [MASt3R-SLAM](#mast3r-slam) | neural-model | 3.3 GB | ≤16 GB | nvidia | CC BY-NC-SA 4.0 (non-commercial; MASt3R checkpoints have their own notice) | maintained |
 | [NVIDIA cuVSLAM and Isaac ROS Visual SLAM](#nvidia-cuvslam-and-isaac-ros-visual-slam) | library | 2 GB | ≤16 GB | nvidia | NVIDIA Community License for cuVSLAM (use on NVIDIA platforms); Apache-2.0 for the Isaac ROS wrapper package | active |
 | [OKVIS2](#okvis2) | classical-method | 2 GB | ≤16 GB | cpu | BSD-3-Clause | maintained |
 | [Open3D](#open3d) | library | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
@@ -235,7 +235,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 
 ### MASt3R-SLAM
 
-**neural-model** · by Imperial College London Dyson Robotics Lab · uses MASt3R (689M) params · memory need unknown · runs on nvidia · licence: CC BY-NC-SA 4.0 (non-commercial; MASt3R checkpoints have their own notice) · released 2025-02 · maintained
+**neural-model** · by Imperial College London Dyson Robotics Lab · uses MASt3R (689M) params · needs about 3.3 GB of memory (estimate) · runs on nvidia · licence: CC BY-NC-SA 4.0 (non-commercial; MASt3R checkpoints have their own notice) · released 2025-02 · maintained
 
 - **What it does:** Real-time dense monocular SLAM that uses MASt3R two-view priors for matching and pointmaps, producing consistent dense reconstructions from plain video without known intrinsics.
 - **Good at:** Dense maps from a webcam-style video stream, handles unknown cameras.
@@ -480,10 +480,12 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** Real-time monocular, stereo and RGB-D SLAM with loop detection and relocalisation; the base for many forks and for OpenVSLAM.
 - **Good at:** Small and easy to read, still used as a teaching baseline.
 - **Weak at:** No inertial support and no multi-map handling; superseded by ORB-SLAM3.
+- **What people say:** One commenter calls ORB-SLAM2 impressive for mapping 3D surroundings in real time from a moving car. Another notes that it only reconstructs feature points, not surfaces, and a third got a fork running on a Raspberry Pi 3B+ for a robot, though slowly and after a long compile.
 - **Links:** [Repo](https://github.com/raulmur/ORB_SLAM2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=30679529) · [2](https://news.ycombinator.com/item?id=30679903) · [3](https://news.ycombinator.com/item?id=17315719)
 - **Popularity:** 10,285 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “ORB-SLAM2 is a real-time SLAM library for Monocular, Stereo and RGB-D cameras that computes the camera trajectory and a sparse 3D reconstruction (in the stereo and RGB-D case with true scale).” [source](https://github.com/raulmur/ORB_SLAM2)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=30679529) · [2](https://news.ycombinator.com/item?id=30679903) · [3](https://github.com/raulmur/ORB_SLAM2/issues/19) · [4](https://github.com/raulmur/ORB_SLAM2/issues/220) · [5](https://github.com/raulmur/ORB_SLAM2/issues/68)
+- **Discussions that name it:** [1](https://github.com/raulmur/ORB_SLAM2/issues/19) · [2](https://github.com/raulmur/ORB_SLAM2/issues/220) · [3](https://github.com/raulmur/ORB_SLAM2/issues/68)
 
 ### VINS-Mono and VINS-Fusion
 

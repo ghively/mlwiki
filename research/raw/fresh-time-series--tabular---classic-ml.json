@@ -1,0 +1,35 @@
+{
+ "chunk": "fresh-time-series--tabular---classic-ml",
+ "family": "Time series, tabular & classic ML",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Time-series foundation models (zero-shot forecasting)",
+   "entries": [
+    {
+     "name": "MoiraiAgent (expert selection over candidate forecasts)",
+     "org": "Salesforce",
+     "kind": "neural-model",
+     "params": "3.4B",
+     "footprint_gb": 8.2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "An expert-selection model that chooses the best forecast from a set of candidate forecasters for a given time series. The weights were published by Salesforce on Hugging Face as a research release with a pipeline tag for time-series forecasting.",
+     "good_at": "Picking among several forecasters when different series follow different patterns, instead of relying on one forecaster for all of them.",
+     "weak_at": "The model card says the release is for research purposes only and is not evaluated for all downstream uses. The non-commercial licence rules out commercial use.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Salesforce/moirai-agent",
+      "home": "https://www.salesforce.com/blog/moiraiagent/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

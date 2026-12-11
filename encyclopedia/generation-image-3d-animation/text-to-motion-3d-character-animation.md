@@ -1,6 +1,6 @@
 # Text-to-motion (3D character animation)
 
-*Family: [Generation: image, 3D & animation](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Generation: image, 3D & animation](README.md) · 19 entries · maturity: moving-fast · researched 2026-12-10*
 
 Turns a short text prompt (and sometimes pose, path or keyframe constraints) into a skeletal 3D motion clip that can be retargeted onto a character.
 
@@ -21,6 +21,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 | [ARDY](#ardy) | neural-model | 9 GB | ≤16 GB | nvidia | Code Apache-2.0; weights NVIDIA Open Model Agreement; gated Llama-3-based text encoder | active |
 | [ComfyUI-HY-Motion1](#comfyui-hy-motion1) | tool-app | 8 GB | ≤16 GB | nvidia | Follows the HY-Motion 1.0 licence (no licence of its own stated) | maintained |
 | [DartControl (DART)](#dartcontrol-dart) | neural-model | ? | ? | nvidia | Apache-2.0 for code and model (SMPL-X, AMASS keep their own licences) | maintained |
+| [HY-Motion 1.0 (full)](#hy-motion-10-full) | neural-model | 5 GB | ≤16 GB | nvidia | Tencent HY-Motion licence (LICENSE.txt in the repository) | active |
 | [HY-Motion 1.0-Lite](#hy-motion-10-lite) | neural-model | 8 GB | ≤16 GB | nvidia | Tencent HY-Motion Community License (not available in EU, UK and South Korea) | active |
 | [Kimodo](#kimodo) | neural-model | 3 GB | ≤16 GB | nvidia, amd, cpu | Code Apache-2.0; weights NVIDIA Open Model License (SOMA, Unitree G1) or NVIDIA R&D Model License (SMPL-X); text encoder is a gated Llama-3-based LLM2Vec | active |
 | [Kimodo front-ends for Blender, Unity and MMD](#kimodo-front-ends-for-blender-unity-and-mmd) | tool-app | ? | ? | nvidia | Mostly GPL-3.0 add-ons (toyxyz, atticus-lv kimodo_motion, animatica); the Unity bridge is Apache-2.0; underlying model terms still apply | active |
@@ -76,6 +77,17 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **Links:** [Repo](https://github.com/zkf1997/DART)
 - **Popularity:** 278 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/zkf1997/DART/issues/11) · [2](https://github.com/zkf1997/DART/issues/1) · [3](https://github.com/zkf1997/DART/issues/3) · [4](https://github.com/zkf1997/DART/issues/19) · [5](https://github.com/zkf1997/DART/issues/15)
+
+### HY-Motion 1.0 (full)
+
+**neural-model** · by Tencent Hunyuan · unknown params · needs about 5 GB of memory (estimate) · runs on nvidia · licence: Tencent HY-Motion licence (LICENSE.txt in the repository) · released 2025-12 · active
+
+- **What it does:** Full text-to-motion model from Tencent Hunyuan that generates 3D character motion from a written description. The Lite variant is listed separately; this entry is the full checkpoint, published as a single latest.ckpt file of about 4.2 GB.
+- **Good at:** Generating character motion clips from text prompts, the same task as the Lite release in this catalog, with the full checkpoint.
+- **Weak at:** The repository does not state the parameter count or memory need, so the footprint is estimated from the checkpoint file size. The licence text should be checked before commercial use.
+- **What people say:** One thread reports a Windows startup traceback in the Gradio app; a maintainer advised numpy 1.26.4, and another user says the error persists with that version. Another asks how to retarget the animations, and a user reports Unreal IK Retargeter errors with a Reallusion source skeleton.
+- **Links:** [Hugging Face](https://huggingface.co/tencent/HY-Motion-1.0)
+- **Discussion:** [1](https://huggingface.co/tencent/HY-Motion-1.0/discussions/3) · [2](https://huggingface.co/tencent/HY-Motion-1.0/discussions/1)
 
 ### HY-Motion 1.0-Lite
 

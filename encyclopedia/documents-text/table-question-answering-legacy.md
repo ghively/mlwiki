@@ -1,6 +1,6 @@
 # Table question answering (legacy)
 
-*Family: [Documents & text](README.md) · 21 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 19 entries · maturity: moving-fast · researched 2026-12-02*
 
 Answers a natural-language question about a table, either by selecting cells and an aggregation (TAPAS-style) or by generating the answer, a SQL query or pandas code.
 
@@ -30,10 +30,8 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 | [TableGPT2-7B](#tablegpt2-7b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [DuckDB-NSQL-7B](#duckdb-nsql-7b) | neural-model | 4.5 GB | ≤16 GB | cpu, nvidia, apple | Llama 2 community licence | stale |
 | [llama-3-sqlcoder-8b](#llama-3-sqlcoder-8b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-SA-4.0 | stale |
-| [OmniTab](#omnitab) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia | Not stated on the Hub card | stale |
 | [SQLCoder-7b-2](#sqlcoder-7b-2) | neural-model | 4.5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-SA-4.0 | stale |
 | [StructLM (7B, 13B)](#structlm-7b-13b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple | MIT code; model licence follows the base (Llama / Mistral) | stale |
-| [TaBERT](#tabert) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Not machine-detected (research, archived) | superseded |
 | [TableLlama](#tablellama) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-4.0 on the card, over a Llama-2 base (code MIT) | stale |
 | [TableLLM (7B, 13B)](#tablellm-7b-13b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple | Llama 2 community licence (repo has no licence file) | stale |
 | [TAPAS (base, large, small, tiny; WTQ and SQA)](#tapas-base-large-small-tiny-wtq-and-sqa) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | superseded |
@@ -65,7 +63,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **Weak at:** Trained on a single fixed task and data distribution; check new schemas carefully and execute SQL in a read-only sandbox.
 - **Research note (no link, unverified):** Small but real interest (the 4B has double-digit likes); vendor-authored evaluation only.
 - **Links:** [Hugging Face](https://huggingface.co/distil-labs/distil-qwen3-4b-text2sql)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 13 Hugging Face likes · 42 recent downloads · licence on record: apache-2.0
 
 ### LLM writes pandas or SQL, you execute it (method)
@@ -154,7 +152,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **Weak at:** Chinese-heavy data; static knowledge; chat template quirks around the think tag; only community GGUFs.
 - **Research note (no link, unverified):** Community GGUF quants have appeared.
 - **Links:** [Hugging Face](https://huggingface.co/tablegpt/TableGPT-R1)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 11 Hugging Face likes · 58 recent downloads · licence on record: apache-2.0
 
 ### TableGPT2-7B
@@ -200,17 +198,6 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **Popularity:** 4,046 GitHub stars · 276 Hugging Face likes · 1,024 recent downloads · licence on record: cc-by-sa-4.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “A capable language model for text to SQL generation for Postgres, Redshift and Snowflake that is on-par with the most capable generalist frontier models.” [source](https://huggingface.co/defog/llama-3-sqlcoder-8b)
 
-### OmniTab
-
-**neural-model** · by NeuLab (CMU) · 406M params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia · licence: Not stated on the Hub card · released 2022 · stale
-
-- **What it does:** BART-large pre-trained on both natural and synthetic table QA data to work with few labelled examples; checkpoints for WTQ and WikiSQL.
-- **Good at:** Few-shot table QA research baselines.
-- **Weak at:** Low adoption and no updates since 2022.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/neulab/omnitab-large-finetuned-wtq)
-- **Popularity:** 7 Hugging Face likes · 63 recent downloads
-
 ### SQLCoder-7b-2
 
 **neural-model** · by Defog · 6.7B params · needs about 4.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: CC-BY-SA-4.0 · released 2024-02 · stale
@@ -234,19 +221,6 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **Research note (no link, unverified):** Only GGUF quant uploads were found.
 - **Links:** [Repo](https://github.com/TIGER-AI-Lab/StructLM)
 - **Popularity:** 75 GitHub stars · licence on record: MIT
-
-### TaBERT
-
-**neural-model** · by Meta AI / CMU · about 110M-340M params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Not machine-detected (research, archived) · released 2020 · superseded
-
-- **What it does:** BERT jointly pre-trained on text and table rows to produce table-aware representations for semantic parsing.
-- **Good at:** Historical encoder for text-to-SQL parsers.
-- **Weak at:** Archived since 2021; not an end-to-end QA model.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/facebookresearch/TaBERT)
-- **Popularity:** 612 GitHub stars
-- **How it works, from the project's page** (picked by a model, not rewritten): “This repository contains source code for the TaBERT model, a pre-trained language model for learning joint representations of natural language utterances and (semi-)structured tables for semantic parsing.” “TaBERT is pre-trained on a massive corpus of 26M Web tables and their associated natural language context, and could be used as a drop-in replacement of a semantic parsers original encoder to compute representations for utterances and table schemas (columns).” [source](https://github.com/facebookresearch/TaBERT)
-- **When to use it, from the project's page** (picked by a model, not rewritten): “TaBERT could be used as a general-purpose representation learning layer for semantic parsing tasks over database tables.” [source](https://github.com/facebookresearch/TaBERT)
 
 ### TableLlama
 

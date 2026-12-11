@@ -20,7 +20,7 @@ No small, permissively licensed model that is both real-time and fully consisten
 |---|---|---|---|---|---|---|
 | [Depth Anything 3 (streaming mode)](#depth-anything-3-streaming-mode) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 for Small, Base, Metric and Mono; CC BY-NC 4.0 for Large, Giant and Nested | active |
 | [DepthCrafter](#depthcrafter) | neural-model | 9 GB | ≤16 GB | nvidia | Tencent custom licence (HF tag 'other'); business use by contacting the authors | maintained |
-| [FlashDepth](#flashdepth) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [FlashDepth](#flashdepth) | neural-model | 4.9 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Video Depth Anything (Base and Large)](#video-depth-anything-base-and-large) | neural-model | 16 GB | ≤16 GB | nvidia, apple | CC-BY-NC-4.0 (non-commercial); commercial use by contacting the authors | maintained |
 | [Video Depth Anything (Small)](#video-depth-anything-small) | neural-model | 7 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | maintained |
 
@@ -52,14 +52,15 @@ No small, permissively licensed model that is both real-time and fully consisten
 
 ### FlashDepth
 
-**neural-model** · by Eyeline Labs · not stated params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025 · maintained
+**neural-model** · by Eyeline Labs · not stated params · needs about 4.9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025 · maintained
 
 - **What it does:** ICCV 2025 model aimed at real-time streaming video depth at high resolution.
 - **Good at:** Streaming-oriented design with a permissive licence.
 - **Weak at:** Not verified beyond the repo description; resource needs not checked.
+- **What people say:** One commenter points to it as a depth model that can do much the same, used for real-time visualisation rather than production-quality output.
 - **Links:** [Repo](https://github.com/Eyeline-Labs/FlashDepth)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50253506)
 - **Popularity:** 409 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50253506)
 
 ### Video Depth Anything (Base and Large)
 

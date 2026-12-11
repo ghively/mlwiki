@@ -1,6 +1,6 @@
 # Edge Impulse
 
-*Family: [Ecosystems, hubs & catalogs](README.md) · 14 entries · maturity: mature · researched 2026-12-02*
+*Family: [Ecosystems, hubs & catalogs](README.md) · 13 entries · maturity: mature · researched 2026-12-02*
 
 A hosted studio plus open on-device runtimes for training small sensor, audio and camera models and exporting them as C++ libraries or Linux binaries for microcontrollers and small boards.
 
@@ -31,7 +31,6 @@ No open, self-hostable equivalent of the Studio's data-to-MCU pipeline with hard
 | [MobileNetV2 SSD FPN block](#mobilenetv2-ssd-fpn-block) | neural-model | ? | ? | cpu, nvidia | usable through Edge Impulse terms; architecture Apache-2.0 | maintained |
 | [On-device object tracking post-processor](#on-device-object-tracking-post-processor) | classical-method | ? | ? | mcu, cpu | usable through Edge Impulse terms | active |
 | [YOLO-Pro](#yolo-pro) | neural-model | ? | ? | mcu, cpu, nvidia, npu | not stated in the docs; check Edge Impulse terms | active |
-| [YOLOv5 custom learning block](#yolov5-custom-learning-block) | neural-model | ? | ? | cpu, nvidia, npu | block code BSD-3-Clause-Clear; the Ultralytics YOLOv5 training code it calls is AGPL-3.0 | superseded |
 
 ## Entries
 
@@ -149,7 +148,7 @@ No open, self-hostable equivalent of the Studio's data-to-MCU pipeline with hard
 
 ### MobileNetV2 SSD FPN block
 
-**neural-model** · by Edge Impulse (Google architecture) · memory need unknown · runs on cpu, nvidia · licence: usable through Edge Impulse terms; architecture Apache-2.0 · released unknown · maintained
+**neural-model** · by Edge Impulse (Google architecture) · memory need unknown · runs on cpu, nvidia · licence: usable through Edge Impulse terms; architecture Apache-2.0 · released 2018-01 · maintained
 
 - **What it does:** Classic single-shot box detector with a fixed 320x320 input, offered for Linux-class and GPU targets only.
 - **Good at:** Plain bounding boxes for objects that are large in the frame.
@@ -178,17 +177,6 @@ No open, self-hostable equivalent of the Studio's data-to-MCU pipeline with hard
 - **What people say:** Edge Impulse's own 2025 year-in-review presents it as the answer to YOLO licensing headaches.
 - **Links:** [Home](https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/object-detection/yolo-pro.md)
 - **Discussion:** [1](https://edgeimpulse.com/blog/edge-impulse-2025-in-review/)
-
-### YOLOv5 custom learning block
-
-**neural-model** · by Edge Impulse / Ultralytics · memory need unknown · runs on cpu, nvidia, npu · licence: block code BSD-3-Clause-Clear; the Ultralytics YOLOv5 training code it calls is AGPL-3.0 · released 2021 · superseded
-
-- **What it does:** Repository that pushes a YOLOv5 training pipeline into your own Edge Impulse organisation as a custom block and converts the result to TFLite.
-- **Good at:** Lets you keep using YOLOv5-format workflows inside the Studio.
-- **Weak at:** No longer a built-in block since 2025-02-28; you maintain it yourself, and the AGPL on the underlying trainer is your problem.
-- **Research note (no link, unverified):** The repo README states the removal was due to a new policy on hosting third-party training pipelines; YOLO-Pro was introduced as the in-house replacement.
-- **Links:** [Repo](https://github.com/edgeimpulse/learning-block-yolov5)
-- **Popularity:** 18 GitHub stars · licence on record: BSD-3-Clause-Clear
 
 ## Where to watch
 

@@ -264,7 +264,7 @@
      "org": "Meta AI",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 9.6,
      "runs_on": [
       "nvidia"
      ],
@@ -688,31 +688,6 @@
      ]
     },
     {
-     "name": "DeepPhonemizer",
-     "org": "Axel Springer AI (as-ideas)",
-     "kind": "neural-model",
-     "params": "trainable transformer (size depends on config)",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-04",
-     "status": "stale",
-     "does": "Train-your-own transformer G2P with pretrained English models; commonly used as the phonemiser in ForwardTacotron-style TTS.",
-     "good_at": "Easy to train on a custom lexicon for a new language.",
-     "weak_at": "No new commits since 2023; porting to ONNX or TFLite needed hand work.",
-     "people_say": "Issues ask for ONNX and TFLite export instructions and about grapheme sets, indicating people want to ship it on-device.",
-     "links": {
-      "repo": "https://github.com/axelspringer/DeepPhonemizer"
-     },
-     "community_links": [
-      "https://github.com/axelspringer/DeepPhonemizer/issues/41",
-      "https://github.com/axelspringer/DeepPhonemizer/issues/23"
-     ]
-    },
-    {
      "name": "Phonetisaurus",
      "org": "community (Josef Novak)",
      "kind": "classical-method",
@@ -1051,28 +1026,6 @@
      "people_say": "Still used inside old MT toolchains; no threads read.",
      "links": {
       "repo": "https://github.com/moses-smt/mosesdecoder"
-     },
-     "community_links": []
-    },
-    {
-     "name": "recasepunc",
-     "org": "community (benob)",
-     "kind": "neural-model",
-     "params": "BERT-sized",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "BSD-3-Clause",
-     "released": "2021-09",
-     "status": "stale",
-     "does": "Transformer tagger that recases and repunctuates ASR transcripts for a few languages.",
-     "good_at": "Pairs with Kaldi and Vosk pipelines that output lower-case text.",
-     "weak_at": "Few languages; last updated 2024.",
-     "people_say": "Used alongside Vosk-style outputs; no threads read.",
-     "links": {
-      "repo": "https://github.com/benob/recasepunc"
      },
      "community_links": []
     },
@@ -1794,28 +1747,6 @@
      "people_say": "Hundreds of per-language fine-tunes on the Hub (for example Swahili and Khmer) come from these encoders.",
      "links": {
       "hf": "https://huggingface.co/facebook/w2v-bert-2.0"
-     },
-     "community_links": []
-    },
-    {
-     "name": "IndicWav2Vec",
-     "org": "AI4Bharat",
-     "kind": "neural-model",
-     "params": "0.3B",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2021-07",
-     "status": "stale",
-     "does": "Wav2vec2 models pretrained and fine-tuned for Indian languages, with recipes.",
-     "good_at": "Indian-language coverage with open recipes.",
-     "weak_at": "Older; later Indic Whisper and Omnilingual models compete.",
-     "people_say": "Repo still receives occasional commits; no threads read.",
-     "links": {
-      "repo": "https://github.com/AI4Bharat/IndicWav2Vec"
      },
      "community_links": []
     },
@@ -2578,28 +2509,6 @@
      "community_links": []
     },
     {
-     "name": "VoiceFilter (community implementations)",
-     "org": "Google method; reimplementation by nguyenvulebinh",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Open reimplementation of Google's VoiceFilter, which conditions on a speaker embedding to extract one voice.",
-     "good_at": "Simple speaker-embedding-conditioned baseline.",
-     "weak_at": "No official Google weights; small community repos.",
-     "people_say": "Hundreds of downloads only.",
-     "links": {
-      "hf": "https://huggingface.co/nguyenvulebinh/voice-filter"
-     },
-     "community_links": []
-    },
-    {
      "name": "Asteroid toolkit (Conv-TasNet, DPRNN and others)",
      "org": "Asteroid team",
      "kind": "library",
@@ -2717,29 +2626,6 @@
       "https://github.com/amanvirparhar/chaplin/issues/1",
       "https://github.com/amanvirparhar/chaplin/issues/3"
      ]
-    },
-    {
-     "name": "Visual Speech Recognition for Multiple Languages",
-     "org": "Imperial College London (mpc001)",
-     "kind": "neural-model",
-     "params": "Conformer-based",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "not auto-detected; check the repo's licence section",
-     "released": "2021-10",
-     "status": "stale",
-     "does": "Predecessor of Auto-AVSR with lip-reading models for several languages and datasets and a lip-landmark based pipeline.",
-     "good_at": "Multi-language VSR baselines.",
-     "weak_at": "Superseded by Auto-AVSR; last updated 2023.",
-     "people_say": "Chaplin and other apps pull model files from this lineage.",
-     "links": {
-      "repo": "https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages",
-      "paper": "https://arxiv.org/abs/2202.13084"
-     },
-     "community_links": []
     },
     {
      "name": "AV-HuBERT and MuAViC ports",

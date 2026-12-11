@@ -58,9 +58,10 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Neural-architecture-search AutoML on Keras for images, text and structured data.
 - **Good at:** Easy deep-learning model search in Keras.
 - **Weak at:** Slow; usually worse than boosters on plain tables; version 3 came in November 2025.
+- **What people say:** One self-described amateur found AutoKeras very helpful and got decent results nearly out of the box, though tuning it for a specific use case took considerable work. Another commenter says AutoKeras is the kind of high-level interface that neural-network users need.
 - **Links:** [Repo](https://github.com/keras-team/autokeras)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=32900169) · [2](https://news.ycombinator.com/item?id=29129007)
 - **Popularity:** 9,339 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=32900169)
 
 ### Featuretools
 
@@ -97,7 +98,9 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Trains and cross-validates GBM, random forest, GLM, deep nets and stacked ensembles, with a leaderboard.
 - **Good at:** Mature leaderboard workflow with exportable Java MOJO scoring artefacts.
 - **Weak at:** JVM dependency; heavier than pure-Python tools.
+- **What people say:** Users ask how to plot feature importance for an AutoML leader model and how to recover its best hyperparameters for retraining. Others report a categorical-column mismatch error when predicting with a reloaded model, and ask how to save every model in an AutoML run rather than only the leader.
 - **Links:** [Repo](https://github.com/h2oai/h2o-3)
+- **Discussion:** [1](https://stackoverflow.com/questions/51640086) · [2](https://stackoverflow.com/questions/55081358) · [3](https://stackoverflow.com/questions/57524459) · [4](https://stackoverflow.com/questions/52298858)
 - **Popularity:** 7,534 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=29213807) · [2](https://news.ycombinator.com/item?id=26165189)
 
@@ -119,7 +122,9 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Fast AutoML with presets for tabular data, text and time series, built on boosters and linear models with automatic feature handling.
 - **Good at:** Fast preset-driven runs; includes interpretation reports.
 - **Weak at:** Smaller community; last release December 2025.
+- **What people say:** One thread reports that the library rejects input with null values and asks how to preprocess NaN values.
 - **Links:** [Repo](https://github.com/sb-ai-lab/LightAutoML)
+- **Discussion:** [1](https://stackoverflow.com/questions/71120633)
 - **Popularity:** 1,487 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “LightAutoML (LAMA) allows you create machine learning models using just a few lines of code, or build your own custom pipeline using ready blocks.” [source](https://github.com/sb-ai-lab/LightAutoML)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=29213807) · [2](https://github.com/sb-ai-lab/LightAutoML/issues/145)
@@ -195,8 +200,9 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Bayesian optimisation with random-forest surrogates for hyperparameter tuning, used inside auto-sklearn.
 - **Good at:** Handles mixed categorical and numeric search spaces.
 - **Weak at:** Less popular than Optuna.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report import errors from SciPy internals (a missing sobol_seq module) when importing SMAC3 under conda. Others ask how to run SMAC3 on Windows, since it is primarily built for Linux, and whether installing via pip in a venv is safe compared with the conda route the docs recommend.
 - **Links:** [Repo](https://github.com/automl/SMAC3)
+- **Discussion:** [1](https://stackoverflow.com/questions/68176331) · [2](https://stackoverflow.com/questions/51254986) · [3](https://stackoverflow.com/questions/79207322)
 - **Popularity:** 1,275 GitHub stars
 
 ### TPOT (TPOT 2)
@@ -231,8 +237,9 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** AutoML with objective-aware search for classification, regression and time-series.
 - **Good at:** Objective-driven search with business-cost metrics.
 - **Weak at:** Slowing releases; last push January 2026.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report errors. Users hit a DataTable AttributeError when splitting data, a worker crash when EvalML runs under Redis Queue on an Ubuntu server, and a vowpalwabbit build failure during pip install on Windows. Another thread reports an import error for a featuretools primitive when importing EvalML.
 - **Links:** [Repo](https://github.com/alteryx/evalml)
+- **Discussion:** [1](https://stackoverflow.com/questions/67447825) · [2](https://stackoverflow.com/questions/76177390) · [3](https://stackoverflow.com/questions/76184497) · [4](https://stackoverflow.com/questions/76329456)
 - **Popularity:** 852 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “EvalML is an AutoML library which builds, optimizes, and evaluates machine learning pipelines using domain-specific objective functions.” [source](https://github.com/alteryx/evalml)
 

@@ -89,7 +89,7 @@ There is no open, independent measure of how well current defences hold up again
 
 ### Cap
 
-**library** · by tiagozip · needs about 0.1 GB of memory (estimate) · runs on cpu, browser · licence: Apache-2.0 · released unknown · active
+**library** · by tiagozip · needs about 0.1 GB of memory (estimate) · runs on cpu, browser · licence: Apache-2.0 · released 2025-01 · active
 
 - **What it does:** A self-hosted CAPTCHA alternative that makes the visitor's browser do proof-of-work (GPU-resistant) with optional instrumentation checks aimed at bots and autonomous AI agents.
 - **Good at:** No image puzzles to solve; deploys with Docker or on edge workers; says bunny.net and AdGuard use it.
@@ -140,7 +140,7 @@ There is no open, independent measure of how well current defences hold up again
 
 ### ddddocr
 
-**library** · by community (sml2h3 and kerlomz) · small ONNX models params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released unknown · active
+**library** · by community (sml2h3 and kerlomz) · small ONNX models params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021-07 · active
 
 - **What it does:** Offline Python library for general CAPTCHA recognition: text OCR, object detection for click targets, and slider-gap matching, with a FastAPI server and custom-model support.
 - **Good at:** Plain-text and simple-distortion CAPTCHAs; tiny, CPU-only, runs on Windows, Linux and macOS; large user base (about 15k stars).
@@ -153,7 +153,7 @@ There is no open, independent measure of how well current defences hold up again
 
 ### hcaptcha-challenger
 
-**library** · by community (QIN2DIM) · ONNX ResNet/YOLOv8/ViT plus an optional multimodal LLM params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: GPL-3.0 · released unknown · active
+**library** · by community (QIN2DIM) · ONNX ResNet/YOLOv8/ViT plus an optional multimodal LLM params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: GPL-3.0 · released 2022-03 · active
 
 - **What it does:** A Playwright-based open-source project that tackles hCaptcha with a mix of local ONNX models for several challenge types and an agentic multimodal-LLM workflow for others.
 - **Good at:** Shows the whole pipeline of a modern 'AI vs AI' solver in one repo.

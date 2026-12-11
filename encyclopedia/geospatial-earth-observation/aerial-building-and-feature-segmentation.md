@@ -86,7 +86,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 
 ### geoai (geoai-py)
 
-**library** · by Qiusheng Wu / opengeos · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released unknown · active
+**library** · by Qiusheng Wu / opengeos · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released 2023-08 · active
 
 - **What it does:** Toolkit that downloads imagery over STAC, prepares chips, trains and runs segmentation, detection and classification models (building footprints, land cover, solar panels, water), runs tiled inference, exports ONNX and offers a QGIS plugin and a foundation-model catalogue with LoRA fine-tuning.
 - **Good at:** End-to-end workflow in one package; building-footprint extraction recipes; QGIS plugin for non-coders.
@@ -146,7 +146,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 
 ### Microsoft GlobalML Building Footprints
 
-**tool-app** · by Microsoft · n/a (dataset produced by regional deep networks) params · memory need unknown · runs on cpu · licence: CDLA Permissive 2.0 (data) · released unknown · active
+**tool-app** · by Microsoft · n/a (dataset produced by regional deep networks) params · memory need unknown · runs on cpu · licence: CDLA Permissive 2.0 (data) · released 2023-06 · active
 
 - **What it does:** Dataset, not a model: building polygons detected from Bing aerial imagery across 225 regions, with confidence scores and heights for a subset, partitioned by country and quadkey as line-delimited GeoJSON.
 - **Good at:** Free permissive licence; worldwide coverage updated in 2026; saves running any model.
@@ -172,7 +172,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 
 ### Overture Maps buildings
 
-**tool-app** · by Overture Maps Foundation · n/a (dataset) params · memory need unknown · runs on cpu · licence: ODbL (because it contains OpenStreetMap data; other sources must be compatible) · released unknown · active
+**tool-app** · by Overture Maps Foundation · n/a (dataset) params · memory need unknown · runs on cpu · licence: ODbL (because it contains OpenStreetMap data; other sources must be compatible) · released 2023-07 · active
 
 - **What it does:** Dataset, not a model: a conflated global buildings layer that prefers OpenStreetMap and fills gaps with Esri Community Maps, national datasets and the Microsoft and Google ML footprints; published as monthly cloud releases.
 - **Good at:** One query-able source that already merges the ML datasets; monthly releases.
@@ -260,7 +260,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 
 ### segment-geospatial (samgeo)
 
-**library** · by Qiusheng Wu / opengeos · n/a (wraps SAM, HQ-SAM, SAM 2, SAM 3, FastSAM) params · needs about 8 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT (FastSAM integration is AGPL) · released unknown · active
+**library** · by Qiusheng Wu / opengeos · n/a (wraps SAM, HQ-SAM, SAM 2, SAM 3, FastSAM) params · needs about 8 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT (FastSAM integration is AGPL) · released 2023-04 · active
 
 - **What it does:** Python package that runs Segment Anything on GeoTIFFs and map tiles with point, box or text prompts and exports GeoPackage, Shapefile or GeoJSON; QGIS plugin and REST API included.
 - **Good at:** Turns a SAM into georeferenced vector output; text prompts through Grounding DINO for SAM 1 and 2; large user base.
@@ -277,7 +277,9 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** The standard PyTorch library for assembling U-Net, UNet++, DeepLab, FPN and SegFormer-style segmenters from hundreds of pretrained backbones.
 - **Good at:** Fastest route to a custom aerial segmentation model; underlies many Hub checkpoints.
 - **Weak at:** You still need labelled data and a training loop.
+- **What people say:** Users ask why pip cannot find the package in Kaggle notebooks, with installs reporting no matching distribution. Others ask about assertion errors when mask and prediction shapes differ, and attribute errors when building a Unet model.
 - **Links:** [Repo](https://github.com/qubvel-org/segmentation_models.pytorch)
+- **Discussion:** [1](https://stackoverflow.com/questions/67277719) · [2](https://stackoverflow.com/questions/72600354) · [3](https://stackoverflow.com/questions/75842262)
 - **Popularity:** 11,822 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/qubvel-org/segmentation_models.pytorch/pull/757) · [2](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1079) · [3](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1095) · [4](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1057) · [5](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1004)
 
@@ -311,8 +313,9 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** A SAM distilled with masked image pretraining to run faster with a lighter encoder.
 - **Good at:** Lighter than SAM 1 with the same prompting.
 - **Weak at:** Repository untouched since December 2024.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter shows EfficientSAM combined with YOLO-World in a demo. Another says that, like other SAM variants, it has been slow to get an official TensorFlow Lite or LiteRT port, and suggests ONNX Runtime instead.
 - **Links:** [Repo](https://github.com/yformer/EfficientSAM)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44147532) · [2](https://news.ycombinator.com/item?id=44155827)
 - **Popularity:** 2,503 GitHub stars · licence on record: Apache-2.0
 
 ### FastSAM
@@ -322,8 +325,9 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** Segment-everything model built on a YOLOv8 segmenter; much faster than SAM 1 but AGPL-licensed.
 - **Good at:** Speed on modest GPUs; supported as an optional integration in samgeo.
 - **Weak at:** AGPL licence; no updates since mid-2024.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports using FastSAM to split UI screenshots into segments before a language model describes each one, and says this works quite well. Another suggests FastSAM or a YOLO model as a simpler alternative to a heavier tool for finding faces.
 - **Links:** [Repo](https://github.com/CASIA-LMC-Lab/FastSAM)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40370833) · [2](https://news.ycombinator.com/item?id=40900200)
 - **Popularity:** 8,452 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Fast Segment Anything Model(FastSAM) is a CNN Segment Anything Model trained using only 2% of the SA-1B dataset published by SAM authors.” [source](https://github.com/CASIA-LMC-Lab/FastSAM)
 

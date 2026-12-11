@@ -42,7 +42,7 @@ There is no open, small model that 'detects' provenance: this is signed metadata
 
 ### c2pa-python
 
-**library** · by Content Authenticity Initiative · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT OR Apache-2.0 · released unknown · active
+**library** · by Content Authenticity Initiative · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT OR Apache-2.0 · released 2023-09 · active
 
 - **What it does:** Python bindings over c2pa-rs (pip name c2pa-python) for reading, validating, signing and attaching manifests, assertions and ingredients.
 - **Good at:** Dropping provenance checks or signing into an existing Python media or generation pipeline; pulls a prebuilt native library by default.
@@ -56,7 +56,7 @@ There is no open, small model that 'detects' provenance: this is signed metadata
 
 ### c2pa-rs
 
-**library** · by Content Authenticity Initiative (Adobe-led) · needs about 0.1 GB of memory (estimate) · runs on cpu, phone, browser · licence: MIT OR Apache-2.0 · released unknown · active
+**library** · by Content Authenticity Initiative (Adobe-led) · needs about 0.1 GB of memory (estimate) · runs on cpu, phone, browser · licence: MIT OR Apache-2.0 · released 2022-03 · active
 
 - **What it does:** The reference Rust SDK for creating, signing, embedding and validating C2PA manifests, plus CAWG identity assertions and a C API for other languages.
 - **Good at:** Broad container support across image, video, audio and PDF; one core that all the other bindings reuse; signing and validating fully offline.
@@ -71,7 +71,7 @@ There is no open, small model that 'detects' provenance: this is signed metadata
 
 ### c2patool
 
-**tool-app** · by Content Authenticity Initiative · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT OR Apache-2.0 · released unknown · active
+**tool-app** · by Content Authenticity Initiative · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT OR Apache-2.0 · released 2022-06 · active
 
 - **What it does:** Command-line tool to print a summary or full low-level report of the manifests in a file, and to add a manifest to a supported file.
 - **Good at:** Quick inspection and scripted signing in a shell pipeline; prebuilt binaries for macOS, Windows and Linux, plus Homebrew.

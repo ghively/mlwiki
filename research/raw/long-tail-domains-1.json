@@ -2106,7 +2106,7 @@
      "org": "community (lenamerkli)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -2162,28 +2162,6 @@
      "people_say": "Popular (about 77 likes) but the only user discussion is a request for help fine-tuning on a custom dataset.",
      "links": {
       "hf": "https://huggingface.co/flax-community/t5-recipe-generation"
-     },
-     "community_links": []
-    },
-    {
-     "name": "RecipeNLG GPT-2",
-     "org": "mbien (INLG 2020)",
-     "kind": "neural-model",
-     "params": "0.18B",
-     "footprint_gb": 0.8,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "unspecified",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "GPT-2-class model released with the RecipeNLG dataset paper for semi-structured recipe text generation.",
-     "good_at": "Baseline tied to the standard recipe corpus",
-     "weak_at": "No licence; dated; free-form output",
-     "people_say": "Many community GPT-2 and distilGPT-2 clones exist; none stand out.",
-     "links": {
-      "hf": "https://huggingface.co/mbien/recipenlg"
      },
      "community_links": []
     },
@@ -3118,11 +3096,14 @@
      "does": "Image classifier with six classes: crack, scratch, flat tire, dent, glass shatter, lamp broken.",
      "good_at": "Simple whole-image labelling; 31 likes make it the most-liked classifier",
      "weak_at": "No metrics or dataset in the card; the example code prints a raw logit as a probability",
-     "people_say": "No threads found.",
+     "people_say": "Users ask whether the car damage classifier can be retrained or used in a mobile app for real-time camera detection, and the author says others are welcome to use it.",
      "links": {
       "hf": "https://huggingface.co/beingamit99/car_damage_detection"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/beingamit99/car_damage_detection/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Florence-2 car-damage fine-tunes",

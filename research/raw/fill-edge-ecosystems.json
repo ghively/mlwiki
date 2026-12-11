@@ -1,0 +1,608 @@
+{
+ "chunk": "fill-edge-ecosystems",
+ "family": "Ecosystems, hubs & catalogs",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Microsoft Foundry Local and Windows on-device AI",
+   "family": "Ecosystems, hubs & catalogs",
+   "does": "Microsoft's stack for running models on Windows PCs and Macs, from a local model runtime and SDK down to built-in OS models and the ONNX conversion and optimisation tools that feed them.",
+   "uses": [
+    "Running an open chat or transcription model on a Windows laptop through a local REST endpoint or the Python SDK",
+    "Using the built-in Phi Silica model from a Windows app on a Copilot+ PC without shipping model weights",
+    "Converting and quantising a Hugging Face model to ONNX for NPU or GPU execution with Olive",
+    "Trying catalogue models from VS Code with the AI Toolkit extension before writing code",
+    "Running a custom ONNX model inside a Windows app through Windows ML with hardware selection across CPU, GPU and NPU"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The stack has three layers. Foundry Local runs open models on the device and is available on Windows, macOS (Apple silicon) and Linux, with no Azure subscription needed according to its documentation. Its catalogue covers chat models such as GPT OSS, Qwen, DeepSeek, Mistral and Phi, plus Whisper for transcription. Windows AI APIs expose built-in models that ship with the OS, Phi Silica being the main one, and these need a Copilot+ PC with an NPU. Windows ML and ONNX Runtime GenAI handle custom ONNX models, and Olive and the AI Toolkit extension handle conversion, optimisation and trying models out. Much of this is recent, and Microsoft's product names have shifted: the AI Toolkit was earlier called Windows AI Studio, and newer VS Code material refers to a Foundry Toolkit extension.",
+   "gap": "Foundry Local and the Windows AI APIs are hardware- and OS-bound, so the same app cannot assume an NPU everywhere. Built-in models cannot be replaced or inspected. The Windows ML CLI is still in preview. Several packages (foundry-local-sdk, the AI Toolkit extension, Windows ML) do not state a licence in the metadata gathered for this entry, so check each product's terms before redistributing anything. Model licences come from each model's own terms, which Foundry Local passes through.",
+   "watch": [
+    "https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local",
+    "https://learn.microsoft.com/en-us/windows/ai/overview",
+    "https://learn.microsoft.com/en-us/windows/ai/toolkit/",
+    "https://pypi.org/pypi/foundry-local-sdk/json",
+    "https://pypi.org/pypi/onnxruntime-genai/json"
+   ],
+   "entries": [
+    {
+     "name": "Windows AI APIs (built-in Phi Silica model)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "unknown (OS-provided API; check Microsoft terms)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A small language model that ships with Copilot+ PC Windows and is exposed through Windows AI APIs, so an app can call it without packaging or downloading a model.",
+     "good_at": "No model download or packaging inside the app; uses the NPU on supported PCs.",
+     "weak_at": "Only on supported Windows hardware; the model cannot be swapped for another one or inspected.",
+     "people_say": "",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/windows/ai/overview"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Windows ML",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Windows runtime for running custom ONNX models, built on ONNX Runtime, with hardware abstraction across CPU, GPU and NPU.",
+     "good_at": "One Windows-side API for several hardware targets; works with ONNX models that an app ships itself.",
+     "weak_at": "Windows only. The CLI for converting, optimising and benchmarking models is in preview.",
+     "people_say": "One commenter says the newer Windows ML tooling still has a better C++ and Python story than C#, which they read as a sign that the Windows team favours native code and Python over .NET.",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/windows/ai/overview"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50639480"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Foundry Local Python SDK (foundry-local-sdk)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "unknown (PyPI metadata does not state one)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python bindings for the Foundry Local runtime, so a script can load and call local models in-process.",
+     "good_at": "Keeps model calls inside the Python program instead of requiring a separate client setup.",
+     "weak_at": "Tied to the Foundry Local runtime and its supported platforms; the SDK licence is not stated in its package metadata.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/microsoft/Foundry-Local",
+      "home": "https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ONNX Runtime GenAI (onnxruntime-genai)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "active",
+     "does": "The generative-AI loop for ONNX models: logits processing, search and sampling, and key-value cache management, on top of ONNX Runtime.",
+     "good_at": "Runs LLMs exported to ONNX on whichever execution provider is installed, through a small API.",
+     "weak_at": "Needs models exported in its expected format; the package covers the loop, not model conversion.",
+     "people_say": "One commenter describes using it from .NET to run the Phi-3-vision multimodal model, in a blog write-up.",
+     "links": {
+      "home": "https://pypi.org/pypi/onnxruntime-genai/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40584009"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Olive (olive-ai)",
+     "org": "Microsoft",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Optimisation toolchain that fine-tunes, converts and quantises models into formats for CPU, GPU and NPU targets.",
+     "good_at": "One command-line workflow that chains export, quantisation and hardware-specific passes.",
+     "weak_at": "Many passes depend on the target hardware and the installed execution providers, so results vary by machine.",
+     "people_say": "One 2023 commenter, while Olive was still pre-release, found its documentation decent though its educational material was thin.",
+     "links": {
+      "repo": "https://github.com/microsoft/Olive",
+      "home": "https://pypi.org/pypi/olive-ai/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37284007"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "AI Toolkit for Visual Studio Code",
+     "org": "Microsoft",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "unknown (VS Code extension; check its marketplace listing)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A VS Code extension for downloading catalogue models, testing them in a playground, and converting models with Olive, with ONNX Runtime and DirectML underneath.",
+     "good_at": "Lets a developer try a local model and call it over a REST endpoint from inside the editor.",
+     "weak_at": "Product naming has changed (Windows AI Studio, then a Foundry Toolkit extension), so older guides may not match the current extension.",
+     "people_say": "",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/windows/ai/toolkit/"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Rockchip RKNN Model Zoo and RKLLM",
+   "family": "Ecosystems, hubs & catalogs",
+   "does": "Rockchip's toolchain for converting neural networks and large language models to run on the NPU of Rockchip system-on-chip boards, plus the on-board runtime packages that load them.",
+   "uses": [
+    "Converting an ONNX object detector to an RKNN file on a Linux PC and running it on an RK3588 board",
+    "Running a pre-converted small LLM through the RKLLM runtime on an RK3588-class board",
+    "Loading RKNN models from Python on a board with RKNN-Toolkit-Lite2",
+    "Choosing a community-converted model from Hugging Face instead of converting it yourself"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Rockchip splits its tooling between a host-side conversion toolkit (RKNN-Toolkit2) and on-board runtimes (RKNN-Toolkit-Lite2 for Python and the native RKNN runtime), and it publishes the model zoo and the RKLLM LLM toolkit separately. The RKLLM stack targets the RK3588 family and, per Radxa's current guides, related chips in the RK3576 and RK3562 series. Recent RKLLM releases list a range of small instruction models and vision-language models, and the airockchip repository names Qwen-family and DeepSeek-distilled models. Community collections on Hugging Face provide pre-converted LLMs for boards that users do not want to convert themselves. Most board-level guides come from SBC vendors such as Radxa and Banana Pi rather than from Rockchip directly.",
+   "gap": "Conversion and runtime are separate packages on separate machines, and support differs by chip and release, so a model that converts may not run on every board. Model support lists come from vendor docs and community pages that do not always match the latest release. Quantisation options on RK3588 are limited, which constrains quality for larger models. The licence of several packages is not stated in their PyPI metadata, so check the repository before redistributing converted files, and check each source model's licence too.",
+   "watch": [
+    "https://github.com/airockchip/rknn-llm",
+    "https://github.com/airockchip/rknn_model_zoo",
+    "https://pypi.org/pypi/rknn-toolkit2/json",
+    "https://huggingface.co/Pelochus/ezrkllm-collection",
+    "https://docs.radxa.com/en/rock5/rock5b/app-development/rkllm_usage"
+   ],
+   "entries": [
+    {
+     "name": "RKNN-Toolkit2 (conversion toolkit)",
+     "org": "Rockchip (airockchip)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (PyPI metadata does not state one; check the repository)",
+     "released": "2024-09",
+     "status": "active",
+     "does": "Host-side Python toolkit that converts and quantises ONNX and other model files into RKNN files for Rockchip NPUs.",
+     "good_at": "Converts many common vision and transformer graphs for the NPU, with an offline conversion step so the board does not need the full toolkit.",
+     "weak_at": "Runs on a host PC, not on the board, so every board also needs a separate runtime package. Operator support varies by chip.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/airockchip/rknn-toolkit2",
+      "home": "https://pypi.org/pypi/rknn-toolkit2/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RKNN-Toolkit-Lite2 (on-board Python runtime)",
+     "org": "Rockchip (airockchip)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "unknown (PyPI metadata does not state one)",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Lightweight Python runtime that loads converted RKNN models on the board and runs them on the NPU.",
+     "good_at": "Small install on the board, with no conversion tools needed at run time.",
+     "weak_at": "Must match the conversion toolkit and the board's NPU driver version.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/airockchip/rknn-toolkit2/tree/master/rknn-toolkit-lite2",
+      "home": "https://pypi.org/pypi/rknn-toolkit-lite2/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ezrkllm-collection (pre-converted RKLLM models)",
+     "org": "community (Pelochus)",
+     "kind": "neural-model",
+     "params": "various small LLMs",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT (Hugging Face licence tag on the collection; check each model's own licence)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "A Hugging Face collection of language models already converted to the RKLLM format for RK3588-class boards, so users can skip the conversion step.",
+     "good_at": "Gives a quick starting point for running an LLM on an RK3588 board without a conversion toolchain.",
+     "weak_at": "Only the models in the collection are provided; each one is tied to the RKLLM release it was built with.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Pelochus/ezrkllm-collection"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Hailo Model Zoo and Raspberry Pi AI HAT",
+   "family": "Ecosystems, hubs & catalogs",
+   "does": "Hailo's model zoo, generative-AI model set and reference applications for Hailo accelerators, including the Hailo-8, Hailo-8L and Hailo-10H modules used in Raspberry Pi AI HAT boards and in some camera NVR systems.",
+   "uses": [
+    "Running a compiled Whisper model on a Hailo-10H board for speech-to-text",
+    "Serving a Hailo-10H LLM through a local Ollama-style server",
+    "Using the Frigate NVR object detector on a Hailo-8 or Hailo-8L module",
+    "Running the reference applications in hailo-apps as a starting point for a camera or voice pipeline"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Hailo's zoo covers vision models for Hailo-8 and Hailo-8L, and its newer generative set targets the Hailo-10H with a list that includes LLMs, vision-language models and speech models. Hailo's model explorer lists the Hailo-10H builds, several of which are also available for the earlier modules. The community GenAI repository provides precompiled models and a Hailo-Ollama server, while hailo-apps holds reference Python applications, including a GenAI folder for LLM, VLM and speech workflows. Frigate can use Hailo-8 and Hailo-8L modules as an object detector, and it selects the right build from the Hailo CLI. The Raspberry Pi AI HAT line uses these modules, so most hobby users reach the stack through the Pi.",
+   "gap": "Generative models for the Hailo-10H are compiled by Hailo, so users cannot easily bring their own model, and only some models exist for the Hailo-8 family. Install steps have been reported as fragile in community forum threads (for example, a 2026 report that a GenAI package did not install on a Raspberry Pi with a Hailo-10H), so check the current README before following old guides. Licences for individual compiled models are not always stated in the listing; the GenAI repository is MIT-licensed according to its listing. Tool and model versions move quickly.",
+   "watch": [
+    "https://github.com/hailo-ai/hailo_model_zoo",
+    "https://github.com/hailo-ai/hailo_model_zoo_genai",
+    "https://github.com/hailo-ai/hailo-apps",
+    "https://hailo.ai/products/hailo-software/model-explorer/generative-ai/",
+    "https://community.hailo.ai/tag/hailo10h"
+   ],
+   "entries": [
+    {
+     "name": "Hailo Model Zoo GenAI (hailo_model_zoo_genai)",
+     "org": "Hailo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT (per the repository listing)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Precompiled generative models and example applications for the Hailo-10H, with a Hailo-Ollama server that exposes them through an Ollama-style interface.",
+     "good_at": "Ready-to-run compiled LLM, vision-language and speech models without compiling them yourself.",
+     "weak_at": "Limited to models Hailo has compiled; builds for Linux and Windows follow different steps.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailo_model_zoo_genai",
+      "home": "https://hailo.ai/products/hailo-software/model-explorer/generative-ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "hailo-apps reference application suite",
+     "org": "Hailo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "unknown (check the repository)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Reference Python applications for Hailo devices, including a GenAI folder for LLM, VLM and speech workflows on the Hailo-10H.",
+     "good_at": "Working examples of camera and voice pipelines to copy and adapt.",
+     "weak_at": "Installation depends on the Hailo software versions on the device, and not every example works on every module.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/hailo-ai/hailo-apps",
+      "home": "https://hailo.ai/products/hailo-software/model-explorer/generative-ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Whisper-Medium (Hailo-10H build)",
+     "org": "Hailo",
+     "kind": "neural-model",
+     "params": "769M",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "unknown (check the Hailo model listing)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Speech-to-text model compiled for the Hailo-10H, with multilingual transcription and translation of speech to English.",
+     "good_at": "Offloads transcription from the host CPU to the accelerator.",
+     "weak_at": "Only the Hailo-10H build is compiled; other Whisper sizes and the original weights need separate conversion.",
+     "people_say": "",
+     "links": {
+      "home": "https://hailo.ai/products/hailo-software/model-explorer/generative-ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-4B-Instruct (Hailo-10H build)",
+     "org": "Hailo",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "unknown (check the Hailo model listing)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A text-only instruction-tuned chat model compiled for the Hailo-10H and listed in Hailo's model explorer.",
+     "good_at": "Chat and text generation on a low-power accelerator instead of the host CPU.",
+     "weak_at": "Text only on this build; context length and speed depend on the compiled configuration.",
+     "people_say": "",
+     "links": {
+      "home": "https://hailo.ai/products/hailo-software/model-explorer/generative-ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Frigate object detector (Hailo backend)",
+     "org": "community (Frigate project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "unknown (check the Frigate repository)",
+     "released": "unknown",
+     "status": "active",
+     "does": "The Frigate NVR detection stage running on a Hailo-8 or Hailo-8L module, which the integration detects through the Hailo CLI.",
+     "good_at": "Moves camera object detection off the host CPU, through a documented configuration.",
+     "weak_at": "Detector choice and supported models follow Frigate's own release notes; configuration is manual.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.frigate.video/configuration/object_detectors/"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Luxonis OAK and Coral Edge TPU model zoos",
+   "family": "Ecosystems, hubs & catalogs",
+   "does": "The conversion tools, runtime libraries and pre-converted model collections that prepare neural networks for Luxonis OAK cameras (Myriad X and newer VPUs) and for Google Coral Edge TPU devices.",
+   "uses": [
+    "Converting a YOLO detector into a format an OAK camera can run",
+    "Running a pipeline with DepthAI on a camera on the host Python program",
+    "Compiling a quantised TensorFlow Lite model for a Coral USB or M.2 accelerator",
+    "Running a Coral-accelerated object detector in the Frigate NVR"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Luxonis publishes DepthAI, its Python library for OAK cameras, and a model zoo on its Hub that its own docs describe as working with DepthAI V3; the older blobconverter package is still on PyPI but has not been released since early 2024. Luxonis also documents a conversion tool for YOLO v5 through v8 and Gold YOLO. On the Coral side, the Edge TPU compiler turns a quantised TensorFlow Lite model into an Edge TPU file, PyCoral is the supported Python API, and Google's Coral test-data repository holds sample models. Coral's older Edge TPU Python API is marked deprecated, and Frigate continues to ship a Coral detector that uses TensorFlow Lite and PyCoral packages.",
+   "gap": "Coral's software has not kept pace with newer Python releases; PyCoral is distributed mainly through Coral's apt repository on Debian, and the PyPI package called pycoral is an unrelated project. The Edge TPU only runs models quantised to int8 with operators it supports, and the compiler decides what falls back to the CPU. The tflite-runtime package is old and its successor is not fully documented in Coral's own guides. OAK model conversion has moved to the Hub, so older blob-based guides and the legacy depthai-model-zoo may not match current DepthAI releases. Licences for the compiler and the sample models are not stated in the metadata gathered for this entry.",
+   "watch": [
+    "https://models.luxonis.com/",
+    "https://docs.luxonis.com/software/ai-inference/",
+    "https://pypi.org/pypi/depthai/json",
+    "https://coral.ai/software/",
+    "https://docs.frigate.video/configuration/object_detectors/"
+   ],
+   "entries": [
+    {
+     "name": "DepthAI Python library",
+     "org": "Luxonis",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-09",
+     "status": "active",
+     "does": "Host-side Python API for OAK cameras that builds pipelines, streams camera and depth data, and runs neural networks on the camera's VPU.",
+     "good_at": "Gives one pipeline API across OAK-D and related devices, with on-device inference.",
+     "weak_at": "Major version changes break older pipeline code; the host needs a supported Python version.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/luxonis/depthai-core",
+      "home": "https://docs.luxonis.com/software/ai-inference/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "blobconverter",
+     "org": "Luxonis",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "Command-line converter that turned neural network files into the MyriadX blob format used by OAK devices.",
+     "good_at": "Converted models for older OAK workflows without a local compiler install.",
+     "weak_at": "Last released in early 2024; the Luxonis model zoo page says the newer zoo works with DepthAI V3, so use the current conversion path for new work.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/luxonis/blobconverter",
+      "home": "https://pypi.org/pypi/blobconverter/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Luxonis YOLO export tool",
+     "org": "Luxonis",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (check Luxonis documentation)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Conversion tool that exports YOLO object detectors from v5 through v8 and Gold YOLO into formats for Luxonis devices, as its documentation describes.",
+     "good_at": "Covers several YOLO generations with one export path, and it is linked from the Luxonis docs.",
+     "weak_at": "Supports only the YOLO variants the docs list; custom heads need manual work.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.luxonis.com/software/ai-inference/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Edge TPU Compiler (edgetpu_compiler)",
+     "org": "Google",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (check Coral documentation)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Command-line tool that compiles a quantised TensorFlow Lite model into a file the Edge TPU can execute.",
+     "good_at": "Makes the operator support decision explicit, so the output shows which parts run on the TPU.",
+     "weak_at": "Needs a 64-bit Debian-based Linux host; models must be int8-quantised and use supported operators.",
+     "people_say": "One commenter reports that the Edge TPU compiler now fails to convert larger models, where older versions fell back to the CPU for some layers. They doubt it beats a well-trained MobileNet SSD, and find quantised TensorFlow training tricky.",
+     "links": {
+      "home": "https://coral.ai/docs/edgetpu/compiler/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31918646"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "PyCoral library",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "unknown (check Coral documentation)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Python library for running TensorFlow Lite models on Edge TPU devices; Coral's documented replacement for the deprecated Edge TPU Python API.",
+     "good_at": "Simple inference calls for classification and detection models on Coral hardware.",
+     "weak_at": "On Debian it is installed from Coral's apt repository rather than pip, and the PyPI package named pycoral is an unrelated project.",
+     "people_say": "One thread reports that installing the PyCoral package on Ubuntu 20.04 failed with unmet dependency errors, and asks whether PyCoral is needed to run Frigate in Docker.",
+     "links": {
+      "home": "https://coral.ai/software/"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/72639213"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Edge TPU Python API (deprecated)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "superseded",
+     "does": "Older Python API for Edge TPU inference, now documented by Coral as deprecated and succeeded by PyCoral.",
+     "good_at": "Still appears in older Coral example code.",
+     "weak_at": "Coral announced in November 2020 that it would release no further updates to this library; use PyCoral for new work.",
+     "people_say": "",
+     "links": {
+      "home": "https://coral.ai/news/updates-11-2020"
+     },
+     "community_links": []
+    },
+    {
+     "name": "tflite-runtime",
+     "org": "TensorFlow (Google)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-10",
+     "status": "stale",
+     "does": "Minimal TensorFlow Lite interpreter package for Python, used by Coral and Frigate setups that load TensorFlow Lite models.",
+     "good_at": "Small install footprint for running TensorFlow Lite models on Linux.",
+     "weak_at": "Last released in late 2023; third-party guides describe it as deprecated and point to Google's LiteRT packages, which Coral's own docs do not fully confirm.",
+     "people_say": "One thread reports that pip could not find tflite-runtime 2.11.0 on Ubuntu with Python 3.10, and asks why the latest version is not found.",
+     "links": {
+      "home": "https://www.tensorflow.org/lite/"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/74968761"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Frigate Edge TPU detector",
+     "org": "community (Frigate project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "unknown (check the Frigate repository)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Frigate NVR detector backend that runs TensorFlow Lite models on Coral Edge TPU USB, Mini PCIe or M.2 hardware through the Coral delegate.",
+     "good_at": "Gives a documented route for camera object detection on a low-power Coral accelerator.",
+     "weak_at": "Uses the models Frigate supports; the Coral packages it depends on must be installed on the host.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.frigate.video/configuration/object_detectors/"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

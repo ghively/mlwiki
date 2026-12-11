@@ -1,0 +1,159 @@
+{
+ "chunk": "fresh-vision-2",
+ "family": "Vision",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Promptable segmentation (cut out by click or text)",
+   "entries": [
+    {
+     "name": "Falcon-Perception",
+     "org": "Technology Innovation Institute (TII)",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Small early-fusion vision-language model that takes an image and a text query and returns every matching instance as a pixel mask. It covers open-vocabulary grounding and instance segmentation in one model; the card says its mask step does not generate masks autoregressively.",
+     "good_at": "Text-queried instance segmentation in scenes with many instances of the same kind, according to the maker's model card, including an RL post-trained revision published under a separate repository revision.",
+     "weak_at": "The model loads with custom code from its repository, so standard pipelines may need that code. The card says the technical report is still to come.",
+     "people_say": "One thread reports an out-of-memory error from PyTorch on any input with the card's example, and the maintainer suggests the official repository, since the problem appears tied to flex attention compilation. Users ask about GGUF and ONNX support, and the reply points to an open llama.cpp pull request and a community ONNX build.",
+     "links": {
+      "hf": "https://huggingface.co/tiiuae/Falcon-Perception"
+     },
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-Perception/discussions/1",
+      "https://huggingface.co/tiiuae/Falcon-Perception/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Visual grounding and pointing (referring expressions to boxes or points)",
+   "entries": [
+    {
+     "name": "Molmo3 (4B and 8B)",
+     "org": "Allen Institute for AI (Ai2)",
+     "kind": "neural-model",
+     "params": "4.9B and 8.7B",
+     "footprint_gb": 20.9,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Fully open vision-language model family from Ai2 focused on spatial and 3D understanding and grounding. One model covers 2D and 3D grounding, spatial reasoning and pointing, and keeps the image, video and multi-image abilities of the earlier Molmo2 line.",
+     "good_at": "Pointing and grounding to boxes and points, spatial questions and video or multi-image input, according to the maker's model card.",
+     "weak_at": "The 8B weights are about 17 GB in bf16, so that size needs a 24 GB GPU or a 32 GB unified-memory machine unless it is quantised. The maker ships a separate vLLM package for serving.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/allenai/Molmo3-8B",
+      "home": "https://allenai.org/blog/molmo3",
+      "paper": "https://allenai.org/papers/molmo3"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Small vision-language models (image chat)",
+   "entries": [
+    {
+     "name": "Qwen3.8-27B",
+     "org": "Alibaba Qwen team",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19.9,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Dense 27B native vision-language model that takes images and video alongside text, with optional thinking mode. The maker calls it a deployment-friendly size in the Qwen3.8 family, built on the Qwen3.5 architecture.",
+     "good_at": "Image and video understanding, including diagrams and documents, plus agentic coding and tool use, according to the model card.",
+     "weak_at": "Full-precision weights are about 56 GB, so the local footprint depends on a 4-bit GGUF build; the figure given assumes the UD-Q4_K_M file with a 20 percent margin. Image input in GGUF runtimes needs the separate vision projector file.",
+     "people_say": "One commenter reports strong results on Ada and SPARK repair and verification for a model that runs on consumer hardware. Another finds it useful for reference and basic code review, but says it could not solve their tasks as a coding agent.",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.8-27B"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50823715",
+      "https://news.ycombinator.com/item?id=50791490",
+      "https://news.ycombinator.com/item?id=50818774"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "VisionPsy2-850M",
+     "org": "Tether AI Research (QVAC)",
+     "kind": "neural-model",
+     "params": "850M",
+     "footprint_gb": 2.1,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "phone"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Edge-sized vision-language model from Tether AI Research built on a Qwen3.5 0.8B language backbone with a Qwen3.5 vision encoder. The maker positions it for on-device use, and its card reports phone latency measured on one device.",
+     "good_at": "Image chat and multimodal questions in a very small footprint, per the maker's card.",
+     "weak_at": "The card's comparisons come from the maker's own evaluation, not an independent test. Runtime support beyond transformers is not described in detail.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/qvac/VisionPsy2-850M"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Video question answering (small video LLMs)",
+   "entries": [
+    {
+     "name": "Keye-VL-1.5-8B",
+     "org": "Kwai (Kuaishou) Keye team",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 20.9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Multimodal model from the Kwai Keye team for video and image understanding. The card describes a slow-fast video encoding strategy and a context window of up to 128K tokens.",
+     "good_at": "Long video understanding and reasoning, according to the model card, which describes a post-training pipeline focused on reasoning.",
+     "weak_at": "It loads with custom model code from its repository rather than a plain transformers class. The 8.7B bf16 weights are about 17 GB before quantisation.",
+     "people_say": "Users ask for ONNX weights and for llama.cpp support, since the model is built on Qwen3 and SigLIP parts that llama.cpp already implements. Users also ask how it compares with ARC-Hunyuan-Video-7B, and the replies so far are holding responses saying the team is looking into it.",
+     "links": {
+      "hf": "https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B",
+      "paper": "https://arxiv.org/abs/2509.01563"
+     },
+     "community_links": [
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B/discussions/1",
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B/discussions/4",
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

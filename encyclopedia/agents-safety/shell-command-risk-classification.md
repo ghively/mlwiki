@@ -149,7 +149,7 @@ No independently validated open classifier for shell risk exists. Tiny classifie
 - **Weak at:** Trained on 165 examples and tested on 21; flags 'sudo apt update' as risky; fooled by base64 and nesting; not a substitute for auditd, Falco or a sandbox.
 - **Research note (no link, unverified):** A toy, honestly labelled as such by its author.
 - **Links:** [Hugging Face](https://huggingface.co/xprilion/gemma-3-4b-it-shell-risk)
-- **Family** (as declared on Hugging Face): adapter on [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model)
+- **Family** (as declared on Hugging Face): adapter on [Gemma 3 4B-it](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#gemma-3-4b-it)
 - **Popularity:** 7 recent downloads · licence on record: apache-2.0
 
 ## Where to watch

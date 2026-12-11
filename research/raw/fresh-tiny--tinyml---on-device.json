@@ -1,0 +1,170 @@
+{
+ "chunk": "fresh-tiny--tinyml---on-device",
+ "family": "Tiny, TinyML & on-device",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Tiny speech recognition (CPU/phone)",
+   "entries": [
+    {
+     "name": "Cohere Transcribe 2 Nano",
+     "org": "Cohere Labs",
+     "kind": "neural-model",
+     "params": "450M",
+     "footprint_gb": 1.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "A small open-weight speech recognition model for 14 languages that adds word-level timestamps, spoken-language detection, verbatim or clean transcripts, and forced alignment. It is the smaller sibling of Cohere Transcribe 2.",
+     "good_at": "Keeps the feature set of the larger Transcribe 2 release in a model of roughly 450M parameters, loaded through the standard transformers speech-to-text class on a CPU or an NVIDIA GPU.",
+     "weak_at": "Covers only the 14 languages listed on its model card. The model is very recent, so long-term use and community tooling are still forming.",
+     "people_say": "One commenter tested the Nano model against Parakeet TDT on their own dictation clips and found similar speed and mostly identical transcripts. Another says a CoreML build of Nano is noticeably slower on Apple M-series chips than other speech models.",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50822131",
+      "https://news.ycombinator.com/item?id=50802569"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Tiny text-to-speech",
+   "entries": [
+    {
+     "name": "ZONOS3-Mini",
+     "org": "Zyphra",
+     "kind": "neural-model",
+     "params": "100M active",
+     "footprint_gb": 5.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A compact multilingual text-to-speech model with voice cloning, described by its maker as having 100 million active parameters. It ships as GGUF files for llama.cpp-style runners and as WebGPU shards for an in-browser build.",
+     "good_at": "Multilingual speech with voice cloning in a small active-parameter footprint. The maker documents CPU, CUDA, Metal, Vulkan and WebGPU paths, which makes it one of the few cloning-capable TTS models with a browser route.",
+     "weak_at": "The voice-cloning path needs a separate speaker encoder file of about 4 GB, which sets the footprint figure above. The maker's real-time claim for phones and laptops is the maker's own and has not been measured here.",
+     "people_say": "One thread reports that the model drops straight apostrophes, so contractions are read wrongly, and the maintainers plan a text-normalization fix. Users report uneven Urdu pronunciation even though Urdu is listed as supported, and ask for a fine-tuning recipe to add Persian, which the maintainers say is in progress.",
+     "links": {
+      "hf": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+      "paper": "https://arxiv.org/abs/2611.16525"
+     },
+     "community_links": [
+      "https://huggingface.co/Zyphra/ZONOS3-Mini/discussions/4",
+      "https://huggingface.co/Zyphra/ZONOS3-Mini/discussions/3",
+      "https://huggingface.co/Zyphra/ZONOS3-Mini/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Tiny audio event tagging and denoise",
+   "entries": [
+    {
+     "name": "Inworld Voice Isolator",
+     "org": "Inworld AI",
+     "kind": "neural-model",
+     "params": "64M offline, 58M realtime",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "A full-band 48 kHz speech isolation model that removes background noise and other voices. It ships as an offline model for recordings and a causal streaming model with 20 ms of look-ahead for live audio, both installed from a Python package.",
+     "good_at": "Cleaning recorded speech before publication or dataset curation, and cleaning live streams with the realtime checkpoint. The model card says it keeps the speaker's timbre.",
+     "weak_at": "It is a speech isolation and denoising model, not a general sound-event tagger, so it does not label non-speech sounds.",
+     "people_say": "One thread reports that v1 leaves much of the room echo behind on reverberant audio, and the maintainers say dereverberation will be handled by a separate restoration model. Users report very slow runs on Windows, which a maintainer traces to a CPU-only PyTorch install, and one user says reinstalling a CUDA build fixed it.",
+     "links": {
+      "hf": "https://huggingface.co/inworld/voice-isolator",
+      "home": "https://pypi.org/project/inworld-voice-isolation/"
+     },
+     "community_links": [
+      "https://huggingface.co/inworld/voice-isolator/discussions/3",
+      "https://huggingface.co/inworld/voice-isolator/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Tiny language models (100-600M)",
+   "entries": [
+    {
+     "name": "Supra2-100M-Instruct",
+     "org": "SupraLabs",
+     "kind": "neural-model",
+     "params": "100M",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A 100M-parameter instruction-tuned English chat model, pretrained from scratch on web text with a Qwen3-style architecture and a 32,768-token tokenizer. A GGUF export is published alongside the safetensors weights.",
+     "good_at": "Very small download and memory use for simple English chat and short answers, with a GGUF file for llama.cpp-style runners.",
+     "weak_at": "The context window is 2K tokens and the pretraining is English-focused, so long documents and other languages are outside what the model card describes.",
+     "people_say": "Users ask which datasets were used for fine-tuning, and a reply names FineWeb-Edu and DCLM as the pretraining text. One thread calls the model poor at coding, and the maintainers reply that it is aimed at efficiency rather than code. Another user asks for benchmarks or an eval harness to compare against their own 100M model.",
+     "links": {
+      "hf": "https://huggingface.co/SupraLabs/Supra2-100M-Instruct"
+     },
+     "community_links": [
+      "https://huggingface.co/SupraLabs/Supra2-100M-Instruct/discussions/1",
+      "https://huggingface.co/SupraLabs/Supra2-100M-Instruct/discussions/2",
+      "https://huggingface.co/SupraLabs/Supra2-100M-Instruct/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "nanowhale-100m",
+     "org": "Hugging Face (SmolLM team)",
+     "kind": "neural-model",
+     "params": "110M total (mixture of experts)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "A roughly 110M-parameter chat model that implements the DeepSeek-V4 architecture at miniature scale, with multi-head latent attention and a small mixture of experts. It was trained from scratch and then fine-tuned on a public chat dataset.",
+     "good_at": "A compact example of a recent mixture-of-experts attention design that can be run and studied locally at very small size.",
+     "weak_at": "The repository ships its own modelling files for the DeepSeek-V4-style layers, so loading it depends on that custom code. It is a research-scale chat model rather than a general assistant.",
+     "people_say": "One commenter says they enjoy the DeepSeek-V4-style architecture at this scale on modest hardware and has tried the base version, though they are still early in understanding it. Another asked whether a model this small can produce logical English.",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/nanowhale-100m"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48142260",
+      "https://news.ycombinator.com/item?id=48504032"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

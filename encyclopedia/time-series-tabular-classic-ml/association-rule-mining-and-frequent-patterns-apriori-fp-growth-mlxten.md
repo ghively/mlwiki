@@ -147,7 +147,9 @@ No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large spar
 - **What it does:** Extracts rules from tree ensembles and fits a sparse linear model over them for an interpretable predictor.
 - **Good at:** Readable if-then rules with competitive accuracy.
 - **Weak at:** No pushes since 2023.
+- **What people say:** Users ask how to read the rules and linear terms that RuleFit outputs for a binary classifier, and how to get per-rule interpretations and variable importance from the H2O implementation.
 - **Links:** [Repo](https://github.com/christophM/rulefit)
+- **Discussion:** [1](https://stackoverflow.com/questions/75089762) · [2](https://stackoverflow.com/questions/79557805)
 - **Popularity:** 445 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/christophM/rulefit/pull/15) · [2](https://github.com/christophM/rulefit/pull/36) · [3](https://github.com/christophM/rulefit/pull/51) · [4](https://github.com/christophM/rulefit/issues/19)
 
@@ -169,7 +171,9 @@ No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large spar
 - **What it does:** Learns logical rules from tree ensembles for a target class with precision and recall thresholds.
 - **Good at:** Short rule sets for flagging cases.
 - **Weak at:** No updates since early 2024.
+- **What people say:** Users report import failures after pip install, including a missing six module and a collections.Iterable error on newer Python versions.
 - **Links:** [Repo](https://github.com/scikit-learn-contrib/skope-rules)
+- **Discussion:** [1](https://stackoverflow.com/questions/64106195) · [2](https://stackoverflow.com/questions/78334089)
 - **Popularity:** 665 GitHub stars
 - **Discussions that name it:** [1](https://github.com/scikit-learn-contrib/skope-rules/issues/18) · [2](https://github.com/scikit-learn-contrib/skope-rules/issues/21) · [3](https://github.com/scikit-learn-contrib/skope-rules/issues/41) · [4](https://github.com/scikit-learn-contrib/skope-rules/pull/24)
 

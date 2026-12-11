@@ -20,7 +20,7 @@ Per-subject avatars still mostly depend on non-commercial FLAME/SMPL-X models an
 |---|---|---|---|---|---|---|
 | [ELITE](#elite) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
 | [ExAvatar (Expressive Whole-Body 3D Gaussian Avatar)](#exavatar-expressive-whole-body-3d-gaussian-avatar) | neural-model | ? | ? | nvidia | MIT | maintained |
-| [GAGAvatar](#gagavatar) | neural-model | ? | ? | nvidia | MIT | maintained |
+| [GAGAvatar](#gagavatar) | neural-model | 0.9 GB | ≤16 GB | nvidia | MIT | maintained |
 | [gaussian-vrm](#gaussian-vrm) | library | 1 GB | ≤16 GB | browser, phone, nvidia | MIT | active |
 | [GaussianAvatars](#gaussianavatars) | neural-model | ? | ? | nvidia | NOASSERTION (custom; check, FLAME is non-commercial) | maintained |
 | [HRAvatar](#hravatar) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
@@ -58,7 +58,7 @@ Per-subject avatars still mostly depend on non-commercial FLAME/SMPL-X models an
 
 ### GAGAvatar
 
-**neural-model** · by Xuangeng Chu (Univ. of Tokyo) · unknown params · memory need unknown · runs on nvidia · licence: MIT · released 2024-09 · maintained
+**neural-model** · by Xuangeng Chu (Univ. of Tokyo) · unknown params · needs about 0.9 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2024-09 · maintained
 
 - **What it does:** Generalizable one-shot Gaussian head avatar reconstruction with real-time reenactment from a driving video (NeurIPS 2024).
 - **Good at:** One-shot reenactment at real-time rates with an MIT licence.

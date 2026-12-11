@@ -116,7 +116,9 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** A 40 TOPS accelerator with 8 GB of onboard memory that supports LLM, VLM and speech workloads, with example apps in hailo-apps.
 - **Good at:** The Hailo option for small generative models on a Pi 5.
 - **Weak at:** Smaller model and example set than GPU runtimes; compile-side tooling is vendor-gated.
+- **What people say:** One commenter reports that Hailo's Raspberry Pi examples had not been updated for this HAT and that model files would not load, and says an earlier Hailo board needed a kernel module recompiled before it worked. Another doubts that the vision workloads it is advertised for need dedicated silicon, since software computer vision already handles them.
 - **Links:** [Repo](https://github.com/hailo-ai/hailo-apps) · [Home](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46629987) · [2](https://news.ycombinator.com/item?id=46630326)
 - **Popularity:** 544 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/hailo-ai/hailo-apps/issues/91) · [2](https://github.com/hailo-ai/hailo-apps/issues/106)
 
@@ -173,7 +175,9 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** On-device runtime that continues TensorFlow Lite (now in maintenance mode) with GPU acceleration through ML Drift and NPU delegates on Qualcomm, MediaTek, Google Tensor and, on desktop, Broadcom and Intel.
 - **Good at:** A common runtime target across phone and edge vendors; Raspberry Pi and Intel NPU (via OpenVINO) guides were published in 2026.
 - **Weak at:** Apple Neural Engine support is listed as coming soon; Linux and Windows NPU support is limited.
+- **What people say:** Users ask how to convert PyTorch models to quantized LiteRT format. One thread reports that the ai-edge-litert nightly package needed for the conversion was not installable on Windows, and that the Colab notebook crashed at the ai_edge_torch import. Another asks how to call TFLite model signatures after moving to the Play Services InterpreterApi, which exposes no runSignature method.
 - **Links:** [Repo](https://github.com/google-ai-edge/LiteRT)
+- **Discussion:** [1](https://stackoverflow.com/questions/79710042) · [2](https://stackoverflow.com/questions/79914968)
 - **Popularity:** 3,642 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50482633) · [2](https://news.ycombinator.com/item?id=49435608)
 
@@ -195,7 +199,9 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** About 300 models optimized for Snapdragon devices (vision, audio, generative and multimodal) with export through Qualcomm AI Engine Direct, LiteRT and ONNX.
 - **Good at:** Ready-made phone and Snapdragon X deployments.
 - **Weak at:** Tied to Qualcomm hardware and its toolchain.
+- **What people say:** One thread asks how to get a .tflite file from Qualcomm AI Hub models, reporting that the export command offers no tflite target.
 - **Links:** [Repo](https://github.com/quic/ai-hub-models)
+- **Discussion:** [1](https://stackoverflow.com/questions/78909848)
 - **Popularity:** 1,280 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39539393) · [2](https://github.com/qualcomm/ai-hub-models/issues/164) · [3](https://github.com/qualcomm/ai-hub-models/issues/237)
 

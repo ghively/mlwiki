@@ -1,6 +1,6 @@
 # Chemistry LLMs
 
-*Family: [Mid-size single-job LLMs](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Mid-size single-job LLMs](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-02*
 
 Models that read and write molecular structures (SMILES), explain reactions, plan syntheses and answer chemistry questions, usually next to classical cheminformatics tools.
 
@@ -30,7 +30,6 @@ There is no permissively licensed small chemistry chat model with an active comm
 | [RDKit](#rdkit) | library | 0.2 GB | ≤16 GB | cpu, browser | BSD-3-Clause | active |
 | [RetroDFM-R-8B](#retrodfm-r-8b) | neural-model | 5.5 GB | ≤16 GB | cpu, nvidia, apple, amd | Apache-2.0 | active |
 | [TxGemma (2B / 9B predict and chat)](#txgemma-2b--9b-predict-and-chat) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, apple, amd | Health AI Developer Foundations terms (gated) | maintained |
-| [ChemGPT (4.7M and 1.2B)](#chemgpt-47m-and-12b) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, amd, apple | not stated on cards | stale |
 | [ChemLLM-7B-Chat-1.5](#chemllm-7b-chat-15) | neural-model | 4.7 GB | ≤16 GB | cpu, nvidia, apple, amd | Apache-2.0 | stale |
 | [GT4SD multitask-text-and-chemistry-t5-base-augm](#gt4sd-multitask-text-and-chemistry-t5-base-augm) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | stale |
 | [LlaSMol-Mistral-7B](#llasmol-mistral-7b) | neural-model | 4.7 GB | ≤16 GB | nvidia, cpu | CC-BY-4.0 | stale |
@@ -60,7 +59,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **Weak at:** Gated; tiny following; licence is ambiguous because of the Llama base.
 - **Research note (no link, unverified):** About 11 likes and 500 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/weidawang/Chem-R-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 11 Hugging Face likes · 29 recent downloads · licence on record: apache-2.0
 
 ### ChemBERTa (77M and 10M, MLM and MTR)
@@ -146,8 +145,9 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **What it does:** Lightweight scientific multimodal reasoning model (Qwen3-8B plus InternViT) further pretrained on 5T tokens, over half of them scientific, with a dynamic tokenizer for molecular formulas and protein sequences; a GGUF exists.
 - **Good at:** Reading chemical structures, protein sequences and synthesis planning in one general model.
 - **Weak at:** Generalist rather than a chemistry specialist; newer Sage-S2.1 science models from the same lab are being rolled out.
-- **Research note (no link, unverified):** Used as the compact entry point to the Intern-S family.
+- **What people say:** One thread reports that the tokenizer splits bracketed inorganic SMILES, such as ions, into fragments, and the maintainers reply that the vocabulary is built from word frequency rather than atomic units. Users ask whether FlashAttention 2 is supported, and the reply says the attention implementation can be set through the transformers attention interface.
 - **Links:** [Hugging Face](https://huggingface.co/internlm/Intern-S1-mini) · [Paper](https://arxiv.org/abs/2508.15763)
+- **Discussion:** [1](https://huggingface.co/internlm/Intern-S1-mini/discussions/8) · [2](https://huggingface.co/internlm/Intern-S1-mini/discussions/4)
 - **Popularity:** 114 Hugging Face likes · 14,640 recent downloads · licence on record: apache-2.0
 
 ### RDKit
@@ -172,7 +172,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **Weak at:** Single-purpose; needs RDKit-style checks on the SMILES it outputs.
 - **Research note (no link, unverified):** The authors report double-blind chemist assessments in the card.
 - **Links:** [Hugging Face](https://huggingface.co/OpenDFM/RetroDFM-R-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 98 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “RetroDFM-R is a reasoning-driven large language model designed for chemical retrosynthesis.” “RetroDFM-R is trained through a three-stage pipeline: (1) continual pretraining on retrosynthesis-focused chemical data, (2) supervised fine-tuning on distilled chain-of-thought reasoning samples, and (3) reinforcement learning to further enhance step-by-step reasoning and prediction quality.” [source](https://huggingface.co/OpenDFM/RetroDFM-R-8B)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Current version of RetroDFM-R may generate incorrect or misleading information.” [source](https://huggingface.co/OpenDFM/RetroDFM-R-8B)
@@ -187,18 +187,6 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **Research note (no link, unverified):** Hub card pages are gated so discussions could not be read; it is used mainly via Google's notebooks.
 - **Links:** [Hugging Face](https://huggingface.co/google/txgemma-9b-chat)
 - **Popularity:** 50 Hugging Face likes · 187 recent downloads · licence on record: other
-
-### ChemGPT (4.7M and 1.2B)
-
-**neural-model** · by Frey et al. (Neural Scaling of Deep Chemical Models) · 4.7M to 1.2B params · needs about 2.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: not stated on cards · released 2022-05 · stale
-
-- **What it does:** GPT-Neo style generative models over SELFIES strings that produce new molecules; released as a scaling study.
-- **Good at:** Unconditional molecule generation and as a baseline.
-- **Weak at:** No instruction following, no property control; stale since 2022.
-- **Research note (no link, unverified):** Low downloads (hundreds); a research artifact more than a tool.
-- **Links:** [Hugging Face](https://huggingface.co/ncfrey/ChemGPT-1.2B)
-- **Popularity:** 17 Hugging Face likes · 309 recent downloads
-- **How it works, from the project's page** (picked by a model, not rewritten): “ChemGPT is a transformers model for generative molecular modeling, which was pretrained on the PubChem10M dataset.” [source](https://huggingface.co/ncfrey/ChemGPT-1.2B)
 
 ### ChemLLM-7B-Chat-1.5
 

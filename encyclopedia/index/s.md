@@ -1,6 +1,6 @@
 # S
 
-982 entries. [All letters](../INDEX.md) · [families](../README.md)
+1035 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [S-LoRA](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#s-lora) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [s-nlp roberta_toxicity_classifier and textdetox classifiers](../documents-text/toxicity-and-profanity-detection.md#s-nlp-roberta_toxicity_classifier-and-textdetox-classifiers) — Toxicity and profanity detection
@@ -12,8 +12,10 @@
 - [Saaya (on-device scam-call warning for Android)](../speech-audio/voice-moderation-and-scam-call-detection.md#saaya-on-device-scam-call-warning-for-android) — Voice moderation and scam-call detection
 - [Sabaki](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#sabaki) — Game-tree search engines (chess, Go)
 - [SacreBLEU](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#sacrebleu) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
+- [Sacred](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#sacred) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [SadTalker](../generation-image-3d-animation/portrait-animation.md#sadtalker) — Portrait animation
 - [SadTalker](../generation-video-music-sound/talking-head-video.md#sadtalker) — Talking-head video
+- [SAELens](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#saelens) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [SAFE (Self-Attentive Function Embeddings)](../security-ops/binary-code-similarity-and-function-matching.md#safe-self-attentive-function-embeddings) — Binary code similarity and function matching
 - [SAFE-GPT / SAFE](../science-bio-medical/molecular-generation-and-de-novo-design.md#safe-gpt--safe) — Molecular generation and de novo design
 - [SafeEar](../speech-audio/audio-deepfake-and-ai-music-detection.md#safeear) — Audio deepfake and AI-music detection
@@ -60,8 +62,8 @@
 - [Sammie-Roto 2](../vision/video-matting.md#sammie-roto-2) — Video matting
 - [SAMPart3D](../generation-image-3d-animation/3d-part-segmentation.md#sampart3d) — 3D part segmentation
 - [Sample Factory and EnvPool](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#sample-factory-and-envpool) — Reinforcement learning (agents that learn by trial and error)
-- [SAMSONE (99M, 134M, 356M)](../speech-audio/audio-captioning.md#samsone-99m-134m-356m) — Audio captioning
 - [SAMSONE (99M, 134M, 356M)](../speech-audio/audio-question-decision-models.md#samsone-99m-134m-356m) — Audio question ("decision") models
+- [SAMSONE (99M, 134M, 356M)](../speech-audio/audio-captioning.md#samsone-99m-134m-356m) — Audio captioning
 - [Samudra](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#samudra) — Air quality, wildfire and ocean-wave forecasting
 - [SAMURAI](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#samurai) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [SAMURAI](../vision/video-object-segmentation-and-promptable-tracking.md#samurai) — Video object segmentation and promptable tracking
@@ -83,12 +85,10 @@
 - [SaProt 650M (structure-aware)](../science-bio-medical/protein-language-models.md#saprot-650m-structure-aware) — Protein language models
 - [SAR2SAR despeckling](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#sar2sar-despeckling) — SAR imagery analysis and ship detection
 - [SARCLIP](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#sarclip) — SAR imagery analysis and ship detection
-- [SARfish](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#sarfish) — SAR imagery analysis and ship detection
 - [Sarvam-1](../mid-size-single-job-llms/multilingual-small-chat.md#sarvam-1) — Multilingual small chat
 - [sas-sample-generator (Stable Audio 3 one-shot and instrument packs)](../generation-video-music-sound/loops-and-samples.md#sas-sample-generator-stable-audio-3-one-shot-and-instrument-packs) — Loops and samples
 - [SASRec (and PyTorch port)](../time-series-tabular-classic-ml/recommender-systems.md#sasrec-and-pytorch-port) — Recommender systems
 - [SaT (Segment any Text) / wtpsplit](../documents-text/sentence-boundary-detection-and-text-segmentation.md#sat-segment-any-text--wtpsplit) — Sentence boundary detection and text segmentation
-- [Sat2Graph](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#sat2graph) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [SatCLIP](../geospatial-earth-observation/earth-observation-foundation-models.md#satclip) — Earth-observation foundation models
 - [SatCLIP location embeddings](../geospatial-earth-observation/precomputed-earth-embedding-data-products-tessera-clay-alphaearth-olmo.md#satclip-location-embeddings) — Precomputed Earth embedding data products (TESSERA, Clay, AlphaEarth, OlmoEarth)
 - [Satlas super-resolution (ESRGAN family)](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#satlas-super-resolution-esrgan-family) — Satellite super-resolution (SEN2SR, LDSR-S2)
@@ -97,6 +97,7 @@
 - [Satori](../security-ops/iot-device-fingerprinting.md#satori) — IoT device fingerprinting
 - [Saul-7B (SaulLM)](../long-tail-domains/legal-text-models.md#saul-7b-saullm) — Legal text models
 - [SaulLM-7B-Instruct](../mid-size-single-job-llms/legal-llms.md#saullm-7b-instruct) — Legal LLMs
+- [Savant](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#savant) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [SavvyCAN](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#savvycan) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
 - [sbb_binarization](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#sbb_binarization) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
 - [sbb_ocr_postcorrection](../documents-text/ocr-quality-estimation-and-post-correction.md#sbb_ocr_postcorrection) — OCR quality estimation and post-correction
@@ -109,7 +110,6 @@
 - [ScaNN](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#scann) — Vector indexes and local vector databases
 - [Scanpy](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scanpy) — Single-cell and transcriptomics foundation models
 - [ScanTailor Advanced](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#scantailor-advanced) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
-- [scBERT](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scbert) — Single-cell and transcriptomics foundation models
 - [SceneGen](../generation-image-3d-animation/scene-level-image-to-3d-multi-object.md#scenegen) — Scene-level image-to-3D (multi-object)
 - [SceneScript](../vision/room-layout-estimation.md#scenescript) — Room layout estimation
 - [scFoundation](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scfoundation) — Single-cell and transcriptomics foundation models
@@ -156,6 +156,7 @@
 - [SciPy signal (scipy.signal)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#scipy-signal-scipysignal) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
 - [scispaCy](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#scispacy) — Clinical and biomedical text NLP, including de-identification
 - [SCNet (sparse compression network)](../speech-audio/music-stem-separation.md#scnet-sparse-compression-network) — Music stem separation
+- [Scrapling](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#scrapling) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [ScreenParser (docling-project)](../vision/screen-and-gui-parsing.md#screenparser-docling-project) — Screen and GUI parsing
 - [screenpipe pii-redactor](../documents-text/pii-detection-and-scrubbing.md#screenpipe-pii-redactor) — PII detection and scrubbing
 - [SCRFD](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#scrfd) — Face detection on microcontrollers
@@ -179,6 +180,7 @@
 - [sd-scripts](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#sd-scripts) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
 - [SD-Turbo / SDXL-Turbo](../generation-image-3d-animation/tiny-trainable-text-to-image.md#sd-turbo--sdxl-turbo) — Tiny / trainable text-to-image
 - [SD-Turbo / SDXL-Turbo as live engines](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#sd-turbo--sdxl-turbo-as-live-engines) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
+- [SD.Next](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#sdnext) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [SDAR (1.7B, 4B, 8B, 30B-A3B)](../mid-size-single-job-llms/diffusion-language-models.md#sdar-17b-4b-8b-30b-a3b) — Diffusion language models
 - [sdhash](../security-ops/fuzzy-and-similarity-hashing.md#sdhash) — Fuzzy and similarity hashing
 - [SDMetrics](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#sdmetrics) — Synthetic tabular data generation (SDV, CTGAN)
@@ -191,6 +193,7 @@
 - [SDXL-Turbo / SD-Turbo](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#sdxl-turbo--sd-turbo) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
 - [SDXS-512](../generation-image-3d-animation/tiny-trainable-text-to-image.md#sdxs-512) — Tiny / trainable text-to-image
 - [SEA-RAFT](../vision/optical-flow-and-point-tracking.md#sea-raft) — Optical flow and point tracking
+- [seaborn](../time-series-tabular-classic-ml/data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md#seaborn) — Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)
 - [SeamlessM4T v2 (large and medium)](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#seamlessm4t-v2-large-and-medium) — Speech translation, speech-to-text and speech-to-speech
 - [SeamlessM4T v2 large](../documents-text/machine-translation.md#seamlessm4t-v2-large) — Machine translation
 - [SeamlessM4T v2 large](../long-tail-domains/subtitle-translation-and-matching.md#seamlessm4t-v2-large) — Subtitle translation and matching
@@ -200,9 +203,12 @@
 - [Search-R1 and ZeroSearch (3B, 7B)](../agents-safety/memory-extraction-and-query-expansion.md#search-r1-and-zerosearch-3b-7b) — Memory extraction and query expansion
 - [searchless_chess (270M transformer)](../robotics-games-simulation/game-playing-and-npc-agents.md#searchless_chess-270m-transformer) — Game-playing and NPC agents
 - [searchless_chess (DeepMind)](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#searchless_chess-deepmind) — Game-tree search engines (chess, Go)
+- [SearXNG](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#searxng) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
+- [searxng-mcp (PyPI)](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#searxng-mcp-pypi) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [SecBERT and SecRoBERTa](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#secbert-and-secroberta) — Threat-intel extraction: security NER and ATT&CK mapping
 - [SecGPT (1.5B, 7B, 14B)](../security-ops/security-domain-and-offensive-security-llms.md#secgpt-15b-7b-14b) — Security-domain and offensive-security LLMs
 - [SECOND (second.pytorch)](../vision/3d-lidar-object-detection.md#second-secondpytorch) — 3D lidar object detection
+- [Second Me](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#second-me) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [secretlint](../security-ops/secret-detection-in-code-and-logs.md#secretlint) — Secret detection in code and logs
 - [secrets-patterns-db](../security-ops/secret-detection-in-code-and-logs.md#secrets-patterns-db) — Secret detection in code and logs
 - [SecureBERT (v1) and SecureBERT+](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-v1-and-securebert) — Threat-intel extraction: security NER and ATT&CK mapping
@@ -214,12 +220,15 @@
 - [SecureBERT 2.0 code-vulnerability detection](../security-ops/cve-severity-and-exploit-prediction.md#securebert-20-code-vulnerability-detection) — CVE severity and exploit prediction
 - [SecureBERT 2.0 NER](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-20-ner) — Threat-intel extraction: security NER and ATT&CK mapping
 - [SecureBERT-NER (CyberPeace Institute)](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-ner-cyberpeace-institute) — Threat-intel extraction: security NER and ATT&CK mapping
+- [Security Onion](../security-ops/network-and-runtime-intrusion-detection.md#security-onion) — Network and runtime intrusion detection
 - [Security Onion](../security-ops/network-intrusion-detection-signatures-and-ml.md#security-onion) — Network intrusion detection (signatures and ML)
+- [security-slm-unsloth-1.5b](../security-ops/security-domain-and-offensive-security-llms.md#security-slm-unsloth-15b) — Security-domain and offensive-security LLMs
 - [SecurityClaw](../security-ops/soc-alert-triage.md#securityclaw) — SOC alert triage
 - [See-through](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#see-through) — 2D puppet rigging (Live2D-style)
 - [See-through (LayerDiff 3D + Marigold depth)](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#see-through-layerdiff-3d--marigold-depth) — Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)
 - [Seed-Coder-8B-Base](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#seed-coder-8b-base) — Fill-in-the-middle code completion
 - [Seed-Coder-8B-Reasoning](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#seed-coder-8b-reasoning) — Competitive-programming reasoners (14B and under, RL-trained)
+- [Seed-OSS-36B-Instruct](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#seed-oss-36b-instruct) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Seed-OSS-36B-Instruct (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#seed-oss-36b-instruct-q4_k_m) — Small coding agents
 - [Seed-OSS-36B-Instruct (Q4_K_M)](../mid-size-single-job-llms/long-context-specialists.md#seed-oss-36b-instruct-q4_k_m) — Long-context specialists
 - [Seed-VC](../generation-video-music-sound/cover-remix-and-repaint-of-existing-songs.md#seed-vc) — Cover, remix and repaint of existing songs
@@ -262,6 +271,7 @@
 - [SelaVPR and CricaVPR](../vision/visual-place-recognition-and-loop-closure.md#selavpr-and-cricavpr) — Visual place recognition and loop closure
 - [SELDnet and DCASE SELD baselines](../speech-audio/microphone-array-beamforming-and-sound-source-localisation.md#seldnet-and-dcase-seld-baselines) — Microphone-array beamforming and sound source localisation
 - [Seldon and Seldon-mini](../time-series-tabular-classic-ml/tabular-foundation-models.md#seldon-and-seldon-mini) — Tabular foundation models
+- [Seldon Core](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#seldon-core) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [Selective Context](../documents-text/prompt-compression-and-context-pruning.md#selective-context) — Prompt compression and context pruning
 - [Selene-1-Mini-Llama-3.1-8B](../agents-safety/judges-and-reward-models.md#selene-1-mini-llama-31-8b) — Judges and reward models
 - [Self-consistency (majority voting over sampled answers)](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#self-consistency-majority-voting-over-sampled-answers) — Ensembles, voting and mixture-of-agents with small models
@@ -269,6 +279,7 @@
 - [Self-Forcing](../generation-video-music-sound/real-time-streaming-video-generation.md#self-forcing) — Real-time / streaming video generation
 - [Self-Forcing](../robotics-games-simulation/world-models-and-interactive-video.md#self-forcing) — World models and interactive video
 - [SelfCheckGPT](../agents-safety/hallucination-and-grounding-checks.md#selfcheckgpt) — Hallucination and grounding checks
+- [Semantic Kernel](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#semantic-kernel) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [semantic-highlight-bilingual-v1](../documents-text/prompt-compression-and-context-pruning.md#semantic-highlight-bilingual-v1) — Prompt compression and context pruning
 - [semantic-router](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#semantic-router) — Tool and skill retrieval for agents
 - [semantic-router (aurelio-labs)](../agents-safety/model-routers.md#semantic-router-aurelio-labs) — Model routers
@@ -285,8 +296,8 @@
 - [SenseNova-U1.6 8B MoT](../generation-image-3d-animation/text-to-image-general.md#sensenova-u16-8b-mot) — Text-to-image (general)
 - [SenseVoice emotion tags](../speech-audio/backchannel-and-tone-detection.md#sensevoice-emotion-tags) — Backchannel and tone detection
 - [SenseVoice Small](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#sensevoice-small) — Desktop dictation apps
-- [SenseVoice-Small](../speech-audio/low-resource-and-dialect-speech-recognition.md#sensevoice-small) — Low-resource and dialect speech recognition
 - [SenseVoice-Small](../speech-audio/speech-to-text-offline-transcription.md#sensevoice-small) — Speech-to-text (offline transcription)
+- [SenseVoice-Small](../speech-audio/low-resource-and-dialect-speech-recognition.md#sensevoice-small) — Low-resource and dialect speech recognition
 - [SenseVoice-Small](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#sensevoice-small) — Tiny speech recognition (CPU/phone)
 - [SenseVoice-Small (emotion and event tags)](../speech-audio/rich-transcription-emotion-events-dialects.md#sensevoice-small-emotion-and-event-tags) — Rich transcription (emotion, events, dialects)
 - [SenseVoiceSmall](../ecosystems-hubs-catalogs/modelscope.md#sensevoicesmall) — ModelScope
@@ -302,10 +313,14 @@
 - [Sentiment-Analysis-7B](../documents-text/sentiment-and-emotion-classification.md#sentiment-analysis-7b) — Sentiment and emotion classification
 - [sentiment-roberta-large-english (SiEBERT)](../documents-text/sentiment-and-emotion-classification.md#sentiment-roberta-large-english-siebert) — Sentiment and emotion classification
 - [Sentinel PII Redaction (Granite 4.0 Micro)](../documents-text/pii-detection-and-scrubbing.md#sentinel-pii-redaction-granite-40-micro) — PII detection and scrubbing
+- [Seoul World Model](../robotics-games-simulation/world-models-and-interactive-video.md#seoul-world-model) — World models and interactive video
 - [SEP (Source Extractor as a Python library)](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#sep-source-extractor-as-a-python-library) — Astronomy source detection and light-curve classification
 - [SepFormer (SpeechBrain)](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#sepformer-speechbrain) — Target-speaker extraction and multi-speaker speech separation
 - [seqlearn](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#seqlearn) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [Sequence-to-point NILM (seq2point-nilm)](../geospatial-earth-observation/appliance-disaggregation-nilm.md#sequence-to-point-nilm-seq2point-nilm) — Appliance disaggregation (NILM)
+- [Sequential Thinking server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#sequential-thinking-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [Serena (semantic code retrieval and editing toolkit)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#serena-semantic-code-retrieval-and-editing-toolkit) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [server.json schema (MCP Registry)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#serverjson-schema-mcp-registry) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [Sesame CSM-1B](../speech-audio/voice-cloning-and-expressive-speech.md#sesame-csm-1b) — Voice cloning and expressive speech
 - [Sesame CSM-1B](../tiny-tinyml-on-device/tiny-text-to-speech.md#sesame-csm-1b) — Tiny text-to-speech
 - [SESR-M5 (Qualcomm AI Hub)](../tiny-tinyml-on-device/tiny-super-resolution.md#sesr-m5-qualcomm-ai-hub) — Tiny super-resolution
@@ -318,6 +333,7 @@
 - [SevenNet](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#sevennet) — Machine-learned interatomic potentials and MD engines
 - [SFace (OpenCV Zoo)](../vision/face-recognition-and-clustering.md#sface-opencv-zoo) — Face recognition and clustering
 - [SFR-Embedding-Code (400M / 2B)](../retrieval-embeddings/code-embeddings-and-code-search.md#sfr-embedding-code-400m--2b) — Code embeddings and code search
+- [SGLang](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#sglang) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [SGLang multi-LoRA serving](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#sglang-multi-lora-serving) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [SGLang NGRAM speculative decoding](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#sglang-ngram-speculative-decoding) — Model-free speculative decoding (n-gram drafting)
 - [SGMSE+ (score-based diffusion enhancement)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#sgmse-score-based-diffusion-enhancement) — Speech enhancement, isolation and echo cancellation
@@ -340,9 +356,10 @@
 - [Shenava Rizeh v1.5](../speech-audio/low-resource-and-dialect-speech-recognition.md#shenava-rizeh-v15) — Low-resource and dialect speech recognition
 - [Sherloq](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#sherloq) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
 - [sherpa-onnx](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#sherpa-onnx) — Classic speech recognition (Kaldi-era)
-- [sherpa-onnx](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#sherpa-onnx) — OS built-in and SDK speech recognition
-- [sherpa-onnx](../speech-audio/streaming-speech-to-text.md#sherpa-onnx) — Streaming speech-to-text
 - [sherpa-onnx](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#sherpa-onnx) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [sherpa-onnx](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#sherpa-onnx) — OS built-in and SDK speech recognition
+- [sherpa-onnx](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#sherpa-onnx) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
+- [sherpa-onnx](../speech-audio/streaming-speech-to-text.md#sherpa-onnx) — Streaming speech-to-text
 - [sherpa-onnx](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#sherpa-onnx) — Tiny speech recognition (CPU/phone)
 - [sherpa-onnx audio tagging (zipformer / CED)](../speech-audio/sound-event-tagging.md#sherpa-onnx-audio-tagging-zipformer--ced) — Sound-event tagging
 - [sherpa-onnx keyword spotting](../speech-audio/constrained-phrase-speech-recognition.md#sherpa-onnx-keyword-spotting) — Constrained-phrase speech recognition
@@ -363,6 +380,8 @@
 - [Shikra](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#shikra) — Visual grounding and pointing (referring expressions to boxes or points)
 - [ShinkaEvolve](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#shinkaevolve) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
 - [ShinkaEvolve](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#shinkaevolve) — Evolutionary and black-box optimisation
+- [Shinobi CE (Community Edition)](../ecosystems-hubs-catalogs/open-source-nvr-hubs-scrypted.md#shinobi-ce-community-edition) — Open-source NVR hubs (Scrypted)
+- [Shiny for Python](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#shiny-for-python) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Shogun](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#shogun) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [SHOP3](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#shop3) — Classical AI planning (PDDL planners: Fast Downward)
 - [Shotdetect](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#shotdetect) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
@@ -376,8 +395,8 @@
 - [SIFT (scale-invariant feature transform)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#sift-scale-invariant-feature-transform) — Classic feature detection and image processing (OpenCV)
 - [SIFT / ORB / AKAZE with RANSAC (OpenCV)](../vision/feature-matching.md#sift--orb--akaze-with-ransac-opencv) — Feature matching
 - [SigLIP (v1, so400m and base)](../vision/zero-shot-image-classification-and-image-search-clip.md#siglip-v1-so400m-and-base) — Zero-shot image classification and image search (CLIP)
-- [SigLIP 2](../vision/image-feature-backbones.md#siglip-2) — Image feature backbones
 - [SigLIP 2](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#siglip-2) — Multimodal embeddings (text + image + audio)
+- [SigLIP 2](../vision/image-feature-backbones.md#siglip-2) — Image feature backbones
 - [SigLIP 2 (as a pet-breed backbone or zero-shot classifier)](../long-tail-domains/pet-breed-and-animal-pose.md#siglip-2-as-a-pet-breed-backbone-or-zero-shot-classifier) — Pet breed and animal pose
 - [SigLIP 2 (base)](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#siglip-2-base) — Tiny image backbones and zero-shot
 - [SigLIP 2 (base, large, so400m, giant; NaFlex)](../vision/zero-shot-image-classification-and-image-search-clip.md#siglip-2-base-large-so400m-giant-naflex) — Zero-shot image classification and image search (CLIP)
@@ -397,17 +416,18 @@
 - [Sigstore model-transparency (model signing)](../security-ops/model-provenance-licence-and-supply-chain-checks.md#sigstore-model-transparency-model-signing) — Model provenance, licence and supply-chain checks
 - [Silence-timer endpointing](../speech-audio/end-of-turn-turn-taking-detection.md#silence-timer-endpointing) — End-of-turn (turn-taking) detection
 - [Silent-Face LiteRT port](../security-ops/face-liveness-anti-spoofing.md#silent-face-litert-port) — Face liveness / anti-spoofing
-- [Silent-Face-Anti-Spoofing (MiniFASNet)](../vision/face-recognition-and-clustering.md#silent-face-anti-spoofing-minifasnet) — Face recognition and clustering
 - [Silent-Face-Anti-Spoofing (MiniFASNet)](../security-ops/face-liveness-anti-spoofing.md#silent-face-anti-spoofing-minifasnet) — Face liveness / anti-spoofing
+- [Silent-Face-Anti-Spoofing (MiniFASNet)](../vision/face-recognition-and-clustering.md#silent-face-anti-spoofing-minifasnet) — Face recognition and clustering
 - [SilentCipher](../speech-audio/audio-watermarking.md#silentcipher) — Audio watermarking
 - [Silero text enhancement (silero_te)](../documents-text/punctuation-restoration.md#silero-text-enhancement-silero_te) — Punctuation restoration
 - [Silero VAD](../speech-audio/voice-activity-detection.md#silero-vad) — Voice activity detection
-- [Silero VAD](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#silero-vad) — Keyword spotting on microcontrollers
 - [Silero VAD](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#silero-vad) — Tiny audio event tagging and denoise
+- [Silero VAD](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#silero-vad) — Keyword spotting on microcontrollers
 - [Silicon Labs Machine Learning Toolkit (MLTK)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#silicon-labs-machine-learning-toolkit-mltk) — Microcontroller model compilers and quantisers
 - [SiliconMind-V1 (4B, 7B, 8B)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#siliconmind-v1-4b-7b-8b) — Hardware description (Verilog/RTL) coders
 - [SillyTavern](../mid-size-single-job-llms/creative-writing-and-roleplay.md#sillytavern) — Creative writing and roleplay
 - [SillyTavern](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#sillytavern) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [Sim Studio (Sim)](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#sim-studio-sim) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [SimBA (Simple Behavioral Analysis)](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#simba-simple-behavioral-analysis) — Lab animal pose and behaviour tracking
 - [simcse_recipe_ingredients](../long-tail-domains/ingredient-substitution-and-food-pairing.md#simcse_recipe_ingredients) — Ingredient substitution and food pairing
 - [simdkalman](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#simdkalman) — Kalman filters and state estimation
@@ -420,8 +440,6 @@
 - [SimpleStories (1.25M, 5M, 11M, 35M)](../tiny-tinyml-on-device/pico-story-models-10m.md#simplestories-125m-5m-11m-35m) — Pico story models (<10M)
 - [SimpleTuner](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#simpletuner) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
 - [Simplified graph convolution (SGC)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#simplified-graph-convolution-sgc) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
-- [SimSwap](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#simswap) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
-- [Sinergise field-delineation (ResUNet-a)](../geospatial-earth-observation/field-boundary-and-agricultural-parcel-delineation-delineate-anything-.md#sinergise-field-delineation-resunet-a) — Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)
 - [Singular](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#singular) — Computer algebra systems (SymPy, Maxima, PARI/GP)
 - [Sinsy (HMM singing synthesis)](../speech-audio/singing-voice-synthesis.md#sinsy-hmm-singing-synthesis) — Singing voice synthesis
 - [Sint Albedo Tileable Textures LoRA](../generation-image-3d-animation/seamless-texture-tiling.md#sint-albedo-tileable-textures-lora) — Seamless texture tiling
@@ -431,10 +449,15 @@
 - [SK2Decompile (struct and ident, 6.7B)](../security-ops/neural-decompilation.md#sk2decompile-struct-and-ident-67b) — Neural decompilation
 - [Skeletonize-and-trace (scikit-image, sknw, OSMnx)](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#skeletonize-and-trace-scikit-image-sknw-osmnx) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [skforecast](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#skforecast) — Classic statistical forecasting (ARIMA, ETS, Theta)
-- [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skill-venus-embedding-06b) — Tool and skill retrieval for agents
+- [skill-mcp (Rust crate)](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skill-mcp-rust-crate) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
+- [skill-mcp-server](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skill-mcp-server) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/text-embeddings.md#skill-venus-embedding-06b) — Text embeddings
+- [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skill-venus-embedding-06b) — Tool and skill retrieval for agents
 - [SkillFinder](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skillfinder) — Tool and skill retrieval for agents
 - [SkillFlow](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skillflow) — Tool and skill retrieval for agents
+- [skills-mcp (leezhuuuuu)](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skills-mcp-leezhuuuuu) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
+- [skills-ref (Agent Skills reference library)](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skills-ref-agent-skills-reference-library) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
+- [Skillz](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skillz) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [Skin-colour segmentation and convexity-defect finger counting (OpenCV)](../tiny-tinyml-on-device/hand-gesture-recognition.md#skin-colour-segmentation-and-convexity-defect-finger-counting-opencv) — Hand gesture recognition
 - [Skin-colour thresholding with OpenCV](../vision/nsfw-image-detection.md#skin-colour-thresholding-with-opencv) — NSFW image detection
 - [SkinTokens (TokenRig)](../generation-image-3d-animation/automatic-rigging.md#skintokens-tokenrig) — Automatic rigging
@@ -453,6 +476,7 @@
 - [SkyReels-V2 Diffusion-Forcing 1.3B (540P)](../generation-video-music-sound/text-to-video.md#skyreels-v2-diffusion-forcing-13b-540p) — Text-to-video
 - [SkySenseGPT (SkySense-Chat)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#skysensegpt-skysense-chat) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
 - [skytnt midi-model (tv2o-medium)](../generation-video-music-sound/text-to-midi-and-symbolic-music.md#skytnt-midi-model-tv2o-medium) — Text-to-MIDI and symbolic music
+- [Skyvern](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#skyvern) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [Skywork-o1-Open-PRM (1.5B and 7B)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#skywork-o1-open-prm-15b-and-7b) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
 - [Skywork-o1-Open-PRM (1.5B, 7B)](../agents-safety/judges-and-reward-models.md#skywork-o1-open-prm-15b-7b) — Judges and reward models
 - [Skywork-OR1 (Math-7B, 7B)](../mid-size-single-job-llms/small-math-reasoners.md#skywork-or1-math-7b-7b) — Small math reasoners
@@ -468,9 +492,10 @@
 - [SLANet and SLANet_plus](../documents-text/layout-and-table-structure-detection.md#slanet-and-slanet_plus) — Layout and table structure detection
 - [SLEAP](../long-tail-domains/pet-breed-and-animal-pose.md#sleap) — Pet breed and animal pose
 - [SLEAP](../long-tail-domains/precision-agriculture-vision-weeds-crop-disease-fruit-counting-livesto.md#sleap) — Precision agriculture vision (weeds, crop disease, fruit counting, livestock monitoring)
-- [SLEAP](../vision/keypoint-and-pose-estimation.md#sleap) — Keypoint and pose estimation
 - [SLEAP](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#sleap) — Lab animal pose and behaviour tracking
+- [SLEAP](../vision/keypoint-and-pose-estimation.md#sleap) — Keypoint and pose estimation
 - [sleap-nn](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#sleap-nn) — Lab animal pose and behaviour tracking
+- [Sleep-time compute](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#sleep-time-compute) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [SleepECG](../science-bio-medical/biosignals-sleep-ecg-ppg.md#sleepecg) — Biosignals: sleep, ECG, PPG
 - [SleepFM](../science-bio-medical/biosignals-sleep-ecg-ppg.md#sleepfm) — Biosignals: sleep, ECG, PPG
 - [SlimPLM query rewriting](../documents-text/query-rewriting.md#slimplm-query-rewriting) — Query rewriting
@@ -502,13 +527,18 @@
 - [Smart Turn v2](../speech-audio/end-of-turn-turn-taking-detection.md#smart-turn-v2) — End-of-turn (turn-taking) detection
 - [Smart Turn v3.x](../speech-audio/end-of-turn-turn-taking-detection.md#smart-turn-v3x) — End-of-turn (turn-taking) detection
 - [smartcrop.js](../vision/saliency-prediction-and-smart-cropping.md#smartcropjs) — Saliency prediction and smart cropping
+- [smartmontools (smartctl)](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#smartmontools-smartctl) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [SmartNoise Synth](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#smartnoise-synth) — Synthetic tabular data generation (SDV, CTGAN)
 - [Smaug-AI-Image-Detector](../security-ops/image-and-video-deepfake-detection.md#smaug-ai-image-detector) — Image and video deepfake detection
 - [SMI-TED (materials.smi-ted)](../science-bio-medical/molecular-property-prediction.md#smi-ted-materialssmi-ted) — Molecular property prediction
 - [Smile (Statistical Machine Intelligence and Learning Engine)](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#smile-statistical-machine-intelligence-and-learning-engine) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [smina](../science-bio-medical/molecular-docking-and-virtual-screening.md#smina) — Molecular docking and virtual screening
 - [SMIRK / EMOCA (3D expression capture)](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#smirk--emoca-3d-expression-capture) — Facial landmarks, blendshapes, expression and blink detection
+- [Smithery (registry, CLI and hosting)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#smithery-registry-cli-and-hosting) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [smolagents](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#smolagents) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [smolagents](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#smolagents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [smolagents](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#smolagents) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
+- [smolagents executors](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#smolagents-executors) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [SmolDocling-256M-preview](../documents-text/document-ocr-and-parsing-small-vlms.md#smoldocling-256m-preview) — Document OCR and parsing (small VLMs)
 - [SmolLM 135M / 360M (v1)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#smollm-135m--360m-v1) — Tiny language models (100-600M)
 - [smollm2 (135M, 360M, 1.7B)](../ecosystems-hubs-catalogs/ollama-library.md#smollm2-135m-360m-17b) — Ollama library
@@ -520,6 +550,7 @@
 - [SmolLM3 training recipe (SmolLM family)](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#smollm3-training-recipe-smollm-family) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
 - [SmolLM3-3B](../agents-safety/tool-function-calling-small-llms.md#smollm3-3b) — Tool / function calling small LLMs
 - [SmolLM3-3B](../documents-text/summarization.md#smollm3-3b) — Summarization
+- [SmolLM3-3B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#smollm3-3b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [SmolLM3-3B](../long-tail-domains/book-and-long-document-summarisation.md#smollm3-3b) — Book and long-document summarisation
 - [SmolVLA](../robotics-games-simulation/robot-vision-language-action-policies.md#smolvla) — Robot vision-language-action policies
 - [SmolVLM-256M](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#smolvlm-256m) — Tiny image backbones and zero-shot
@@ -538,13 +569,15 @@
 - [SnapMoGen (MoMask++)](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#snapmogen-momask) — Text-to-motion (3D character animation)
 - [SnapRef Moss PRE1](../generation-video-music-sound/character-and-pose-driven-animation.md#snapref-moss-pre1) — Character and pose-driven animation
 - [Snapshot Classifier (Teachable Machine)](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#snapshot-classifier-teachable-machine) — Few-shot camera-state sensors (Local vision)
-- [Snips NLU](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#snips-nlu) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
 - [Snips NLU](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#snips-nlu) — Intent classification (voice assistants)
 - [snnTorch](../vision/event-camera-neuromorphic-vision.md#snntorch) — Event-camera (neuromorphic) vision
+- [Snort 3](../security-ops/network-and-runtime-intrusion-detection.md#snort-3) — Network and runtime intrusion detection
 - [Snort 3](../security-ops/network-intrusion-detection-signatures-and-ml.md#snort-3) — Network intrusion detection (signatures and ML)
 - [Snowball stemmers](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#snowball-stemmers) — Classic NLP pipelines
 - [snowflake-arctic-embed-l-v2.0](../retrieval-embeddings/text-embeddings.md#snowflake-arctic-embed-l-v20) — Text embeddings
 - [snowflake-arctic-embed-xs / m-v2.0](../retrieval-embeddings/text-embeddings.md#snowflake-arctic-embed-xs--m-v20) — Text embeddings
+- [Snyk Agent Scan (formerly mcp-scan)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#snyk-agent-scan-formerly-mcp-scan) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [snyk-agent-scan (formerly Invariant mcp-scan)](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#snyk-agent-scan-formerly-invariant-mcp-scan) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [SO-ARM100 / SO-101 low-cost arms](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#so-arm100--so-101-low-cost-arms) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
 - [so-vits-svc (original SoftVC VITS)](../speech-audio/voice-and-singing-conversion.md#so-vits-svc-original-softvc-vits) — Voice and singing conversion
 - [so-vits-svc-fork](../speech-audio/voice-and-singing-conversion.md#so-vits-svc-fork) — Voice and singing conversion
@@ -553,9 +586,9 @@
 - [SOFA (Singing-Oriented Forced Aligner)](../speech-audio/lyrics-transcription-lyrics-to-audio-alignment-and-singing-note-transc.md#sofa-singing-oriented-forced-aligner) — Lyrics transcription, lyrics-to-audio alignment and singing note transcription
 - [SOFA and MakeDiffSinger (voicebank tools)](../speech-audio/singing-voice-synthesis.md#sofa-and-makediffsinger-voicebank-tools) — Singing voice synthesis
 - [Solar Forecast ML (SFML)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#solar-forecast-ml-sfml) — Solar PV and home-energy forecasting
+- [Solara](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#solara) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Solaris and SpaceNet challenge solutions](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#solaris-and-spacenet-challenge-solutions) — Aerial building and feature segmentation
 - [SolNet](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#solnet) — Solar PV and home-energy forecasting
-- [SOLOv2 / CondInst (AdelaiDet)](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#solov2--condinst-adelaidet) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
 - [SOLV3R](../vision/multi-view-3d-reconstruction.md#solv3r) — Multi-view 3D reconstruction
 - [SOMA Retargeter](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#soma-retargeter) — Motion retargeting and skeleton mapping
 - [Sonata](../retrieval-embeddings/3d-point-cloud-encoders.md#sonata) — 3D point-cloud encoders
@@ -595,8 +628,8 @@
 - [SPAI (spectral AI-image detection)](../security-ops/image-and-video-deepfake-detection.md#spai-spectral-ai-image-detection) — Image and video deepfake detection
 - [spam-usernames-classifier](../security-ops/chat-spam-detection.md#spam-usernames-classifier) — Chat spam detection
 - [spam_deberta_v4 and alt-gnome spam-detector](../security-ops/chat-spam-detection.md#spam_deberta_v4-and-alt-gnome-spam-detector) — Chat spam detection
-- [SPAN (Swift Parameter-free Attention Network)](../vision/image-upscaling-super-resolution.md#span-swift-parameter-free-attention-network) — Image upscaling (super-resolution)
 - [SPAN (Swift Parameter-free Attention Network)](../tiny-tinyml-on-device/tiny-super-resolution.md#span-swift-parameter-free-attention-network) — Tiny super-resolution
+- [SPAN (Swift Parameter-free Attention Network)](../vision/image-upscaling-super-resolution.md#span-swift-parameter-free-attention-network) — Image upscaling (super-resolution)
 - [span-marker keyphrase (tomaarsen)](../documents-text/keyword-and-keyphrase-extraction.md#span-marker-keyphrase-tomaarsen) — Keyword and keyphrase extraction
 - [Spandrel](../vision/image-upscaling-super-resolution.md#spandrel) — Image upscaling (super-resolution)
 - [SpanMarker](../documents-text/named-entity-and-relation-extraction.md#spanmarker) — Named-entity and relation extraction
@@ -609,10 +642,12 @@
 - [SparkFun VL53L5CX Arduino Library](../tiny-tinyml-on-device/time-of-flight-and-thermal-array-gesture-and-presence-sensing.md#sparkfun-vl53l5cx-arduino-library) — Time-of-flight and thermal-array gesture and presence sensing
 - [Sparrowhawk](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#sparrowhawk) — Text normalisation, inverse text normalisation and truecasing
 - [SparseDrive and UniAD](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#sparsedrive-and-uniad) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
-- [SparseInst](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#sparseinst) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
+- [SparseGPT](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#sparsegpt) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
+- [SparseML (Neural Magic)](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#sparseml-neural-magic) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [SpatialLM](../vision/room-layout-estimation.md#spatiallm) — Room layout estimation
 - [SpatialVLA, UniVLA, NORA, FLOWER, MiniVLA, TinyVLA](../robotics-games-simulation/robot-vision-language-action-policies.md#spatialvla-univla-nora-flower-minivla-tinyvla) — Robot vision-language-action policies
 - [spconv](../retrieval-embeddings/3d-point-cloud-encoders.md#spconv) — 3D point-cloud encoders
+- [Speaches](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#speaches) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [Speakeasy](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#speakeasy) — Dynamic malware analysis and sandbox report classification
 - [SpeakerKit (Argmax OSS)](../speech-audio/speaker-diarization-who-spoke-when.md#speakerkit-argmax-oss) — Speaker diarization (who spoke when)
 - [speakrs and pyannote-rs (Rust ports)](../speech-audio/speaker-diarization-who-spoke-when.md#speakrs-and-pyannote-rs-rust-ports) — Speaker diarization (who spoke when)
@@ -694,6 +729,7 @@
 - [Sports2D](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#sports2d) — 3D human pose, mesh recovery and markerless motion capture
 - [Sports2D and Pose2Sim](../long-tail-domains/exercise-pose-and-rep-counting.md#sports2d-and-pose2sim) — Exercise pose and rep counting
 - [Spotlight](../time-series-tabular-classic-ml/recommender-systems.md#spotlight) — Recommender systems
+- [Spring AI MCP server starters](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#spring-ai-mcp-server-starters) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [sprite-diffusion](../generation-image-3d-animation/pixel-art-and-sprites.md#sprite-diffusion) — Pixel art and sprites
 - [sprite-flow](../generation-image-3d-animation/pixel-art-and-sprites.md#sprite-flow) — Pixel art and sprites
 - [Sprite-Sheet-Diffusion](../generation-image-3d-animation/sprite-animation.md#sprite-sheet-diffusion) — Sprite animation
@@ -706,8 +742,8 @@
 - [SQLCoder-7b-2 and llama-3-sqlcoder-8b](../documents-text/text-to-sql.md#sqlcoder-7b-2-and-llama-3-sqlcoder-8b) — Text-to-SQL
 - [sqlglot](../documents-text/table-question-answering-legacy.md#sqlglot) — Table question answering (legacy)
 - [sqlglot](../documents-text/text-to-sql.md#sqlglot) — Text-to-SQL
-- [SQLite FTS5](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#sqlite-fts5) — Classic keyword search ranking (BM25)
 - [SQLite FTS5](../retrieval-embeddings/hybrid-search-fusion.md#sqlite-fts5) — Hybrid search fusion
+- [SQLite FTS5](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#sqlite-fts5) — Classic keyword search ranking (BM25)
 - [SQLite FTS5 / Meilisearch / Typesense (local lexical search engines)](../retrieval-embeddings/learned-sparse-and-lexical-retrieval.md#sqlite-fts5--meilisearch--typesense-local-lexical-search-engines) — Learned sparse and lexical retrieval
 - [SQLite FTS5 plus sqlite-vec RRF recipe](../retrieval-embeddings/hybrid-search-fusion.md#sqlite-fts5-plus-sqlite-vec-rrf-recipe) — Hybrid search fusion
 - [sqlite-vec](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#sqlite-vec) — Vector indexes and local vector databases
@@ -730,6 +766,7 @@
 - [SSVC (Stakeholder-Specific Vulnerability Categorization)](../security-ops/cve-severity-and-exploit-prediction.md#ssvc-stakeholder-specific-vulnerability-categorization) — CVE severity and exploit prediction
 - [SSVP-SLT](../long-tail-domains/sign-language-recognition-and-translation.md#ssvp-slt) — Sign language recognition and translation
 - [ST Edge AI Core, Model Zoo and Model Explorer](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#st-edge-ai-core-model-zoo-and-model-explorer) — Microcontroller model compilers and quantisers
+- [ST Edge AI Model Explorer (successor to STM32 AI Model Zoo)](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#st-edge-ai-model-explorer-successor-to-stm32-ai-model-zoo) — Vendor model zoos and edge-device catalogs
 - [ST Edge AI Model Explorer (successor to STM32 AI Model Zoo)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#st-edge-ai-model-explorer-successor-to-stm32-ai-model-zoo) — Other hardware-vendor edge model zoos
 - [ST FP-AI-MONITOR1 condition monitoring function pack](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#st-fp-ai-monitor1-condition-monitoring-function-pack) — Machine sound anomaly on microcontrollers
 - [ST GMP HAR (global-max-pooling CNN)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#st-gmp-har-global-max-pooling-cnn) — Human activity recognition (IMU)
@@ -761,8 +798,8 @@
 - [Stable-Baselines3 (with SB3-Contrib)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#stable-baselines3-with-sb3-contrib) — Reinforcement learning (agents that learn by trial and error)
 - [Stable-Baselines3 and CleanRL](../robotics-games-simulation/game-playing-and-npc-agents.md#stable-baselines3-and-cleanrl) — Game-playing and NPC agents
 - [Stable-DiffCoder-8B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#stable-diffcoder-8b-instruct) — Diffusion language models
-- [stable-diffusion.cpp](../generation-image-3d-animation/text-to-image-general.md#stable-diffusioncpp) — Text-to-image (general)
 - [stable-diffusion.cpp](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#stable-diffusioncpp) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [stable-diffusion.cpp](../generation-image-3d-animation/text-to-image-general.md#stable-diffusioncpp) — Text-to-image (general)
 - [stable-fast and Nunchaku (speed engines)](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#stable-fast-and-nunchaku-speed-engines) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
 - [stable-ts](../long-tail-domains/subtitle-generation.md#stable-ts) — Subtitle generation
 - [StableAnimator](../generation-video-music-sound/character-and-pose-driven-animation.md#stableanimator) — Character and pose-driven animation
@@ -774,9 +811,11 @@
 - [StableNormal](../generation-image-3d-animation/pbr-texture-and-material-generation.md#stablenormal) — PBR texture and material generation
 - [StableNormal (and StableNormal-turbo)](../vision/surface-normals-and-intrinsic-image-decomposition.md#stablenormal-and-stablenormal-turbo) — Surface normals and intrinsic image decomposition
 - [StableVITON](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#stableviton) — Virtual try-on (CatVTON, IDM-VTON class)
+- [Stack-Large](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#stack-large) — Single-cell and transcriptomics foundation models
 - [StackOne Defender](../agents-safety/prompt-injection-detection.md#stackone-defender) — Prompt-injection detection
 - [StackOne Defender (22MB prompt-injection classifier)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#stackone-defender-22mb-prompt-injection-classifier) — Tiny jailbreak / guard classifiers
 - [STag](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#stag) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
+- [Stagehand](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#stagehand) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [Stalwart spam and phishing filter](../security-ops/mail-spam-filtering-in-server.md#stalwart-spam-and-phishing-filter) — Mail spam filtering (in-server)
 - [Stan](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#stan) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
 - [Stand-In](../generation-video-music-sound/subject-and-identity-preserving-video-generation.md#stand-in) — Subject and identity-preserving video generation
@@ -823,7 +862,6 @@
 - [StereoPilot](../generation-video-music-sound/2d-to-stereo-3d-video.md#stereopilot) — 2D-to-stereo 3D video
 - [StereoSpace](../generation-video-music-sound/2d-to-stereo-3d-video.md#stereospace) — 2D-to-stereo 3D video
 - [StereoSplat](../generation-image-3d-animation/image-to-gaussian-splat.md#stereosplat) — Image-to-Gaussian splat
-- [STgram-MFN](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#stgram-mfn) — Machine sound anomaly on microcontrollers
 - [Stillpoint (open-hardware 60 GHz ceiling sensor)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#stillpoint-open-hardware-60-ghz-ceiling-sensor) — Radar gesture and presence sensing
 - [STL / MSTL decomposition](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#stl--mstl-decomposition) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [stm (Structural Topic Model, R)](../time-series-tabular-classic-ml/topic-modelling.md#stm-structural-topic-model-r) — Topic modelling
@@ -835,7 +873,11 @@
 - [Stockfish strength limiting (UCI_LimitStrength, Skill Level)](../classic-cv-audio-signal-search-engines-pre-deep-learning/human-like-game-engines.md#stockfish-strength-limiting-uci_limitstrength-skill-level) — Human-like game engines
 - [Stone Soup](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#stone-soup) — Kalman filters and state estimation
 - [Stormphrax](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#stormphrax) — Game-tree search engines (chess, Go)
+- [strace](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#strace) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
+- [Stract](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#stract) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [Strand-Rust-Coder-14B-v1](../mid-size-single-job-llms/engine-verified-language-coders.md#strand-rust-coder-14b-v1) — Engine-verified language coders
+- [Strands Agents](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#strands-agents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [Strands Agents (Graph and Swarm)](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#strands-agents-graph-and-swarm) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [strands-decider](../ecosystems-hubs-catalogs/ollama-library.md#strands-decider) — Ollama library
 - [StreamDiffusion](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#streamdiffusion) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
 - [StreamDiffusion](../generation-video-music-sound/real-time-streaming-video-generation.md#streamdiffusion) — Real-time / streaming video generation
@@ -843,18 +885,21 @@
 - [Streaming Sortformer (diar_streaming_sortformer_4spk v2 / v2.1) and Sortformer v1](../speech-audio/speaker-diarization-who-spoke-when.md#streaming-sortformer-diar_streaming_sortformer_4spk-v2--v21-and-sortformer-v1) — Speaker diarization (who spoke when)
 - [Streaming Sortformer 4spk (v2 and v2.1)](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#streaming-sortformer-4spk-v2-and-v21) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
 - [StreamingLLM (attention sinks)](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#streamingllm-attention-sinks) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [Streamlit](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#streamlit) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [StreamSpeech](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#streamspeech) — Speech translation, speech-to-text and speech-to-speech
 - [StreamTalk](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#streamtalk) — Audio-driven gesture and dance generation
 - [StreamVGGT](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#streamvggt) — Photogrammetry (photos to 3D)
 - [StreamVGGT](../vision/multi-view-3d-reconstruction.md#streamvggt) — Multi-view 3D reconstruction
 - [StreetCLIP](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#streetclip) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [Strelka](../security-ops/malware-and-file-scanning-static.md#strelka) — Malware and file scanning (static)
+- [stress-ng](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#stress-ng) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [Stretchy Studio](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#stretchy-studio) — 2D puppet rigging (Live2D-style)
 - [StrongSORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#strongsort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [StructLM (7B, 13B)](../documents-text/table-question-answering-legacy.md#structlm-7b-13b) — Table question answering (legacy)
 - [STUMPY (FLUSS segmentation)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#stumpy-fluss-segmentation) — Change-point detection (ruptures, BOCPD)
+- [STUMPY (matrix profile)](../security-ops/metric-anomaly-detection.md#stumpy-matrix-profile) — Metric anomaly detection
 - [STUMPY (matrix profile)](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#stumpy-matrix-profile) — Predictive maintenance and remaining-useful-life estimation
 - [STUMPY (matrix profile)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#stumpy-matrix-profile) — Time-series anomaly, imputation and classification
-- [STUMPY (matrix profile)](../security-ops/metric-anomaly-detection.md#stumpy-matrix-profile) — Metric anomaly detection
 - [STUMPY (matrix profile)](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#stumpy-matrix-profile) — Machine sound anomaly on microcontrollers
 - [Style and concept LoRAs](../ecosystems-hubs-catalogs/civitai.md#style-and-concept-loras) — Civitai
 - [Style-Embedding](../documents-text/authorship-attribution-and-stylometry.md#style-embedding) — Authorship attribution and stylometry
@@ -866,7 +911,6 @@
 - [StyleTTS 2](../speech-audio/text-to-speech.md#styletts-2) — Text-to-speech
 - [stylo (R package)](../documents-text/authorship-attribution-and-stylometry.md#stylo-r-package) — Authorship attribution and stylometry
 - [stylometry (jpotts18)](../documents-text/authorship-attribution-and-stylometry.md#stylometry-jpotts18) — Authorship attribution and stylometry
-- [StyTR-2](../generation-image-3d-animation/neural-style-transfer.md#stytr-2) — Neural style transfer
 - [subarr](../long-tail-domains/subtitle-generation.md#subarr) — Subtitle generation
 - [Subgen](../long-tail-domains/subtitle-generation.md#subgen) — Subtitle generation
 - [subliminal](../long-tail-domains/subtitle-translation-and-matching.md#subliminal) — Subtitle translation and matching
@@ -908,15 +952,18 @@
 - [Supertonic 3](../speech-audio/text-to-speech.md#supertonic-3) — Text-to-speech
 - [Supertonic 3](../tiny-tinyml-on-device/tiny-text-to-speech.md#supertonic-3) — Tiny text-to-speech
 - [Supervision](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#supervision) — Frigate+ and Roboflow Universe
+- [supervision](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#supervision) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [supervision](../vision/person-re-identification-and-tracking.md#supervision) — Person re-identification and tracking
 - [supervision InferenceSlicer](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#supervision-inferenceslicer) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
 - [Supervision line and polygon zones](../vision/class-agnostic-and-exemplar-based-object-counting-including-crowd-dens.md#supervision-line-and-polygon-zones) — Class-agnostic and exemplar-based object counting (including crowd density counting)
 - [Superwhisper](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#superwhisper) — Desktop dictation apps
 - [SUPIR](../vision/image-upscaling-super-resolution.md#supir) — Image upscaling (super-resolution)
+- [Supra2-100M-Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#supra2-100m-instruct) — Tiny language models (100-600M)
 - [SurfPerch](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#surfperch) — Underwater and marine passive acoustic monitoring
+- [SurfSense](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#surfsense) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [SURGE](../vision/multi-view-3d-reconstruction.md#surge) — Multi-view 3D reconstruction
-- [Suricata](../security-ops/network-intrusion-detection-signatures-and-ml.md#suricata) — Network intrusion detection (signatures and ML)
 - [Suricata](../security-ops/network-and-runtime-intrusion-detection.md#suricata) — Network and runtime intrusion detection
+- [Suricata](../security-ops/network-intrusion-detection-signatures-and-ml.md#suricata) — Network intrusion detection (signatures and ML)
 - [Suricata and suricata-update](../security-ops/detection-rule-generation-sigma-yara-suricata.md#suricata-and-suricata-update) — Detection-rule generation (Sigma, YARA, Suricata)
 - [Surprise (scikit-surprise)](../time-series-tabular-classic-ml/recommender-systems.md#surprise-scikit-surprise) — Recommender systems
 - [SurvivalEVAL](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#survivaleval) — Survival analysis and time-to-event models (lifelines, scikit-survival)
@@ -931,15 +978,19 @@
 - [SVGcode](../generation-image-3d-animation/image-to-vector-svg.md#svgcode) — Image to vector (SVG)
 - [SVGFaith-Decomposer](../generation-image-3d-animation/image-to-vector-svg.md#svgfaith-decomposer) — Image to vector (SVG)
 - [SVOX Pico](../speech-audio/classic-speech-synthesis.md#svox-pico) — Classic speech synthesis
+- [Swarms](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#swarms) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
+- [SwarmUI](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#swarmui) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [SWE-agent](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#swe-agent) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [SWE-agent and SWE-smith](../mid-size-single-job-llms/small-coding-agents.md#swe-agent-and-swe-smith) — Small coding agents
 - [SWE-agent-LM-32B (Q4, approx)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#swe-agent-lm-32b-q4-approx) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [SWE-agent-LM-7B](../mid-size-single-job-llms/small-coding-agents.md#swe-agent-lm-7b) — Small coding agents
+- [SWE-bench harness](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#swe-bench-harness) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [SWE-Dev-7B](../mid-size-single-job-llms/small-coding-agents.md#swe-dev-7b) — Small coding agents
 - [swedish-ocr-correction (viklofg)](../documents-text/ocr-quality-estimation-and-post-correction.md#swedish-ocr-correction-viklofg) — OCR quality estimation and post-correction
 - [sweep-next-edit 0.5B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-05b) — Next-edit prediction
 - [sweep-next-edit 1.5B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-15b) — Next-edit prediction
 - [sweep-next-edit v2 7B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-v2-7b) — Next-edit prediction
+- [Sweetviz](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#sweetviz) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [SWI-Prolog](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#swi-prolog) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
 - [SWI-Prolog](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#swi-prolog) — Rule engines and expert systems
 - [SWI-Prolog (CLP(FD))](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#swi-prolog-clpfd) — Puzzle solvers
@@ -949,9 +1000,9 @@
 - [Swin2SR](../vision/image-upscaling-super-resolution.md#swin2sr) — Image upscaling (super-resolution)
 - [Swin2SR (Transformers port)](../tiny-tinyml-on-device/tiny-super-resolution.md#swin2sr-transformers-port) — Tiny super-resolution
 - [SwinIR](../long-tail-domains/image-denoise-and-low-light-enhancement.md#swinir) — Image denoise and low-light enhancement
+- [SwinIR](../tiny-tinyml-on-device/tiny-super-resolution.md#swinir) — Tiny super-resolution
 - [SwinIR](../vision/photo-and-footage-restoration-and-colourisation.md#swinir) — Photo and footage restoration and colourisation
 - [SwinIR](../vision/image-upscaling-super-resolution.md#swinir) — Image upscaling (super-resolution)
-- [SwinIR](../tiny-tinyml-on-device/tiny-super-resolution.md#swinir) — Tiny super-resolution
 - [SwinV2 mineral classifiers (tiny, small, base, large)](../science-bio-medical/mineral-and-rock-identification.md#swinv2-mineral-classifiers-tiny-small-base-large) — Mineral and rock identification
 - [Swiss German Whisper-large-v3-turbo fine-tune](../speech-audio/low-resource-and-dialect-speech-recognition.md#swiss-german-whisper-large-v3-turbo-fine-tune) — Low-resource and dialect speech recognition
 - [SYARA (Super YARA)](../security-ops/detection-rule-generation-sigma-yara-suricata.md#syara-super-yara) — Detection-rule generation (Sigma, YARA, Suricata)
@@ -967,6 +1018,7 @@
 - [SymSpell](../documents-text/query-rewriting.md#symspell) — Query rewriting
 - [SymSpell (and symspellpy)](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#symspell-and-symspellpy) — Keyboard next-word prediction and autocorrect language models
 - [Synaptics Astra SR100 person detection (256x480, 480x640) and person pose](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#synaptics-astra-sr100-person-detection-256x480-480x640-and-person-pose) — Person detection / visual wake word
+- [Synaptics Astra SR100 person detection and pose models](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#synaptics-astra-sr100-person-detection-and-pose-models) — Vendor model zoos and edge-device catalogs
 - [SyncDreamer](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#syncdreamer) — Multi-view and turnaround image generation for 3D pipelines
 - [Syne Tune](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#syne-tune) — Evolutionary and black-box optimisation
 - [SynFormer](../science-bio-medical/molecular-generation-and-de-novo-design.md#synformer) — Molecular generation and de novo design
@@ -983,4 +1035,5 @@
 - [SynthPose (ViTPose-huge fine-tune)](../vision/keypoint-and-pose-estimation.md#synthpose-vitpose-huge-fine-tune) — Keypoint and pose estimation
 - [SynthTab](../long-tail-domains/guitar-tab-conversion-and-transcription.md#synthtab) — Guitar tab conversion and transcription
 - [syntok](../documents-text/sentence-boundary-detection-and-text-segmentation.md#syntok) — Sentence boundary detection and text segmentation
+- [sysstat (sar, iostat, mpstat, pidstat)](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#sysstat-sar-iostat-mpstat-pidstat) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
 - [Syzygy endgame tablebases](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#syzygy-endgame-tablebases) — Game-tree search engines (chess, Go)

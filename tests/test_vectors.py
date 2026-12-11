@@ -3,7 +3,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lookup"))
 import index, search  # noqa: E402
-from test_lookup import CATALOG  # noqa: E402
+from test_lookup import CATALOG, only_catalog  # noqa: E402
 
 
 class Embedder:
@@ -23,6 +23,7 @@ class Vectors(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
+        only_catalog(self, t.name)
         self.src, self.out, self.cache = (Path(t.name) / n for n in ("c.json", "i.db", "v.db"))
         self.src.write_text(json.dumps(CATALOG))
 

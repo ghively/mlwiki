@@ -317,11 +317,15 @@
      "does": "The smallest member of the first Falcon-H1 hybrid (attention plus Mamba-2) generation, aimed at long context at low memory.",
      "good_at": "Long-context handling for its size thanks to the hybrid design.",
      "weak_at": "Overtaken by Falcon-H1-Tiny and by Qwen3 at similar sizes; custom licence.",
-     "people_say": "No notable discussion found.",
+     "people_say": "One thread reports that the current transformers release did not load the model, and that it worked only after installing transformers from source at a development version. Another notes that the custom llama.cpp branch also failed for GGUF conversion. A user asks about the training data, and the maintainers point to the technical report.",
      "links": {
       "hf": "https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct/discussions/3",
+      "https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct/discussions/5"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Baguettotron (321M) and baguettotron-600m",
@@ -858,7 +862,7 @@
      "org": "Andrej Karpathy",
      "kind": "neural-model",
      "params": "about 2B (d32)",
-     "footprint_gb": null,
+     "footprint_gb": 8.7,
      "runs_on": [
       "nvidia",
       "apple",
@@ -2370,7 +2374,9 @@
      "good_at": "A strong, debuggable baseline that practitioners recommend before reaching for an LLM.",
      "weak_at": "Needs labelled data and a reject threshold.",
      "people_say": "In the Qwen3-0.6B classification thread, several HN users say embedding+classifier head or ModernBERT beats LLM fine-tuning for categorisation, and one says scikit-learn SGD on 2-grams would do about as well in under 1 MB.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=48623434"
      ]
@@ -2784,7 +2790,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-08",
      "status": "active",
      "does": "The embeddings-database and RAG framework that NeuML's hash and ColBERT models are built for; version 9 added late-interaction models.",
      "good_at": "One library for indexing, search and reranking with tiny models.",
@@ -2838,7 +2844,9 @@
      "good_at": "Stateless, streaming-friendly features for linear classifiers; no vocabulary to ship to a device.",
      "weak_at": "Collisions blur features and there is no semantic similarity.",
      "people_say": "A long-standing recommended pattern for large text-classification jobs; an HN piece on feature hashing walks through its sparse-matrix use.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.HashingVectorizer.html"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=10920045"
      ]
@@ -2853,13 +2861,15 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2015-02",
      "status": "active",
      "does": "spaCy's small pipelines hash several lexical attributes (norm, prefix, suffix, shape) into compact embedding tables so a tagger or NER model stays only a few MB.",
      "good_at": "The production-proven hash-embedding recipe behind spaCy's CPU pipelines.",
      "weak_at": "No pretrained transformer-level semantics; not a standalone embedding product.",
      "people_say": "Widely used but rarely discussed as a distinct choice.",
-     "links": {},
+     "links": {
+      "home": "https://spacy.io/api/architectures"
+     },
      "community_links": []
     },
     {
@@ -2878,7 +2888,9 @@
      "good_at": "Fuzzy dedup of huge text collections and online learning in tiny memory.",
      "weak_at": "Surface similarity only, not meaning.",
      "people_say": "Standard fare in data-pipeline work; no single thread read.",
-     "links": {},
+     "links": {
+      "home": "https://vowpalwabbit.org/"
+     },
      "community_links": []
     },
     {
@@ -3265,11 +3277,14 @@
      "does": "A late-interaction retriever and reranker built on Liquid's hybrid LFM2.5 backbone, sold alongside an LFM2.5 embedding model of the same size.",
      "good_at": "On-device retrieval with long context at 350M.",
      "weak_at": "Custom licence; larger than the sub-100M options.",
-     "people_say": "No discussion found yet.",
+     "people_say": "One thread asks whether the model works for Russian, and the maintainers say it was not trained on Russian pairs but should generalise, with fine-tuning suggested if it underperforms.",
      "links": {
       "hf": "https://huggingface.co/LiquidAI/LFM2.5-ColBERT-350M"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/LiquidAI/LFM2.5-ColBERT-350M/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Tencent Yuanbao Reranker (0.4B / 0.6B / 2B)",
@@ -4349,28 +4364,6 @@
      },
      "community_links": [],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "Arm ML-Zoo keyword spotting models",
-     "org": "Arm",
-     "kind": "neural-model",
-     "params": "tens of thousands to a few hundred thousand (CNN, DNN, DS-CNN, GRU/LSTM families)",
-     "footprint_gb": 0.0005,
-     "runs_on": [
-      "mcu",
-      "npu"
-     ],
-     "licence": "Apache-2.0 (repository)",
-     "released": "2020",
-     "status": "stale",
-     "does": "Pre-trained int8 TFLite keyword-spotting networks (CNN, DNN and DS-CNN in small/medium/large sizes) derived from Arm's KWS-for-MCU research, ready for Cortex-M and Ethos-U.",
-     "good_at": "A curated set of ready-to-flash KWS networks with documented sizes.",
-     "weak_at": "Fixed word set (Speech Commands); not updated for years.",
-     "people_say": "A reference set cited in chip vendor tutorials; no user threads read.",
-     "links": {
-      "repo": "https://github.com/ARM-software/ML-zoo"
-     },
-     "community_links": []
     },
     {
      "name": "openWakeWord",

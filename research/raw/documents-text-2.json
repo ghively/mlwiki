@@ -543,7 +543,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-06",
      "status": "active",
      "does": "A lightweight Python SDK for PII detection and redaction with a regex-only base install that runs fully offline, plus optional NER and OCR extras.",
      "good_at": "Tiny install and fast on pattern-type data.",
@@ -588,7 +588,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-08",
      "status": "stale",
      "does": "An LLM-input scanner suite whose Anonymize scanner replaces PII with placeholders and can restore it after the response; the GitHub repo is archived.",
      "good_at": "Ready-made prompt/response guard pattern including de-anonymising replies.",
@@ -709,7 +709,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-12",
-     "status": "early",
+     "status": "active",
      "does": "A Japanese-focused PII token classifier published on 2026-12-01; the model card was not read in this pass, so labels and training data are unverified.",
      "good_at": "Fills the Japanese gap next to LFM2-350M-PII-Extract-JP, with a permissive licence.",
      "weak_at": "Brand new and unproven; documentation not reviewed.",
@@ -1310,7 +1310,7 @@
      ],
      "licence": "Apache-2.0 (training data carries mixed CC licences; check)",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "An Ettin/ModernBERT reranker-based encoder that picks among options you supply (labels, yes/no, actions, multiple choice), scoring all options in one pass independent of order.",
      "good_at": "One pass for many options; handles yes/no and action selection as well as labels.",
      "weak_at": "English only; must be given a 'none of these' option; overconfident on untrained tasks; 4096-token cap; weaker on rule-heavy structured records.",
@@ -2078,7 +2078,9 @@
      "good_at": "Catches spoofed brands and bulk sources that no text-only model can see.",
      "weak_at": "Cannot judge message content; a properly authenticated sender can still send scams, as one HN thread on forged-looking mail shows.",
      "people_say": "A practitioner HN thread notes that failing authentication does not trigger abuse feedback loops while user spam reports do.",
-     "links": {},
+     "links": {
+      "home": "https://dmarc.org/overview/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=31591393"
      ]
@@ -2828,7 +2830,7 @@
      ],
      "licence": "wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply)",
      "released": "2026-12",
-     "status": "early",
+     "status": "active",
      "does": "On-device translation across 70 languages with a built-in hallucination and omission self-check that adds no weights; the mobile INT8 pack is about 187 MB.",
      "good_at": "Very small phone-ready translator with a self-check.",
      "weak_at": "Non-commercial licence; the card shows it behind NLLB-3.3B on some directions and behind Hy-MT2 7B; a 12-layer variant is still in training.",
@@ -2894,7 +2896,7 @@
      "org": "HPLT project (University of Oslo and partners)",
      "kind": "neural-model",
      "params": "fastText, 256-dim character n-grams",
-     "footprint_gb": null,
+     "footprint_gb": 1.5,
      "runs_on": [
       "cpu",
       "mcu",
@@ -3560,11 +3562,15 @@
      "does": "A context-aware spell checker that ranks candidate corrections with a trigram language model, with Python, Java and Swig bindings.",
      "good_at": "Uses surrounding words to choose among candidates; trains on your own corpus.",
      "weak_at": "Last pushed 2024; model files are large; not neural.",
-     "people_say": "No recent community discussion found.",
+     "people_say": "Users report pip installation failing on macOS Big Sur even with SWIG installed through Homebrew, and ask how to train it for a non-Latin language such as Hindi, including what to use in place of the English alphabet file.",
      "links": {
       "repo": "https://github.com/bakwc/JamSpell"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/68589256",
+      "https://stackoverflow.com/questions/65758602"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "typos",
@@ -3672,7 +3678,7 @@
       "browser"
      ],
      "licence": "MIT or Apache-2.0 (code); bundled binaries LGPL-2.1 from LanguageTool 5.2",
-     "released": "unknown",
+     "released": "2020-12",
      "status": "stale",
      "does": "A Rust library with Python bindings that reimplements LanguageTool's rule-based grammar checking quickly for English and German, with experimental Spanish; also segmentation, POS tagging and lemmatisation.",
      "good_at": "Much faster, lower-memory LanguageTool-style rule checks embeddable in a Rust or Python app.",
@@ -3833,30 +3839,6 @@
      "community_links": [
       "https://huggingface.co/1-800-BAD-CODE/xlm-roberta_punctuation_fullstop_truecase/discussions/1",
       "https://github.com/kanameai/punct-restore"
-     ]
-    },
-    {
-     "name": "rpunct (bert-restore-punctuation)",
-     "org": "felflare",
-     "kind": "neural-model",
-     "params": "BERT-base (about 110M)",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "English punctuation and truecasing from a bert-base-uncased fine-tune on Yelp reviews, restoring ! ? . , - : ; ' and upper-casing words; works on arbitrarily long text.",
-     "good_at": "English in one pass, including capitalisation; popular for tidying Whisper transcripts.",
-     "weak_at": "Trained on product reviews; hyphen and semicolon are essentially not learned and exclamation marks are weak; no maintenance.",
-     "people_say": "A Hub user fixing Whisper transcripts for their YouTube channel prefers it slightly over the fullstop model; ten Spaces use it.",
-     "links": {
-      "hf": "https://huggingface.co/felflare/bert-restore-punctuation"
-     },
-     "community_links": [
-      "https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/7"
      ]
     },
     {

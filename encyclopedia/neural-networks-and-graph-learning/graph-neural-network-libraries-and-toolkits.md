@@ -50,9 +50,10 @@ Maintenance varies widely; check the last commit before depending on one.
 - **What it does:** e3nn is a PyTorch library for building E(3)-equivariant neural networks, meaning networks with Euclidean symmetry. It provides core mathematical operations such as tensor products, spherical harmonics and equivariant linear layers.
 - **Good at:** Gives modular building blocks for equivariant models, including irreps-based linear layers and tensor products that can optionally be compiled with torch.compile. It is documented, with a Colab notebook and citations to the foundational papers.
 - **Weak at:** It is a low-level toolkit rather than a ready-made model, so you must design the architecture yourself. The API is still evolving, with breaking changes between minor versions, and compiled tensor products can be slow on the first calls.
+- **What people say:** Commenters describe e3nn as academic software that is high-level by design, and suggest NVIDIA's cuEquivariance as the better performance baseline.
 - **Links:** [Repo](https://github.com/e3nn/e3nn)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46705109) · [2](https://news.ycombinator.com/item?id=46706520)
 - **Popularity:** 1,295 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46706520) · [2](https://news.ycombinator.com/item?id=46705109)
 
 ### GraphScope
 
@@ -83,7 +84,9 @@ Maintenance varies widely; check the last commit before depending on one.
 - **What it does:** A temporal extension library for PyTorch Geometric that collects dynamic and temporal graph neural network layers and spatio-temporal regression methods from published papers. It also provides dataset loaders, a train-test splitter and a temporal snapshot iterator for dynamic graphs.
 - **Good at:** Offers many ready-made recurrent and attention-based temporal GNN models (e.g. DCRNN, GConvGRU, STGCN, MTGNN) with GPU support, benchmark datasets for epidemiology, web traffic, energy and sharing economy, and PyTorch Lightning integration. Index-batching and Dask-DDP distributed training help it scale to larger spatiotemporal datasets.
 - **Weak at:** Requires PyTorch and PyTorch Geometric and is tied to their versions. It is oriented toward discrete-time snapshot graphs and spatiotemporal forecasting, so it is a weaker fit for continuous-time event-stream graphs.
+- **What people say:** One Stack Overflow question asks how to handle time-series graph data in PyTorch Geometric, and whether PyG Temporal is the better choice.
 - **Links:** [Repo](https://github.com/benedekrozemberczki/pytorch_geometric_temporal)
+- **Discussion:** [1](https://stackoverflow.com/questions/64838556)
 - **Popularity:** 2,994 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/benedekrozemberczki/pytorch_geometric_temporal/issues/87) · [2](https://github.com/benedekrozemberczki/pytorch_geometric_temporal/issues/93)
 
@@ -94,9 +97,11 @@ Maintenance varies widely; check the last commit before depending on one.
 - **What it does:** Spektral is a Python library for building graph neural networks on top of the Keras API and TensorFlow 2. It provides graph convolutional and pooling layers, graph data containers, loaders, transforms and datasets.
 - **Good at:** Offers many popular GNN layers (GCN, GAT, GraphSAGE, GIN, DiffPool and others) in a simple Keras-style interface, with utilities for batching and transforming graphs. It suits tasks like node classification, molecular property prediction, link prediction and graph generation.
 - **Weak at:** It is tied to TensorFlow and Keras, so PyTorch users are better served elsewhere. The last release was in January 2024.
+- **What people say:** One commenter suggests Spektral as a graph neural network alternative for TensorFlow and Keras users.
 - **Links:** [Repo](https://github.com/danielegrattarola/spektral) · [Home](https://graphneural.network)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=25515188)
 - **Popularity:** 2,404 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=25515188) · [2](https://news.ycombinator.com/item?id=19730607) · [3](https://github.com/danielegrattarola/spektral/issues/42)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=19730607) · [2](https://github.com/danielegrattarola/spektral/issues/42)
 
 ### TensorFlow GNN
 
@@ -105,7 +110,9 @@ Maintenance varies widely; check the last commit before depending on one.
 - **What it does:** A library for building Graph Neural Networks on TensorFlow. It provides a GraphTensor type for graphs with multiple node and edge types, data preparation tools including a graph sampler, ready-to-use Keras models and layers, and a training orchestration API.
 - **Good at:** Handles heterogeneous graphs natively and can sample subgraphs from very large graph databases into streams for training and inference using Apache Beam. It ships with ready-made models and Keras layers, and has Colab demos for molecular classification, OGBN-MAG and shortest paths.
 - **Weak at:** It requires legacy Keras v2 and does not work with multi-backend Keras v3, so TF 2.16+ users need extra setup. It is developed and tested mainly on Linux and is tied to the TensorFlow ecosystem, so PyTorch users are better served elsewhere.
+- **What people say:** One Stack Overflow question reports an index error during model.fit for a skeleton-based GNN built from the TF-GNN example.
 - **Links:** [Repo](https://github.com/tensorflow/gnn)
+- **Discussion:** [1](https://stackoverflow.com/questions/75712151)
 - **Popularity:** 1,553 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/tensorflow/gnn/issues/7) · [2](https://github.com/tensorflow/gnn/issues/24) · [3](https://github.com/tensorflow/gnn/issues/5) · [4](https://news.ycombinator.com/item?id=29270836)
 
@@ -138,9 +145,10 @@ Maintenance varies widely; check the last commit before depending on one.
 - **What it does:** StellarGraph is a Python library for machine learning on graphs and networks, built on TensorFlow 2, Keras, Pandas and NumPy. It provides graph algorithms such as GCN, GAT, GraphSAGE and HinSAGE for node and edge representation learning, node classification, link prediction and whole-graph classification.
 - **Good at:** It handles many graph types, including homogeneous, heterogeneous, knowledge graphs and weighted graphs, and its models are ordinary Keras models that work with Pandas and scikit-learn. It ships many narrated example notebooks that make it easy to get started.
 - **Weak at:** It is tied to TensorFlow 2 and Keras and recommends an old Python version (3.6), so it may not suit PyTorch-based workflows or current Python environments. The project is no longer actively maintained, so newer libraries such as PyTorch Geometric or DGL are usually better for current work.
+- **What people say:** One maintainer notes that the library focuses on graphs that fit in memory, because out-of-core data adds caching and data-management complexity.
 - **Links:** [Repo](https://github.com/stellargraph/stellargraph) · [Home](https://stellargraph.readthedocs.io/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=22564851)
 - **Popularity:** 3,067 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=22564851)
 
 ### TorchDrug
 

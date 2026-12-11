@@ -416,11 +416,15 @@
      "does": "Earlier Prithvi checkpoint fine-tuned for surface-water and flood segmentation on the Sen1Floods11 dataset.",
      "good_at": "A small, ready checkpoint for water mapping from Sentinel-2 bands.",
      "weak_at": "Superseded by Prithvi-EO-2.0 and TerraMind-based flood models; Hub download counts are near zero.",
-     "people_say": "Little discussion found.",
+     "people_say": "A question asks how to preprocess HLS and Sentinel inputs for the model, and a reply says to stack the six input bands and apply the HLS scale factor. One thread reports that the demo Space was not working until it was restored.",
      "links": {
       "hf": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11/discussions/3",
+      "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11/discussions/5"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TerraMind-base-Flood",
@@ -537,31 +541,6 @@
      },
      "community_links": [
       "https://github.com/likyoo/open-cd/issues/53"
-     ]
-    },
-    {
-     "name": "ChangeFormer",
-     "org": "Wele Gedara Chaminda Bandara, Vishal Patel (Johns Hopkins)",
-     "kind": "neural-model",
-     "params": "tens of millions (transformer Siamese)",
-     "footprint_gb": 3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-12",
-     "status": "stale",
-     "does": "A hierarchical transformer Siamese network that compares two aligned images and predicts a binary change map.",
-     "good_at": "A well-known transformer baseline for building-change datasets like LEVIR-CD and DSIFN.",
-     "weak_at": "Binary change only out of the box; users keep asking how to extend it to multiple classes or new datasets.",
-     "people_say": "The most-commented issues are about multi-class labels and training on new datasets, which suggests people adopt it as a starting recipe and then struggle to adapt it.",
-     "links": {
-      "repo": "https://github.com/wgcban/ChangeFormer"
-     },
-     "community_links": [
-      "https://github.com/wgcban/ChangeFormer/issues/42",
-      "https://github.com/wgcban/ChangeFormer/issues/40"
      ]
     },
     {
@@ -718,7 +697,9 @@
      "good_at": "Fast, explainable surface-water maps with no training data; a sensible first baseline for flood work.",
      "weak_at": "Struggles with shadows, built-up areas, turbid or vegetated water and anything under cloud.",
      "people_say": "Widely recommended as the first thing to try before any deep model; no specific thread read.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-image.org/docs/stable/api/skimage.filters.html"
+     },
      "community_links": []
     },
     {
@@ -1279,7 +1260,9 @@
      "good_at": "Strong cheap baseline and a way to quantify uncertainty for one region.",
      "weak_at": "Saturates in dense forest; spatial autocorrelation makes naive validation optimistic.",
      "people_say": "Dozens of small repos on GitHub follow this recipe (for example Sentinel-1/2 plus GEDI biomass pipelines), which shows it is the common first approach.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/"
+     },
      "community_links": []
     }
    ],
@@ -1405,48 +1388,6 @@
      "people_say": "Very new and very few downloads; no threads read.",
      "links": {
       "hf": "https://huggingface.co/fieldsoftheworld/ftp-b3"
-     },
-     "community_links": []
-    },
-    {
-     "name": "Sinergise field-delineation (ResUNet-a)",
-     "org": "Sinergise (Sentinel Hub)",
-     "kind": "neural-model",
-     "params": "ResUNet-a (tens of millions)",
-     "footprint_gb": 6,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT (repository archived)",
-     "released": "2020-10",
-     "status": "stale",
-     "does": "A Sentinel-2 field-delineation pipeline built on eo-learn and the ResUNet-a architecture, producing extent, boundary and distance masks.",
-     "good_at": "A documented, end-to-end open recipe for per-field extents from Sentinel-2.",
-     "weak_at": "Archived; superseded by newer models.",
-     "people_say": "Cited as an early reference; no threads read.",
-     "links": {
-      "repo": "https://github.com/sentinel-hub/field-delineation"
-     },
-     "community_links": []
-    },
-    {
-     "name": "DECODE (Fractal ResUNet)",
-     "org": "Francois Waldner (CSIRO) and colleagues",
-     "kind": "neural-model",
-     "params": "Fractal ResUNet (MXNet)",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "no licence file",
-     "released": "2020-11",
-     "status": "stale",
-     "does": "Python code for the DECODE method: a fractal ResUNet predicts field extent, boundary and distance, then conventional segmentation closes contours.",
-     "good_at": "An early convolutional approach to boundaries that explains the 3-output design reused by later models.",
-     "weak_at": "MXNet code and no licence; not maintained since 2021.",
-     "people_say": "No threads read.",
-     "links": {
-      "repo": "https://github.com/waldnerf/decode"
      },
      "community_links": []
     },
@@ -2094,32 +2035,6 @@
      ]
     },
     {
-     "name": "Sat2Graph",
-     "org": "MIT CSAIL (Songtao He et al.)",
-     "kind": "neural-model",
-     "params": "encoder-decoder producing graph-tensor encoding",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2020-07",
-     "status": "stale",
-     "does": "Extracts road graphs from satellite imagery by encoding the graph as a tensor that a standard segmentation-style network can predict, then decoding it back to vertices and edges. Comes with a Docker inference server and an iD editor demo.",
-     "good_at": "Directly connected road graphs rather than disjoint segments; docker server for use inside OSM editors.",
-     "weak_at": "Old stack (Go dependency for decoding); dataset download scripts broke.",
-     "people_say": "Issues include a broken data-download script and a user whose iD editor integration did nothing, where the author asked for browser console logs.",
-     "links": {
-      "repo": "https://github.com/songtaohe/Sat2Graph",
-      "paper": "https://arxiv.org/pdf/2007.09547.pdf"
-     },
-     "community_links": [
-      "https://github.com/songtaohe/Sat2Graph/issues/4",
-      "https://github.com/songtaohe/Sat2Graph/issues/6"
-     ]
-    },
-    {
      "name": "RNGDet++",
      "org": "Zhenhua Xu et al. (HKUST)",
      "kind": "neural-model",
@@ -2146,30 +2061,6 @@
       "https://github.com/TonyXuQAQ/RNGDetPlusPlus/issues/3"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "CRESI (City-scale Road Extraction from Satellite Imagery)",
-     "org": "CosmiQ Works / In-Q-Tel (Adam Van Etten)",
-     "kind": "neural-model",
-     "params": "multi-class segmentation (U-Net/ResNet family) plus graph post-processing",
-     "footprint_gb": 8,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2019-07",
-     "status": "stale",
-     "does": "The SpaceNet 5 baseline: segments roads with speed classes, skeletonises them, and builds a graph with travel-time estimates.",
-     "good_at": "Routable graphs with speed and travel time, useful for emergency routing.",
-     "weak_at": "Tied to SpaceNet data formats and a docker environment; archived-feeling since 2022.",
-     "people_say": "Issues say graph generation fails on imagery that does not come from SpaceNet and report skeleton-to-graph key errors.",
-     "links": {
-      "repo": "https://github.com/avanetten/cresi"
-     },
-     "community_links": [
-      "https://github.com/avanetten/cresi/issues/15",
-      "https://github.com/avanetten/cresi/issues/18"
-     ]
     },
     {
      "name": "D-LinkNet",
@@ -2218,27 +2109,6 @@
      ]
     },
     {
-     "name": "CoANet",
-     "org": "Jie Mei et al. (Nankai University)",
-     "kind": "neural-model",
-     "params": "connectivity attention network",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "A road extraction network that adds strip convolution and connectivity attention to better preserve road connectivity in the predicted mask.",
-     "good_at": "Connected road predictions in segmentation form.",
-     "weak_at": "GPL-3.0 and mask-only output.",
-     "people_say": "No threads read.",
-     "links": {
-      "repo": "https://github.com/mj129/CoANet"
-     },
-     "community_links": []
-    },
-    {
      "name": "RoadTracer",
      "org": "MIT CSAIL",
      "kind": "neural-model",
@@ -2275,7 +2145,9 @@
      "good_at": "Gets a first routable graph out of any segmentation model with a few lines of code.",
      "weak_at": "Spurs, gaps and false junctions need manual cleanup; no learning of topology.",
      "people_say": "Standard final stage in CRESI-style pipelines.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-image.org/docs/stable/api/skimage.morphology.html"
+     },
      "community_links": []
     }
    ],
@@ -2369,30 +2241,6 @@
       "hf": "https://huggingface.co/torchgeo/yolo11s_marine_vessel_detection"
      },
      "community_links": []
-    },
-    {
-     "name": "SARfish",
-     "org": "MJCruickshank (GitHub)",
-     "kind": "neural-model",
-     "params": "Faster R-CNN with ResNet-50-FPN (LS-SSDD trained)",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2022-08",
-     "status": "stale",
-     "does": "A command-line OSINT helper that splits a Sentinel-1 VH GeoTIFF into 800 by 800 tiles, detects possible ships and writes a GeoJSON of points.",
-     "good_at": "A simple, readable baseline to see Sentinel-1 ship detection end to end.",
-     "weak_at": "The README warns outputs should not be relied on; trained on one dataset; low maintenance.",
-     "people_say": "An issue proposes making it pip- and conda-installable and the maintainers welcomed the idea; another asks for an older GDAL version.",
-     "links": {
-      "repo": "https://github.com/MJCruickshank/SARfish"
-     },
-     "community_links": [
-      "https://github.com/MJCruickshank/SARfish/issues/5"
-     ]
     },
     {
      "name": "Community SAR ship YOLO fine-tunes (HRSID and SSDD)",

@@ -47,7 +47,7 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 
 ### Classical NILM baselines (edge detection, combinatorial optimisation, factorial HMM)
 
-**classical-method** · by community (Hart 1992 and successors; implementations in NILMTK and SparseNILM) · needs about 1 GB of memory (estimate) · runs on cpu · licence: NILMTK Apache-2.0; SparseNILM MPL-2.0 · released unknown · maintained
+**classical-method** · by community (Hart 1992 and successors; implementations in NILMTK and SparseNILM) · needs about 1 GB of memory (estimate) · runs on cpu · licence: NILMTK Apache-2.0; SparseNILM MPL-2.0 · released 1992 · maintained
 
 - **What it does:** Signal-processing and statistical approaches: detect step changes in power, cluster them into appliance signatures, or fit combinations of appliance states with HMMs (SparseNILM is a super-state HMM with a sparse Viterbi).
 - **Good at:** No training data volume needed; runs on tiny hardware; interpretable.
@@ -109,7 +109,7 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 
 ### NILMFormer
 
-**neural-model** · by Adrien Petralia et al. (KDD 2025) · sequence-to-sequence transformer (size not stated) params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: not clearly stated (a LICENSE file exists; GitHub does not classify it) · released unknown · maintained
+**neural-model** · by Adrien Petralia et al. (KDD 2025) · sequence-to-sequence transformer (size not stated) params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: not clearly stated (a LICENSE file exists; GitHub does not classify it) · released 2025-06 · maintained
 
 - **What it does:** A transformer for NILM that adapts to non-stationary smart-meter data, with ten re-implemented baselines and scripts to reproduce the paper on UK-DALE and other sets.
 - **Good at:** Handles drifting consumption patterns; reproducible experiment scripts.
@@ -123,7 +123,7 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 
 ### NILMTK
 
-**library** · by NILMTK community · needs about 2 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released unknown · maintained
+**library** · by NILMTK community · needs about 2 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2014-04 · maintained
 
 - **What it does:** The reference toolkit for NILM research: dataset converters (REDD, UK-DALE, REFIT, DEDDIAG), classical reference disaggregators, evaluation metrics and utilities; model collections live in nilmtk-contrib.
 - **Good at:** Standard data format and metrics; the shared language of NILM papers; Python 3.11 and CI now in place.
@@ -160,7 +160,7 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 
 ### Neural NILM (neuralnilm)
 
-**neural-model** · by Jack Kelly · denoising autoencoder, LSTM and rectangle networks params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released unknown · superseded
+**neural-model** · by Jack Kelly · denoising autoencoder, LSTM and rectangle networks params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2015-07 · superseded
 
 - **What it does:** The original deep-learning NILM code from the UK-DALE author, Theano and Lasagne based.
 - **Good at:** Historical reference.
@@ -171,7 +171,7 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 
 ### Sequence-to-point NILM (seq2point-nilm)
 
-**neural-model** · by Mingjun Zhong et al. · CNN with a 599-sample window (about 40M in the Pi prototype) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: no licence stated · released unknown · stale
+**neural-model** · by Mingjun Zhong et al. · CNN with a 599-sample window (about 40M in the Pi prototype) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: no licence stated · released 2016-12 · stale
 
 - **What it does:** The sequence-to-point idea: predict one appliance's power at the middle of a window of whole-house power; the template for most later deep NILM.
 - **Good at:** Simple, widely re-implemented baseline; basis of the Raspberry Pi TFLite prototype.

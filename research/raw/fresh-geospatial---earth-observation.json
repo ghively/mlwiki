@@ -1,0 +1,87 @@
+{
+ "chunk": "fresh-geospatial---earth-observation",
+ "family": "Geospatial & earth observation",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Air quality, wildfire and ocean-wave forecasting",
+   "entries": [
+    {
+     "name": "Granite geospatial ocean",
+     "org": "IBM and STFC",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A masked-autoencoder ViT foundation model pretrained on Sentinel-3 OLCI and SLSTR ocean-colour imagery. It is meant to be fine-tuned for ocean monitoring tasks, with a published example for phytoplankton primary production.",
+     "good_at": "Fine-tuning on ocean-colour imagery through the TerraTorch toolkit, using a published notebook as a starting point.",
+     "weak_at": "Trained on a narrow set of ocean-colour bands, so it is not a general wave or weather forecaster.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-geospatial-ocean",
+      "paper": "https://arxiv.org/abs/2509.21273",
+      "home": "https://huggingface.co/ibm-granite/granite-geospatial-ocean"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "ML weather prediction",
+   "entries": [
+    {
+     "name": "earthkit-data",
+     "org": "ECMWF",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A Python library that gives one interface to read, convert and handle geospatial and meteorological data in many file formats. It is part of the earthkit family that ECMWF launched as version 1.0.",
+     "good_at": "Uniform access to gridded weather and climate data in several formats, as its package summary describes.",
+     "weak_at": "It is a data layer only and does not run any forecast model.",
+     "people_say": "",
+     "links": {
+      "home": "https://earthkit-data.readthedocs.io/",
+      "repo": "https://github.com/ecmwf/earthkit-data/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "earthkit-transforms",
+     "org": "ECMWF",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A Python library of aggregation, analysis and transformation tools for meteorological and climate data on arbitrary dimensions. Version 1.0.0 is part of the earthkit 1.0 release.",
+     "good_at": "Aggregations and climatology calculations on gridded data, with a stable interface promised across the 1.x series.",
+     "weak_at": "It only transforms data and needs a separate data library to read and write files.",
+     "people_say": "",
+     "links": {
+      "home": "https://earthkit-transforms.readthedocs.io/en/stable/release-notes/version_1.0_updates.html"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

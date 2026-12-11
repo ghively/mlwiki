@@ -176,7 +176,7 @@ No open recogniser handles long multi-line equations, matrices and diagram-style
 
 ### RapidLaTeXOCR
 
-**library** · by RapidAI (community) · n/a (LaTeX-OCR model in ONNX) params · needs about 0.5 GB of memory (estimate) · runs on cpu · licence: MIT · released unknown · stale
+**library** · by RapidAI (community) · n/a (LaTeX-OCR model in ONNX) params · needs about 0.5 GB of memory (estimate) · runs on cpu · licence: MIT · released 2023-07 · stale
 
 - **What it does:** ONNX Runtime port of the pix2tex model so equation OCR runs without PyTorch.
 - **Good at:** Light install and CPU use.

@@ -18,7 +18,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Ditto](#ditto) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Ditto](#ditto) | neural-model | 5.8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [EchoMimicV3 (1.3B)](#echomimicv3-13b) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [FantasyPortrait](#fantasyportrait) | neural-model | 5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [FantasyTalking](#fantasytalking) | neural-model | 5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
@@ -45,7 +45,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 
 ### Ditto
 
-**neural-model** · by Ant Group · motion-space diffusion with ONNX/TensorRT params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-01 · maintained
+**neural-model** · by Ant Group · motion-space diffusion with ONNX/TensorRT params · needs about 5.8 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-01 · maintained
 
 - **What it does:** ACM MM 2025 real-time talking-head synthesis: audio-driven diffusion in a motion space that drives a renderer; weights on Hugging Face in ONNX, TensorRT and PyTorch (July 2025).
 - **Good at:** Apache-2.0 and real-time oriented; training code released Nov 2025.
@@ -297,8 +297,9 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 - **What it does:** Talking-head video from a reference portrait, audio and optional keypoint video, with balanced conditioning so audio is not drowned out by pose; peak about 8 GB on a V100 with --save_gpu_memory.
 - **Good at:** Works in three modes (fixed face, video-driven, retarget); training code released Oct 2024.
 - **Weak at:** Naive retargeting; slow on long audio (about 2,600 s for 31 s); English works best; checkpoints are research-only.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says V-Express appeared to be a fully working open-source release when it came out, noting it was linked from discussion of the EMO project.
 - **Links:** [Repo](https://github.com/tencent-ailab/V-Express)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40698979)
 - **Popularity:** 2,355 GitHub stars
 
 ### Wav2Lip

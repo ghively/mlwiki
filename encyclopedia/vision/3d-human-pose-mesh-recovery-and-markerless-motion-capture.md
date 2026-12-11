@@ -20,7 +20,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 |---|---|---|---|---|---|---|
 | [4D-Humans / HMR 2.0](#4d-humans--hmr-20) | neural-model | ? | ? | nvidia | MIT code; SMPL body model non-commercial | maintained |
 | [FreeMoCap](#freemocap) | tool-app | 2 GB | ≤16 GB | cpu, nvidia | AGPL-3.0 | active |
-| [GEM-X](#gem-x) | neural-model | ? | ? | nvidia | Code Apache-2.0; weights NVIDIA Open Model License | active |
+| [GEM-X](#gem-x) | neural-model | 8.6 GB | ≤16 GB | nvidia | Code Apache-2.0; weights NVIDIA Open Model License | active |
 | [GENMO / GEM (SMPL variant)](#genmo--gem-smpl-variant) | neural-model | ? | ? | nvidia | NVIDIA noncommercial terms for the SMPL variant (repo not auto-detected) | maintained |
 | [GVHMR](#gvhmr) | neural-model | ? | ? | nvidia | non-commercial research and educational use only (ZJU licence; derivatives must be open source); also depends on SMPL terms | maintained |
 | [MediaPipe Pose (BlazePose)](#mediapipe-pose-blazepose) | neural-model | 50 MB | ≤16 GB | cpu, phone, browser, apple, nvidia | Apache-2.0 | maintained |
@@ -29,7 +29,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 | [OpenCap (opencap-core)](#opencap-opencap-core) | library | ? | ? | nvidia, cpu | Apache-2.0 | active |
 | [Pose2Sim](#pose2sim) | library | 2 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | active |
 | [RTMPose / RTMW via rtmlib](#rtmpose--rtmw-via-rtmlib) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
-| [SAM 3D Body](#sam-3d-body) | neural-model | ? | ? | nvidia | SAM License (gated on Hugging Face; use restrictions); Momentum Human Rig is Apache-2.0 | active |
+| [SAM 3D Body](#sam-3d-body) | neural-model | 3.4 GB | ≤16 GB | nvidia | SAM License (gated on Hugging Face; use restrictions); Momentum Human Rig is Apache-2.0 | active |
 | [Sports2D](#sports2d) | library | 1 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | active |
 | [TokenHMR](#tokenhmr) | neural-model | ? | ? | nvidia | Max Planck software licence for non-commercial scientific research | maintained |
 | [OpenPose](#openpose) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | academic non-commercial (commercial licence from CMU) | superseded |
@@ -63,7 +63,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 
 ### GEM-X
 
-**neural-model** · by NVIDIA (NVlabs) · checkpoints ~3.5 GB body, 3.4 GB hand/ViTPose, 0.2 GB motion params · memory need unknown · runs on nvidia · licence: Code Apache-2.0; weights NVIDIA Open Model License · released 2026-03 · active
+**neural-model** · by NVIDIA (NVlabs) · checkpoints ~3.5 GB body, 3.4 GB hand/ViTPose, 0.2 GB motion params · needs about 8.6 GB of memory (estimate) · runs on nvidia · licence: Code Apache-2.0; weights NVIDIA Open Model License · released 2026-03 · active
 
 - **What it does:** Monocular body pose, hand pose and temporal body motion (camera-space and world-space) on the SOMA body model, with 77-joint output, BVH export and retargeting to a Unitree G1 humanoid.
 - **Good at:** Video-to-animation with world-space trajectories; a commercially oriented licence (a rare thing for this class of model).
@@ -173,7 +173,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 
 ### SAM 3D Body
 
-**neural-model** · by Meta Superintelligence Labs · checkpoints 1.7 GB (ViT-H) and 2.1 GB (DINOv3) params · memory need unknown · runs on nvidia · licence: SAM License (gated on Hugging Face; use restrictions); Momentum Human Rig is Apache-2.0 · released 2025-11 · active
+**neural-model** · by Meta Superintelligence Labs · checkpoints 1.7 GB (ViT-H) and 2.1 GB (DINOv3) params · needs about 3.4 GB of memory (estimate) · runs on nvidia · licence: SAM License (gated on Hugging Face; use restrictions); Momentum Human Rig is Apache-2.0 · released 2025-11 · active
 
 - **What it does:** Promptable single-image full-body mesh recovery (body, feet and hands) on the Momentum Human Rig; accepts 2D keypoints and masks as prompts and a separate hand decoder.
 - **Good at:** Robust per-frame body and hand reconstruction in difficult in-the-wild images; the encoder is reused by NVIDIA GEM-X.

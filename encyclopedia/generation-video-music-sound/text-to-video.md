@@ -44,7 +44,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 | [Mochi 1 preview](#mochi-1-preview) | neural-model | 12 GB | ≤16 GB | nvidia, apple | Apache-2.0 | superseded |
 | [Mochi 1 preview (10B, bf16 with offload)](#mochi-1-preview-10b-bf16-with-offload) | neural-model | 24 GB | 32 GB class | nvidia | Apache-2.0 | stale |
 | [ModelScope text-to-video 1.7B and Zeroscope v2](#modelscope-text-to-video-17b-and-zeroscope-v2) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | CC-BY-NC-4.0 (both ModelScope and Zeroscope: non-commercial) | superseded |
-| [Pyramid Flow (SD3 and miniFLUX)](#pyramid-flow-sd3-and-miniflux) | neural-model | ? | ? | nvidia | Stability AI Community licence (card tag stabilityai-ai-community) | superseded |
+| [Pyramid Flow (SD3 and miniFLUX)](#pyramid-flow-sd3-and-miniflux) | neural-model | 25 GB | 32 GB class | nvidia | Stability AI Community licence (card tag stabilityai-ai-community) | superseded |
 
 ## Entries
 
@@ -80,7 +80,9 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Dual-stream video DiT with an LLaVA-LLaMA3 text encoder; fp8 transformer 13.2 GB plus fp8 encoder 9.1 GB.
 - **Good at:** Cinematic look, good physics and people.
 - **Weak at:** Older than Wan 2.2/HunyuanVideo 1.5; licence excludes EU/UK/SK.
+- **What people say:** Users ask whether the model runs on Apple hardware, and replies say MPS support is missing, that it is very slow, and that very large memory is needed. Another thread reports a missing EmptyHunyuanLatentVideo node in ComfyUI, which was fixed by updating ComfyUI, and users ask when the image-to-video model will be released. A diffusers load fails with a missing config.json, and a revision workaround is offered.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanVideo)
+- **Discussion:** [1](https://huggingface.co/tencent/HunyuanVideo/discussions/13) · [2](https://huggingface.co/tencent/HunyuanVideo/discussions/24) · [3](https://huggingface.co/tencent/HunyuanVideo/discussions/29) · [4](https://huggingface.co/tencent/HunyuanVideo/discussions/27)
 - **Popularity:** 2,365 Hugging Face likes · 61,107 recent downloads · licence on record: other
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43954561)
 
@@ -102,8 +104,9 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Distilled Lite model, 26.6 GB repo in bf16, runs on 24 GB with offload; footprint estimated.
 - **Good at:** Fast few-step generation.
 - **Weak at:** Params and footprint not verified.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One detailed thread reports that the Diffusers checkpoint stores a duplicate copy of the vocoder inside the audio VAE, so each load downloads and discards it and prints a long warning. The commenter says the embedded tensors match the separate vocoder files and that the diffusers releases checked do not use them.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers)
+- **Discussion:** [1](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers/discussions/2)
 - **Popularity:** 34 Hugging Face likes · 2,162 recent downloads · licence on record: mit
 
 ### Kandinsky 6.0 Video Lite
@@ -139,9 +142,10 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Unified T2V/I2V/continuation DiT; checkpoint is shipped large (about 54 GB), so run a fp8 or GGUF quant.
 - **Good at:** Minutes-long coherent continuation.
 - **Weak at:** Official repo is unquantized; footprint is an estimate.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how to run the model on Apple's MPS backend, since the autocast code casts to float32 which MPS does not support, and a reply suggests dropping the fp32 casting with minor impact expected. Another reports that torchrun fails on Windows without libuv, and a workaround disables libuv and runs with python instead. A comment notes that a ComfyUI wrapper branch works.
 - **Links:** [Hugging Face](https://huggingface.co/meituan-longcat/LongCat-Video)
 - **Family** (as declared on Hugging Face): others here built on it: [LongCat-Video-Avatar (quantized)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#longcat-video-avatar-quantized), [LongCat-Video-Avatar 1.5 / 1.6](../generation-video-music-sound/talking-head-video.md#longcat-video-avatar-15--16)
+- **Discussion:** [1](https://huggingface.co/meituan-longcat/LongCat-Video/discussions/5) · [2](https://huggingface.co/meituan-longcat/LongCat-Video/discussions/1)
 - **Popularity:** 614 Hugging Face likes · 6,609 recent downloads · licence on record: mit
 
 ### LTX-2.3
@@ -153,7 +157,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **Weak at:** Full bf16 checkpoint is 46 GB so 16 GB cards need GGUF/fp8 plus text-encoder offload; image-to-video sometimes returns a nearly frozen image; the licence is not OSI open and has revenue and competing-product limits.
 - **What people say:** Users on the repo report text-to-video 'works well' while image-to-video can come back frozen unless the prompt describes a scene; a Hub thread says the latent spatial upscaler can distort faces and the first stage, so some people strip upscaling from their workflows. Community guides recommend GGUF Q4-class files for 12-16 GB and say fp8 looks better when VRAM allows.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-2.3) · [Repo](https://github.com/Lightricks/LTX-2) · [Paper](https://arxiv.org/abs/2601.03233) · [Home](https://huggingface.co/unsloth/LTX-2.3-GGUF)
-- **Family** (as declared on Hugging Face): others here built on it: [Sulphur-2 (community LTX-2.3 fine-tune)](../generation-video-music-sound/text-to-video.md#sulphur-2-community-ltx-23-fine-tune), [LTX-2.3 22B distilled (GGUF Q4_0)](../generation-video-music-sound/joint-video-audio-generation.md#ltx-23-22b-distilled-gguf-q4_0)
+- **Family** (as declared on Hugging Face): others here built on it: [Sulphur-2 (community LTX-2.3 fine-tune)](../generation-video-music-sound/text-to-video.md#sulphur-2-community-ltx-23-fine-tune), [LTX-2.3 22B (UD-Q4_K_M GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#ltx-23-22b-ud-q4_k_m-gguf)
 - **Discussion:** [1](https://github.com/Lightricks/LTX-2/issues/11) · [2](https://huggingface.co/Lightricks/LTX-2.3/discussions/41) · [3](https://news.ycombinator.com/item?id=43944974)
 - **Popularity:** 10,494 GitHub stars · 2,038 Hugging Face likes · 962,451 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “LTX-2.3 is a DiT-based audio-video foundation model designed to generate synchronized video and audio within a single model.” [source](https://huggingface.co/Lightricks/LTX-2.3)
@@ -166,7 +170,9 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Fast latent video DiT, fp8 checkpoint 15.7 GB plus T5-XXL; bf16 is 28.6 GB, over the band.
 - **Good at:** Much faster than Wan at similar size; multiscale upsampling.
 - **Weak at:** Less coherent on complex motion.
+- **What people say:** Several threads report that diffusers fails to load the 0.9.7 checkpoints with a tensor shape mismatch, and users say the GGUF and fp8 variants hit the same error. A tokenizer loading error is fixed by installing sentencepiece, and ComfyUI users report missing LTX nodes that appear only after following the custom node's install instructions. One thread reports running the smaller 2B model on a small laptop GPU.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-Video) · [Repo](https://github.com/Lightricks/LTX-Video)
+- **Discussion:** [1](https://huggingface.co/Lightricks/LTX-Video/discussions/82) · [2](https://huggingface.co/Lightricks/LTX-Video/discussions/112) · [3](https://huggingface.co/Lightricks/LTX-Video/discussions/96) · [4](https://huggingface.co/Lightricks/LTX-Video/discussions/98)
 - **Popularity:** 11,587 GitHub stars · 2,427 Hugging Face likes · 1,559,453 recent downloads · licence on record: other
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The model works on resolutions that are divisible by 32 and number of frames that are divisible by 8 + 1 (e.g. 257).” [source](https://huggingface.co/Lightricks/LTX-Video)
 - **Discussions that name it:** [1](https://github.com/Lightricks/LTX-Video/issues/4) · [2](https://github.com/Lightricks/LTX-Video/issues/162) · [3](https://github.com/Lightricks/LTX-Video/issues/173)
@@ -240,8 +246,10 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Two-expert MoE video DiT (high-noise then low-noise) plus UMT5-XXL encoder; experts load one at a time.
 - **Good at:** Strongest open prompt following and motion at 480p-720p; huge LoRA and ComfyUI ecosystem.
 - **Weak at:** Slow; needs expert swapping to fit; 5s clips.
+- **What people say:** Users ask what the high-noise and low-noise expert files do, and replies say the high-noise model sets layout and motion while the low-noise model refines detail, so both are needed. Several beginners report that the GGUF files do not show up in ComfyUI, and replies point to installing the ComfyUI-GGUF node and using its GGUF loader nodes.
 - **Links:** [Hugging Face](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF) · [Repo](https://github.com/Wan-Video/Wan2.2)
 - **Family** (as declared on Hugging Face): quantized from [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/text-to-video.md#wan22-a14b-t2v-and-i2v)
+- **Discussion:** [1](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/2) · [2](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/3) · [3](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/1)
 - **Popularity:** 19,133 GitHub stars · 328 Hugging Face likes · 561,210 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44717051) · [2](https://github.com/Wan-Video/Wan2.2/issues/69)
 
@@ -270,7 +278,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **Weak at:** Slow (tens of minutes per clip without distill LoRAs on 16 GB); no audio; 480-720p and short clips; 14B at 1280x704 does not fit 24 GB without offload.
 - **What people say:** Hacker News praised the open release as an alternative to Veo 3 and pointed to Wan2GP for 6 GB cards; GitHub users report the 14B at 1280x704 does not fit 24 GB VRAM plus 32 GB RAM without offload. LightX2V 4-step LoRAs are the usual fix for speed.
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B) · [Repo](https://github.com/Wan-Video/Wan2.2) · [Paper](https://arxiv.org/abs/2503.20314) · [Home](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF)
-- **Family** (as declared on Hugging Face): others here built on it: [Wan 2.2 T2V A14B (GGUF Q4_K_M-Q8, two experts)](../generation-video-music-sound/text-to-video.md#wan-22-t2v-a14b-gguf-q4_k_m-q8-two-experts), [Wan2.2 VACE-Fun A14B](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan22-vace-fun-a14b)
+- **Family** (as declared on Hugging Face): others here built on it: [Wan2.2 T2V/I2V A14B (Q8_0 GGUF, two experts)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#wan22-t2vi2v-a14b-q8_0-gguf-two-experts), [Wan2.2 VACE-Fun A14B](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan22-vace-fun-a14b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44928997) · [2](https://github.com/Wan-Video/Wan2.2/issues/32)
 - **Popularity:** 19,133 GitHub stars · 649 Hugging Face likes · 7,537 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Wan2.2 introduces Mixture-of-Experts (MoE) architecture into the video generation diffusion model.” [source](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B)
@@ -384,7 +392,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 
 ### Pyramid Flow (SD3 and miniFLUX)
 
-**neural-model** · by community (Peking University / Kuaishou / Beijing University of Posts and Telecommunications authors) · not stated on card params · memory need unknown · runs on nvidia · licence: Stability AI Community licence (card tag stabilityai-ai-community) · released 2024-10 · superseded
+**neural-model** · by community (Peking University / Kuaishou / Beijing University of Posts and Telecommunications authors) · not stated on card params · needs about 25 GB of memory (estimate) · runs on nvidia · licence: Stability AI Community licence (card tag stabilityai-ai-community) · released 2024-10 · superseded
 
 - **What it does:** Autoregressive flow-matching video generator that does T2V and I2V, up to 10 s at 768p/24 fps (5 s at 384p); a miniFLUX variant gives 1024p images and 384p video.
 - **Good at:** Long clips from a training-efficient design; bf16 with VAE tiling and sequential CPU offload keeps memory low.

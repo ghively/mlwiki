@@ -1,6 +1,6 @@
 # Protein structure and complex prediction
 
-*Family: [Science, bio & medical](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Science, bio & medical](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-10*
 
 Predicts the 3D shape of proteins, and in newer models of whole complexes with DNA, RNA, ligands and ions, from sequence.
 
@@ -20,19 +20,19 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 |---|---|---|---|---|---|---|
 | [AlphaFold 2](#alphafold-2) | neural-model | ? | ? | nvidia | Apache-2.0 code; weights CC-BY-4.0 | maintained |
 | [AlphaFold 3](#alphafold-3) | neural-model | ? | ? | nvidia | code CC-BY-NC-SA; weights on request, non-commercial only (gated) | maintained |
+| [BioEmu-2](#bioemu-2) | neural-model | 1.2 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
 | [Boltz-2](#boltz-2) | neural-model | 8 GB | ≤16 GB | cpu, nvidia | MIT | active |
-| [Chai-1](#chai-1) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Chai-1](#chai-1) | neural-model | 1.4 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [ColabFold](#colabfold) | tool-app | 8 GB | ≤16 GB | nvidia | MIT | maintained |
 | [ESMFold2 / ESMFold2-Fast](#esmfold2--esmfold2-fast) | neural-model | 14 GB | ≤16 GB | nvidia | MIT (weights on HF) | active |
 | [Foldseek](#foldseek) | classical-method | 4 GB | ≤16 GB | cpu | GPL-3.0 | active |
 | [ImmuneBuilder (ABodyBuilder2, NanoBodyBuilder2, TCRBuilder2)](#immunebuilder-abodybuilder2-nanobodybuilder2-tcrbuilder2) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | active |
 | [MMseqs2](#mmseqs2) | classical-method | 4 GB | ≤16 GB | cpu | MIT | active |
-| [OpenFold3](#openfold3) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
+| [OpenFold3](#openfold3) | neural-model | 14.5 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Protenix](#protenix) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
 | [RoseTTAFold3 (RF3, in Foundry)](#rosettafold3-rf3-in-foundry) | neural-model | ? | ? | nvidia | see repo (not SPDX-detected) | active |
 | [Boltz-1](#boltz-1) | neural-model | 8 GB | ≤16 GB | cpu, nvidia | MIT | superseded |
 | [ESMFold (v1)](#esmfold-v1) | neural-model | 8 GB | ≤16 GB | cpu, nvidia | MIT | superseded |
-| [OmegaFold](#omegafold) | neural-model | ? | ? | cpu, nvidia | Apache-2.0 | stale |
 
 ## Entries
 
@@ -60,6 +60,16 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 - **Popularity:** 8,830 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/google-deepmind/alphafold3/issues/59) · [2](https://github.com/google-deepmind/alphafold3/issues/341) · [3](https://news.ycombinator.com/item?id=49107081)
 
+### BioEmu-2
+
+**neural-model** · by Microsoft Research · about 500M params · needs about 1.2 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: MIT · released 2026-10 · active
+
+- **What it does:** Generates ensembles of plausible all-atom 3D structures for biomolecules from their sequence or composition, covering multi-chain complexes, ligands and nucleic acids. It is the second version of the BioEmu line, which is already listed in this catalog.
+- **Good at:** Sampling several conformations instead of a single structure, and optional distance-based guidance.
+- **Weak at:** Not intended for binding affinity or free-energy values, or for de novo small-molecule design. The checkpoint is labelled preview.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/microsoft/bioemu2) · [Repo](https://github.com/microsoft/bioemu2) · [Home](https://huggingface.co/microsoft/bioemu2)
+
 ### Boltz-2
 
 **neural-model** · by MIT / Recursion · not stated params · needs about 8 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2025-06 · active
@@ -76,7 +86,7 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 
 ### Chai-1
 
-**neural-model** · by Chai Discovery · not stated params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2024-09 · maintained
+**neural-model** · by Chai Discovery · not stated params · needs about 1.4 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2024-09 · maintained
 
 - **What it does:** Multimodal structure predictor for proteins, nucleic acids and ligands that can run with or without MSAs and accepts restraints.
 - **Good at:** Complex prediction with optional restraints, runs single-sequence
@@ -153,7 +163,7 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 
 ### OpenFold3
 
-**neural-model** · by OpenFold consortium (AlQuraishi lab) · not stated params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-06 · active
+**neural-model** · by OpenFold consortium (AlQuraishi lab) · not stated params · needs about 14.5 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-06 · active
 
 - **What it does:** Open reproduction of the AlphaFold3 architecture and training for proteins, nucleic acids and ligands, with a low-memory inference mode.
 - **Good at:** Fully permissive AF3-style modelling, training and fine-tuning on your own data
@@ -212,17 +222,6 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 - **Research note (no link, unverified):** Still the default 'does my designed sequence fold' check in many design pipelines because it needs no database. The original repo is archived and weights now live under the biohub namespace.
 - **Links:** [Hugging Face](https://huggingface.co/biohub/esmfold_v1) · [Repo](https://github.com/Biohub/esm-archive)
 - **Popularity:** 4,175 GitHub stars · 59 Hugging Face likes · 290,075 recent downloads · licence on record: mit
-
-### OmegaFold
-
-**neural-model** · by Helixon · not stated params · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released 2022 · stale
-
-- **What it does:** MSA-free single-sequence structure predictor.
-- **Good at:** Orphan proteins with few homologues, quick runs
-- **Weak at:** No updates since 2022; overtaken by ESMFold2 and Boltz
-- **Research note (no link, unverified):** Last repo activity is December 2022.
-- **Links:** [Repo](https://github.com/HeliXonProtein/OmegaFold)
-- **Popularity:** 628 GitHub stars · licence on record: Apache-2.0
 
 ## Where to watch
 

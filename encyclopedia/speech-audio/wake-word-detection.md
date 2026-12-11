@@ -1,6 +1,6 @@
 # Wake word detection
 
-*Family: [Speech & audio](README.md) · 11 entries · maturity: mature · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
 
 Listens continuously for a trigger phrase such as Okay Nabu using very little CPU, then wakes the rest of the voice pipeline.
 
@@ -28,7 +28,6 @@ No open engine matches Porcupine's out-of-box quality for non-English custom wor
 | [Porcupine](#porcupine) | library | 1 MB | ≤16 GB | mcu, phone, browser, cpu | Apache-2.0 repository, but the SDK will not run without a Picovoice AccessKey; free tier ended 2026-06-30 | maintained |
 | [sherpa-onnx keyword spotting (as wake word)](#sherpa-onnx-keyword-spotting-as-wake-word) | library | 50 MB | ≤16 GB | cpu, phone, npu, mcu | Apache-2.0 | active |
 | [wyoming-openwakeword](#wyoming-openwakeword) | tool-app | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
-| [Mycroft Precise](#mycroft-precise) | neural-model | 10 MB | ≤16 GB | cpu, phone | Apache-2.0 | stale |
 
 ## Entries
 
@@ -160,17 +159,6 @@ No open engine matches Porcupine's out-of-box quality for non-English custom wor
 - **Discussion:** [1](https://community.home-assistant.io/t/how-can-i-use-a-custom-openwakeword-model-with-home-assistant-voice-preview-edition/1019895)
 - **Popularity:** 210 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/rhasspy/wyoming-openwakeword/issues/21) · [2](https://github.com/rhasspy/wyoming-openwakeword/issues/24) · [3](https://github.com/rhasspy/wyoming-openwakeword/issues/13) · [4](https://github.com/rhasspy/wyoming-openwakeword/issues/1) · [5](https://github.com/rhasspy/wyoming-openwakeword/pull/27)
-
-### Mycroft Precise
-
-**neural-model** · by Mycroft AI (community) · small GRU params · needs about 10 MB of memory (estimate) · runs on cpu, phone · licence: Apache-2.0 · released 2018 · stale
-
-- **What it does:** A GRU-based wake-word listener trained from recordings; last pushed in November 2023.
-- **Good at:** Historic Linux and Raspberry Pi wake-word option.
-- **Weak at:** Unmaintained; needs hundreds of recordings to train.
-- **Research note (no link, unverified):** Listed in guides as legacy.
-- **Links:** [Repo](https://github.com/MycroftAI/mycroft-precise)
-- **Popularity:** 965 GitHub stars · licence on record: Apache-2.0
 
 ## Where to watch
 

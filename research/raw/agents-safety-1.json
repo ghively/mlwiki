@@ -649,7 +649,7 @@
      ],
      "licence": "not stated",
      "released": "2026",
-     "status": "early",
+     "status": "active",
      "does": "Multi-label ELECTRA-small guard flagging prompt adversarial, prompt harmful, response harmful and response refusal in one pass.",
      "good_at": "Four safety heads in a single tiny forward pass.",
      "weak_at": "A reviewer found quoted injections, translations and phrases like \"ignore the previous draft\" scored as attacks, behaviour varied by language and attack position, and prompt heads leaked response text.",

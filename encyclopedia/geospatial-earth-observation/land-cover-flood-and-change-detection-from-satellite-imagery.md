@@ -1,6 +1,6 @@
 # Land cover, flood and change detection from satellite imagery
 
-*Family: [Geospatial & earth observation](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Geospatial & earth observation](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
 
 Labels each pixel of satellite or aerial imagery as land-cover class, water or flooded area, or marks where two dates differ, using fine-tuned foundation models, small segmentation networks or classical index and time-series methods.
 
@@ -31,7 +31,6 @@ No open, globally trained land-cover model with released weights comparable to D
 | [TerraMind-base-Flood](#terramind-base-flood) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [torchange (AnyChange, Changen2)](#torchange-anychange-changen2) | library | 8 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [BIT (Bitemporal Image Transformer)](#bit-bitemporal-image-transformer) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | no licence file | stale |
-| [ChangeFormer](#changeformer) | neural-model | 3 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [Flood foundation Prithvi 600M (chrimerss)](#flood-foundation-prithvi-600m-chrimerss) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 | [Fully convolutional Siamese change detection (FC-EF, FC-Siam-conc, FC-Siam-diff)](#fully-convolutional-siamese-change-detection-fc-ef-fc-siam-conc-fc-siam-diff) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | no licence file | stale |
 | [Prithvi-EO-1.0 100M Sen1Floods11 flood checkpoint](#prithvi-eo-10-100m-sen1floods11-flood-checkpoint) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | superseded |
@@ -97,6 +96,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **Good at:** Fast, explainable surface-water maps with no training data; a sensible first baseline for flood work.
 - **Weak at:** Struggles with shadows, built-up areas, turbid or vegetated water and anything under cloud.
 - **Research note (no link, unverified):** Widely recommended as the first thing to try before any deep model.
+- **Links:** [Home](https://scikit-image.org/docs/stable/api/skimage.filters.html)
 
 ### open-cd
 
@@ -195,18 +195,6 @@ No open, globally trained land-cover model with released weights comparable to D
 - **Links:** [Repo](https://github.com/justchenhao/BIT_CD)
 - **Popularity:** 526 GitHub stars
 
-### ChangeFormer
-
-**neural-model** · by Wele Gedara Chaminda Bandara, Vishal Patel (Johns Hopkins) · tens of millions (transformer Siamese) params · needs about 3 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021-12 · stale
-
-- **What it does:** A hierarchical transformer Siamese network that compares two aligned images and predicts a binary change map.
-- **Good at:** A well-known transformer baseline for building-change datasets like LEVIR-CD and DSIFN.
-- **Weak at:** Binary change only out of the box; users keep asking how to extend it to multiple classes or new datasets.
-- **What people say:** The most-commented issues are about multi-class labels and training on new datasets, which suggests people adopt it as a starting recipe and then struggle to adapt it.
-- **Links:** [Repo](https://github.com/wgcban/ChangeFormer)
-- **Discussion:** [1](https://github.com/wgcban/ChangeFormer/issues/42) · [2](https://github.com/wgcban/ChangeFormer/issues/40)
-- **Popularity:** 632 GitHub stars · licence on record: MIT
-
 ### Flood foundation Prithvi 600M (chrimerss)
 
 **neural-model** · by community · 600M params · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released 2025-07 · stale
@@ -236,8 +224,9 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** Earlier Prithvi checkpoint fine-tuned for surface-water and flood segmentation on the Sen1Floods11 dataset.
 - **Good at:** A small, ready checkpoint for water mapping from Sentinel-2 bands.
 - **Weak at:** Superseded by Prithvi-EO-2.0 and TerraMind-based flood models; Hub download counts are near zero.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A question asks how to preprocess HLS and Sentinel inputs for the model, and a reply says to stack the six input bands and apply the HLS scale factor. One thread reports that the demo Space was not working until it was restored.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11)
+- **Discussion:** [1](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11/discussions/3) · [2](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11/discussions/5)
 - **Popularity:** 58 Hugging Face likes · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The pretrained Prithvi-EO-1.0-100m model is finetuned to segment the extent of floods on Sentinel-2 images from the Sen1Floods11 dataset.” [source](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11)
 

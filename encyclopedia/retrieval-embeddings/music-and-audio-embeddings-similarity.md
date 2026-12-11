@@ -33,7 +33,7 @@ No permissively licensed (Apache/MIT) music-specific encoder at MERT/MuQ quality
 | [MERT v1 (95M / 330M)](#mert-v1-95m--330m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-4.0 (non-commercial) | maintained |
 | [MERT v2 (30s and FullSong)](#mert-v2-30s-and-fullsong) | neural-model | 1.4 GB | ≤16 GB | nvidia, apple, cpu | CC-BY-NC-4.0 (non-commercial) | active |
 | [MuQ (large-msd-iter)](#muq-large-msd-iter) | neural-model | 0.8 GB | ≤16 GB | nvidia, cpu, apple | weights CC-BY-NC-4.0, code MIT | maintained |
-| [MuQ-MuLan-large](#muq-mulan-large) | neural-model | ? | ? | nvidia, cpu, apple | CC-BY-NC-4.0 (non-commercial) | maintained |
+| [MuQ-MuLan-large](#muq-mulan-large) | neural-model | 3.2 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-NC-4.0 (non-commercial) | maintained |
 | [Olaf](#olaf) | library | 50 MB | ≤16 GB | cpu, mcu, browser, phone | AGPL-3.0 (README warns about patents on the underlying technique) | maintained |
 | [OpenL3](#openl3) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [PANNs (CNN14 and friends)](#panns-cnn14-and-friends) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, phone | MIT | stale |
@@ -235,7 +235,7 @@ No permissively licensed (Apache/MIT) music-specific encoder at MERT/MuQ quality
 
 ### MuQ-MuLan-large
 
-**neural-model** · by Tencent AI Lab (OpenMuQ) · large (not stated on the card) params · memory need unknown · runs on nvidia, cpu, apple · licence: CC-BY-NC-4.0 (non-commercial) · released 2025-01 · maintained
+**neural-model** · by Tencent AI Lab (OpenMuQ) · large (not stated on the card) params · needs about 3.2 GB of memory (estimate) · runs on nvidia, cpu, apple · licence: CC-BY-NC-4.0 (non-commercial) · released 2025-01 · maintained
 
 - **What it does:** A joint music-text embedding (MuLan-style) built on MuQ, so you can search songs with text prompts in English or Chinese.
 - **Good at:** Text-to-music retrieval and conditioning for music generators (DiffRhythm and others use it).

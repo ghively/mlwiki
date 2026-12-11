@@ -180,7 +180,9 @@ The filters are not missing; what is missing is an honest, shared, open comparis
 - **What it does:** Madgwick/Mahony-style sensor fusion in MicroPython for pyboard and ESP boards. Last push Aug 2020.
 - **Good at:** Yaw/pitch/roll from MicroPython without writing C.
 - **Weak at:** Slow on small MCUs; no recent updates.
+- **What people say:** One thread asks how to replace the pyboard timing calls in the fusion code so it runs under plain Python 2.7.
 - **Links:** [Repo](https://github.com/micropython-IMU/micropython-fusion)
+- **Discussion:** [1](https://stackoverflow.com/questions/33685441)
 - **Popularity:** 344 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/micropython-IMU/micropython-fusion/issues/5) · [2](https://github.com/micropython-IMU/micropython-fusion/issues/1) · [3](https://github.com/micropython-IMU/micropython-fusion/issues/12) · [4](https://github.com/micropython-IMU/micropython-fusion/issues/2) · [5](https://github.com/micropython-IMU/micropython-fusion/issues/11)
 

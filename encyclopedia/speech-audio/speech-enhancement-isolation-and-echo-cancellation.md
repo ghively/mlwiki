@@ -1,6 +1,6 @@
 # Speech enhancement, isolation and echo cancellation
 
-*Family: [Speech & audio](README.md) · 21 entries · maturity: mature · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 21 entries · maturity: mature · researched 2026-12-10*
 
 Cleans up speech audio by removing background noise, reverberation and speaker-playback echo, or by pulling one voice or sound out of a mixture.
 
@@ -24,6 +24,8 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 | [Easy Effects, NoiseTorch and noise-suppression-for-voice (RNNoise wrappers)](#easy-effects-noisetorch-and-noise-suppression-for-voice-rnnoise-wrappers) | tool-app | 50 MB | ≤16 GB | cpu | GPL-3.0 (Easy Effects, noise-suppression-for-voice); NoiseTorch see repo | active |
 | [GTCRN](#gtcrn) | neural-model | 10 MB | ≤16 GB | cpu, phone, mcu, npu | MIT | maintained |
 | [Intel OpenVINO AI plugins for Audacity](#intel-openvino-ai-plugins-for-audacity) | tool-app | 2 GB | ≤16 GB | cpu, nvidia, npu | GPL-3.0 | active |
+| [Inworld Voice Isolator](#inworld-voice-isolator) | neural-model | 0.6 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | active |
+| [Inworld Voice Isolator (v1 and realtime)](#inworld-voice-isolator-v1-and-realtime) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [LocalVQE](#localvqe) | neural-model | 50 MB | ≤16 GB | cpu, phone | Apache-2.0 | active |
 | [MP-SENet](#mp-senet) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [noisereduce (spectral gating)](#noisereduce-spectral-gating) | classical-method | 50 MB | ≤16 GB | cpu | MIT | maintained |
@@ -36,9 +38,7 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 | [WebRTC audio processing (AEC3, noise suppression, AGC)](#webrtc-audio-processing-aec3-noise-suppression-agc) | classical-method | 10 MB | ≤16 GB | cpu, phone, browser | BSD-3-Clause | maintained |
 | [WeSep (target speaker extraction)](#wesep-target-speaker-extraction) | library | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Demucs denoiser (facebookresearch/denoiser)](#demucs-denoiser-facebookresearchdenoiser) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0 (non-commercial) | stale |
-| [DTLN and DTLN-aec](#dtln-and-dtln-aec) | neural-model | 50 MB | ≤16 GB | cpu, phone, mcu | MIT | stale |
 | [Resemble Enhance](#resemble-enhance) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [VoiceFixer](#voicefixer) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 
 ## Entries
 
@@ -118,6 +118,28 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49486081)
 - **Popularity:** 2,178 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42776580) · [2](https://github.com/intel/openvino-plugins-ai-audacity/issues/1) · [3](https://github.com/intel/openvino-plugins-ai-audacity/issues/8) · [4](https://github.com/intel/openvino-plugins-ai-audacity/issues/200) · [5](https://github.com/intel/openvino-plugins-ai-audacity/issues/236)
+
+### Inworld Voice Isolator
+
+**neural-model** · by Inworld AI · 64M and 58M params · needs about 0.6 GB of memory (estimate) · runs on nvidia, cpu, apple · licence: Apache-2.0 · released 2026-11 · active
+
+- **What it does:** Two 48 kHz voice isolation models with one architecture: an offline model for recordings and a causal realtime model with 20 ms of look-ahead for live audio. Each separates the voice from background noise.
+- **Good at:** Cleaning recorded speech before publication and running on live calls or streams through the realtime variant, with CUDA, Apple Metal and CPU devices listed in the repository.
+- **Weak at:** It is not a speaker selector and not a restoration model, according to the model card. Restoration is described as planned for a later version.
+- **What people say:** One thread reports that v1 leaves much of the room echo behind on reverberant audio, and the maintainers say dereverberation will be handled by a separate restoration model. Users report very slow runs on Windows, which a maintainer traces to a CPU-only PyTorch install, and one user says reinstalling a CUDA build fixed it.
+- **Links:** [Hugging Face](https://huggingface.co/inworld/voice-isolator)
+- **Discussion:** [1](https://huggingface.co/inworld/voice-isolator/discussions/3) · [2](https://huggingface.co/inworld/voice-isolator/discussions/1)
+
+### Inworld Voice Isolator (v1 and realtime)
+
+**neural-model** · by Inworld AI · 64M offline model; 58M realtime model params · needs about 0.2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · active
+
+- **What it does:** Voice isolation model for 48 kHz speech recordings and live audio. The offline model works on whole recordings; the realtime model is causal with 20 ms of look-ahead for streams. Both separate the voice from background noise.
+- **Good at:** Keeping the speaker's voice intact while removing noise, and giving a residual signal that can be used for vocal and music separation, according to the model card.
+- **Weak at:** Built for speech. The card does not claim general sound separation.
+- **What people say:** One thread reports that v1 leaves much of the room echo behind on reverberant audio, and the maintainers say dereverberation will be handled by a separate restoration model. Users report very slow runs on Windows, which a maintainer traces to a CPU-only PyTorch install, and one user says reinstalling a CUDA build fixed it.
+- **Links:** [Hugging Face](https://huggingface.co/inworld/voice-isolator)
+- **Discussion:** [1](https://huggingface.co/inworld/voice-isolator/discussions/3) · [2](https://huggingface.co/inworld/voice-isolator/discussions/1)
 
 ### LocalVQE
 
@@ -266,17 +288,6 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 - **Popularity:** 1,893 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “The proposed model is based on an encoder-decoder architecture with skip-connections.” [source](https://github.com/facebookresearch/denoiser)
 
-### DTLN and DTLN-aec
-
-**neural-model** · by Nils Westhausen (community) · 1.8M-10.4M params · needs about 50 MB of memory (estimate) · runs on cpu, phone, mcu · licence: MIT · released 2020 · stale
-
-- **What it does:** Dual-signal transformation LSTM network for 16 kHz real-time noise suppression, with a separate echo-cancellation version in three sizes shipped as TFLite and ONNX.
-- **Good at:** Small enough for embedded and mobile CPU use; open echo-cancelling weights.
-- **Weak at:** Repos have been idle since 2022-2023; 16 kHz only; quality behind newer models.
-- **Research note (no link, unverified):** Still the open AEC reference that newer Core ML and ONNX conversions cite.
-- **Links:** [Repo](https://github.com/breizhn/DTLN-aec) · [Paper](https://arxiv.org/abs/2010.14337)
-- **Popularity:** 396 GitHub stars · licence on record: MIT
-
 ### Resemble Enhance
 
 **neural-model** · by Resemble AI · n/a (denoiser plus enhancer) params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2023-12 · stale
@@ -290,17 +301,6 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 - **Popularity:** 2,520 GitHub stars · 203 Hugging Face likes · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Resemble Enhance is an AI-powered tool that aims to improve the overall quality of speech by performing denoising and enhancement.” “It consists of two modules: a denoiser, which separates speech from a noisy audio, and an enhancer, which further boosts the perceptual audio quality by restoring audio distortions and extending the audio bandwidth.” [source](https://huggingface.co/ResembleAI/resemble-enhance)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It consists of two modules: a denoiser, which separates speech from a noisy audio, and an enhancer, which further boosts the perceptual audio quality by restoring audio distortions and extending the audio bandwidth.” [source](https://huggingface.co/ResembleAI/resemble-enhance)
-
-### VoiceFixer
-
-**neural-model** · by Haohe Liu · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021 · stale
-
-- **What it does:** General speech restoration that handles noise, reverberation, low resolution and clipping at once.
-- **Good at:** Single model for several degradations including old, band-limited recordings.
-- **Weak at:** 44.1 kHz vocoder gives a slightly synthetic voice; development paused.
-- **Research note (no link, unverified):** Mentioned alongside Resemble Enhance as the older generative option.
-- **Links:** [Repo](https://github.com/haoheliu/voicefixer)
-- **Popularity:** 1,409 GitHub stars · licence on record: MIT
 
 ## Where to watch
 

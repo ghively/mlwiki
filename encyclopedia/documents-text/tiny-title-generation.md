@@ -1,6 +1,6 @@
 # Tiny title generation
 
-*Family: [Documents & text](README.md) · 12 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 11 entries · maturity: mature · researched 2026-12-02*
 
 Creates a short title or label (often three to eight words) for a chat, document, tab group or article using a very small seq2seq or LLM model or a classical heuristic.
 
@@ -20,7 +20,7 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 |---|---|---|---|---|---|---|
 | [Chat-Titles-230M](#chat-titles-230m) | neural-model | 0.3 GB | ≤16 GB | cpu, phone, nvidia, apple | Apache-2.0 declared on the fine-tune; base LFM2.5 licence is listed as other | active |
 | [Extractive and heuristic titling (first-line truncation, KeyBERT, YAKE, c-TF-IDF)](#extractive-and-heuristic-titling-first-line-truncation-keybert-yake-c-tf-idf) | classical-method | 50 MB | ≤16 GB | cpu, mcu, browser | varies by library | active |
-| [LFM2.5-230M OpenCode Title Generator](#lfm25-230m-opencode-title-generator) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | other (see card) | early |
+| [LFM2.5-230M OpenCode Title Generator](#lfm25-230m-opencode-title-generator) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | other (see card) | active |
 | [Mozilla smart-tab-topic](#mozilla-smart-tab-topic) | neural-model | 0.2 GB | ≤16 GB | browser, cpu, phone | MPL-2.0 | active |
 | [Open WebUI task model (chat titles and tags)](#open-webui-task-model-chat-titles-and-tags) | tool-app | 0.5 GB | ≤16 GB | cpu, nvidia, apple, amd | custom open licence (GitHub reports no single SPDX id) | active |
 | [openwebui-title-generator-270m](#openwebui-title-generator-270m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | Gemma terms | maintained |
@@ -29,7 +29,6 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 | [dafilab chat-title-generator](#dafilab-chat-title-generator) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | stale |
 | [Multilingual title and headline generators (sonoisa, gsarti it5, UBC-NLP AraT5)](#multilingual-title-and-headline-generators-sonoisa-gsarti-it5-ubc-nlp-arat5) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-SA-4.0 (Japanese), Apache-2.0 (it5), mixed others | stale |
 | [Summarization-based headline models (PEGASUS-XSum, BART-XSum, Falconsai text_summarization)](#summarization-based-headline-models-pegasus-xsum-bart-xsum-falconsai-text_summarization) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT (bart-large-xsum), Apache-2.0 (Falconsai), pegasus-xsum undeclared | stale |
-| [T5 article and abstract title generators](#t5-article-and-abstract-title-generators) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple, browser | mixed: MIT (czearing), Apache-2.0 (Callidior), many undeclared | stale |
 
 ## Entries
 
@@ -60,7 +59,7 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 
 ### LFM2.5-230M OpenCode Title Generator
 
-**neural-model** · by kth8 (community) · 230M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: other (see card) · released 2026-09 · early
+**neural-model** · by kth8 (community) · 230M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: other (see card) · released 2026-09 · active
 
 - **What it does:** 230M Liquid LFM2.5 fine-tune for generating session titles in the OpenCode coding agent, with GGUF builds.
 - **Good at:** Tiny task-specific title writer.
@@ -168,17 +167,6 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 - **Research note (no link, unverified):** PEGASUS-XSum has about ninety thousand downloads, so it is still a standard reference model.
 - **Links:** [Hugging Face](https://huggingface.co/google/pegasus-xsum)
 - **Popularity:** 227 Hugging Face likes · 90,986 recent downloads
-
-### T5 article and abstract title generators
-
-**neural-model** · by community (fabiochiu, czearing, Callidior, pbmstrk and others) · 60M to 770M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: mixed: MIT (czearing), Apache-2.0 (Callidior), many undeclared · released 2022-05 · stale
-
-- **What it does:** T5 and BERT2BERT models trained on Medium article titles, arXiv abstracts and news to propose a title from text.
-- **Good at:** Established small baselines for article-style titles; t5-small variants run anywhere.
-- **Weak at:** Not chat-oriented; training licences unclear; no updates since 2022 to 2023.
-- **Research note (no link, unverified):** The Medium-trained t5-base and t5-small versions each have about ten likes and several hundred downloads, so they are used as starting points.
-- **Links:** [Hugging Face](https://huggingface.co/fabiochiu/t5-small-medium-title-generation)
-- **Popularity:** 10 Hugging Face likes · 193 recent downloads
 
 ## Where to watch
 

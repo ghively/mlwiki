@@ -49,11 +49,15 @@
      "does": "Qwen2.5-32B-based medical reasoning LLM with patient-simulation RL training.",
      "good_at": "Medical reasoning and consultation-style dialogue; Q4_K_M 19.9 GB (bartowski).",
      "weak_at": "Large for 24 GB GPUs with long context; weaker outside medicine.",
-     "people_say": "no thread read",
+     "people_say": "One thread reports irrelevant output after deployment, which the authors attribute to a wrong chat-template concatenation. Users ask which prompt format and sampling parameters to use.",
      "links": {
       "hf": "https://huggingface.co/baichuan-inc/Baichuan-M2-32B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/baichuan-inc/Baichuan-M2-32B/discussions/1",
+      "https://huggingface.co/baichuan-inc/Baichuan-M2-32B/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "II-Medical-32B-Preview (Q4_K_M)",
@@ -134,11 +138,17 @@
      "does": "Qwen2.5-VL-32B-based generalist medical multimodal model.",
      "good_at": "Medical VQA and report generation across radiology, pathology and more; Q4_K_M 19.9 GB plus 0.7-1.4 GB mmproj.",
      "weak_at": "Q8 is 34.8 GB so only Q4-Q5 fit; general vision tasks are secondary.",
-     "people_say": "no thread read",
+     "people_say": "Users reported missing preprocessor and vocab files, which the authors later uploaded. One thread reports the 32B weights failing to load with a safetensors header error, and others ask for fine-tuning scripts and why the smaller model scores higher on medical report benchmarks.",
      "links": {
       "hf": "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/2",
+      "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/5",
+      "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/1",
+      "https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

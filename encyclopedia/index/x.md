@@ -1,6 +1,6 @@
 # X
 
-52 entries. [All letters](../INDEX.md) · [families](../README.md)
+57 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [X-AnyLabeling](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#x-anylabeling) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
 - [X-AnyLabeling](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#x-anylabeling) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
@@ -18,6 +18,7 @@
 - [Xenova SponsorBlock text classifiers](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#xenova-sponsorblock-text-classifiers) — Media segment markers (intros, credits, ads)
 - [XFeat](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#xfeat) — Classic feature detection and image processing (OpenCV)
 - [XFeat (accelerated features)](../vision/feature-matching.md#xfeat-accelerated-features) — Feature matching
+- [xFormers](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#xformers) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [XGBoost](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#xgboost) — Gradient-boosted trees for tables
 - [XGBoost ranking (rank:ndcg, rank:pairwise, rank:map)](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#xgboost-ranking-rankndcg-rankpairwise-rankmap) — Learning-to-rank and personalised reranking
 - [XGBSE (XGBoost Survival Embeddings)](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#xgbse-xgboost-survival-embeddings) — Survival analysis and time-to-event models (lifelines, scikit-survival)
@@ -26,6 +27,8 @@
 - [XGrammar](../documents-text/schema-driven-structured-information-extraction.md#xgrammar) — Schema-driven structured information extraction
 - [Xiaomi-Lens-0 (4B)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#xiaomi-lens-0-4b) — Promptable segmentation (cut out by click or text)
 - [Xiaomi-OCR-0](../documents-text/document-ocr-and-parsing-small-vlms.md#xiaomi-ocr-0) — Document OCR and parsing (small VLMs)
+- [Xiaomi-Robotics-0 (LIBERO checkpoint)](../robotics-games-simulation/robot-vision-language-action-policies.md#xiaomi-robotics-0-libero-checkpoint) — Robot vision-language-action policies
+- [Xinference (Xorbits Inference)](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#xinference-xorbits-inference) — Self-hosted model servers with built-in galleries
 - [xinsir SDXL controlnets (openpose, canny, depth, tile)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#xinsir-sdxl-controlnets-openpose-canny-depth-tile) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [XiYanSQL-QwenCoder (3B, 7B, 14B)](../documents-text/text-to-sql.md#xiyansql-qwencoder-3b-7b-14b) — Text-to-SQL
 - [xLAM-2 (1B, 3B, 8B function-calling)](../agents-safety/tool-function-calling-small-llms.md#xlam-2-1b-3b-8b-function-calling) — Tool / function calling small LLMs
@@ -42,6 +45,7 @@
 - [XLS-R and w2v-BERT 2.0 (pretrained encoders)](../speech-audio/low-resource-and-dialect-speech-recognition.md#xls-r-and-w2v-bert-20-pretrained-encoders) — Low-resource and dialect speech recognition
 - [XLSR (Qualcomm AI Hub)](../tiny-tinyml-on-device/tiny-super-resolution.md#xlsr-qualcomm-ai-hub) — Tiny super-resolution
 - [xLSTM](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#xlstm) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [xmcp](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#xmcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [XMem](../vision/video-object-segmentation-and-promptable-tracking.md#xmem) — Video object segmentation and promptable tracking
 - [xournalpp_htr and OnlineHTR](../documents-text/handwriting-recognition.md#xournalpp_htr-and-onlinehtr) — Handwriting recognition
 - [XProvence (xprovence-reranker-bgem3-v2)](../documents-text/prompt-compression-and-context-pruning.md#xprovence-xprovence-reranker-bgem3-v2) — Prompt compression and context pruning
@@ -53,4 +57,5 @@
 - [XTC sampler (Exclude Top Choices)](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#xtc-sampler-exclude-top-choices) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
 - [XTTS-v2](../speech-audio/voice-cloning-and-expressive-speech.md#xtts-v2) — Voice cloning and expressive speech
 - [XTTS-v2](../tiny-tinyml-on-device/tiny-text-to-speech.md#xtts-v2) — Tiny text-to-speech
+- [XTuner](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#xtuner) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [xVerify (0.5B to 32B)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#xverify-05b-to-32b) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)

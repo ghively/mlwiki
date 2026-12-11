@@ -1,0 +1,95 @@
+{
+ "chunk": "fresh-generation--image--3d---animation-2",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)",
+   "entries": [
+    {
+     "name": "Krea 2 Turbo OpenPose ControlNet LoRA",
+     "org": "thedeoxen",
+     "kind": "neural-model",
+     "params": "LoRA file on a Krea 2 Turbo base",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the adapter; the Krea 2 base model has its own Krea 2 Community License",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A LoRA that makes Krea 2 Turbo follow an OpenPose or DWPose skeleton image. The body pose comes from the control image and the appearance, outfit and style come from the prompt.",
+     "good_at": "Keeping a body pose from a skeleton image while the prompt sets appearance and scene.",
+     "weak_at": "The card says it was trained mainly on humans. It is a plain pose control LoRA, not a reference plus pose model.",
+     "people_say": "One user reports that the LoRA did not change the pose when used with ComfyUI's native nodes, and a reply suggests the workflow file the author posted.",
+     "links": {
+      "hf": "https://huggingface.co/thedeoxen/Krea-2-pose-controlnet"
+     },
+     "community_links": [
+      "https://huggingface.co/thedeoxen/Krea-2-pose-controlnet/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Krea 2 Depth ControlNet-LoRA",
+     "org": "Patil",
+     "kind": "neural-model",
+     "params": "LoRA (862 MB file) on Krea-2-Raw, also works on Krea-2-Turbo",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Krea 2 Community License (adapter card lists licence type other)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Extracts a depth image from an input image and generates a new image with the same 3D structure and composition, with new content and style set by the prompt.",
+     "good_at": "Keeping the layout and depth structure of a source image while changing its content and style.",
+     "weak_at": "Inherits the base model licence terms. The card's setup route goes through a third-party ComfyUI node guide.",
+     "people_say": "Users ask for training details and the training code. The author says the training script has issues that are being fixed, and that a LoRA ControlNet will not match a full ControlNet. One user on NVFP4 models reports that the output follows the depth map but not the pose.",
+     "links": {
+      "hf": "https://huggingface.co/Patil/Krea-2-depth-controlnet"
+     },
+     "community_links": [
+      "https://huggingface.co/Patil/Krea-2-depth-controlnet/discussions/3",
+      "https://huggingface.co/Patil/Krea-2-depth-controlnet/discussions/4",
+      "https://huggingface.co/Patil/Krea-2-depth-controlnet/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Subject-driven and multi-reference image generation (UNO, USO, DreamO)",
+   "entries": [
+    {
+     "name": "FLUX.2 klein 9B Consistency LoRA",
+     "org": "dx8152",
+     "kind": "neural-model",
+     "params": "LoRA on the 9B FLUX.2 klein base (about 0.33 GB file)",
+     "footprint_gb": 12,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the LoRA; the FLUX.2 klein 9B base uses the FLUX Non-Commercial License",
+     "released": "2026-03",
+     "status": "active",
+     "does": "A LoRA for FLUX.2 klein 9B that improves consistency of a subject's appearance across generations and edits, without extra trigger words.",
+     "good_at": "Keeping a subject consistent in edit and generation workflows without prompt cue words.",
+     "weak_at": "The maker's notes list earlier issues with colour cast and oversaturation that a later version addressed. Check the base model licence before commercial use.",
+     "people_say": "One thread asks whether the LoRA works with the -kv variant; the author says it is incompatible, though another user reports it works for them. Users ask for a 4B version or the dataset and settings, and one reports that text and labels on product packaging are not preserved, which a reply attributes to the model encoding text as an image.",
+     "links": {
+      "hf": "https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency"
+     },
+     "community_links": [
+      "https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency/discussions/3",
+      "https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency/discussions/10",
+      "https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency/discussions/11"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

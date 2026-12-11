@@ -1,6 +1,6 @@
 # Coreference resolution
 
-*Family: [Documents & text](README.md) · 8 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 7 entries · maturity: moving-fast · researched 2026-12-02*
 
 Finds all the mentions in a text that refer to the same entity, such as linking he, the CEO and Smith to one person.
 
@@ -25,7 +25,6 @@ No small open multilingual coreference model that is both maintained and commerc
 | [LingMess coref](#lingmess-coref) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [Maverick](#maverick) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0 in README text; badge says CC-BY-NC-4.0 (non-commercial either way) | maintained |
 | [spacy-experimental coref (CoreferenceResolver + SpanResolver)](#spacy-experimental-coref-coreferenceresolver--spanresolver) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
-| [neuralcoref](#neuralcoref) | neural-model | 0.5 GB | ≤16 GB | cpu | MIT | superseded |
 
 ## Entries
 
@@ -114,19 +113,6 @@ No small open multilingual coreference model that is both maintained and commerc
 - **Links:** [Repo](https://github.com/explosion/spacy-experimental)
 - **Popularity:** 104 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/explosion/spacy-experimental/pull/17)
-
-### neuralcoref
-
-**neural-model** · by Hugging Face · small params · needs about 0.5 GB of memory (estimate) · runs on cpu · licence: MIT · released 2018 · superseded
-
-- **What it does:** spaCy 2.x extension giving English coreference with a pretrained model.
-- **Good at:** Historically easy to install for spaCy 2.
-- **Weak at:** Archived; tied to old spaCy and Python; English only.
-- **Research note (no link, unverified):** Repository is archived and read-only.
-- **Links:** [Repo](https://github.com/huggingface/neuralcoref)
-- **Popularity:** 2,889 GitHub stars · licence on record: MIT
-- **How it works, from the project's page** (picked by a model, not rewritten): “NeuralCoref is a pipeline extension for spaCy 2.1+ which annotates and resolves coreference clusters using a neural network.” [source](https://github.com/huggingface/neuralcoref)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=16430016) · [2](https://news.ycombinator.com/item?id=16145914) · [3](https://github.com/huggingface/neuralcoref/issues/295) · [4](https://github.com/huggingface/neuralcoref/issues/197) · [5](https://github.com/huggingface/neuralcoref/issues/158) · [6](https://github.com/huggingface/neuralcoref/issues/260)
 
 ## Where to watch
 

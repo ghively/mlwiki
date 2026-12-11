@@ -1,6 +1,6 @@
 # Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 
-*Family: [Vision](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Vision](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-10*
 
 CLIP-style image-text encoders re-trained on a narrow domain so that search, zero-shot classification and clustering work on specialist content instead of web photos.
 
@@ -20,6 +20,7 @@ No fine-tuned open CLIP for several domains (food, art, industrial parts, retail
 |---|---|---|---|---|---|---|
 | [BioCLIP / BioCLIP 2 / BioCLIP 2.5](#bioclip--bioclip-2--bioclip-25) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, phone | MIT on model cards (repo licence listed as non-standard; check) | active |
 | [BiomedCLIP](#biomedclip) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | MIT | maintained |
+| [COLIPRI](#colipri) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | MIT (model card limits use to research) | active |
 | [CONCH / CONCH-Z](#conch--conch-z) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-ND 4.0 style research licence, gated (accept on HF) | maintained |
 | [FashionCLIP](#fashionclip) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
 | [GeoCLIP](#geoclip) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, browser | Check card | maintained |
@@ -62,6 +63,17 @@ No fine-tuned open CLIP for several domains (food, art, industrial parts, retail
 - **Popularity:** 434 Hugging Face likes · 133,405 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “BiomedCLIP is a biomedical vision-language foundation model that is pretrained on PMC-15M, a dataset of 15 million figure-caption pairs extracted from biomedical research articles in PubMed Central, using contrastive learning.” “It uses PubMedBERT as the text encoder and Vision Transformer as the image encoder, with domain-specific adaptations.” [source](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It can perform various vision-language processing (VLP) tasks such as cross-modal retrieval, image classification, and visual question answering.” [source](https://huggingface.co/microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224)
+
+### COLIPRI
+
+**neural-model** · by Microsoft Research · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT (model card limits use to research) · released 2026-01 · active
+
+- **What it does:** A 3D vision and language encoder trained on chest CT scans and their radiology reports. It supports text-prompted classification and other chest CT downstream tasks.
+- **Good at:** Joint encoding of chest CT volumes and report text for zero-shot style classification.
+- **Weak at:** The card states it is for research only and not for clinical practice. Limited to chest CT.
+- **What people say:** Users ask how to reproduce the CT-RATE retrieval results, and the maintainers describe the report-filtering steps for the validation split. A Hydra initialization conflict when the package runs inside other applications was fixed in a newer release. Users ask about report generation and probe weights, and the maintainers say neither will be released.
+- **Links:** [Hugging Face](https://huggingface.co/microsoft/colipri)
+- **Discussion:** [1](https://huggingface.co/microsoft/colipri/discussions/6) · [2](https://huggingface.co/microsoft/colipri/discussions/5) · [3](https://huggingface.co/microsoft/colipri/discussions/4) · [4](https://huggingface.co/microsoft/colipri/discussions/8)
 
 ### CONCH / CONCH-Z
 

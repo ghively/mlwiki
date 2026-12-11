@@ -1,6 +1,6 @@
 # Grapheme-to-phoneme and phonemizers
 
-*Family: [Speech & audio](README.md) · 15 entries · maturity: mature · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 14 entries · maturity: mature · researched 2026-12-02*
 
 Converts written text into phonemes (usually IPA or ARPAbet) so a TTS model or pronunciation tool can say words correctly.
 
@@ -29,7 +29,6 @@ No small, permissively licensed multilingual G2P that is context-aware (numbers,
 | [pyopenjtalk](#pyopenjtalk) | library | 0.1 GB | ≤16 GB | cpu | wrapper licence not auto-detected; wraps BSD-style Open JTalk | maintained |
 | [SpeechBrain SoundChoice G2P](#speechbrain-soundchoice-g2p) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [Charsiu multilingual G2P (byT5 tiny and small)](#charsiu-multilingual-g2p-byt5-tiny-and-small) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | MIT (repo); model cards show no licence tag | stale |
-| [DeepPhonemizer](#deepphonemizer) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [g2p-en (Kyubyong g2p)](#g2p-en-kyubyong-g2p) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | stale |
 | [gruut](#gruut) | library | 0.1 GB | ≤16 GB | cpu, phone | MIT | stale |
 | [Phonetisaurus](#phonetisaurus) | classical-method | 50 MB | ≤16 GB | cpu | BSD-3-Clause | stale |
@@ -170,19 +169,6 @@ No small, permissively licensed multilingual G2P that is context-aware (numbers,
 - **Links:** [Hugging Face](https://huggingface.co/charsiu/g2p_multilingual_byT5_tiny_16_layers_100) · [Repo](https://github.com/lingjzhu/charsiu)
 - **Discussion:** [1](https://github.com/lingjzhu/charsiu/issues/41)
 - **Popularity:** 358 GitHub stars · 4 Hugging Face likes · 13,859 recent downloads · licence on record: MIT
-
-### DeepPhonemizer
-
-**neural-model** · by Axel Springer AI (as-ideas) · trainable transformer (size depends on config) params · needs about 0.2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021-04 · stale
-
-- **What it does:** Train-your-own transformer G2P with pretrained English models; commonly used as the phonemiser in ForwardTacotron-style TTS.
-- **Good at:** Easy to train on a custom lexicon for a new language.
-- **Weak at:** No new commits since 2023; porting to ONNX or TFLite needed hand work.
-- **What people say:** Issues ask for ONNX and TFLite export instructions and about grapheme sets, indicating people want to ship it on-device.
-- **Links:** [Repo](https://github.com/axelspringer/DeepPhonemizer)
-- **Discussion:** [1](https://github.com/axelspringer/DeepPhonemizer/issues/41) · [2](https://github.com/axelspringer/DeepPhonemizer/issues/23)
-- **Popularity:** 437 GitHub stars · licence on record: MIT
-- **How it works, from the project's page** (picked by a model, not rewritten): “DeepPhonemizer is a library for grapheme to phoneme conversion based on Transformer models.” [source](https://github.com/axelspringer/DeepPhonemizer)
 
 ### g2p-en (Kyubyong g2p)
 

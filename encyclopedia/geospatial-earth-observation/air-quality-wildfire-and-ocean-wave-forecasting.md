@@ -1,6 +1,6 @@
 # Air quality, wildfire and ocean-wave forecasting
 
-*Family: [Geospatial & earth observation](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Geospatial & earth observation](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-10*
 
 Estimates future air pollution, fire danger, fire spread, smoke or wave height from model fields, sensors, camera images or satellite data.
 
@@ -18,11 +18,12 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Aurora air-pollution and ocean-wave checkpoints](#aurora-air-pollution-and-ocean-wave-checkpoints) | neural-model | ? | ? | nvidia | MIT on the Hub; repo LICENSE.txt, commercial users asked to contact Microsoft | active |
+| [Aurora air-pollution and ocean-wave checkpoints](#aurora-air-pollution-and-ocean-wave-checkpoints) | neural-model | 6.1 GB | ≤16 GB | nvidia | MIT on the Hub; repo LICENSE.txt, commercial users asked to contact Microsoft | active |
 | [Cell2Fire](#cell2fire) | classical-method | 2 GB | ≤16 GB | cpu | GPL-3.0 (README says for research use only) | maintained |
 | [cffdrs (R package)](#cffdrs-r-package) | library | 1 GB | ≤16 GB | cpu | GPL-2.0 | maintained |
 | [ELMFIRE](#elmfire) | classical-method | ? | ? | cpu | Commons Clause (source-available, no selling); a separate commercial licence exists | active |
 | [GEOS-Chem Classic](#geos-chem-classic) | classical-method | ? | ? | cpu | Open source, custom GEOS-Chem licence (GitHub lists it as other) | active |
+| [Granite geospatial ocean](#granite-geospatial-ocean) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [OceanSAR-1-wave](#oceansar-1-wave) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [Open-Meteo marine and air-quality APIs](#open-meteo-marine-and-air-quality-apis) | tool-app | ? | ? | cpu | AGPL-3.0 server; data CC BY 4.0; free API for non-commercial use, commercial needs contact | active |
 | [Prithvi-EO-2.0-300M-BurnScars](#prithvi-eo-20-300m-burnscars) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
@@ -40,7 +41,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 
 ### Aurora air-pollution and ocean-wave checkpoints
 
-**neural-model** · by Microsoft Research · 1.3B-class fine-tunes (exact counts not on the pages read) params · memory need unknown · runs on nvidia · licence: MIT on the Hub; repo LICENSE.txt, commercial users asked to contact Microsoft · released 2024-08 · active
+**neural-model** · by Microsoft Research · 1.3B-class fine-tunes (exact counts not on the pages read) params · needs about 6.1 GB of memory (estimate) · runs on nvidia · licence: MIT on the Hub; repo LICENSE.txt, commercial users asked to contact Microsoft · released 2024-08 · active
 
 - **What it does:** Fine-tuned versions of the Aurora foundation model: a 0.4 degree air-pollution model on CAMS data and a 0.25 degree wave model on HRES-WAM data, loaded through the aurora package.
 - **Good at:** Open weights for global pollution and wave fields from one codebase.
@@ -102,6 +103,16 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **Popularity:** 30 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “GEOS-Chem is a global 3-D model of atmospheric chemistry driven by meteorological input from the Goddard Earth Observing System (GEOS) of the NASA Global Modeling and Assimilation Office.” [source](https://github.com/geoschem/GCClassic)
 - **Discussions that name it:** [1](https://github.com/geoschem/GCClassic/pull/24) · [2](https://github.com/geoschem/GCClassic/pull/86) · [3](https://github.com/geoschem/GCClassic/pull/62) · [4](https://github.com/geoschem/GCClassic/issues/43)
+
+### Granite geospatial ocean
+
+**neural-model** · by IBM and STFC · unknown params · needs about 0.2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-09 · active
+
+- **What it does:** A masked-autoencoder ViT foundation model pretrained on Sentinel-3 OLCI and SLSTR ocean-colour imagery. It is meant to be fine-tuned for ocean monitoring tasks, with a published example for phytoplankton primary production.
+- **Good at:** Fine-tuning on ocean-colour imagery through the TerraTorch toolkit, using a published notebook as a starting point.
+- **Weak at:** Trained on a narrow set of ocean-colour bands, so it is not a general wave or weather forecaster.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-geospatial-ocean) · [Paper](https://arxiv.org/abs/2509.21273) · [Home](https://huggingface.co/ibm-granite/granite-geospatial-ocean)
 
 ### OceanSAR-1-wave
 
@@ -182,6 +193,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **Good at:** Trivial to run on any device, widely used on public air-quality maps.
 - **Weak at:** Calibrated for US conditions and one sensor family; high-smoke episodes need the extended form.
 - **Research note (no link, unverified):** Described from the published method.
+- **Links:** [Home](https://www.epa.gov/air-sensor-toolbox/)
 
 ### wavespectra
 

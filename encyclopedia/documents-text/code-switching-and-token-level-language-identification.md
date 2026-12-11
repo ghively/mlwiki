@@ -35,6 +35,7 @@ No maintained open token-level code-switch tagger package for common pairs (Hing
 - **Good at:** Extremely small and fast; the default document-level ID in many data pipelines.
 - **Weak at:** No span or token-level output; limited to 176 languages.
 - **Research note (no link, unverified):** GlotLID positions itself as the wider-coverage successor.
+- **Links:** [Home](https://fasttext.cc/docs/en/language-identification.html)
 
 ### GlotLID
 

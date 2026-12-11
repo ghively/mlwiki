@@ -56,11 +56,11 @@ No small, permissively licensed, open-vocabulary action detector that gives star
 - **What it does:** Self-hosted network video recorder with real-time object detection and motion zones; events such as person, car or package are the practical 'action' layer for many home setups, with optional generative descriptions.
 - **Good at:** Turns camera streams into timed events locally, with accelerator support; huge community.
 - **Weak at:** Detects objects and motion, not fine-grained actions; you add pose or a VLM for that.
-- **Research note (no link, unverified):** 38k GitHub stars and active daily (last push December 2026); the usual starting point for local camera analytics.
+- **What people say:** Commenters use Frigate for home camera object detection on a range of hardware. One says Docker on macOS keeps Frigate from reaching the Apple Neural Engine and GPU, leaving CPU use high. Another uses an older Coral TPU, which they call more efficient but less flexible than a GPU, and a third says Frigate can share an Intel Arc GPU with other workloads.
 - **Links:** [Repo](https://github.com/blakeblackshear/frigate)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48357319) · [2](https://news.ycombinator.com/item?id=47621084) · [3](https://news.ycombinator.com/item?id=48587925)
 - **Popularity:** 38,170 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A complete and local NVR designed for Home Assistant with AI object detection.” “Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras.” [source](https://github.com/blakeblackshear/frigate)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47621084) · [2](https://news.ycombinator.com/item?id=48357319)
 
 ### InternVideo2 (1B)
 

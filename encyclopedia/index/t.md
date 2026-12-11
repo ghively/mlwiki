@@ -1,31 +1,28 @@
 # T
 
-496 entries. [All letters](../INDEX.md) · [families](../README.md)
+535 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [t-SNE (method)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#t-sne-method) — Clustering and dimensionality reduction
 - [t0 (alpha, beta, gamma)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#t0-alpha-beta-gamma) — Time-series foundation models (zero-shot forecasting)
 - [T2I-Adapter](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#t2i-adapter) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [T2M-GPT](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#t2m-gpt) — Text-to-motion (3D character animation)
 - [T5 / BLOOM ToTTo table-to-text fine-tunes](../documents-text/text-simplification-and-generation-from-tables.md#t5--bloom-totto-table-to-text-fine-tunes) — Text simplification and generation-from-tables
-- [T5 article and abstract title generators](../documents-text/tiny-title-generation.md#t5-article-and-abstract-title-generators) — Tiny title generation
 - [T5 grammar correctors (vennify t5-base, Gramformer-style, visheratin efficient-mini/tiny)](../documents-text/spelling-and-grammar-checking.md#t5-grammar-correctors-vennify-t5-base-gramformer-style-visheratin-efficient-minitiny) — Spelling and grammar checking
 - [T5 grammar-correction fine-tunes (vennify, pszemraj)](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#t5-grammar-correction-fine-tunes-vennify-pszemraj) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
-- [T5 question generation (valhalla, patil-suraj, iarfmoose, mrm8488)](../long-tail-domains/tutoring-and-question-generation.md#t5-question-generation-valhalla-patil-suraj-iarfmoose-mrm8488) — Tutoring and question generation
 - [t5-base-tag-generation](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#t5-base-tag-generation) — Bookmark and note auto-tagging
 - [t5-query-reformulation-RL](../documents-text/query-rewriting.md#t5-query-reformulation-rl) — Query rewriting
-- [t5-small / bart-large text-simplification fine-tunes](../documents-text/text-simplification-and-generation-from-tables.md#t5-small--bart-large-text-simplification-fine-tunes) — Text simplification and generation-from-tables
 - [t5-small-awesome-text-to-sql](../documents-text/text-to-sql.md#t5-small-awesome-text-to-sql) — Text-to-SQL
-- [t5-small-finetuned-en-to-regex](../documents-text/text-to-regex-and-spreadsheet-formula-generation.md#t5-small-finetuned-en-to-regex) — Text-to-regex and spreadsheet formula generation
 - [t5-small-recipes-ingredients](../long-tail-domains/ingredient-substitution-and-food-pairing.md#t5-small-recipes-ingredients) — Ingredient substitution and food pairing
 - [T5-XXL and umT5-XXL encoder GGUFs](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#t5-xxl-and-umt5-xxl-encoder-ggufs) — Prompt enhancers and text-encoder LLMs for image and video generators
 - [TA-Lib candlestick pattern functions](../time-series-tabular-classic-ml/financial-candlestick-models.md#ta-lib-candlestick-pattern-functions) — Financial candlestick models
 - [Tabby](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#tabby) — Fill-in-the-middle code completion
+- [Tabby](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#tabby) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [Tabby (TSFM)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#tabby-tsfm) — Time-series foundation models (zero-shot forecasting)
+- [TabbyAPI](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#tabbyapi) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [TabCNN](../long-tail-domains/guitar-tab-conversion-and-transcription.md#tabcnn) — Guitar tab conversion and transcription
 - [TabDDPM](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#tabddpm) — Synthetic tabular data generation (SDV, CTGAN)
 - [TabDPT](../time-series-tabular-classic-ml/tabular-foundation-models.md#tabdpt) — Tabular foundation models
 - [taBello](../long-tail-domains/guitar-tab-conversion-and-transcription.md#tabello) — Guitar tab conversion and transcription
-- [TaBERT](../documents-text/table-question-answering-legacy.md#tabert) — Table question answering (legacy)
 - [TabFM 1.0 / 1.1](../time-series-tabular-classic-ml/tabular-foundation-models.md#tabfm-10--11) — Tabular foundation models
 - [TabICL v1 / v2](../time-series-tabular-classic-ml/tabular-foundation-models.md#tabicl-v1--v2) — Tabular foundation models
 - [Table Transformer (TATR)](../documents-text/layout-and-table-structure-detection.md#table-transformer-tatr) — Layout and table structure detection
@@ -52,6 +49,7 @@
 - [TabuLa-8B (and GGUF quants)](../time-series-tabular-classic-ml/tabular-foundation-models.md#tabula-8b-and-gguf-quants) — Tabular foundation models
 - [tabularisai eu-pii-safeguard](../documents-text/pii-detection-and-scrubbing.md#tabularisai-eu-pii-safeguard) — PII detection and scrubbing
 - [tabularisai multilingual-sentiment-analysis](../documents-text/sentiment-and-emotion-classification.md#tabularisai-multilingual-sentiment-analysis) — Sentiment and emotion classification
+- [TADA-1B](../speech-audio/voice-cloning-and-expressive-speech.md#tada-1b) — Voice cloning and expressive speech
 - [TAE Krea 2](../generation-image-3d-animation/fast-preview-decoders.md#tae-krea-2) — Fast preview decoders
 - [TAEF1](../generation-image-3d-animation/fast-preview-decoders.md#taef1) — Fast preview decoders
 - [TAEF2](../generation-image-3d-animation/fast-preview-decoders.md#taef2) — Fast preview decoders
@@ -61,6 +59,8 @@
 - [TAESDXL](../generation-image-3d-animation/fast-preview-decoders.md#taesdxl) — Fast preview decoders
 - [TagGUI](../vision/image-captioning.md#taggui) — Image captioning
 - [TagSLAM](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#tagslam) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
+- [Tahoe-x1](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#tahoe-x1) — Single-cell and transcriptomics foundation models
+- [Taipy](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#taipy) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [TALENT](../time-series-tabular-classic-ml/tabular-deep-learning-trained-per-dataset-tabm-realmlp-ft-transformer-.md#talent) — Tabular deep learning trained per dataset (TabM, RealMLP, FT-Transformer, pytorch-frame)
 - [Talking Head Anime 3](../generation-video-music-sound/talking-head-video.md#talking-head-anime-3) — Talking-head video
 - [Talking Head Anime 3 (THA3)](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#talking-head-anime-3-tha3) — 2D puppet rigging (Live2D-style)
@@ -88,24 +88,29 @@
 - [TargetDiff](../science-bio-medical/molecular-generation-and-de-novo-design.md#targetdiff) — Molecular generation and de novo design
 - [Tarsier2 (7B)](../vision/video-question-answering-small-video-llms.md#tarsier2-7b) — Video question answering (small video LLMs)
 - [tarsius](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#tarsius) — Few-shot camera-state sensors (Local vision)
+- [Task arithmetic](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#task-arithmetic) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [tasksource NLI models (ModernBERT-large-nli, UltraBERT-150M-nli, deberta-v3 tasksource-nli)](../documents-text/zero-shot-and-few-shot-text-classification.md#tasksource-nli-models-modernbert-large-nli-ultrabert-150m-nli-deberta-v3-tasksource-nli) — Zero-shot and few-shot text classification
 - [Tau Prolog](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#tau-prolog) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
+- [tau2-bench](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#tau2-bench) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [TBATS (python)](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#tbats-python) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [tblite](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#tblite) — Machine-learned interatomic potentials and MD engines
 - [TCAndon-Router](../agents-safety/model-routers.md#tcandon-router) — Model routers
 - [TCD (Trajectory Consistency Distillation)](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#tcd-trajectory-consistency-distillation) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
-- [TD-MPC2](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#td-mpc2) — Reinforcement learning (agents that learn by trial and error)
+- [tcpdump](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#tcpdump) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [TD-MPC2](../robotics-games-simulation/world-models-and-interactive-video.md#td-mpc2) — World models and interactive video
+- [TD-MPC2](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#td-mpc2) — Reinforcement learning (agents that learn by trial and error)
 - [TD-SpeakerBeam and SpeakerBeam](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#td-speakerbeam-and-speakerbeam) — Target-speaker extraction and multi-speaker speech separation
 - [tdoku](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#tdoku) — Puzzle solvers
 - [TEASER++](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#teaser) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
 - [Technical indicators plus gradient boosting (LightGBM, XGBoost)](../time-series-tabular-classic-ml/financial-candlestick-models.md#technical-indicators-plus-gradient-boosting-lightgbm-xgboost) — Financial candlestick models
 - [Telemanom](../security-ops/metric-anomaly-detection.md#telemanom) — Metric anomaly detection
 - [Telemanom (LSTM anomaly detection)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#telemanom-lstm-anomaly-detection) — Time-series anomaly, imputation and classification
+- [TeleOCR](../runtimes-tooling-serving/document-ocr-and-parsing-small-vlms.md#teleocr) — Document OCR and parsing (small VLMs)
 - [telfhash](../security-ops/fuzzy-and-similarity-hashing.md#telfhash) — Fuzzy and similarity hashing
 - [Template novelty and rate on Drain output](../security-ops/log-anomaly-detection.md#template-novelty-and-rate-on-drain-output) — Log anomaly detection
 - [tempo-cnn](../speech-audio/beat-tempo-and-downbeat-tracking.md#tempo-cnn) — Beat, tempo and downbeat tracking
 - [TempoPFN](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#tempopfn) — Time-series foundation models (zero-shot forecasting)
+- [Temporal (Python SDK and self-hosted server)](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#temporal-python-sdk-and-self-hosted-server) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Temporal Fusion Transformer (TFT)](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#temporal-fusion-transformer-tft) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [Temporal graph network (TGN)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#temporal-graph-network-tgn) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
 - [TEN Framework](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#ten-framework) — Voice agent frameworks and pipeline orchestration
@@ -115,6 +120,8 @@
 - [Tencent Yuanbao Reranker (0.4B / 0.6B / 2B)](../tiny-tinyml-on-device/tiny-rerankers.md#tencent-yuanbao-reranker-04b--06b--2b) — Tiny rerankers
 - [Tencent Yuanbao Reranker (0.4B to 8B)](../retrieval-embeddings/rerankers.md#tencent-yuanbao-reranker-04b-to-8b) — Rerankers
 - [Tensil](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#tensil) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
+- [TensorBoard](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#tensorboard) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
+- [TensorBoard](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#tensorboard) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [TensorFlow](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#tensorflow) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [TensorFlow Federated](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#tensorflow-federated) — Federated and on-device training (Flower, on-device fine-tuning)
 - [TensorFlow GNN](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#tensorflow-gnn) — Graph neural network libraries and toolkits
@@ -127,10 +134,12 @@
 - [TensorFlow Probability](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#tensorflow-probability) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
 - [TensorFlow Ranking](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#tensorflow-ranking) — Learning-to-rank and personalised reranking
 - [TensorFlow Recommenders](../time-series-tabular-classic-ml/recommender-systems.md#tensorflow-recommenders) — Recommender systems
+- [TensorFlow Serving](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#tensorflow-serving) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [TensorFlow.js](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#tensorflowjs) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [TensorFlow.js models](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#tensorflowjs-models) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
-- [tensorflow_chessbot](../robotics-games-simulation/board-photo-to-position-fen.md#tensorflow_chessbot) — Board photo to position (FEN)
+- [TensorRT-LLM](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#tensorrt-llm) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [TEOChat](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#teochat) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [Terminal-Bench](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#terminal-bench) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Ternary Bonsai (v1) 1.7B / 4B / 8B](../tiny-tinyml-on-device/1-bit-ternary-llms.md#ternary-bonsai-v1-17b--4b--8b) — 1-bit / ternary LLMs
 - [Ternary Bonsai 2 (2B / 4B / 9B / 27B)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#ternary-bonsai-2-2b--4b--9b--27b) — 1-bit / ternary LLMs
 - [Ternary Bonsai 2.5 27B](../tiny-tinyml-on-device/1-bit-ternary-llms.md#ternary-bonsai-25-27b) — 1-bit / ternary LLMs
@@ -156,12 +165,14 @@
 - [tesseract.js](../documents-text/cpu-only-ocr.md#tesseractjs) — CPU-only OCR
 - [tesseract.js](../how-people-use-them-app-level-categories/classic-ocr-engines.md#tesseractjs) — Classic OCR engines
 - [Tetrad](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#tetrad) — Causal discovery: learning cause-and-effect graphs from data
+- [Tetragon](../security-ops/network-and-runtime-intrusion-detection.md#tetragon) — Network and runtime intrusion detection
 - [Tevatron](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#tevatron) — Embedding fine-tuning and distillation toolkits
 - [TexasSolver](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#texassolver) — Game-tree search engines (chess, Go)
 - [TexasSolver](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#texassolver) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [Texo](../documents-text/math-formula-ocr.md#texo) — Math formula OCR
 - [Text Embeddings Inference (TEI)](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#text-embeddings-inference-tei) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
 - [Text Embeddings Inference (TEI)](../retrieval-embeddings/text-embeddings.md#text-embeddings-inference-tei) — Text embeddings
+- [Text Generation Inference (TGI)](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#text-generation-inference-tgi) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [text-dedup](../documents-text/text-corpus-deduplication-and-quality-filtering-pipelines-datatrove-te.md#text-dedup) — Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)
 - [Text-Grab](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#text-grab) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [text-splitter (Rust, Python bindings)](../documents-text/semantic-chunking-for-search.md#text-splitter-rust-python-bindings) — Semantic chunking for search
@@ -173,6 +184,7 @@
 - [TextBlob](../documents-text/sentiment-and-emotion-classification.md#textblob) — Sentiment and emotion classification
 - [TextBlob](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#textblob) — Classic NLP pipelines
 - [Textbook-quality fastText classifier v2](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#textbook-quality-fasttext-classifier-v2) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [TextBrewer](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#textbrewer) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [TextDescriptives](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#textdescriptives) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
 - [textdetox and s-nlp toxicity classifiers](../long-tail-domains/kids-safe-text-filtering.md#textdetox-and-s-nlp-toxicity-classifiers) — Kids-safe text filtering
 - [TextDetox multilingual detox baselines (mT5-XL, mBART)](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#textdetox-multilingual-detox-baselines-mt5-xl-mbart) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
@@ -181,6 +193,7 @@
 - [textdistance](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#textdistance) — Fuzzy string matching and text clean-up utilities
 - [TexTeller](../documents-text/math-formula-ocr.md#texteller) — Math formula OCR
 - [TextGen (formerly text-generation-webui, 'oobabooga')](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#textgen-formerly-text-generation-webui-oobabooga) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [TextGrad](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#textgrad) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [textlint](../documents-text/prose-linting-and-style-checking-vale-proselint-write-good.md#textlint) — Prose linting and style checking (Vale, proselint, write-good)
 - [textstat](../documents-text/text-simplification-and-generation-from-tables.md#textstat) — Text simplification and generation-from-tables
 - [textstat](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#textstat) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
@@ -193,6 +206,7 @@
 - [TF.js Toxicity classifier](../ecosystems-hubs-catalogs/kaggle-models.md#tfjs-toxicity-classifier) — Kaggle Models
 - [tfcausalimpact](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#tfcausalimpact) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [TFLite Micro micro_speech](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#tflite-micro-micro_speech) — Keyword spotting on microcontrollers
+- [tflite-runtime](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#tflite-runtime) — Luxonis OAK and Coral Edge TPU model zoos
 - [tg-spam](../security-ops/chat-spam-detection.md#tg-spam) — Chat spam detection
 - [tgen (JS procedural texture generator)](../generation-image-3d-animation/seamless-texture-tiling.md#tgen-js-procedural-texture-generator) — Seamless texture tiling
 - [thalovant-m2v-intents](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#thalovant-m2v-intents) — Intent classification (voice assistants)
@@ -209,6 +223,7 @@
 - [Think2SQL (3B, 4B, 7B)](../documents-text/text-to-sql.md#think2sql-3b-4b-7b) — Text-to-SQL
 - [ThinkPRM (1.5B and 14B)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#thinkprm-15b-and-14b) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)
 - [ThinkSound (and thinksound.cpp)](../generation-video-music-sound/video-to-audio-foley.md#thinksound-and-thinksoundcpp) — Video-to-audio (foley)
+- [THOR Lite](../security-ops/malware-and-file-scanning-static.md#thor-lite) — Malware and file scanning (static)
 - [ThreatFlux Qwen2.5-7B (YARA writer)](../security-ops/detection-rule-generation-sigma-yara-suricata.md#threatflux-qwen25-7b-yara-writer) — Detection-rule generation (Sigma, YARA, Suricata)
 - [threestudio](../generation-image-3d-animation/text-to-3d.md#threestudio) — Text-to-3D
 - [Threshold and posture heuristics (classical accelerometer)](../tiny-tinyml-on-device/fall-detection.md#threshold-and-posture-heuristics-classical-accelerometer) — Fall detection
@@ -218,12 +233,13 @@
 - [THX-02](../documents-text/zero-shot-and-few-shot-text-classification.md#thx-02) — Zero-shot and few-shot text classification
 - [TI edgeai-tensorlab](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#ti-edgeai-tensorlab) — Microcontroller model compilers and quantisers
 - [TI edgeai-tensorlab (edgeai-modelzoo, TIDL)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#ti-edgeai-tensorlab-edgeai-modelzoo-tidl) — Other hardware-vendor edge model zoos
-- [TI IWR6843 gesture TinyML projects](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#ti-iwr6843-gesture-tinyml-projects) — Radar gesture and presence sensing
 - [Tianshou](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#tianshou) — Reinforcement learning (agents that learn by trial and error)
 - [tidymodels, caret and mlr3 (R machine learning frameworks)](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#tidymodels-caret-and-mlr3-r-machine-learning-frameworks) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [TIES-Merging](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#ties-merging) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [TIGER](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#tiger) — Target-speaker extraction and multi-speaker speech separation
 - [TIGER-DnR](../speech-audio/cinematic-dialogue-music-effects-separation.md#tiger-dnr) — Cinematic dialogue / music / effects separation
 - [Tigramite](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#tigramite) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
+- [Time server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#time-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [Time-MoE](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#time-moe) — Time-series foundation models (zero-shot forecasting)
 - [Time-Series-Library (TSLib)](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#time-series-library-tslib) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [Time-Series-Library (TSLib)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#time-series-library-tslib) — Time-series anomaly, imputation and classification
@@ -240,8 +256,8 @@
 - [TimesFM 3.0](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#timesfm-30) — Time-series foundation models (zero-shot forecasting)
 - [TimeSformer](../vision/video-understanding-action-recognition.md#timesformer) — Video understanding (action recognition)
 - [Timestral (5M, 28M, 123M, 209M)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#timestral-5m-28m-123m-209m) — Time-series foundation models (zero-shot forecasting)
-- [timm (PyTorch Image Models)](../vision/image-classification.md#timm-pytorch-image-models) — Image classification
 - [timm (PyTorch Image Models)](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#timm-pytorch-image-models) — Tiny image backbones and zero-shot
+- [timm (PyTorch Image Models)](../vision/image-classification.md#timm-pytorch-image-models) — Image classification
 - [timm MobileNetV4 / EfficientViT backbones](../vision/image-feature-backbones.md#timm-mobilenetv4--efficientvit-backbones) — Image feature backbones
 - [Tiny Aya (global, earth, fire, water)](../mid-size-single-job-llms/multilingual-small-chat.md#tiny-aya-global-earth-fire-water) — Multilingual small chat
 - [Tiny Aya (global, earth, fire, water)](../tiny-tinyml-on-device/on-device-translation.md#tiny-aya-global-earth-fire-water) — On-device translation
@@ -260,8 +276,8 @@
 - [TinyAgent 1.1B](../tiny-tinyml-on-device/tiny-tool-callers.md#tinyagent-11b) — Tiny tool callers
 - [TinyAudio and TinyAudio-MF](../generation-video-music-sound/sound-effects-generation.md#tinyaudio-and-tinyaudio-mf) — Sound effects generation
 - [TinyChart-3B-768](../documents-text/chart-and-figure-to-data-table.md#tinychart-3b-768) — Chart and figure to data table
-- [TinyCLIP](../vision/zero-shot-image-classification-and-image-search-clip.md#tinyclip) — Zero-shot image classification and image search (CLIP)
 - [TinyCLIP](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#tinyclip) — Tiny image backbones and zero-shot
+- [TinyCLIP](../vision/zero-shot-image-classification-and-image-search-clip.md#tinyclip) — Zero-shot image classification and image search (CLIP)
 - [TinyCLIP-39M-PixelArt](../generation-image-3d-animation/pixel-art-and-sprites.md#tinyclip-39m-pixelart) — Pixel art and sprites
 - [TinyEKF](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#tinyekf) — Kalman filters and state estimation
 - [TinyEKF](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#tinyekf) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
@@ -289,6 +305,7 @@
 - [Titler (v2 and v1.5)](../documents-text/tiny-title-generation.md#titler-v2-and-v15) — Tiny title generation
 - [Titler (v2 and v1.5)](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#titler-v2-and-v15) — Background task models for chat apps
 - [Titus](../security-ops/secret-detection-in-code-and-logs.md#titus) — Secret detection in code and logs
+- [Titus-CybersecurityLLM-v1.0](../security-ops/security-domain-and-offensive-security-llms.md#titus-cybersecurityllm-v10) — Security-domain and offensive-security LLMs
 - [TLS2trees](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#tls2trees) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
 - [TLSH](../security-ops/fuzzy-and-similarity-hashing.md#tlsh) — Fuzzy and similarity hashing
 - [TLSH and ssdeep (fuzzy hashes)](../retrieval-embeddings/command-line-embeddings.md#tlsh-and-ssdeep-fuzzy-hashes) — Command-line embeddings
@@ -307,6 +324,8 @@
 - [ToolACE-2 and ToolACE-2.5 (8B)](../agents-safety/tool-function-calling-small-llms.md#toolace-2-and-toolace-25-8b) — Tool / function calling small LLMs
 - [ToolBench dense retriever (ToolBench_IR_bert_based_uncased)](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#toolbench-dense-retriever-toolbench_ir_bert_based_uncased) — Tool and skill retrieval for agents
 - [ToolGen](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#toolgen) — Tool and skill retrieval for agents
+- [ToolHive](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#toolhive) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [ToolHive](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#toolhive) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [ToolRet benchmark, ToolRet-train and trained retrievers](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#toolret-benchmark-toolret-train-and-trained-retrievers) — Tool and skill retrieval for agents
 - [TOON (Token-Oriented Object Notation)](../documents-text/prompt-compression-and-context-pruning.md#toon-token-oriented-object-notation) — Prompt compression and context pruning
 - [ToonCrafter](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#tooncrafter) — 2D in-betweening (cartoon frame interpolation)
@@ -323,15 +342,19 @@
 - [toponym-19thC-en](../documents-text/address-parsing-and-toponym-normalisation.md#toponym-19thc-en) — Address parsing and toponym normalisation
 - [torch-audiomentations](../runtimes-tooling-serving/training-data-augmentation-for-audio-text-and-time-series-audiomentati.md#torch-audiomentations) — Training-data augmentation for audio, text and time series (audiomentations, nlpaug, tsaug)
 - [torch-pointcloud (model zoo)](../retrieval-embeddings/3d-point-cloud-encoders.md#torch-pointcloud-model-zoo) — 3D point-cloud encoders
+- [Torch-Pruning](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#torch-pruning) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [torch-rechub](../time-series-tabular-classic-ml/recommender-systems.md#torch-rechub) — Recommender systems
+- [torch.compile and AOTInductor](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#torchcompile-and-aotinductor) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [torchange (AnyChange, Changen2)](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#torchange-anychange-changen2) — Land cover, flood and change detection from satellite imagery
 - [TorchANI (ANI-2x)](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#torchani-ani-2x) — Machine-learned interatomic potentials and MD engines
 - [TorchANI (ANI-2x)](../science-bio-medical/molecular-property-prediction.md#torchani-ani-2x) — Molecular property prediction
+- [torchao](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#torchao) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [torchaudio MVDR beamformer](../speech-audio/microphone-array-beamforming-and-sound-source-localisation.md#torchaudio-mvdr-beamformer) — Microphone-array beamforming and sound source localisation
 - [TorchAudio-SQUIM](../speech-audio/audio-quality-aesthetics-scoring.md#torchaudio-squim) — Audio quality / aesthetics scoring
 - [TorchCP](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#torchcp) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
 - [torchcrepe](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#torchcrepe) — Pitch (F0) and vocal melody tracking
 - [torchdiffeq (neural ODEs)](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#torchdiffeq-neural-odes) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [torchdistill](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#torchdistill) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [TorchDrift](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#torchdrift) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [TorchDrug](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#torchdrug) — Graph neural network libraries and toolkits
 - [TorchFCPE (FCPE)](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#torchfcpe-fcpe) — Pitch (F0) and vocal melody tracking
@@ -341,9 +364,12 @@
 - [Torchreid](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#torchreid) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [Torchreid / OSNet](../vision/person-re-identification-and-tracking.md#torchreid--osnet) — Person re-identification and tracking
 - [TorchRL](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#torchrl) — Reinforcement learning (agents that learn by trial and error)
+- [TorchServe](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#torchserve) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [TorchSig](../security-ops/radio-frequency-signal-classification-for-sdr-modulation-recognition.md#torchsig) — Radio-frequency signal classification for SDR (modulation recognition)
 - [TorchSim](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#torchsim) — Machine-learned interatomic potentials and MD engines
 - [TorchSurv](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#torchsurv) — Survival analysis and time-to-event models (lifelines, scikit-survival)
+- [TorchTitan](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#torchtitan) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
+- [torchtune](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#torchtune) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [torchvision detection models (Faster R-CNN, RetinaNet, SSDlite)](../vision/object-detection.md#torchvision-detection-models-faster-r-cnn-retinanet-ssdlite) — Object detection
 - [ToriiGate 0.5](../vision/image-captioning.md#toriigate-05) — Image captioning
 - [TotalSegmentator](../science-bio-medical/medical-imaging-zero-shot.md#totalsegmentator) — Medical imaging zero-shot
@@ -358,10 +384,13 @@
 - [ToxiGen RoBERTa and Facebook Dynabench hate-speech RoBERTa](../long-tail-domains/kids-safe-text-filtering.md#toxigen-roberta-and-facebook-dynabench-hate-speech-roberta) — Kids-safe text filtering
 - [TPOT (TPOT 2)](../time-series-tabular-classic-ml/automl.md#tpot-tpot-2) — AutoML
 - [TPSR (Transformer-based Planning for Symbolic Regression)](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#tpsr-transformer-based-planning-for-symbolic-regression) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
+- [Tracee](../security-ops/network-and-runtime-intrusion-detection.md#tracee) — Network and runtime intrusion detection
 - [Track-Anything and Segment-and-Track-Anything](../vision/video-object-segmentation-and-promptable-tracking.md#track-anything-and-segment-and-track-anything) — Video object segmentation and promptable tracking
 - [trackers (Roboflow)](../vision/person-re-identification-and-tracking.md#trackers-roboflow) — Person re-identification and tracking
 - [TrackEval](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#trackeval) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
+- [Trackio](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#trackio) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [TrackUSF](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#trackusf) — Laboratory ultrasonic vocalisation analysis
+- [tract](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#tract) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Traffic sign detectors on YOLO (European, UK and regional fine-tunes)](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#traffic-sign-detectors-on-yolo-european-uk-and-regional-fine-tunes) — Lane and road-scene perception (lane detection, traffic sign recognition)
 - [TrafficCamNet and other NGC TAO detectors (DashCamNet, FaceDetect, LPDNet)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#trafficcamnet-and-other-ngc-tao-detectors-dashcamnet-facedetect-lpdnet) — NVIDIA NGC (Riva, TAO)
 - [trafilatura](../documents-text/html-to-markdown-conversion.md#trafilatura) — HTML to Markdown conversion
@@ -373,6 +402,7 @@
 - [TranscriptFormer](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#transcriptformer) — Single-cell and transcriptomics foundation models
 - [transcription-cleanup-llama3.2-1b](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#transcription-cleanup-llama32-1b) — Dictation transcript clean-up and rewrite models
 - [Transformer](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#transformer) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
+- [TransformerLens](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#transformerlens) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [TransformerLens and nnsight](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#transformerlens-and-nnsight) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [Transformers](../ecosystems-hubs-catalogs/hugging-face-hub.md#transformers) — Hugging Face Hub
 - [transformers-CFG](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#transformers-cfg) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
@@ -390,8 +420,8 @@
 - [TranslateGemma 12B](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#translategemma-12b) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
 - [TranslateGemma 27B-it (Q4_K_M / Q5_K_M)](../documents-text/machine-translation.md#translategemma-27b-it-q4_k_m--q5_k_m) — Machine translation
 - [TranslateGemma 27B-it (Q4_K_M / Q5_K_M)](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#translategemma-27b-it-q4_k_m--q5_k_m) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
-- [TranslateGemma 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#translategemma-27b-it-q4_k_m) — Subtitle translation and matching
 - [TranslateGemma 27B-it (Q4_K_M)](../mid-size-single-job-llms/multilingual-small-chat.md#translategemma-27b-it-q4_k_m) — Multilingual small chat
+- [TranslateGemma 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#translategemma-27b-it-q4_k_m) — Subtitle translation and matching
 - [TranslateGemma 4B](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#translategemma-4b) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
 - [TranslateGemma 4B / 12B](../long-tail-domains/subtitle-translation-and-matching.md#translategemma-4b--12b) — Subtitle translation and matching
 - [translateLocally](../tiny-tinyml-on-device/on-device-translation.md#translatelocally) — On-device translation
@@ -400,12 +430,12 @@
 - [TransNet V2](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#transnet-v2) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
 - [transnetv2-pytorch](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#transnetv2-pytorch) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
 - [Transolver](../science-bio-medical/neural-pde-surrogates-and-physics-informed-models.md#transolver) — Neural PDE surrogates and physics-informed models
-- [TransQuest](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#transquest) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
 - [TransReID](../vision/vehicle-make-model-colour-and-vehicle-re-identification.md#transreid) — Vehicle make, model, colour and vehicle re-identification
 - [TransReID and CLIP-ReID](../vision/person-re-identification-and-tracking.md#transreid-and-clip-reid) — Person re-identification and tracking
 - [Trealla Prolog](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#trealla-prolog) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
 - [Tree-Ring Watermarks](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#tree-ring-watermarks) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
 - [Tree-sitter plus language servers](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#tree-sitter-plus-language-servers) — Fill-in-the-middle code completion
+- [tree-sitter-analyzer](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#tree-sitter-analyzer) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [TreeCrownDelineation (AWF-GAUG)](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#treecrowndelineation-awf-gaug) — Tree crowns and aerial wildlife counting
 - [TreeLearn](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#treelearn) — Tree crowns and aerial wildlife counting
 - [TreeLearn](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#treelearn) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
@@ -419,13 +449,14 @@
 - [TRELLIS.2-4B](../generation-image-3d-animation/text-to-3d.md#trellis2-4b) — Text-to-3D
 - [trellis.cpp](../vision/image-to-3d-single-object.md#trelliscpp) — Image-to-3D (single object)
 - [Trendyol-Cybersecurity-LLM Qwen3-32B (Q4_K_M)](../security-ops/security-domain-and-offensive-security-llms.md#trendyol-cybersecurity-llm-qwen3-32b-q4_k_m) — Security-domain and offensive-security LLMs
-- [Trex](../security-ops/binary-code-similarity-and-function-matching.md#trex) — Binary code similarity and function matching
 - [Tribuo](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#tribuo) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [TrID](../security-ops/file-type-identification.md#trid) — File type identification
+- [Trigger.dev (self-hosted)](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#triggerdev-self-hosted) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [TriLM (Spectra suite)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#trilm-spectra-suite) — 1-bit / ternary LLMs
 - [TriMap](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#trimap) — Clustering and dimensionality reduction
 - [Trimesh](../generation-image-3d-animation/printable-watertight-3d-generation.md#trimesh) — Printable (watertight) 3D generation
 - [Trimesh](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#trimesh) — Mesh repair, remeshing and retopology
+- [Trinity Mini (Arcee AI, 26B MoE)](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#trinity-mini-arcee-ai-26b-moe) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [TriplaneGaussian](../generation-image-3d-animation/image-to-gaussian-splat.md#triplanegaussian) — Image-to-Gaussian splat
 - [Triple extractors for graph memory (Triplex, REBEL, ReLiK)](../agents-safety/memory-extraction-and-query-expansion.md#triple-extractors-for-graph-memory-triplex-rebel-relik) — Memory extraction and query expansion
 - [Triplex](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#triplex) — Entity linking and knowledge-graph triple extraction
@@ -435,6 +466,7 @@
 - [TripoSR](../vision/image-to-3d-single-object.md#triposr) — Image-to-3D (single object)
 - [Tripwire Open Source](../security-ops/config-drift-detection.md#tripwire-open-source) — Config drift detection
 - [TRL (GRPO and PPO for language models)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#trl-grpo-and-ppo-for-language-models) — Reinforcement learning (agents that learn by trial and error)
+- [TRL (Transformer Reinforcement Learning)](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#trl-transformer-reinforcement-learning) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [TRL RewardTrainer and OpenRLHF](../agents-safety/judges-and-reward-models.md#trl-rewardtrainer-and-openrlhf) — Judges and reward models
 - [TRM (Tiny Recursive Model)](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#trm-tiny-recursive-model) — Tiny recursive puzzle solvers
 - [TrOCR (small, base, large handwritten)](../documents-text/handwriting-recognition.md#trocr-small-base-large-handwritten) — Handwriting recognition
@@ -445,7 +477,9 @@
 - [TruffleHog](../security-ops/secret-detection-in-code-and-logs.md#trufflehog) — Secret detection in code and logs
 - [TruFor](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#trufor) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
 - [TruFor](../security-ops/image-and-video-deepfake-detection.md#trufor) — Image and video deepfake detection
+- [TruLens](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#trulens) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [TrustMark](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#trustmark) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
+- [trustmcp](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#trustmcp) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [ts-fsrs](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#ts-fsrs) — Spaced repetition and knowledge tracing (FSRS, pyKT)
 - [tsai](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#tsai) — Time-series anomaly, imputation and classification
 - [tsai (timeseriesAI)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#tsai-timeseriesai) — Human activity recognition (IMU)
@@ -456,6 +490,7 @@
 - [tsflex](../time-series-tabular-classic-ml/automated-feature-engineering-featuretools-tsfresh.md#tsflex) — Automated feature engineering (featuretools, tsfresh)
 - [tsfresh](../time-series-tabular-classic-ml/automated-feature-engineering-featuretools-tsfresh.md#tsfresh) — Automated feature engineering (featuretools, tsfresh)
 - [tsfresh](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#tsfresh) — Time-series anomaly, imputation and classification
+- [tshark](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#tshark) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [tslearn](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#tslearn) — Time-series anomaly, imputation and classification
 - [tslearn (DTW k-means)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#tslearn-dtw-k-means) — Clustering and dimensionality reduction
 - [TSM (Temporal Shift Module)](../vision/video-understanding-action-recognition.md#tsm-temporal-shift-module) — Video understanding (action recognition)
@@ -465,6 +500,7 @@
 - [TTS, VAD and diarization on AI Hub (MeloTTS, PiperTTS, NeuTTS-2E, Silero-VAD, Pyannote)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#tts-vad-and-diarization-on-ai-hub-melotts-pipertts-neutts-2e-silero-vad-pyannote) — Qualcomm AI Hub
 - [TTS.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#ttscpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [TTSDS (TTSDS2)](../speech-audio/audio-quality-aesthetics-scoring.md#ttsds-ttsds2) — Audio quality / aesthetics scoring
+- [Tuned lens](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#tuned-lens) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [TurboQuant](../retrieval-embeddings/embedding-compression.md#turboquant) — Embedding compression
 - [TurboQuant and community forks (turboquant_plus)](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#turboquant-and-community-forks-turboquant_plus) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
 - [TurboVLA](../robotics-games-simulation/robot-vision-language-action-policies.md#turbovla) — Robot vision-language-action policies
@@ -480,6 +516,7 @@
 - [TuxGuitar and alphaTab](../long-tail-domains/guitar-tab-conversion-and-transcription.md#tuxguitar-and-alphatab) — Guitar tab conversion and transcription
 - [TWFR-GMM (time-weighted frequency features + Gaussian mixture)](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#twfr-gmm-time-weighted-frequency-features--gaussian-mixture) — Machine sound anomaly on microcontrollers
 - [TwinLiteNet and TwinLiteNetPlus](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#twinlitenet-and-twinlitenetplus) — Lane and road-scene perception (lane detection, traffic sign recognition)
+- [Twinny](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#twinny) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [TWIST (Teleoperated Whole-Body Imitation System)](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#twist-teleoperated-whole-body-imitation-system) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
 - [Twitter AnomalyDetection (S-H-ESD)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#twitter-anomalydetection-s-h-esd) — Time-series anomaly, imputation and classification
 - [Twitter AnomalyDetection and Prometheus Anomaly Detector (archived)](../security-ops/metric-anomaly-detection.md#twitter-anomalydetection-and-prometheus-anomaly-detector-archived) — Metric anomaly detection
@@ -490,11 +527,13 @@
 - [TxGemma (2B / 9B predict and chat)](../mid-size-single-job-llms/chemistry-llms.md#txgemma-2b--9b-predict-and-chat) — Chemistry LLMs
 - [TxGemma 27B predict/chat (Q4_K_M)](../science-bio-medical/molecular-property-prediction.md#txgemma-27b-predictchat-q4_k_m) — Molecular property prediction
 - [TxGemma 2B and 9B (predict)](../science-bio-medical/molecular-property-prediction.md#txgemma-2b-and-9b-predict) — Molecular property prediction
+- [txtai](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#txtai) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [txtai](../tiny-tinyml-on-device/hash-embeddings.md#txtai) — Hash embeddings
 - [txtai (keyword and hybrid indexes)](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#txtai-keyword-and-hybrid-indexes) — Classic keyword search ranking (BM25)
 - [txtai (late-interaction support)](../retrieval-embeddings/late-interaction-retrieval-colbert.md#txtai-late-interaction-support) — Late-interaction retrieval (ColBERT)
-- [Typesense](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#typesense) — Classic keyword search ranking (BM25)
+- [TypeScript SDK (@modelcontextprotocol/sdk)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#typescript-sdk-modelcontextprotocolsdk) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [Typesense](../retrieval-embeddings/hybrid-search-fusion.md#typesense) — Hybrid search fusion
+- [Typesense](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#typesense) — Classic keyword search ranking (BM25)
 - [TypeWhisper](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#typewhisper) — Desktop dictation apps
 - [Typhoon OCR 2](../documents-text/document-ocr-and-parsing-small-vlms.md#typhoon-ocr-2) — Document OCR and parsing (small VLMs)
 - [typos](../documents-text/spelling-and-grammar-checking.md#typos) — Spelling and grammar checking

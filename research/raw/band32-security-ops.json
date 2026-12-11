@@ -100,11 +100,17 @@
      "does": "Abliterated Qwen3.6-35B-A3B MoE tuned for pentesting, bug-bounty and tool calling; Q4_K_M GGUF is 21.7 GB.",
      "good_at": "Agentic security workflows with tool calling; fast decode since only ~3B active.",
      "weak_at": "Abliterated community model; safety removed, claims unverified.",
-     "people_say": "no thread read",
+     "people_say": "One thread reports that the GGUF fails to load in Ollama with a missing-tensor error. Users ask for a 27B dense variant and an F16 build, and the authors reply that they ship only Q4_K_M and Q8_0. One thread questions whether a pentest report from the model is a hallucination.",
      "links": {
       "hf": "https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/3",
+      "https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/7",
+      "https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/6",
+      "https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

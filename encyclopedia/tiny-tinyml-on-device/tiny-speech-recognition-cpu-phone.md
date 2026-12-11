@@ -1,6 +1,6 @@
 # Tiny speech recognition (CPU/phone)
 
-*Family: [Tiny, TinyML & on-device](README.md) · 28 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 28 entries · maturity: moving-fast · researched 2026-12-10*
 
 Turns speech into text with models small enough to run on an ordinary CPU, a Raspberry Pi, a browser tab or a phone, without a GPU or the cloud.
 
@@ -20,10 +20,11 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 |---|---|---|---|---|---|---|
 | [Canary-1B-Flash](#canary-1b-flash) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | CC-BY-4.0 | maintained |
 | [Canary-Qwen-2.5B](#canary-qwen-25b) | neural-model | 5 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-4.0 | maintained |
+| [Cohere Transcribe 2 Nano](#cohere-transcribe-2-nano) | neural-model | 1.1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Distil-Whisper (distil-small.en)](#distil-whisper-distil-smallen) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
 | [Distil-Whisper large-v3.5](#distil-whisper-large-v35) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
 | [faster-whisper](#faster-whisper) | library | 0.3 GB | ≤16 GB | cpu, nvidia | MIT | active |
-| [Fun-ASR-Nano](#fun-asr-nano) | neural-model | ? | ? | cpu, nvidia | Apache-2.0 | active |
+| [Fun-ASR-Nano](#fun-asr-nano) | neural-model | 2.4 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [GigaAM-v3](#gigaam-v3) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Granite Speech 3.3 2B](#granite-speech-33-2b) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Kroko ASR (community English/Spanish/French/German/Portuguese models)](#kroko-asr-community-englishspanishfrenchgermanportuguese-models) | neural-model | 0.1 GB | ≤16 GB | cpu, phone, browser, mcu | Community models CC-BY-SA; separate paid commercial/OEM models | active |
@@ -45,7 +46,6 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 | [Whisper large-v3-turbo](#whisper-large-v3-turbo) | neural-model | 1.6 GB | ≤16 GB | cpu, nvidia, amd, apple, browser | MIT | active |
 | [Whisper tiny / base / small](#whisper-tiny--base--small) | neural-model | 0.15 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | MIT (code and weights in the OpenAI repository; some Hugging Face model cards tag individual checkpoints Apache-2.0, e.g. whisper-small) | maintained |
 | [whisper.cpp](#whispercpp) | library | 0.2 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | MIT | active |
-| [Mozilla DeepSpeech / Coqui STT](#mozilla-deepspeech--coqui-stt) | neural-model | 0.2 GB | ≤16 GB | cpu, phone | MPL-2.0 | superseded |
 
 ## Entries
 
@@ -74,6 +74,17 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44945684)
 - **Popularity:** 470 Hugging Face likes · 27,932 recent downloads · licence on record: cc-by-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Canary-Qwen is a Speech-Augmented Language Model (SALM) model with FastConformer Encoder and Transformer Decoder.” [source](https://huggingface.co/nvidia/canary-qwen-2.5b)
+
+### Cohere Transcribe 2 Nano
+
+**neural-model** · by Cohere Labs · 450M params · needs about 1.1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2026-12 · active
+
+- **What it does:** A small open-weight speech recognition model for 14 languages that adds word-level timestamps, spoken-language detection, verbatim or clean transcripts, and forced alignment. It is the smaller sibling of Cohere Transcribe 2.
+- **Good at:** Keeps the feature set of the larger Transcribe 2 release in a model of roughly 450M parameters, loaded through the standard transformers speech-to-text class on a CPU or an NVIDIA GPU.
+- **Weak at:** Covers only the 14 languages listed on its model card. The model is very recent, so long-term use and community tooling are still forming.
+- **What people say:** One commenter tested the Nano model against Parakeet TDT on their own dictation clips and found similar speed and mostly identical transcripts. Another says a CoreML build of Nano is noticeably slower on Apple M-series chips than other speech models.
+- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50822131) · [2](https://news.ycombinator.com/item?id=50802569)
 
 ### Distil-Whisper (distil-small.en)
 
@@ -115,7 +126,7 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 
 ### Fun-ASR-Nano
 
-**neural-model** · by Alibaba (FunAudioLLM) · nano-class (size not stated on the page read) params · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-12 · active
+**neural-model** · by Alibaba (FunAudioLLM) · nano-class (size not stated on the page read) params · needs about 2.4 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-12 · active
 
 - **What it does:** A small multilingual speech-LLM recogniser from the FunASR team that follows SenseVoice and Paraformer.
 - **Good at:** Chinese and English speech with an Apache licence.
@@ -398,15 +409,6 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 - **Discussion:** [1](https://github.com/ggml-org/whisper.cpp/discussions)
 - **Popularity:** 55,809 GitHub stars · 1,716 Hugging Face likes · licence on record: mit
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50570433) · [2](https://news.ycombinator.com/item?id=50373071) · [3](https://news.ycombinator.com/item?id=50071395) · [4](https://news.ycombinator.com/item?id=50070754)
-
-### Mozilla DeepSpeech / Coqui STT
-
-**neural-model** · by Mozilla / Coqui · about 50M class params · needs about 0.2 GB of memory (estimate) · runs on cpu, phone · licence: MPL-2.0 · released 2017 · superseded
-
-- **What it does:** Early end-to-end CTC recognisers that ran on Raspberry Pi and Android; both projects were wound down and are listed so people recognise the name.
-- **Good at:** Historic reference; small TFLite builds.
-- **Weak at:** Unmaintained and well behind current models.
-- **Research note (no link, unverified):** Typically cited today as the thing Moonshine, Vosk and Whisper replaced.
 
 ## Where to watch
 

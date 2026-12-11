@@ -1046,11 +1046,14 @@
      "does": "Clinically aligned Llama-3 8B (and 70B) instruct models; the card states they are not ready for real clinical use.",
      "good_at": "A 2024 open clinical-chat baseline.",
      "weak_at": "Aged; superseded by Qwen3-based medical models.",
-     "people_say": "Not discussed in 2026 threads read.",
+     "people_say": "One thread asks where the instruction fine-tuning approach is documented; the maintainers point to a paper describing full fine-tuning of the 8B and 70B models.",
      "links": {
       "hf": "https://huggingface.co/m42-health/Llama3-Med42-8B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/m42-health/Llama3-Med42-8B/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "BioMistral-7B",
@@ -1327,7 +1330,7 @@
      "org": "NeoQuasar (Tsinghua-linked researchers)",
      "kind": "neural-model",
      "params": "mini, small, base (see card)",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -1354,7 +1357,7 @@
      "org": "LG AI Research",
      "kind": "neural-model",
      "params": "see card",
-     "footprint_gb": null,
+     "footprint_gb": 1.0,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -1365,13 +1368,16 @@
      "does": "A time-series foundation model for finance that replaces attention with a causal 1D convolution for time mixing and a pooling MLP for variate mixing, so cost grows linearly with length and number of series; pretrained on a synthetic financial corpus with heavy tails and regime shifts.",
      "good_at": "Zero-shot forecasting of many series at once with low compute.",
      "weak_at": "Custom non-Apache licence; brand new.",
-     "people_say": "Too recent for community threads; the card positions it against Chronos, Moirai, TimesFM and TiRex.",
+     "people_say": "One thread asks for a live forward-only evaluation and questions a model card claim that the model is the only finance-pretrained time-series model. The maintainers reply that the claim needs a correction.",
      "links": {
       "hf": "https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0",
       "repo": "https://github.com/LGAI-Research/EXAONE-Forecast",
       "paper": "https://arxiv.org/abs/2609.04239"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FinanceGemma-E4B",
@@ -1723,12 +1729,16 @@
      "does": "Lightweight scientific multimodal reasoning model (Qwen3-8B plus InternViT) further pretrained on 5T tokens, over half of them scientific, with a dynamic tokenizer for molecular formulas and protein sequences; a GGUF exists.",
      "good_at": "Reading chemical structures, protein sequences and synthesis planning in one general model.",
      "weak_at": "Generalist rather than a chemistry specialist; newer Sage-S2.1 science models from the same lab are being rolled out.",
-     "people_say": "No real threads read; used as the compact entry point to the Intern-S family.",
+     "people_say": "One thread reports that the tokenizer splits bracketed inorganic SMILES, such as ions, into fragments, and the maintainers reply that the vocabulary is built from word frequency rather than atomic units. Users ask whether FlashAttention 2 is supported, and the reply says the attention implementation can be set through the transformers attention interface.",
      "links": {
       "hf": "https://huggingface.co/internlm/Intern-S1-mini",
       "paper": "https://arxiv.org/abs/2508.15763"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/internlm/Intern-S1-mini/discussions/8",
+      "https://huggingface.co/internlm/Intern-S1-mini/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TxGemma (2B / 9B predict and chat)",
@@ -1919,30 +1929,6 @@
      ],
      "voices_by": "claude-sonnet-5-5/f6441a07",
      "voices_checked": "2026-12-03"
-    },
-    {
-     "name": "ChemGPT (4.7M and 1.2B)",
-     "org": "Frey et al. (Neural Scaling of Deep Chemical Models)",
-     "kind": "neural-model",
-     "params": "4.7M to 1.2B",
-     "footprint_gb": 2.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "amd",
-      "apple"
-     ],
-     "licence": "not stated on cards",
-     "released": "2022-05",
-     "status": "stale",
-     "does": "GPT-Neo style generative models over SELFIES strings that produce new molecules; released as a scaling study.",
-     "good_at": "Unconditional molecule generation and as a baseline.",
-     "weak_at": "No instruction following, no property control; stale since 2022.",
-     "people_say": "Low downloads (hundreds); a research artifact more than a tool.",
-     "links": {
-      "hf": "https://huggingface.co/ncfrey/ChemGPT-1.2B"
-     },
-     "community_links": []
     },
     {
      "name": "GT4SD multitask-text-and-chemistry-t5-base-augm",
@@ -2711,11 +2697,14 @@
      "does": "Gemma-2-9B tuned for Southeast Asian languages (Burmese, Filipino, Indonesian, Javanese, Khmer, Lao, Malay, Sundanese, Tamil, Thai, Vietnamese and others). The same group now ships SEA-LION v4 on Gemma 4 and Qwen bases.",
      "good_at": "Southeast Asian language coverage not found in general models.",
      "weak_at": "Older Gemma 2 base; newer v4 builds are 27B to 30B and too big.",
-     "people_say": "No threads read.",
+     "people_say": "One thread reports that the README asked users to edit softcapping keys in config.json before running the model; the maintainers replied that the section is outdated and the patch is not needed with current vLLM.",
      "links": {
       "hf": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Sarvam-1",
@@ -2736,12 +2725,14 @@
      "does": "A 2B text-completion model optimised for ten Indian languages with a token-efficient tokenizer; it is a base model to fine-tune, not a chat model.",
      "good_at": "Indic language token efficiency and a tiny footprint.",
      "weak_at": "Not instruction-tuned; larger Sarvam models (30B, 105B) are too big.",
-     "people_say": "No threads read.",
+     "people_say": "One thread asks which chat template to use when fine-tuning this base model for instruction following and multi-turn chat; a reply supplies a template.",
      "links": {
       "hf": "https://huggingface.co/sarvamai/sarvam-1"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-03"
+     "community_links": [
+      "https://huggingface.co/sarvamai/sarvam-1/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LFM2.5-8B-A1B",
@@ -3184,12 +3175,15 @@
      "does": "Lightweight code diffusion model with bidirectional context for completion and infilling.",
      "good_at": "Tiny code-diffusion experiments.",
      "weak_at": "Non-commercial, a v0 release.",
-     "people_say": "No community threads read.",
+     "people_say": "One thread reports gibberish output from a Swift/MLX reimplementation and asks whether the weights are corrupted; the maintainer asks for the transformers version and suggests an older release.",
      "links": {
       "hf": "https://huggingface.co/Salesforce/CoDA-v0-Instruct",
       "paper": "https://huggingface.co/papers/2510.03270"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Salesforce/CoDA-v0-Instruct/discussions/5"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LFM2.5-Encoder-350M-Diffusion",
@@ -3272,7 +3266,7 @@
      "org": "mlboydaisuke (community)",
      "kind": "neural-model",
      "params": "8B",
-     "footprint_gb": null,
+     "footprint_gb": 6.3,
      "runs_on": [
       "apple",
       "phone"
@@ -3294,7 +3288,7 @@
      "org": "WhaletechAI",
      "kind": "neural-model",
      "params": "4B",
-     "footprint_gb": null,
+     "footprint_gb": 9.0,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -3303,7 +3297,7 @@
      ],
      "licence": "not stated on card",
      "released": "2026-04",
-     "status": "early",
+     "status": "active",
      "does": "Base 4B diffusion language model from a new lab, with a 31B-A3B preview sibling (MIT) announced in 2026-07.",
      "good_at": "Another from-scratch dLLM at a small size.",
      "weak_at": "Base only; no licence on the 4B card; unverified.",

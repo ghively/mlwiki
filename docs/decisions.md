@@ -12,6 +12,7 @@
 | Copied commands are held too | "Copied word for word" is not "works": many docs are stale | Entries carry no install line |
 | Written guides are published only after a spot check passes | The judge alone missed 5 of 11 seriously wrong entries | Most of a paid batch is currently unused |
 | No benchmark numbers | They go stale and mislead out of context | Less comparable |
+| Obsolete entries are removed only by a human-reviewed change, with code checks on each removal | The bot gate blocks all removals, and an old model is still useful to readers who look for it by name | Each removal needs a newer successor in the same category; the list is in [removed-entries.md](removed-entries.md) |
 
 ## What went wrong
 
@@ -32,3 +33,9 @@
 | Build the graph from fields, with no language model | The data is already structured; free and repeatable | No relationships beyond what the data records |
 | One SQLite file, built locally | Portable, no service to run, nothing large committed daily | First build with embeddings takes a few minutes |
 | Publish the retrieval test, including the loss | A claim about a graph should be measured | The test is small and written by the builder |
+| Serve the guides and workflow skills from the same index, and link skills to the catalog with `[[...]]` markers checked in code | An agent goes from a step to the right category or section in one call; a marker that points nowhere fails CI | Skills were drafted by AI agents: the checker guarantees links and format, not that the advice is right |
+| Test search on 3,000 "silver" questions taken from each category's unindexed `uses` field | 30 hand-written questions hid that the graph's category boost was too strong | The silver phrasing favours keyword search; neither test set is neutral |
+| Sort licences into six kinds by pattern, and keep lineage only from model-card base-model fields | Planning tools (`check_licences`, `fit_stack`, `model_lineage`) need a kind, not free text | A pattern can misread an unusual licence: every answer says to confirm on the official page |
+| Encode whole jobs (diagnose, troubleshoot, present) as playbooks of steps that name categories, and fill each step from the catalog at query time | The right tools depend on the data and the question; a fixed list goes stale, a list of categories does not | The order of steps is common practice from cited sources, not a measured result |
+| Count a guide's mention of a category or entry only for distinctive names | Matching every short name linked guides to "static" or "legacy" by chance | Fewer `mentions` edges (about 100) |
+| Keep graph search without PageRank or a cross-encoder reranker | Both were measured: each lowered the first-hit rate on the gold questions, and the reranker adds seconds per query on CPU | Both found a right category in the top five slightly more often on silver questions ([RESULTS.md](../lookup/RESULTS.md)) |

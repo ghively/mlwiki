@@ -769,7 +769,7 @@
      "org": "Hsieh, Zhang, Yan (research)",
      "kind": "neural-model",
      "params": "SD 1.5-family UNets (AnimateAnyone style)",
-     "footprint_gb": null,
+     "footprint_gb": 8.3,
      "runs_on": [
       "nvidia"
      ],
@@ -1109,7 +1109,7 @@
      "org": "3DTopia",
      "kind": "neural-model",
      "params": "DiT 1.8 GB fp16",
-     "footprint_gb": null,
+     "footprint_gb": 2.3,
      "runs_on": [
       "nvidia"
      ],
@@ -1181,7 +1181,7 @@
      "org": "chenguolin (research)",
      "kind": "neural-model",
      "params": "unknown (repurposes a 2D image diffusion model)",
-     "footprint_gb": null,
+     "footprint_gb": 11.9,
      "runs_on": [
       "nvidia"
      ],
@@ -1489,7 +1489,7 @@
      "org": "VAST-AI (Tripo)",
      "kind": "neural-model",
      "params": "flow transformer 0.74 GB fp16 plus VAE decoder 0.58 GB (MLX port) with DINOv3 encoder",
-     "footprint_gb": null,
+     "footprint_gb": 5.4,
      "runs_on": [
       "nvidia",
       "apple",
@@ -1515,7 +1515,7 @@
      "org": "Apple",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -1569,7 +1569,7 @@
      "org": "Oxford VGG (Szymanowicz et al.)",
      "kind": "neural-model",
      "params": "small U-Net (single view)",
-     "footprint_gb": null,
+     "footprint_gb": 4.9,
      "runs_on": [
       "nvidia"
      ],
@@ -1593,7 +1593,7 @@
      "org": "VAST-AI",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.2,
      "runs_on": [
       "nvidia"
      ],
@@ -1617,7 +1617,7 @@
      "org": "InternRobotics / Sage Physical AI",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.5,
      "runs_on": [
       "nvidia"
      ],
@@ -1854,7 +1854,7 @@
      "org": "HKU MMLab",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.6,
      "runs_on": [
       "nvidia"
      ],
@@ -1878,7 +1878,7 @@
      "org": "VAST-AI Research",
      "kind": "neural-model",
      "params": "1.6B",
-     "footprint_gb": null,
+     "footprint_gb": 3.9,
      "runs_on": [
       "nvidia"
      ],
@@ -1903,7 +1903,7 @@
      "org": "Tencent",
      "kind": "neural-model",
      "params": "X-Part model 6.6 GB; P3-SAM 0.45 GB",
-     "footprint_gb": null,
+     "footprint_gb": 11.4,
      "runs_on": [
       "nvidia"
      ],
@@ -1928,7 +1928,7 @@
      "org": "NVIDIA / Toronto",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.5,
      "runs_on": [
       "nvidia"
      ],
@@ -1950,7 +1950,7 @@
      "org": "Roblox",
      "kind": "neural-model",
      "params": "multi-part DiT plus VAE (size not stated)",
-     "footprint_gb": null,
+     "footprint_gb": 11.9,
      "runs_on": [
       "nvidia"
      ],
@@ -2023,7 +2023,7 @@
      "org": "Tencent Hunyuan",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 2.0,
      "runs_on": [
       "nvidia"
      ],
@@ -2066,7 +2066,7 @@
      "org": "AlayaLab",
      "kind": "neural-model",
      "params": "unknown (vertex and topology diffusion checkpoints)",
-     "footprint_gb": null,
+     "footprint_gb": 25.3,
      "runs_on": [
       "nvidia",
       "amd"
@@ -2090,7 +2090,7 @@
      "org": "InternRobotics",
      "kind": "neural-model",
      "params": "LLM-based (size not verified)",
-     "footprint_gb": null,
+     "footprint_gb": 7.9,
      "runs_on": [
       "nvidia"
      ],
@@ -2100,12 +2100,15 @@
      "does": "Generates structured, editable Blender-style code from a point cloud so an object is returned as parts with parameters; a 2026 follow-up (MegaParts) scales this to part-aware objects with up to 300 parts.",
      "good_at": "Editable, structured part code rather than frozen triangles.",
      "weak_at": "Licence conflict between repo and HF card; needs point-cloud input.",
-     "people_say": "No practitioner threads read.",
+     "people_say": "One commenter who works on CAD AI reports that MeshCoder seems to work mainly on shapes close to its training data, and that the current projects lack enough training to handle arbitrary models.",
      "links": {
       "hf": "https://huggingface.co/InternRobotics/MeshCoder",
       "repo": "https://github.com/InternRobotics/MeshCoder"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48177431"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Instant Meshes",
@@ -2208,7 +2211,7 @@
      "org": "VAST-AI Research",
      "kind": "neural-model",
      "params": "32-layer Llama-style transformer, hidden 768, about 16K vocabulary (text and 4-view variants)",
-     "footprint_gb": null,
+     "footprint_gb": 2.3,
      "runs_on": [
       "nvidia"
      ],
@@ -2826,7 +2829,7 @@
      "org": "ByteDance Seed3D",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 22.6,
      "runs_on": [
       "nvidia"
      ],
@@ -2876,7 +2879,7 @@
      "org": "Isabella Liu et al. (SIGGRAPH TOG 2025)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 2.8,
      "runs_on": [
       "nvidia"
      ],
@@ -2901,7 +2904,7 @@
      "org": "jasongzy and co-authors (CVPR 2025)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 10.3,
      "runs_on": [
       "nvidia"
      ],
@@ -3009,7 +3012,9 @@
      "good_at": "Predictable results for humanoid and well-prepared meshes with no model downloads.",
      "weak_at": "Needs clean meshes and manual setup; not automatic for arbitrary creatures.",
      "people_say": "Referenced in UniRig and Make-It-Animatable workflows, which use Blender (bpy) for rig export and post-processing.",
-     "links": {},
+     "links": {
+      "home": "https://docs.blender.org/manual/en/latest/addons/index.html"
+     },
      "community_links": []
     },
     {

@@ -115,7 +115,9 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** A fast C++ implementation of Isolation Forest and its variants (extended hyperplane splits, SCiForest, FCF) with categorical and missing-value support, plus imputation and distance outputs.
 - **Good at:** Handles categoricals and missing values natively; multi-threaded; R, Python and C++ interfaces.
 - **Weak at:** Smaller community; many options to choose among.
+- **What people say:** One thread asks how to subset the top N outliers from the scores of an isotree model in R.
 - **Links:** [Repo](https://github.com/david-cortes/isotree)
+- **Discussion:** [1](https://stackoverflow.com/questions/71759414)
 - **Popularity:** 233 GitHub stars · licence on record: BSD-2-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43622564) · [2](https://github.com/david-cortes/isotree/issues/3) · [3](https://github.com/david-cortes/isotree/issues/8) · [4](https://github.com/david-cortes/isotree/issues/13) · [5](https://github.com/david-cortes/isotree/issues/26) · [6](https://github.com/david-cortes/isotree/issues/56)
 

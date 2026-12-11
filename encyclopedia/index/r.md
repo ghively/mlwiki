@@ -1,9 +1,10 @@
 # R
 
-425 entries. [All letters](../INDEX.md) · [families](../README.md)
+441 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau) — Engine-verified language coders
 - [R2ET (Residual Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#r2et-residual-retargeting) — Motion retargeting and skeleton mapping
+- [R2R (Reasoning With Retrieval)](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#r2r-reasoning-with-retrieval) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [RaBitQ and RaBitQ-Library](../retrieval-embeddings/embedding-compression.md#rabitq-and-rabitq-library) — Embedding compression
 - [RaCo](../vision/feature-matching.md#raco) — Feature matching
 - [RAD-DINO](../science-bio-medical/medical-imaging-zero-shot.md#rad-dino) — Medical imaging zero-shot
@@ -16,31 +17,35 @@
 - [RAFT and SEA-RAFT](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#raft-and-sea-raft) — Motion and background-subtraction detection
 - [RAFT-Stereo](../vision/stereo-matching-and-disparity.md#raft-stereo) — Stereo matching and disparity
 - [Ragas](../agents-safety/judges-and-reward-models.md#ragas) — Judges and reward models
+- [Ragas](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#ragas) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [RAGatouille](../retrieval-embeddings/late-interaction-retrieval-colbert.md#ragatouille) — Late-interaction retrieval (ColBERT)
+- [RAGFlow](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#ragflow) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [RainNet](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#rainnet) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [rainymotion](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#rainymotion) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [rake-nltk (RAKE)](../documents-text/keyword-and-keyphrase-extraction.md#rake-nltk-rake) — Keyword and keyphrase extraction
 - [RAM and Tag2Text](../vision/image-tagging-multi-label.md#ram-and-tag2text) — Image tagging (multi-label)
 - [RAM++ (Recognize Anything Plus)](../vision/image-tagging-multi-label.md#ram-recognize-anything-plus) — Image tagging (multi-label)
+- [RamaLama](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#ramalama) — Self-hosted model servers with built-in galleries
 - [RamaLama](../runtimes-tooling-serving/oci-and-container-model-registries-docker-model-runner-docker-hub-ai-r.md#ramalama) — OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)
 - [RamanSPy](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#ramanspy) — Spectroscopy and mass-spec machine learning
 - [RamanSPy](../science-bio-medical/mineral-and-rock-identification.md#ramanspy) — Mineral and rock identification
 - [Random forest or gradient boosting on flow statistics](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#random-forest-or-gradient-boosting-on-flow-statistics) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
-- [rank_bm25](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#rank_bm25) — Classic keyword search ranking (BM25)
 - [rank_bm25](../retrieval-embeddings/hybrid-search-fusion.md#rank_bm25) — Hybrid search fusion
 - [rank_bm25](../retrieval-embeddings/sparse-retrieval-encoders.md#rank_bm25) — Sparse retrieval encoders
+- [rank_bm25](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#rank_bm25) — Classic keyword search ranking (BM25)
 - [RankyMcRankFace (RankLib fork)](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#rankymcrankface-ranklib-fork) — Learning-to-rank and personalised reranking
 - [ranx](../retrieval-embeddings/hybrid-search-fusion.md#ranx) — Hybrid search fusion
 - [Rapfi](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#rapfi) — Game-tree search engines (chess, Go)
 - [RapidFuzz](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#rapidfuzz) — Fuzzy string matching and text clean-up utilities
+- [RapidFuzz](../retrieval-embeddings/command-line-embeddings.md#rapidfuzz) — Command-line embeddings
 - [RapidFuzz](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#rapidfuzz) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
 - [RapidFuzz](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#rapidfuzz) — Classic NLP pipelines
-- [RapidFuzz](../retrieval-embeddings/command-line-embeddings.md#rapidfuzz) — Command-line embeddings
 - [RapidLaTeXOCR](../documents-text/math-formula-ocr.md#rapidlatexocr) — Math formula OCR
 - [RapidLayout and RapidTable](../documents-text/layout-and-table-structure-detection.md#rapidlayout-and-rapidtable) — Layout and table structure detection
 - [RapidOCR](../documents-text/cpu-only-ocr.md#rapidocr) — CPU-only OCR
 - [RapidOCR](../how-people-use-them-app-level-categories/classic-ocr-engines.md#rapidocr) — Classic OCR engines
 - [RapidOCR](../vision/scene-text-detection-and-recognition.md#rapidocr) — Scene text detection and recognition
+- [RAPTOR](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#raptor) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [Rasa Open Source](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#rasa-open-source) — Classic NLP pipelines
 - [Rasa Open Source (NLU)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#rasa-open-source-nlu) — Intent classification (voice assistants)
 - [Rasa Open Source NLU](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#rasa-open-source-nlu) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
@@ -61,6 +66,7 @@
 - [RawRefinery](../vision/raw-photo-denoise-and-neural-isp.md#rawrefinery) — Raw photo denoise and neural ISP
 - [Rax](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#rax) — Learning-to-rank and personalised reranking
 - [Ray RLlib](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#ray-rllib) — Reinforcement learning (agents that learn by trial and error)
+- [Ray Serve](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#ray-serve) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [Rbeast (BEAST)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#rbeast-beast) — Change-point detection (ruptures, BOCPD)
 - [RC Infinite Pianos and Vocal Textures (Stable Audio Open fine-tunes)](../generation-video-music-sound/loops-and-samples.md#rc-infinite-pianos-and-vocal-textures-stable-audio-open-fine-tunes) — Loops and samples
 - [rcATT](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#rcatt) — Threat-intel extraction: security NER and ATT&CK mapping
@@ -82,11 +88,11 @@
 - [Reader-LM (0.5B, 1.5B)](../documents-text/html-to-markdown-conversion.md#reader-lm-05b-15b) — HTML to Markdown conversion
 - [reader-lm (0.5B, 1.5B)](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#reader-lm-05b-15b) — Web main-content extraction and boilerplate removal
 - [ReaderLM-v2](../documents-text/html-to-markdown-conversion.md#readerlm-v2) — HTML to Markdown conversion
-- [ReaderLM-v2](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#readerlm-v2) — Web main-content extraction and boilerplate removal
 - [ReaderLM-v2](../documents-text/schema-driven-structured-information-extraction.md#readerlm-v2) — Schema-driven structured information extraction
+- [ReaderLM-v2](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#readerlm-v2) — Web main-content extraction and boilerplate removal
 - [REAL Video Enhancer](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#real-video-enhancer) — 2D in-betweening (cartoon frame interpolation)
-- [Real-CUGAN](../vision/image-upscaling-super-resolution.md#real-cugan) — Image upscaling (super-resolution)
 - [Real-CUGAN](../tiny-tinyml-on-device/tiny-super-resolution.md#real-cugan) — Tiny super-resolution
+- [Real-CUGAN](../vision/image-upscaling-super-resolution.md#real-cugan) — Image upscaling (super-resolution)
 - [Real-ESRGAN](../long-tail-domains/image-denoise-and-low-light-enhancement.md#real-esrgan) — Image denoise and low-light enhancement
 - [Real-ESRGAN](../vision/photo-and-footage-restoration-and-colourisation.md#real-esrgan) — Photo and footage restoration and colourisation
 - [Real-ESRGAN](../vision/image-upscaling-super-resolution.md#real-esrgan) — Image upscaling (super-resolution)
@@ -109,13 +115,11 @@
 - [ReBeL (Liar's Dice)](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#rebel-liars-dice) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [ReCamMaster](../generation-video-music-sound/video-to-video-and-video-upscaling.md#recammaster) — Video-to-video and video upscaling
 - [ReCamMaster](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#recammaster) — Video editing, inpainting and camera re-direction
-- [recasepunc](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#recasepunc) — Text normalisation, inverse text normalisation and truecasing
 - [Recast and Detour (DetourCrowd)](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#recast-and-detour-detourcrowd) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
 - [Recast Navigation (Recast and Detour)](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#recast-navigation-recast-and-detour) — Pathfinding and classic game AI
 - [RecBole](../time-series-tabular-classic-ml/recommender-systems.md#recbole) — Recommender systems
 - [ReChorus](../time-series-tabular-classic-ml/recommender-systems.md#rechorus) — Recommender systems
 - [recipe-lens-4b](../long-tail-domains/recipe-generation.md#recipe-lens-4b) — Recipe generation
-- [RecipeNLG GPT-2](../long-tail-domains/recipe-generation.md#recipenlg-gpt-2) — Recipe generation
 - [Reciprocal Rank Fusion (RRF)](../retrieval-embeddings/hybrid-search-fusion.md#reciprocal-rank-fusion-rrf) — Hybrid search fusion
 - [Reckless](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#reckless) — Game-tree search engines (chess, Go)
 - [Recog (Rapid7)](../security-ops/iot-device-fingerprinting.md#recog-rapid7) — IoT device fingerprinting
@@ -126,15 +130,13 @@
 - [RecPack](../time-series-tabular-classic-ml/recommender-systems.md#recpack) — Recommender systems
 - [RecTools](../time-series-tabular-classic-ml/recommender-systems.md#rectools) — Recommender systems
 - [Recurrent neural network (RNN)](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#recurrent-neural-network-rnn) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
-- [reddit-ner-place_names](../documents-text/address-parsing-and-toponym-normalisation.md#reddit-ner-place_names) — Address parsing and toponym normalisation
-- [ReDet](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#redet) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
 - [ReDimNet / ReDimNet2 (B0-B6) and ReDimNet2+](../speech-audio/speaker-verification-voiceprint.md#redimnet--redimnet2-b0-b6-and-redimnet2) — Speaker verification (voiceprint)
 - [RedPen](../documents-text/prose-linting-and-style-checking-vale-proselint-write-good.md#redpen) — Prose linting and style checking (Vale, proselint, write-good)
 - [Redpen Slop 11M](../documents-text/ai-text-slop-detection.md#redpen-slop-11m) — AI-text ("slop") detection
 - [ReEvo](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#reevo) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
 - [ReF-Decompile](../security-ops/neural-decompilation.md#ref-decompile) — Neural decompilation
 - [refextract (INSPIRE)](../documents-text/scholarly-pdf-and-reference-parsing.md#refextract-inspire) — Scholarly PDF and reference parsing
-- [ReFinED](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#refined) — Entity linking and knowledge-graph triple extraction
+- [Reflex](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#reflex) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [regex (Python module)](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#regex-python-module) — Fuzzy string matching and text clean-up utilities
 - [Regex and checksum recognisers](../documents-text/pii-detection-and-scrubbing.md#regex-and-checksum-recognisers) — PII detection and scrubbing
 - [Regex, gazetteers and CRF taggers (FlashText, pyahocorasick, sklearn-crfsuite)](../documents-text/named-entity-and-relation-extraction.md#regex-gazetteers-and-crf-taggers-flashtext-pyahocorasick-sklearn-crfsuite) — Named-entity and relation extraction
@@ -147,7 +149,9 @@
 - [Rein-NPC-4B](../robotics-games-simulation/npc-dialogue-fine-tunes.md#rein-npc-4b) — NPC dialogue fine-tunes
 - [REINVENT 3](../science-bio-medical/molecular-generation-and-de-novo-design.md#reinvent-3) — Molecular generation and de novo design
 - [REINVENT 4](../science-bio-medical/molecular-generation-and-de-novo-design.md#reinvent-4) — Molecular generation and de novo design
+- [Reka Flash 3 (21B)](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#reka-flash-3-21b) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Relational graph convolutional network (R-GCN)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#relational-graph-convolutional-network-r-gcn) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
+- [RelayVSR (streaming 2x and 4x video super-resolution)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#relayvsr-streaming-2x-and-4x-video-super-resolution) — Video-to-video and video upscaling
 - [reliability (Python)](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#reliability-python) — Predictive maintenance and remaining-useful-life estimation
 - [ReLiK](../documents-text/named-entity-and-relation-extraction.md#relik) — Named-entity and relation extraction
 - [ReLiK](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#relik) — Entity linking and knowledge-graph triple extraction
@@ -160,6 +164,7 @@
 - [remove-refusals-with-transformers](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#remove-refusals-with-transformers) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [Renesas RZ/V DRP-AI TVM (RUHMI)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#renesas-rzv-drp-ai-tvm-ruhmi) — Other hardware-vendor edge model zoos
 - [ReNim](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#renim) — Motion retargeting and skeleton mapping
+- [Reor](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#reor) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [RepDetect (Android rep counter on MediaPipe)](../long-tail-domains/exercise-pose-and-rep-counting.md#repdetect-android-rep-counter-on-mediapipe) — Exercise pose and rep counting
 - [repeng](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#repeng) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [RePlay](../time-series-tabular-classic-ml/recommender-systems.md#replay) — Recommender systems
@@ -172,23 +177,26 @@
 - [Resemble Enhance](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#resemble-enhance) — Speech enhancement, isolation and echo cancellation
 - [Resemble Enhance (enhancer stage)](../speech-audio/audio-super-resolution-bandwidth-extension.md#resemble-enhance-enhancer-stage) — Audio super-resolution (bandwidth extension)
 - [Resemblyzer (GE2E d-vector)](../speech-audio/speaker-verification-voiceprint.md#resemblyzer-ge2e-d-vector) — Speaker verification (voiceprint)
+- [ReservoirComputing.jl](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#reservoircomputingjl) — Reservoir computing and echo state networks (reservoirpy)
+- [reservoirpy](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#reservoirpy) — Reservoir computing and echo state networks (reservoirpy)
 - [Residual network (ResNet)](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#residual-network-resnet) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
 - [Resiliparse](../documents-text/html-to-markdown-conversion.md#resiliparse) — HTML to Markdown conversion
 - [Resiliparse](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#resiliparse) — Web main-content extraction and boilerplate removal
 - [ResNet-18 and classic CNNs (timm / torchvision)](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#resnet-18-and-classic-cnns-timm--torchvision) — Tiny image backbones and zero-shot
 - [ResNet-50 / ResNet-18 (timm a1 recipe)](../vision/image-classification.md#resnet-50--resnet-18-timm-a1-recipe) — Image classification
 - [REST (retrieval-based speculative decoding)](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#rest-retrieval-based-speculative-decoding) — Model-free speculative decoding (n-gram drafting)
-- [RestoreFormer / RestoreFormer++](../vision/face-restoration.md#restoreformer--restoreformer) — Face restoration
+- [Restate](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#restate) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Restormer](../long-tail-domains/image-denoise-and-low-light-enhancement.md#restormer) — Image denoise and low-light enhancement
 - [Restormer](../vision/photo-and-footage-restoration-and-colourisation.md#restormer) — Photo and footage restoration and colourisation
 - [Resynthesizer (GIMP) / image quilting](../generation-image-3d-animation/seamless-texture-tiling.md#resynthesizer-gimp--image-quilting) — Seamless texture tiling
 - [RetDec](../security-ops/neural-decompilation.md#retdec) — Neural decompilation
 - [RETFound (CFP, OCT and DINOv2/DINOv3 variants)](../science-bio-medical/ophthalmology-and-dermatology-image-models.md#retfound-cfp-oct-and-dinov2dinov3-variants) — Ophthalmology and dermatology image models
 - [RetinaFace (Pytorch_Retinaface)](../vision/visual-anonymisation-and-redaction.md#retinaface-pytorch_retinaface) — Visual anonymisation and redaction
-- [RetinaFace (retina-face package)](../vision/face-recognition-and-clustering.md#retinaface-retina-face-package) — Face recognition and clustering
 - [RetinaFace (retina-face package)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#retinaface-retina-face-package) — Face detection on microcontrollers
+- [RetinaFace (retina-face package)](../vision/face-recognition-and-clustering.md#retinaface-retina-face-package) — Face recognition and clustering
 - [Retinexformer](../long-tail-domains/image-denoise-and-low-light-enhancement.md#retinexformer) — Image denoise and low-light enhancement
 - [RetopoFlow (Blender add-on)](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#retopoflow-blender-add-on) — Mesh repair, remeshing and retopology
+- [Retrieval over chat history (RAG for memory)](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#retrieval-over-chat-history-rag-for-memory) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [retriv](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#retriv) — Classic keyword search ranking (BM25)
 - [RetroDFM-R-8B](../mid-size-single-job-llms/chemistry-llms.md#retrodfm-r-8b) — Chemistry LLMs
 - [Rev Reverb diarization (v1 / v2)](../speech-audio/speaker-diarization-who-spoke-when.md#rev-reverb-diarization-v1--v2) — Speaker diarization (who spoke when)
@@ -244,6 +252,7 @@
 - [RigNet](../generation-image-3d-animation/automatic-rigging.md#rignet) — Automatic rigging
 - [Riksarkivet SATRN HTR](../documents-text/handwriting-recognition.md#riksarkivet-satrn-htr) — Handwriting recognition
 - [RiNALMo](../science-bio-medical/dna-rna-and-genomic-language-models.md#rinalmo) — DNA, RNA and genomic language models
+- [Ring-mini-2.0 (inclusionAI, 16B MoE reasoning)](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#ring-mini-20-inclusionai-16b-moe-reasoning) — General-purpose small chat and reasoning LLMs (1-14B)
 - [ripgrep](../retrieval-embeddings/code-embeddings-and-code-search.md#ripgrep) — Code embeddings and code search
 - [ripsecrets](../security-ops/secret-detection-in-code-and-logs.md#ripsecrets) — Secret detection in code and logs
 - [RITA](../security-ops/dns-tunnelling-and-exfiltration-detection-rita-ndpi-dns-risk.md#rita) — DNS tunnelling and exfiltration detection (RITA, nDPI DNS risk)
@@ -258,12 +267,15 @@
 - [River (online anomaly detectors)](../security-ops/metric-anomaly-detection.md#river-online-anomaly-detectors) — Metric anomaly detection
 - [River (streaming anomaly detection)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#river-streaming-anomaly-detection) — Time-series anomaly, imputation and classification
 - [River drift detectors (ADWIN, DDM, Page-Hinkley)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#river-drift-detectors-adwin-ddm-page-hinkley) — Change-point detection (ruptures, BOCPD)
+- [Rivet (Ironclad)](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#rivet-ironclad) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [RKLLM (rknn-llm toolkit and runtime)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#rkllm-rknn-llm-toolkit-and-runtime) — Rockchip RKNN Model Zoo and RKLLM
 - [RKLLM (rknn-llm toolkit and runtime)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#rkllm-rknn-llm-toolkit-and-runtime) — Other hardware-vendor edge model zoos
 - [RKLLM (rknn-llm) and ezrknn-llm](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#rkllm-rknn-llm-and-ezrknn-llm) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [RKNN Model Zoo](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#rknn-model-zoo) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [RKNN Model Zoo (rknn_model_zoo)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#rknn-model-zoo-rknn_model_zoo) — Rockchip RKNN Model Zoo and RKLLM
 - [RKNN Model Zoo (rknn_model_zoo)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#rknn-model-zoo-rknn_model_zoo) — Other hardware-vendor edge model zoos
+- [RKNN-Toolkit-Lite2 (on-board Python runtime)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#rknn-toolkit-lite2-on-board-python-runtime) — Rockchip RKNN Model Zoo and RKLLM
+- [RKNN-Toolkit2 (conversion toolkit)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#rknn-toolkit2-conversion-toolkit) — Rockchip RKNN Model Zoo and RKLLM
 - [RL Baselines3 Zoo](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#rl-baselines3-zoo) — Reinforcement learning (agents that learn by trial and error)
 - [RL4CO](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#rl4co) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
 - [rl_games](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#rl_games) — Reinforcement learning (agents that learn by trial and error)
@@ -276,6 +288,7 @@
 - [RMBG-1.4](../vision/background-removal-and-matting.md#rmbg-14) — Background removal and matting
 - [RMBG-2.0](../vision/background-removal-and-matting.md#rmbg-20) — Background removal and matting
 - [RMBG-3.0](../vision/background-removal-and-matting.md#rmbg-30) — Background removal and matting
+- [rmcp (Rust SDK)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#rmcp-rust-sdk) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [RMVPE](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#rmvpe) — Pitch (F0) and vocal melody tracking
 - [RNA-FM](../science-bio-medical/dna-rna-and-genomic-language-models.md#rna-fm) — DNA, RNA and genomic language models
 - [RNGDet++](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#rngdet) — Road network and vector map extraction (SAM-Road, Sat2Graph)
@@ -285,7 +298,6 @@
 - [RoadTracer](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#roadtracer) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [RoBERTa (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#roberta-base-large) — Multiple-choice and fill-mask (BERT-era tasks)
 - [RoBERTa base](../documents-text/encoder-base-models.md#roberta-base) — Encoder base models
-- [roberta-argument (chkla)](../documents-text/stance-detection-and-argument-mining.md#roberta-argument-chkla) — Stance detection and argument mining
 - [roberta-base-cuad](../long-tail-domains/legal-text-models.md#roberta-base-cuad) — Legal text models
 - [roberta-base-go_emotions (and ONNX int8)](../documents-text/sentiment-and-emotion-classification.md#roberta-base-go_emotions-and-onnx-int8) — Sentiment and emotion classification
 - [roberta-base-openai-detector (and large)](../documents-text/ai-text-slop-detection.md#roberta-base-openai-detector-and-large) — AI-text ("slop") detection
@@ -309,12 +321,14 @@
 - [RoboBrain 2.5 (4B and 8B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#robobrain-25-4b-and-8b) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [RoboBrain2.0-32B (Q4_K_M GGUF)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#robobrain20-32b-q4_k_m-gguf) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [Roboflow Inference](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#roboflow-inference) — Frigate+ and Roboflow Universe
+- [Roboflow Inference](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#roboflow-inference) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [Roboflow Trackers](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#roboflow-trackers) — Frigate+ and Roboflow Universe
 - [Roboflow trackers](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#roboflow-trackers) — Kalman filters and state estimation
 - [Roboflow trackers](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#roboflow-trackers) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [Roboflow Universe](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#roboflow-universe) — Frigate+ and Roboflow Universe
 - [RoboGesture](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#robogesture) — Audio-driven gesture and dance generation
 - [robomimic](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#robomimic) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
+- [RoboPlan](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#roboplan) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [robopoker](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#robopoker) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [RoboRefer (2B and 8B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#roborefer-2b-and-8b) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [RoboSat (Mapbox)](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#robosat-mapbox) — Road network and vector map extraction (SAM-Road, Sat2Graph)
@@ -333,10 +347,12 @@
 - [Rocq (formerly Coq)](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#rocq-formerly-coq) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [rogue-security prompt-injection-jailbreak-sentinel-v2](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#rogue-security-prompt-injection-jailbreak-sentinel-v2) — Tiny jailbreak / guard classifiers
 - [rokot-omr-2b](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#rokot-omr-2b) — Optical music recognition (sheet music to MusicXML)
+- [Rolling summary buffer and recursive summarisation](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#rolling-summary-buffer-and-recursive-summarisation) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [RoMa (Robust Dense Feature Matching)](../vision/visual-relocalisation-and-relative-camera-pose.md#roma-robust-dense-feature-matching) — Visual relocalisation and relative camera pose
 - [RoMa / RoMa v2 / Tiny-RoMa](../vision/feature-matching.md#roma--roma-v2--tiny-roma) — Feature matching
 - [RoMa and RoMa v2 (dense feature matchers)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#roma-and-roma-v2-dense-feature-matchers) — Classic feature detection and image processing (OpenCV)
 - [ROME, MEMIT and AlphaEdit](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#rome-memit-and-alphaedit) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [Roo Code](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#roo-code) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [Roo Code (archived)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#roo-code-archived) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [RoofCast](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#roofcast) — Solar PV and home-energy forecasting
 - [room-assistant](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#room-assistant) — Home statistical sensors (Bayesian, filters)
@@ -350,7 +366,7 @@
 - [rouge-score](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#rouge-score) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
 - [RouteLLM](../agents-safety/model-routers.md#routellm) — Model routers
 - [rPPG pulse-signal methods (pyVHR)](../security-ops/face-liveness-anti-spoofing.md#rppg-pulse-signal-methods-pyvhr) — Face liveness / anti-spoofing
-- [rpunct (bert-restore-punctuation)](../documents-text/punctuation-restoration.md#rpunct-bert-restore-punctuation) — Punctuation restoration
+- [RQ (Redis Queue)](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#rq-redis-queue) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [RQ-VAE-Recommender (TIGER-style generative retrieval)](../time-series-tabular-classic-ml/recommender-systems.md#rq-vae-recommender-tiger-style-generative-retrieval) — Recommender systems
 - [RS Blender Quick build (SmolLM2-360M)](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#rs-blender-quick-build-smollm2-360m) — Blender / bpy and 3D scripting coders
 - [rs-embed](../geospatial-earth-observation/earth-observation-foundation-models.md#rs-embed) — Earth-observation foundation models
@@ -368,7 +384,6 @@
 - [rtdl-num-embeddings](../time-series-tabular-classic-ml/tabular-deep-learning-trained-per-dataset-tabm-realmlp-ft-transformer-.md#rtdl-num-embeddings) — Tabular deep learning trained per dataset (TabM, RealMLP, FT-Transformer, pytorch-frame)
 - [RTLCoder (Mistral-7B and DeepSeek-Coder-6.7B versions)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#rtlcoder-mistral-7b-and-deepseek-coder-67b-versions) — Hardware description (Verilog/RTL) coders
 - [RTMDet (tiny and small)](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#rtmdet-tiny-and-small) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
-- [RTMDet-Ins](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#rtmdet-ins) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
 - [rtmlib](../vision/keypoint-and-pose-estimation.md#rtmlib) — Keypoint and pose estimation
 - [RTMPose (MMPose)](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#rtmpose-mmpose) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [RTMPose (MMPose)](../vision/keypoint-and-pose-estimation.md#rtmpose-mmpose) — Keypoint and pose estimation
@@ -389,6 +404,7 @@
 - [RubiChess](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#rubichess) — Game-tree search engines (chess, Go)
 - [rubiks-cube-NxNxN-solver and cube20src](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#rubiks-cube-nxnxn-solver-and-cube20src) — Puzzle solvers
 - [Rubric-style relevance with decision models (Jev-style)](../tiny-tinyml-on-device/tiny-rerankers.md#rubric-style-relevance-with-decision-models-jev-style) — Tiny rerankers
+- [Ruby SDK (mcp gem)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#ruby-sdk-mcp-gem) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [Ruckig](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#ruckig) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [Rule and hook monitors over tool calls (regex, allowlists, pre-tool-use hooks)](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#rule-and-hook-monitors-over-tool-calls-regex-allowlists-pre-tool-use-hooks) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
 - [rule-engine (Python expression language)](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#rule-engine-python-expression-language) — Rule engines and expert systems

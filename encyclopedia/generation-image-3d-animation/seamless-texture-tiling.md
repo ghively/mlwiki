@@ -161,8 +161,9 @@ No model-patch method for DiTs equals the UNet circular-padding trick; no open m
 - **What it does:** Tileable material generator with sketch, text, image and palette inputs.
 - **Good at:** MIT, controllable.
 - **Weak at:** Old, small.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether a ComfyUI extension built for the older MatForger repo works with this model, and the author replies that the architecture is the same and the successor StableMaterials should be compatible.
 - **Links:** [Hugging Face](https://huggingface.co/gvecchio/MatFuse)
+- **Discussion:** [1](https://huggingface.co/gvecchio/MatFuse/discussions/1)
 - **Popularity:** 8 Hugging Face likes · 78 recent downloads · licence on record: mit
 
 ### StableMaterials (tileable mode)

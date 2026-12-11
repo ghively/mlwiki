@@ -20,7 +20,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 |---|---|---|---|---|---|---|
 | [BM25 or embedding sentence selection (classical pruning)](#bm25-or-embedding-sentence-selection-classical-pruning) | classical-method | 0.1 GB | ≤16 GB | cpu, phone | n/a (technique; rank_bm25 is Apache-2.0, Crawl4AI BM25 filter Apache-2.0) | active |
 | [kvpress (KV cache compression)](#kvpress-kv-cache-compression) | library | 6 GB | ≤16 GB | nvidia | Apache-2.0 | active |
-| [LEAN (base, large)](#lean-base-large) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT | early |
+| [LEAN (base, large)](#lean-base-large) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [LLMLingua-2](#llmlingua-2) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | MIT (XLM-R large) / Apache-2.0 (BERT-base model card) | maintained |
 | [llmlingua-2-js](#llmlingua-2-js) | library | 0.1 GB | ≤16 GB | browser, cpu | MIT | active |
 | [OpenProvence (xsmall, base, large)](#openprovence-xsmall-base-large) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
@@ -29,7 +29,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 | [Provence (provence-reranker-debertav3-v1)](#provence-provence-reranker-debertav3-v1) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-ND-4.0 (non-commercial, no derivatives) | maintained |
 | [semantic-highlight-bilingual-v1](#semantic-highlight-bilingual-v1) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [TOON (Token-Oriented Object Notation)](#toon-token-oriented-object-notation) | classical-method | 50 MB | ≤16 GB | cpu, phone, browser | MIT | active |
-| [very-small-prompt-compression](#very-small-prompt-compression) | neural-model | 0.3 GB | ≤16 GB | cpu | CC-BY-SA-3.0 | early |
+| [very-small-prompt-compression](#very-small-prompt-compression) | neural-model | 0.3 GB | ≤16 GB | cpu | CC-BY-SA-3.0 | active |
 | [XProvence (xprovence-reranker-bgem3-v2)](#xprovence-xprovence-reranker-bgem3-v2) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-ND-4.0 (non-commercial, no derivatives) | active |
 | [AutoCompressors](#autocompressors) | neural-model | 5 GB | ≤16 GB | nvidia | Apache-2.0 on the model card (Llama-2 terms inherited) | stale |
 | [ICAE (In-Context Autoencoder)](#icae-in-context-autoencoder) | neural-model | 5 GB | ≤16 GB | nvidia | CC0-1.0 repo; Apache-2.0 on the HF model; base-model terms apply | stale |
@@ -68,7 +68,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 
 ### LEAN (base, large)
 
-**neural-model** · by nlpai-lab · 149M, 395M params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: MIT · released 2026-12 · early
+**neural-model** · by nlpai-lab · 149M, 395M params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: MIT · released 2026-12 · active
 
 - **What it does:** ModernBERT sentence-level evidence extractor for RAG: it encodes the question with each retrieved passage once and keeps or drops each sentence, trained with reinforcement learning against a frozen reader model.
 - **Good at:** Compressing top-20 retrieved passages in one pass per passage with a subset of the original sentences (extractive, so nothing is invented).
@@ -185,7 +185,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 
 ### very-small-prompt-compression
 
-**neural-model** · by gravitee-io (community) · 60M params · needs about 0.3 GB of memory (estimate) · runs on cpu · licence: CC-BY-SA-3.0 · released 2025-10 · early
+**neural-model** · by gravitee-io (community) · 60M params · needs about 0.3 GB of memory (estimate) · runs on cpu · licence: CC-BY-SA-3.0 · released 2025-10 · active
 
 - **What it does:** A T5-small summariser fine-tuned on Dolly-15k to rewrite prompts shorter (abstractive compression), with a demo Space and GGUF builds.
 - **Good at:** Cheap CPU-only prompt shortening for short instructions.

@@ -24,10 +24,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 | [Depth Anything 3 (any-view mode)](#depth-anything-3-any-view-mode) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu, phone | Apache-2.0 (Small, Base); CC-BY-NC-4.0 (Large, Giant, Nested) | active |
 | [DVLT (Deja View Looping Transformer)](#dvlt-deja-view-looping-transformer) | neural-model | 2 GB | ≤16 GB | nvidia | NVIDIA OneWay Noncommercial licence for weights; code mostly Apache-2.0 | active |
 | [hloc (Hierarchical-Localization) with LightGlue](#hloc-hierarchical-localization-with-lightglue) | library | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
-| [HunyuanWorld-Mirror (WorldMirror)](#hunyuanworld-mirror-worldmirror) | neural-model | 8 GB | ≤16 GB | nvidia | Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea) | active |
 | [LingBot-Map](#lingbot-map) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 (v1) | active |
 | [LingBot-Map 2.0 (base streaming)](#lingbot-map-20-base-streaming) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 | active |
-| [LoGeR](#loger) | neural-model | ? | ? | nvidia | no licence stated | active |
+| [LoGeR](#loger) | neural-model | 6 GB | ≤16 GB | nvidia | no licence stated | active |
 | [MapAnything](#mapanything) | neural-model | 8 GB | ≤16 GB | nvidia, apple | Apache-2.0 (map-anything-apache) or CC-BY-NC-4.0 (map-anything) | active |
 | [MASt3R and MASt3R-SfM / MASt3R-SLAM](#mast3r-and-mast3r-sfm--mast3r-slam) | neural-model | 5 GB | ≤16 GB | nvidia | CC-BY-NC-SA 4.0 | maintained |
 | [Meshroom / AliceVision](#meshroom--alicevision) | tool-app | 4 GB | ≤16 GB | cpu, nvidia | MPL-2.0 | active |
@@ -36,7 +35,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 | [Pi3 (pi-cubed)](#pi3-pi-cubed) | neural-model | 6 GB | ≤16 GB | nvidia, apple | BSD-2-Clause (weights), BSD-3-Clause (code) | active |
 | [Pi3X](#pi3x) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 | active |
 | [Pi4](#pi4) | neural-model | 4 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 | active |
-| [SOLV3R](#solv3r) | neural-model | ? | ? | nvidia | other (see model card) | active |
+| [SOLV3R](#solv3r) | neural-model | 0.6 GB | ≤16 GB | nvidia | other (see model card) | active |
 | [StreamVGGT](#streamvggt) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-SA 4.0 | maintained |
 | [SURGE](#surge) | neural-model | 3 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (weights); MIT code | active |
 | [VGG-T3](#vgg-t3) | neural-model | 8 GB | ≤16 GB | nvidia | NVIDIA OneWay Noncommercial | active |
@@ -47,6 +46,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 | [DUSt3R](#dust3r) | neural-model | 4 GB | ≤16 GB | nvidia, apple | CC-BY-NC-SA 4.0 | superseded |
 | [Fast3R](#fast3r) | neural-model | 6 GB | ≤16 GB | nvidia | FAIR non-commercial (repo archived) | stale |
 | [GLOMAP (global SfM)](#glomap-global-sfm) | classical-method | 2 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | superseded |
+| [HunyuanWorld-Mirror (WorldMirror)](#hunyuanworld-mirror-worldmirror) | neural-model | 8 GB | ≤16 GB | nvidia | Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea) | superseded |
 | [ORB-SLAM3](#orb-slam3) | classical-method | 1 GB | ≤16 GB | cpu | GPL-3.0 | stale |
 
 ## Entries
@@ -122,19 +122,6 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **Links:** [Repo](https://github.com/cvg/Hierarchical-Localization)
 - **Popularity:** 4,280 GitHub stars · licence on record: Apache-2.0
 
-### HunyuanWorld-Mirror (WorldMirror)
-
-**neural-model** · by Tencent Hunyuan · 1.26B params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea) · released 2025-10 · active
-
-- **What it does:** Universal feed-forward reconstruction that accepts optional priors (poses, intrinsics, depth) and outputs depth, normals, cameras and 3D Gaussians.
-- **Good at:** Many output types in one model; ICML 2026; popular on the Hub.
-- **Weak at:** Geographic exclusions in the licence.
-- **What people say:** Users report poor Gaussian splat output from the latest code, while the video output from the same run looks normal. One got it running on Windows with a small server-name and onnxruntime change, and a commenter says it is slower than alternatives but better suited to level-design meshes than a quick pinhole export. One user says loading their own intrinsics and extrinsics made results worse than no priors.
-- **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanWorld-Mirror) · [Repo](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror) · [Paper](https://arxiv.org/abs/2510.10726)
-- **Discussion:** [1](https://news.ycombinator.com/item?id=46403413) · [2](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/40) · [3](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/15) · [4](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/39)
-- **Popularity:** 1,240 GitHub stars · 275 Hugging Face likes · 3,618 recent downloads · licence on record: other
-- **How it works, from the project's page** (picked by a model, not rewritten): “It integrates diverse geometric priors (camera poses, calibrated intrinsics, depth maps) and simultaneously generates various 3D representations (point clouds, multi-view depths, camera parameters, surface normals, 3D Gaussians) in a single forward pass.” [source](https://huggingface.co/tencent/HunyuanWorld-Mirror)
-
 ### LingBot-Map
 
 **neural-model** · by Robbyant (Ant Group) · about 1.2B params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 (v1) · released 2026-04 · active
@@ -161,13 +148,14 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 
 ### LoGeR
 
-**neural-model** · by academic (Junyi42 reimplementation) · unknown params · memory need unknown · runs on nvidia · licence: no licence stated · released 2026-03 · active
+**neural-model** · by academic (Junyi42 reimplementation) · unknown params · needs about 6 GB of memory (estimate) · runs on nvidia · licence: no licence stated · released 2026-03 · active
 
 - **What it does:** Long-context geometric reconstruction with hybrid memory for long videos.
 - **Good at:** Targets very long sequences.
 - **Weak at:** Reimplementation; licence and memory undocumented.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter notes that the initial release was described as a reimplementation, with full code and models to follow later.
 - **Links:** [Hugging Face](https://huggingface.co/Junyi42/LoGeR) · [Repo](https://github.com/Junyi42/LoGeR) · [Paper](https://arxiv.org/abs/2603.03269)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47320332)
 - **Popularity:** 633 GitHub stars · 10 Hugging Face likes
 - **How it works, from the project's page** (picked by a model, not rewritten): “LoGeR processes long video streams in chunks with a hybrid memory design to improve large-scale geometric reconstruction quality and consistency.” [source](https://huggingface.co/Junyi42/LoGeR)
 
@@ -204,8 +192,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Free node-based photogrammetry application built on the AliceVision framework, producing textured meshes from photos.
 - **Good at:** Graphical pipeline with no coding; actively updated.
 - **Weak at:** Dense stage wants an NVIDIA GPU with CUDA; slower than feed-forward approaches.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls Meshroom a good free photogrammetry tool, while naming Agisoft Metashape as the most popular option.
 - **Links:** [Repo](https://github.com/alicevision/Meshroom)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=33090713)
 - **Popularity:** 13,131 GitHub stars
 
 ### OpenMVG and OpenMVS
@@ -215,8 +204,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** OpenMVG provides SfM and multiple-view geometry; OpenMVS creates dense point clouds, meshes and textures from it.
 - **Good at:** Modular C++ libraries used inside many products.
 - **Weak at:** OpenMVS's AGPL licence affects closed-source use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One hobbyist reports running a personal set of photos of a family apartment through OpenMVG and OpenMVS to build a 3D model.
 - **Links:** [Repo](https://github.com/cdcseacave/openMVS)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=36225141)
 - **Popularity:** 4,334 GitHub stars · licence on record: AGPL-3.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “OpenMVS (Multi-View Stereo) is a library for computer-vision scientists and especially targeted to the Multi-View Stereo reconstruction community.” [source](https://github.com/cdcseacave/openMVS)
 
@@ -227,8 +217,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Python/C++ SfM pipeline used for street-level and drone imagery (basis of OpenDroneMap's pipeline).
 - **Good at:** Handles GPS-tagged large collections; BSD.
 - **Weak at:** Less accurate and polished than COLMAP in difficult scenes.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter using OpenDroneMap, which builds on OpenSfM, reports that switching to OpenSfM's non-default planar mode gave much better reliability in the reconstruction stage.
 - **Links:** [Repo](https://github.com/mapillary/OpenSfM)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44810480)
 - **Popularity:** 3,831 GitHub stars · licence on record: BSD-2-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenSfM is a Structure from Motion library written in Python.” “The library serves as a processing pipeline for reconstructing camera poses and 3D scenes from multiple images.” “It consists of basic modules for Structure from Motion (feature detection/matching, minimal solvers) with a focus on building a robust and scalable reconstruction pipeline.” [source](https://github.com/mapillary/OpenSfM)
 
@@ -270,7 +261,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 
 ### SOLV3R
 
-**neural-model** · by academic (Kwak et al.) · unknown params · memory need unknown · runs on nvidia · licence: other (see model card) · released 2026-11 · active
+**neural-model** · by academic (Kwak et al.) · unknown params · needs about 0.6 GB of memory (estimate) · runs on nvidia · licence: other (see model card) · released 2026-11 · active
 
 - **What it does:** Feed-forward multi-view structure-from-motion model producing camera poses and point clouds with a Gradio demo.
 - **Good at:** Recent entry with weights and demo on the Hub.
@@ -400,6 +391,19 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **Links:** [Repo](https://github.com/colmap/glomap) · [Paper](https://arxiv.org/abs/2407.20219)
 - **Popularity:** 2,343 GitHub stars · licence on record: BSD-3-Clause
 
+### HunyuanWorld-Mirror (WorldMirror)
+
+**neural-model** · by Tencent Hunyuan · 1.26B params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea) · released 2025-10 · superseded
+
+- **What it does:** Universal feed-forward reconstruction that accepts optional priors (poses, intrinsics, depth) and outputs depth, normals, cameras and 3D Gaussians.
+- **Good at:** Many output types in one model; ICML 2026; popular on the Hub.
+- **Weak at:** Geographic exclusions in the licence.
+- **What people say:** Users report poor Gaussian splat output from the latest code, while the video output from the same run looks normal. One got it running on Windows with a small server-name and onnxruntime change, and a commenter says it is slower than alternatives but better suited to level-design meshes than a quick pinhole export. One user says loading their own intrinsics and extrinsics made results worse than no priors.
+- **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanWorld-Mirror) · [Repo](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror) · [Paper](https://arxiv.org/abs/2510.10726)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46403413) · [2](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/40) · [3](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/15) · [4](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/39)
+- **Popularity:** 1,240 GitHub stars · 275 Hugging Face likes · 3,618 recent downloads · licence on record: other
+- **How it works, from the project's page** (picked by a model, not rewritten): “It integrates diverse geometric priors (camera poses, calibrated intrinsics, depth maps) and simultaneously generates various 3D representations (point clouds, multi-view depths, camera parameters, surface normals, 3D Gaussians) in a single forward pass.” [source](https://huggingface.co/tencent/HunyuanWorld-Mirror)
+
 ### ORB-SLAM3
 
 **classical-method** · by University of Zaragoza · needs about 1 GB of memory (estimate) · runs on cpu · licence: GPL-3.0 · released 2020 · stale
@@ -407,8 +411,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Feature-based real-time visual, visual-inertial and multi-map SLAM.
 - **Good at:** Runs on CPU in real time and gives sparse maps and poses.
 - **Weak at:** Sparse output only; last push mid 2024; GPL.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports converting ORB-SLAM3 into a standalone program that does not need ROS, with a built-in interface for saving maps and calibrating the camera.
 - **Links:** [Repo](https://github.com/UZ-SLAMLab/ORB_SLAM3)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47693455)
 - **Popularity:** 9,284 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “ORB-SLAM3 is the first real-time SLAM library able to perform Visual, Visual-Inertial and Multi-Map SLAM with monocular, stereo and RGB-D cameras, using pin-hole and fisheye lens models.” [source](https://github.com/UZ-SLAMLab/ORB_SLAM3)
 

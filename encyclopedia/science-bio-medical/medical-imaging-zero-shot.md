@@ -1,6 +1,6 @@
 # Medical imaging zero-shot
 
-*Family: [Science, bio & medical](README.md) · 31 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Science, bio & medical](README.md) · 30 entries · maturity: moving-fast · researched 2026-12-02*
 
 Models that classify, retrieve or segment medical images from text prompts or a box without task-specific training, using CLIP-style encoders, medical vision-language models or promptable segmenters.
 
@@ -19,7 +19,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [BiomedCLIP](#biomedclip) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | MIT | maintained |
-| [BiomedParse](#biomedparse) | neural-model | ? | ? | nvidia | CC-BY-NC-SA-4.0, gated | maintained |
+| [BiomedParse](#biomedparse) | neural-model | 5.4 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0, gated | maintained |
 | [Cellpose](#cellpose) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu | BSD-3-Clause | active |
 | [CheXagent-2-3b](#chexagent-2-3b) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [CONCH, UNI2-h and Virchow2 (pathology foundation models)](#conch-uni2-h-and-virchow2-pathology-foundation-models) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-ND-4.0, gated, non-commercial and no derivatives | active |
@@ -48,7 +48,6 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 | [TotalSegmentator](#totalsegmentator) | tool-app | 8 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 code; some task models need a licence key with free non-commercial use and a paid commercial licence; one task is CC-BY-NC with no commercial licence | active |
 | [CheXagent-8b](#chexagent-8b) | neural-model | 6 GB | ≤16 GB | nvidia, apple | not stated on Hub metadata | stale |
 | [PLIP and QuiltNet-B-32 (pathology CLIP models)](#plip-and-quiltnet-b-32-pathology-clip-models) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | QuiltNet MIT; PLIP card states none | stale |
-| [PubMedCLIP](#pubmedclip) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | stale |
 
 ## Entries
 
@@ -65,7 +64,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 
 ### BiomedParse
 
-**neural-model** · by Microsoft · not stated on the Hub card params · memory need unknown · runs on nvidia · licence: CC-BY-NC-SA-4.0, gated · released 2024-11 · maintained
+**neural-model** · by Microsoft · not stated on the Hub card params · needs about 5.4 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-SA-4.0, gated · released 2024-11 · maintained
 
 - **What it does:** Text-prompted segmentation, detection and recognition across nine biomedical modalities.
 - **Good at:** Segment by naming the structure rather than drawing a box.
@@ -168,8 +167,9 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Qwen2.5-VL-32B-based generalist medical multimodal model.
 - **Good at:** Medical VQA and report generation across radiology, pathology and more; Q4_K_M 19.9 GB plus 0.7-1.4 GB mmproj.
 - **Weak at:** Q8 is 34.8 GB so only Q4-Q5 fit; general vision tasks are secondary.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users reported missing preprocessor and vocab files, which the authors later uploaded. One thread reports the 32B weights failing to load with a safetensors header error, and others ask for fine-tuning scripts and why the smaller model scores higher on medical report benchmarks.
 - **Links:** [Hugging Face](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B)
+- **Discussion:** [1](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/2) · [2](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/5) · [3](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/1) · [4](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/4)
 - **Popularity:** 84 Hugging Face likes · 1,684 recent downloads · licence on record: mit
 
 ### Lingshu-7B
@@ -285,11 +285,13 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Self-configuring segmentation framework that analyses your dataset and builds a U-Net pipeline end to end.
 - **Good at:** Strong default for supervised medical segmentation; TotalSegmentator is built on it.
 - **Weak at:** Needs labelled training data; README gives no VRAM numbers.
+- **What people say:** A medical imaging user calls nnU-Net the current gold standard for 3D volume segmentation, and says SAM 2 was not competitive with it in their tests. Another reports using a trained nnU-Net model for MRI segmentation in a cortical surface reconstruction pipeline.
 - **Links:** [Repo](https://github.com/MIC-DKFZ/nnUNet)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45989026) · [2](https://news.ycombinator.com/item?id=45870903)
 - **Popularity:** 9,095 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It analyzes the training data, creates a dataset fingerprint, configures suitable U-Net variants, and provides an end-to-end workflow from preprocessing to training, model selection, and inference.” [source](https://github.com/MIC-DKFZ/nnUNet)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It is primarily designed for supervised biomedical image segmentation, but it also works well as a strong baseline and development framework for researchers working on new segmentation methods.” [source](https://github.com/MIC-DKFZ/nnUNet)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45989026) · [2](https://news.ycombinator.com/item?id=45870903) · [3](https://github.com/MIC-DKFZ/nnUNet/issues/2251) · [4](https://github.com/MIC-DKFZ/nnUNet/issues/239) · [5](https://github.com/MIC-DKFZ/nnUNet/issues/1384)
+- **Discussions that name it:** [1](https://github.com/MIC-DKFZ/nnUNet/issues/2251) · [2](https://github.com/MIC-DKFZ/nnUNet/issues/239) · [3](https://github.com/MIC-DKFZ/nnUNet/issues/1384)
 
 ### NV-Reason-CXR-3B
 
@@ -362,8 +364,9 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Whole-slide pathology model that turns UNI-style tile features into a slide vector and can write reports.
 - **Good at:** Slide-level retrieval and zero-shot classification.
 - **Weak at:** Non-commercial, no derivatives.
-- **Research note (no link, unverified):** Around 80,000 downloads, the same licence trap as UNI and CONCH.
+- **What people say:** Users ask how to load CONCH v1.5 with TITAN, since CONCH v1 features and the 768-dimensional TITAN input do not match. Other threads report a 403 error from the gated repository after access was granted, even with a token logged in, and ask whether the text encoder can produce text features; maintainers point to the built-in encoder and a zero-shot demo.
 - **Links:** [Hugging Face](https://huggingface.co/MahmoodLab/TITAN)
+- **Discussion:** [1](https://huggingface.co/MahmoodLab/TITAN/discussions/1) · [2](https://huggingface.co/MahmoodLab/TITAN/discussions/5) · [3](https://huggingface.co/MahmoodLab/TITAN/discussions/4)
 - **Popularity:** 143 Hugging Face likes · 76,703 recent downloads · licence on record: cc-by-nc-nd-4.0
 
 ### TotalSegmentator
@@ -399,16 +402,6 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **Weak at:** Surpassed by gated foundation models for most tasks; PLIP licence unclear.
 - **Research note (no link, unverified):** PLIP has about 6 million Hub downloads.
 - **Links:** [Hugging Face](https://hf.co/wisdomik/QuiltNet-B-32)
-
-### PubMedCLIP
-
-**neural-model** · by Eslami et al. (community release by flaviagiammarino) · about 150M (ViT-B/32) params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: MIT · released 2021-12 · stale
-
-- **What it does:** CLIP fine-tuned on medical figures and captions from PubMed.
-- **Good at:** Plain transformers CLIP loading; tiny.
-- **Weak at:** Older and weaker than BiomedCLIP or MedSigLIP.
-- **Research note (no link, unverified):** About 3 million Hub downloads.
-- **Links:** [Hugging Face](https://hf.co/flaviagiammarino/pubmed-clip-vit-base-patch32) · [Paper](https://arxiv.org/abs/2112.13906)
 
 ## Where to watch
 

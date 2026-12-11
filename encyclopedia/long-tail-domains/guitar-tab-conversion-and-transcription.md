@@ -82,8 +82,9 @@ No open, permissively licensed end-to-end audio-to-tab model that is accurate on
 - **What it does:** Reads cropped single-system images of rendered guitar tablature (Guitar Pro, alphaTab, MuseScore-style) into Tabbox tokens covering bars, durations, tuplets, tuning, capo and techniques. Has a Space demo.
 - **Good at:** Clean digital tab renders.
 - **Weak at:** Not a general OCR; photos and hand-drawn tab are out of scope.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks about licence terms, since the page lists 'other' and no licence file is in the GitHub repo, and the maintainer says it can be used for side projects. The maintainer also notes the model is less accurate on arbitrary photos than on rendered PDF tabs.
 - **Links:** [Hugging Face](https://huggingface.co/kk9293/guitar-tab-omr) · [Repo](https://github.com/LIU9293/guitar-tab-omr)
+- **Discussion:** [1](https://huggingface.co/kk9293/guitar-tab-omr/discussions/1)
 - **Popularity:** 10 GitHub stars · 3 Hugging Face likes · 67 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Guitar Tab OMR is a PyTorch optical music recognition model for converting rendered guitar tablature system images into Tabbox guitar OMR tokens.” [source](https://huggingface.co/kk9293/guitar-tab-omr)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The model is designed for cropped single-system guitar tablature images, especially digital score exports from Guitar Pro, alphaTab, MuseScore-style renderers, and similar notation tools.” [source](https://huggingface.co/kk9293/guitar-tab-omr)
@@ -96,7 +97,9 @@ No open, permissively licensed end-to-end audio-to-tab model that is accurate on
 - **What it does:** Multi-task multitrack transcription that produces MIDI for several instruments from one recording.
 - **Good at:** Multi-instrument transcription as a starting point before assigning guitar notes to frets.
 - **Weak at:** Not guitar specific; T5X stack.
+- **What people say:** One commenter calls MT3 a fantastic model. The comments are brief and give no further detail.
 - **Links:** [Repo](https://github.com/magenta/mt3)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47722360)
 - **Popularity:** 1,782 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MT3 is a multi-instrument automatic music transcription model that uses the T5X framework.” [source](https://github.com/magenta/mt3)
 - **Discussions that name it:** [1](https://github.com/magenta/mt3/issues/134) · [2](https://github.com/magenta/mt3/issues/117)

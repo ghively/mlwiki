@@ -20,7 +20,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 |---|---|---|---|---|---|---|
 | [anime-segmentation (anime-seg)](#anime-segmentation-anime-seg) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 | maintained |
 | [BEN2 (Background Erase Network 2)](#ben2-background-erase-network-2) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | MIT (open base model; the stronger commercial model is API-only) | maintained |
-| [BEN3](#ben3) | neural-model | ? | ? | nvidia | MIT on the open multi-hypothesis generator; full fusion model is commercial/API | active |
+| [BEN3](#ben3) | neural-model | 0.6 GB | ≤16 GB | nvidia | MIT on the open multi-hypothesis generator; full fusion model is commercial/API | active |
 | [BiRefNet](#birefnet) | neural-model | 3 GB | ≤16 GB | nvidia, cpu, apple, browser | MIT | active |
 | [BiRefNet lite and matting variants](#birefnet-lite-and-matting-variants) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, apple, browser | MIT | active |
 | [ComfyUI-RMBG](#comfyui-rmbg) | tool-app | 4 GB | ≤16 GB | nvidia, apple | GPL-3.0 (node code); each bundled model keeps its own licence, often non-commercial | active |
@@ -76,7 +76,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 
 ### BEN3
 
-**neural-model** · by Prama LLC (BackgroundErase) · unknown (DINOv3 encoder based) params · memory need unknown · runs on nvidia · licence: MIT on the open multi-hypothesis generator; full fusion model is commercial/API · released 2026-12 · active
+**neural-model** · by Prama LLC (BackgroundErase) · unknown (DINOv3 encoder based) params · needs about 0.6 GB of memory (estimate) · runs on nvidia · licence: MIT on the open multi-hypothesis generator; full fusion model is commercial/API · released 2026-12 · active
 
 - **What it does:** Next-generation open generator for image and video background removal built on multi-hypothesis segmentation with a DINOv3 encoder, with transparent-video output.
 - **Good at:** Supports single images, batches and transparent video in one package; MIT-licensed open part.
@@ -288,8 +288,9 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Real-time high-resolution matting that needs a second photo of the empty background.
 - **Good at:** Excellent edges when you can take a clean-plate photo; real-time at 4K.
 - **Weak at:** The clean plate requirement rules out most casual use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter notes that a fixed background is an easier problem and points to this 2020 project as capable of high-resolution real-time matting.
 - **Links:** [Repo](https://github.com/PeterL1n/BackgroundMattingV2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50256768)
 - **Popularity:** 7,219 GitHub stars · licence on record: MIT
 
 ### BEN (v1, Background Erase Network)

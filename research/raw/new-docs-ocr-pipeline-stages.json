@@ -600,28 +600,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "DewarpNet",
-     "org": "Stony Brook CVLab",
-     "kind": "neural-model",
-     "params": "tens of millions",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2019-10",
-     "status": "stale",
-     "does": "Single-image document unwarping using stacked 3D and 2D regression networks, with the Doc3D synthetic training dataset.",
-     "good_at": "Established method with permissive code licence and a public dataset.",
-     "weak_at": "Superseded by later rectification models; little maintenance.",
-     "people_say": "Mostly cited as the origin of Doc3D data and a historical baseline.",
-     "links": {
-      "repo": "https://github.com/cvlab-stonybrook/DewarpNet"
-     },
-     "community_links": []
-    },
-    {
      "name": "DvD (generative document dewarping)",
      "org": "Hanquan Sanren et al.",
      "kind": "neural-model",
@@ -2798,11 +2776,17 @@
      "does": "GLiNER variant trained for multiple tasks (NER, relation extraction, summarisation-style spans) with one checkpoint.",
      "good_at": "More tasks from one encoder than plain GLiNER.",
      "weak_at": "Low download count; overlapped by GLiNER2.",
-     "people_say": "Little independent discussion.",
+     "people_say": "One thread reports an error running the relation-extraction snippet in token-level span mode, which the maintainers say needs a newer GLiNER package. Another reports a runtime error when fine-tuning with the project notebook. Users also ask for the synthetic training data, which was later published, and ask whether the model will be supported in transformers, given slow activity on the GLiNER repository.",
      "links": {
       "hf": "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/2",
+      "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/5",
+      "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/1",
+      "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LangExtract",
@@ -2933,12 +2917,14 @@
      "does": "Python library that uses Pydantic models as the extraction schema and retries until the LLM's reply validates; works with local servers such as Ollama and llama.cpp.",
      "good_at": "Very simple developer experience for typed extraction.",
      "weak_at": "Retries cost tokens; relies on the model following the schema.",
-     "people_say": "One of the most common libraries recommended for schema extraction with any LLM backend.",
+     "people_say": "One commenter reports using Instructor to force model output into a predefined Pydantic model, and says the output is guaranteed to fit that model.",
      "links": {
       "repo": "https://github.com/567-labs/instructor"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46349308"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "spacy-llm",
@@ -3089,7 +3075,7 @@
      "org": "GRAAL Research (Laval / Polytechnique Montreal)",
      "kind": "neural-model",
      "params": "seq2seq; FastText model 9.6M parameters on the Hub, Model2Vec 8M tiny",
-     "footprint_gb": null,
+     "footprint_gb": 0.05,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -3270,28 +3256,6 @@
      "people_say": "The card itself spells out the training-data bias toward four English locations.",
      "links": {
       "hf": "https://huggingface.co/Livingwithmachines/toponym-19thC-en"
-     },
-     "community_links": []
-    },
-    {
-     "name": "reddit-ner-place_names",
-     "org": "community (cjber)",
-     "kind": "neural-model",
-     "params": "0.11B",
-     "footprint_gb": 0.6,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022-09",
-     "status": "stale",
-     "does": "BERT place-name tagger trained on Reddit posts about places.",
-     "good_at": "Informal text and abbreviated place names.",
-     "weak_at": "Trained on social media; old.",
-     "people_say": "Moderate downloads; no threads found.",
-     "links": {
-      "hf": "https://huggingface.co/cjber/reddit-ner-place_names"
      },
      "community_links": []
     },

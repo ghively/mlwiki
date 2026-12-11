@@ -19,7 +19,7 @@ Few open models for panoramic video depth (PVDepth code announced, not released)
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [DA360 (Depth Anything in 360)](#da360-depth-anything-in-360) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | active |
-| [Depth Any Panoramas (DAP)](#depth-any-panoramas-dap) | neural-model | ? | ? | nvidia | see repo LICENSE (type not confirmed) | active |
+| [Depth Any Panoramas (DAP)](#depth-any-panoramas-dap) | neural-model | 1.8 GB | ≤16 GB | nvidia | see repo LICENSE (type not confirmed) | active |
 | [PaGeR](#pager) | neural-model | 12 GB | ≤16 GB | nvidia | Code Apache-2.0; weights CC BY-NC 4.0 (non-commercial) | active |
 | [UniK3D](#unik3d) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | CC BY-NC 4.0 (non-commercial) | maintained |
 | [HoHoNet](#hohonet) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | stale |
@@ -40,7 +40,7 @@ Few open models for panoramic video depth (PVDepth code announced, not released)
 
 ### Depth Any Panoramas (DAP)
 
-**neural-model** · by Insta360 Research Team · not stated params · memory need unknown · runs on nvidia · licence: see repo LICENSE (type not confirmed) · released 2025-12 · active
+**neural-model** · by Insta360 Research Team · not stated params · needs about 1.8 GB of memory (estimate) · runs on nvidia · licence: see repo LICENSE (type not confirmed) · released 2025-12 · active
 
 - **What it does:** Foundation model for panoramic depth (CVPR 2026) with inference scripts plus helpers for depth-to-normal, depth-to-point-cloud and ERP-to-cubemap.
 - **Good at:** Presented as a general panoramic depth model with weights, demo and partially released training data.

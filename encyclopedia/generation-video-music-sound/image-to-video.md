@@ -56,7 +56,9 @@ No small open I2V model matches the identity consistency of closed services; no 
 - **What it does:** Image-to-video variant of HunyuanVideo.
 - **Good at:** Good style retention.
 - **Weak at:** Heavy; regional licence limits.
+- **What people say:** One thread asks whether the image-to-video script accepts several reference images so that characters stay consistent across scenes, and no answer is recorded. Another asks when a Diffusers-format release will arrive, and the reply points to a community-hosted version.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanVideo-I2V)
+- **Discussion:** [1](https://huggingface.co/tencent/HunyuanVideo-I2V/discussions/7) · [2](https://huggingface.co/tencent/HunyuanVideo-I2V/discussions/5)
 - **Popularity:** 361 Hugging Face likes · 2,041 recent downloads · licence on record: other
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43954561)
 
@@ -105,8 +107,9 @@ No small open I2V model matches the identity consistency of closed services; no 
 - **What it does:** Same checkpoints handle image conditioning.
 - **Good at:** Speed.
 - **Weak at:** Drift on long clips.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report that diffusers fails to load the 0.9.7 checkpoints with a tensor shape mismatch, and users say the GGUF and fp8 variants hit the same error. A tokenizer loading error is fixed by installing sentencepiece, and ComfyUI users report missing LTX nodes that appear only after following the custom node's install instructions. One thread reports running the smaller 2B model on a small laptop GPU.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-Video)
+- **Discussion:** [1](https://huggingface.co/Lightricks/LTX-Video/discussions/82) · [2](https://huggingface.co/Lightricks/LTX-Video/discussions/112) · [3](https://huggingface.co/Lightricks/LTX-Video/discussions/96) · [4](https://huggingface.co/Lightricks/LTX-Video/discussions/98)
 - **Popularity:** 2,427 Hugging Face likes · 1,559,453 recent downloads · licence on record: other
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The model works on resolutions that are divisible by 32 and number of frames that are divisible by 8 + 1 (e.g. 257).” [source](https://huggingface.co/Lightricks/LTX-Video)
 
@@ -142,9 +145,10 @@ No small open I2V model matches the identity consistency of closed services; no 
 - **What it does:** fp8 about 16 GB plus UMT5 and CLIP vision.
 - **Good at:** Mature LoRA support.
 - **Weak at:** Superseded by 2.2.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for image-to-video support on macOS through MLX, and replies point to a third-party macOS app and a community port. Some ask for the minimum hardware requirements, and one reports the model working on low VRAM. A thread notes that the repository is missing a requirements file.
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P)
 - **Family** (as declared on Hugging Face): others here built on it: [SteadyDancer](../generation-video-music-sound/character-and-pose-driven-animation.md#steadydancer)
+- **Discussion:** [1](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/discussions/2) · [2](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/discussions/5) · [3](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/discussions/4)
 - **Popularity:** 246 Hugging Face likes · 149,103 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Wan2.1 is designed using the Flow Matching framework within the paradigm of mainstream Diffusion Transformers.” [source](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P)
 
@@ -155,9 +159,10 @@ No small open I2V model matches the identity consistency of closed services; no 
 - **What it does:** Image-conditioned two-expert Wan 2.2.
 - **Good at:** Best open image fidelity and camera motion at 720p.
 - **Weak at:** Slow; two experts.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to call the GGUF files programmatically rather than through ComfyUI, and one reply says the ComfyUI plugin is the main route. Beginners ask where the workflow is, what the Q-level names mean and how to choose one, and a reply says Q8_0 is effectively indistinguishable from higher-precision weights. One thread reports a LowNoise file that would not download from the browser link, which was fixed by using the download arrow in the Files tab.
 - **Links:** [Hugging Face](https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Wan-AI/Wan2.2-I2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B)
+- **Discussion:** [1](https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/discussions/5) · [2](https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/discussions/6) · [3](https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/discussions/12) · [4](https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/discussions/10)
 - **Popularity:** 480 Hugging Face likes · 1,312,444 recent downloads · licence on record: apache-2.0
 
 ### Wan2.2 A14B (T2V and I2V)
@@ -169,7 +174,7 @@ No small open I2V model matches the identity consistency of closed services; no 
 - **Weak at:** Slow (tens of minutes per clip without distill LoRAs on 16 GB); no audio; 480-720p and short clips; 14B at 1280x704 does not fit 24 GB without offload.
 - **What people say:** Hacker News praised the open release as an alternative to Veo 3 and pointed to Wan2GP for 6 GB cards; GitHub users report the 14B at 1280x704 does not fit 24 GB VRAM plus 32 GB RAM without offload. LightX2V 4-step LoRAs are the usual fix for speed.
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B) · [Repo](https://github.com/Wan-Video/Wan2.2) · [Paper](https://arxiv.org/abs/2503.20314) · [Home](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF)
-- **Family** (as declared on Hugging Face): others here built on it: [Wan 2.2 T2V A14B (GGUF Q4_K_M-Q8, two experts)](../generation-video-music-sound/text-to-video.md#wan-22-t2v-a14b-gguf-q4_k_m-q8-two-experts), [Wan2.2 VACE-Fun A14B](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan22-vace-fun-a14b)
+- **Family** (as declared on Hugging Face): others here built on it: [Wan2.2 T2V/I2V A14B (Q8_0 GGUF, two experts)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#wan22-t2vi2v-a14b-q8_0-gguf-two-experts), [Wan2.2 VACE-Fun A14B](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan22-vace-fun-a14b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44928997) · [2](https://github.com/Wan-Video/Wan2.2/issues/32)
 - **Popularity:** 19,133 GitHub stars · 649 Hugging Face likes · 7,537 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Wan2.2 introduces Mixture-of-Experts (MoE) architecture into the video generation diffusion model.” [source](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B)

@@ -1,6 +1,6 @@
 # Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
 
-*Family: [Robotics, games & simulation](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Robotics, games & simulation](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-10*
 
 Small neural controllers, trained with reinforcement learning in simulation, that turn robot joint state and a command into motor targets so a legged robot or humanoid can walk, balance or track a whole-body motion.
 
@@ -20,6 +20,7 @@ The runtime artifact is tiny: a policy is usually an MLP or small transformer ex
 | [holosoma](#holosoma) | library | ? | ? | nvidia | Apache-2.0 | active |
 | [HOVER](#hover) | neural-model | 2 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [legged_gym and rsl_rl](#legged_gym-and-rsl_rl) | library | 2 GB | ≤16 GB | nvidia | BSD-3-Clause | maintained |
+| [microduck policy set (pollen-robotics/microduck-policies)](#microduck-policy-set-pollen-roboticsmicroduck-policies) | neural-model | 20 MB | ≤16 GB | cpu | Apache-2.0 | active |
 | [mjlab](#mjlab) | library | ? | ? | nvidia | Apache-2.0 | active |
 | [Open Duck Mini](#open-duck-mini) | library | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
 | [ProtoMotions](#protomotions) | library | ? | ? | nvidia | Apache-2.0 | active |
@@ -109,6 +110,16 @@ The runtime artifact is tiny: a policy is usually an MLP or small transformer ex
 - **Discussion:** [1](https://github.com/leggedrobotics/legged_gym/issues/75) · [2](https://github.com/leggedrobotics/legged_gym/issues/57) · [3](https://github.com/leggedrobotics/legged_gym/issues/59)
 - **Popularity:** 3,211 GitHub stars
 - **Discussions that name it:** [1](https://github.com/leggedrobotics/legged_gym/pull/54) · [2](https://github.com/leggedrobotics/legged_gym/issues/16)
+
+### microduck policy set (pollen-robotics/microduck-policies)
+
+**neural-model** · by Pollen Robotics · n/a (small ONNX policy files) params · needs about 20 MB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2026-08 · active
+
+- **What it does:** A set of ONNX control policies for the microduck small legged robot, covering walking, standing, a ground pick, kicks and roller motions. A manifest in the repository records each policy's control rate, observation length and training provenance.
+- **Good at:** Running pre-trained walking and standing gaits on the matching hardware with no training step.
+- **Weak at:** Tied to the microduck robot and its servo setup; not a general locomotion framework.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/pollen-robotics/microduck-policies)
 
 ### mjlab
 

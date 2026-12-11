@@ -1,0 +1,154 @@
+{
+ "chunk": "fresh-documents---text-2",
+ "family": "Documents & text",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Named-entity and relation extraction",
+   "entries": [
+    {
+     "name": "OpenAI Privacy Filter",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "1.5B total, 50M active",
+     "footprint_gb": 3.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Bidirectional token classifier that finds and labels personally identifiable information in text, then decodes spans with a constrained Viterbi step. Intended for on-premises data sanitisation and masking.",
+     "good_at": "Long inputs up to a 128,000-token window in one pass, runtime presets for the precision and recall trade-off, and fine-tuning on a custom label distribution.",
+     "weak_at": "Limited to its eight privacy label categories; other entity types need a different model. The model card describes it as trained for PII only.",
+     "people_say": "Commenters describe running it locally as a PII filter before sending requests to cloud LLM APIs. One is building an anonymising proxy that pairs it with regex detection.",
+     "links": {
+      "hf": "https://huggingface.co/openai/privacy-filter",
+      "home": "https://huggingface.co/openai/privacy-filter"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47918832",
+      "https://news.ycombinator.com/item?id=47907836"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "GLiNER2-PII (Fastino privacy filter)",
+     "org": "Fastino",
+     "kind": "neural-model",
+     "params": "about 0.2B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "GLiNER2 fine-tune for detecting and masking personally identifiable information across 42 entity types in seven languages. The entity labels are given in the schema at inference time.",
+     "good_at": "Covers many PII entity types and several European languages with one small encoder, and the label list can be changed without retraining.",
+     "weak_at": "The model card says it was trained on a synthetic corpus, so accuracy on real documents may differ. Stored weights are larger than the stated parameter count.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLiFormer Large v1",
+     "org": "Knowledgator",
+     "kind": "neural-model",
+     "params": "575.6M",
+     "footprint_gb": 2.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-09",
+     "status": "active",
+     "does": "One encoder with task heads for named entity recognition, text classification, relation extraction and structured record extraction. Entity types, labels and extraction schemas are supplied at inference time.",
+     "good_at": "Several extraction tasks from one checkpoint, with a layout-aware design that also accepts document-layout inputs.",
+     "weak_at": "The model card reports English results only, and quality on other languages and on document-layout inputs is not established there. The footprint assumes full-precision weights.",
+     "people_say": "One thread reports that the documented predict_relations call did not work because the open_relex head was missing from the checkpoint; the maintainers replied that the joint_relex head was meant for that method. Another user asks which license applies, and the maintainers say it is Apache 2.0.",
+     "links": {
+      "hf": "https://huggingface.co/knowledgator/gliformer-large-v1",
+      "home": "https://pypi.org/project/gliformer/"
+     },
+     "community_links": [
+      "https://huggingface.co/knowledgator/gliformer-large-v1/discussions/3",
+      "https://huggingface.co/knowledgator/gliformer-large-v1/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Toxicity and profanity detection",
+   "entries": [
+    {
+     "name": "gpt-oss-safeguard-20b",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "21B total, 3.6B active",
+     "footprint_gb": 25.1,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Safety reasoning model built on gpt-oss that classifies text against a written policy supplied in the prompt. It returns its reasoning along with the decision.",
+     "good_at": "Custom policies without retraining, so one model can cover different moderation rules. Reasoning effort can be set to low, medium or high.",
+     "weak_at": "Generation-based, so it is slower than a small encoder classifier. It only works with the harmony response format, and its reasoning output is meant for developers and safety practitioners.",
+     "people_say": "One commenter says they use it for some tasks, and expects it could see wide use given its low price.",
+     "links": {
+      "hf": "https://huggingface.co/openai/gpt-oss-safeguard-20b",
+      "paper": "https://arxiv.org/abs/2508.10925"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49819683"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Schema-driven structured information extraction",
+   "entries": [
+    {
+     "name": "GLiNER2 Python package",
+     "org": "Fastino",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Python package for schema-based information extraction and text classification with GLiNER2 models. One model call handles several extraction tasks described in a schema.",
+     "good_at": "Runs the GLiNER2 model family from one interface, and the same schema style covers entities, classes and structures.",
+     "weak_at": "Tied to the GLiNER2 model family; other extraction models need other tools. The package is also on a fast release cycle, so pin the version.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/gliner2/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

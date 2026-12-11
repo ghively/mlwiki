@@ -1,15 +1,16 @@
 # Generation: video, music & sound
 
-26 categories · 320 entries · [all families](../README.md)
+26 categories · 323 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
+| [Live music jamming](live-music-jamming.md) | 11 | early | Generates or transforms music continuously in real time, responding to your playing, MIDI, text or audio prompts while you perform. |
+| [Video-to-video and video upscaling](video-to-video-and-video-upscaling.md) | 15 | moving-fast | Restores, upscales or re-renders existing video: super-resolution, denoising, style or object editing, camera-path changes. |
 | [Text-to-video](text-to-video.md) | 27 | moving-fast | Turns a text prompt into a short video clip (increasingly with matching audio) by running a diffusion transformer in a compressed latent space. |
 | [Image-to-video](image-to-video.md) | 14 | moving-fast | Animates a still image into a short clip, optionally steered by a prompt, audio or a driving video. |
 | [Stylised / distilled fast animation](stylised-distilled-fast-animation.md) | 8 | moving-fast | Fast few-step video generators and style-specific animation models: distilled copies of big video models, SD-based motion modules and anime specialists that turn minutes into seconds. |
 | [Real-time / streaming video generation](real-time-streaming-video-generation.md) | 8 | early | Generates frames continuously as you watch (or play) with autoregressive few-step models, KV caches and 1-2 step distillations instead of rendering a clip then showing it. |
 | [Joint video + audio generation](joint-video-audio-generation.md) | 8 | moving-fast | Generates picture and matching sound (speech, effects, ambience) together in one model so lip movement and sound events line up. |
-| [Video-to-video and video upscaling](video-to-video-and-video-upscaling.md) | 13 | moving-fast | Restores, upscales or re-renders existing video: super-resolution, denoising, style or object editing, camera-path changes. |
 | [Frame interpolation](frame-interpolation.md) | 13 | mature | Synthesises extra frames between existing ones to raise frame rate, make slow motion or smooth AI-generated clips. |
 | [Lip-sync](lip-sync.md) | 9 | moving-fast | Edits the mouth region of an existing video (or maps audio to mouth shapes) so lips match a new speech track. |
 | [Talking-head video](talking-head-video.md) | 18 | moving-fast | Animates a single portrait (or a character) into a speaking or expressive video from audio and/or a driving video. |
@@ -18,7 +19,6 @@
 | [Song generation (with vocals)](song-generation-with-vocals.md) | 17 | moving-fast | Turns lyrics plus a style description into a complete song with sung vocals and accompaniment, sometimes steered by a melody or score. |
 | [Instrumental music generation](instrumental-music-generation.md) | 14 | moving-fast | Makes music without vocals from a text description, optionally conditioned on chords, melody or a reference clip. |
 | [Loops and samples](loops-and-samples.md) | 11 | early | Generates tempo-synced musical loops and individual one-shot sounds or playable instruments, usually controlled by BPM, bar count, key and instrument tags. |
-| [Live music jamming](live-music-jamming.md) | 10 | early | Generates or transforms music continuously in real time, responding to your playing, MIDI, text or audio prompts while you perform. |
 | [Sound effects generation](sound-effects-generation.md) | 12 | moving-fast | Makes sound effects, ambiences and short non-musical audio from a text description such as 'door creak, wooden'. |
 | [Video-to-audio (foley)](video-to-audio-foley.md) | 10 | moving-fast | Watches a silent video clip and generates synchronised sound effects, ambience and sometimes speech or music to match it, usually with an optional text prompt. |
 | [Text-to-MIDI and symbolic music](text-to-midi-and-symbolic-music.md) | 14 | moving-fast | Generates notes (MIDI, ABC or sheet-music text) rather than audio, from a text prompt or by continuing and filling in existing music. |

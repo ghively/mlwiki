@@ -1,7 +1,8 @@
 # C
 
-627 entries. [All letters](../INDEX.md) · [families](../README.md)
+667 entries. [All letters](../INDEX.md) · [families](../README.md)
 
+- [C# SDK (ModelContextProtocol NuGet)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#c-sdk-modelcontextprotocol-nuget) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [C-FoundationStereo (small, commercial-use checkpoint)](../vision/stereo-matching-and-disparity.md#c-foundationstereo-small-commercial-use-checkpoint) — Stereo matching and disparity
 - [C-RADIOv3 (B, L, H)](../vision/image-classification.md#c-radiov3-b-l-h) — Image classification
 - [C-RADIOv4](../vision/image-feature-backbones.md#c-radiov4) — Image feature backbones
@@ -23,7 +24,6 @@
 - [cadrille](../long-tail-domains/text-to-cad.md#cadrille) — Text-to-CAD
 - [Caduceus](../science-bio-medical/dna-rna-and-genomic-language-models.md#caduceus) — DNA, RNA and genomic language models
 - [cafe_aesthetic](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#cafe_aesthetic) — Photo culling (bursts, blinks, best shot)
-- [cafe_aesthetic](../vision/aesthetic-scoring-and-photo-culling.md#cafe_aesthetic) — Aesthetic scoring and photo culling
 - [cafe_aesthetic (cafeai)](../long-tail-domains/photo-quality-metrics.md#cafe_aesthetic-cafeai) — Photo quality metrics
 - [cafe_aesthetic and Aesthetic Shadow](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#cafe_aesthetic-and-aesthetic-shadow) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
 - [Caissa](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#caissa) — Game-tree search engines (chess, Go)
@@ -39,6 +39,8 @@
 - [CalorieK](../long-tail-domains/meal-photo-calorie-estimation.md#caloriek) — Meal photo calorie estimation
 - [CAM++ speaker embedding](../ecosystems-hubs-catalogs/modelscope.md#cam-speaker-embedding) — ModelScope
 - [CamCloneMaster](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#camclonemaster) — Video editing, inpainting and camera re-direction
+- [CAMEL](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#camel) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [CAMEL](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#camel) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [CaMeL (CApabilities for MachinE Learning)](../agents-safety/agent-defence-frameworks.md#camel-capabilities-for-machine-learning) — Agent defence frameworks
 - [CAMeL Tools](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#camel-tools) — Morphological analysers and language-specific tokenisers
 - [Camelot](../documents-text/layout-and-table-structure-detection.md#camelot) — Layout and table structure detection
@@ -64,13 +66,14 @@
 - [CANShield](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#canshield) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
 - [cantools](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#cantools) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
 - [Cap](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#cap) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
+- [capa](../security-ops/malware-and-file-scanning-static.md#capa) — Malware and file scanning (static)
 - [capa](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#capa) — Dynamic malware analysis and sandbox report classification
 - [capa](../security-ops/malware-classification.md#capa) — Malware classification
-- [capa](../security-ops/malware-and-file-scanning-static.md#capa) — Malware and file scanning (static)
 - [CAPEv2](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#capev2) — Dynamic malware analysis and sandbox report classification
 - [CaptchaKraken v1.2](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#captchakraken-v12) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
 - [CaptchaKraken v2 (Sunlight 0.8B, Twilight 2B, Midnight 4B)](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#captchakraken-v2-sunlight-08b-twilight-2b-midnight-4b) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
 - [CaptchaMind-7B](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#captchamind-7b) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
+- [Captum](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#captum) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [Captum](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#captum) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
 - [CapyMOA](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#capymoa) — Contextual bandits and online learning (Vowpal Wabbit, River)
 - [car-ai (Pi 5 plus llama3.2:3b)](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#car-ai-pi-5-plus-llama323b) — Car damage and vehicle diagnostics
@@ -84,8 +87,8 @@
 - [Caring Caribou](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#caring-caribou) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
 - [CARTE](../time-series-tabular-classic-ml/tabular-foundation-models.md#carte) — Tabular foundation models
 - [Cartographer](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#cartographer) — SLAM (live mapping and localisation)
-- [CasADi](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#casadi) — Constraint, SAT and optimisation solvers
 - [CasADi](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#casadi) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
+- [CasADi](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#casadi) — Constraint, SAT and optimisation solvers
 - [Casanovo](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#casanovo) — Spectroscopy and mass-spec machine learning
 - [Casbin](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#casbin) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [Casbin](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#casbin) — Rule engines and expert systems
@@ -93,7 +96,6 @@
 - [Cascade routing (eth-sri/cascade-routing)](../agents-safety/small-model-cascades-and-escalation-answer-cheaply-escalate-on-low-con.md#cascade-routing-eth-sricascade-routing) — Small-model cascades and escalation (answer cheaply, escalate on low confidence)
 - [CaseHOLD legalbert (Harvard case-law pretraining)](../long-tail-domains/legal-text-models.md#casehold-legalbert-harvard-case-law-pretraining) — Legal text models
 - [CaseLawModernBERT](../long-tail-domains/legal-text-models.md#caselawmodernbert) — Legal text models
-- [castorini t5-base-canard](../documents-text/query-rewriting.md#castorini-t5-base-canard) — Query rewriting
 - [Castwright](../long-tail-domains/ebook-to-audiobook.md#castwright) — Ebook to audiobook
 - [Cat breed ViT classifiers (dima806)](../long-tail-domains/pet-breed-and-animal-pose.md#cat-breed-vit-classifiers-dima806) — Pet breed and animal pose
 - [Cat Shell Risk Commander](../agents-safety/shell-command-risk-classification.md#cat-shell-risk-commander) — Shell-command risk classification
@@ -107,12 +109,14 @@
 - [CatVTON (and CatVTON-MaskFree)](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#catvton-and-catvton-maskfree) — Virtual try-on (CatVTON, IDM-VTON class)
 - [CatVTON-FLUX](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#catvton-flux) — Virtual try-on (CatVTON, IDM-VTON class)
 - [Causal Discovery Toolbox](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#causal-discovery-toolbox) — Causal discovery: learning cause-and-effect graphs from data
+- [causal-learn](../security-ops/ai-assisted-incident-triage-and-root-cause-analysis-holmesgpt-pyrca-do.md#causal-learn) — AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)
 - [causal-learn](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#causal-learn) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
 - [causal-ts](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#causal-ts) — Causal discovery: learning cause-and-effect graphs from data
 - [CausalImpact](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#causalimpact) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [causality-lab](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#causality-lab) — Causal discovery: learning cause-and-effect graphs from data
 - [causallib](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#causallib) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [CausalML](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#causalml) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
+- [CausalNex](../security-ops/ai-assisted-incident-triage-and-root-cause-analysis-holmesgpt-pyrca-do.md#causalnex) — AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)
 - [CausalNex](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#causalnex) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
 - [CausalPFN](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#causalpfn) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [CausalPy](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#causalpy) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
@@ -131,8 +135,10 @@
 - [Cedar](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#cedar) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [Cedar](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#cedar) — Rule engines and expert systems
 - [cedar-for-agents](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#cedar-for-agents) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
+- [Celery](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#celery) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Cell2Fire](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#cell2fire) — Air quality, wildfire and ocean-wave forecasting
 - [Cell2Sentence (C2S-Scale)](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#cell2sentence-c2s-scale) — Single-cell and transcriptomics foundation models
+- [CellGemma (e4b)](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#cellgemma-e4b) — Single-cell and transcriptomics foundation models
 - [Cellpose](../science-bio-medical/medical-imaging-zero-shot.md#cellpose) — Medical imaging zero-shot
 - [Cellpose 3 (cyto3 and restoration models)](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#cellpose-3-cyto3-and-restoration-models) — Microscopy cell segmentation and restoration
 - [Cellpose-SAM (Cellpose 4)](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#cellpose-sam-cellpose-4) — Microscopy cell segmentation and restoration
@@ -152,6 +158,7 @@
 - [CGAR (curriculum-guided adaptive recursion)](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#cgar-curriculum-guided-adaptive-recursion) — Tiny recursive puzzle solvers
 - [Chai-1](../science-bio-medical/protein-structure-and-complex-prediction.md#chai-1) — Protein structure and complex prediction
 - [Chai-1](../science-bio-medical/protein-language-models.md#chai-1) — Protein language models
+- [Chainlit](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#chainlit) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [chaiNNer](../vision/photo-and-footage-restoration-and-colourisation.md#chainner) — Photo and footage restoration and colourisation
 - [chaiNNer](../vision/image-upscaling-super-resolution.md#chainner) — Image upscaling (super-resolution)
 - [Chainsaw](../security-ops/soc-alert-triage.md#chainsaw) — SOC alert triage
@@ -159,7 +166,6 @@
 - [Chandra OCR 2](../documents-text/document-ocr-and-parsing-small-vlms.md#chandra-ocr-2) — Document OCR and parsing (small VLMs)
 - [Chandra OCR 2](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#chandra-ocr-2) — Document-management AI (paperless pipelines)
 - [Chandra OCR 2 (handwriting use)](../documents-text/handwriting-recognition.md#chandra-ocr-2-handwriting-use) — Handwriting recognition
-- [ChangeFormer](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#changeformer) — Land cover, flood and change detection from satellite imagery
 - [ChangeMamba](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#changemamba) — Land cover, flood and change detection from satellite imagery
 - [changepoint (R package)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#changepoint-r-package) — Change-point detection (ruptures, BOCPD)
 - [Chaplin](../speech-audio/lip-reading.md#chaplin) — Lip reading
@@ -179,6 +185,7 @@
 - [Chat-Titles-230M](../documents-text/tiny-title-generation.md#chat-titles-230m) — Tiny title generation
 - [Chat-Titles-230M](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#chat-titles-230m) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
 - [Chat2DB-SQL-7B](../documents-text/text-to-sql.md#chat2db-sql-7b) — Text-to-SQL
+- [Chatbox](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#chatbox) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [chatgpt-subtitle-translator](../long-tail-domains/subtitle-translation-and-matching.md#chatgpt-subtitle-translator) — Subtitle translation and matching
 - [chatgpt_paraphraser_on_T5_base](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#chatgpt_paraphraser_on_t5_base) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
 - [ChatMusician](../generation-video-music-sound/text-to-midi-and-symbolic-music.md#chatmusician) — Text-to-MIDI and symbolic music
@@ -186,6 +193,7 @@
 - [Chatterbox (0.5B) and Chatterbox Turbo (350M)](../speech-audio/voice-cloning-and-expressive-speech.md#chatterbox-05b-and-chatterbox-turbo-350m) — Voice cloning and expressive speech
 - [Chatterbox (voice conversion mode)](../speech-audio/voice-and-singing-conversion.md#chatterbox-voice-conversion-mode) — Voice and singing conversion
 - [Chatterbox TTS](../long-tail-domains/ebook-to-audiobook.md#chatterbox-tts) — Ebook to audiobook
+- [chatterbox-tts-api](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#chatterbox-tts-api) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [ChebNet (spectral graph convolution)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#chebnet-spectral-graph-convolution) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
 - [checkbox-classifier](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#checkbox-classifier) — Marks, signatures, stamps and checkbox detection
 - [Cheetah (streaming speech-to-text)](../ecosystems-hubs-catalogs/picovoice-proprietary-voice-stack.md#cheetah-streaming-speech-to-text) — Picovoice (proprietary voice stack)
@@ -203,15 +211,16 @@
 - [CheMeleon](../science-bio-medical/molecular-property-prediction.md#chemeleon) — Molecular property prediction
 - [Chemformer](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#chemformer) — Retrosynthesis and reaction prediction
 - [ChemGPT](../science-bio-medical/molecular-generation-and-de-novo-design.md#chemgpt) — Molecular generation and de novo design
-- [ChemGPT (4.7M and 1.2B)](../mid-size-single-job-llms/chemistry-llms.md#chemgpt-47m-and-12b) — Chemistry LLMs
 - [ChemLLM-7B-Chat-1.5](../mid-size-single-job-llms/chemistry-llms.md#chemllm-7b-chat-15) — Chemistry LLMs
 - [Chemprop](../mid-size-single-job-llms/chemistry-llms.md#chemprop) — Chemistry LLMs
 - [Chemprop](../science-bio-medical/cheminformatics-toolkits.md#chemprop) — Cheminformatics toolkits
 - [Chemprop (v2)](../science-bio-medical/molecular-property-prediction.md#chemprop-v2) — Molecular property prediction
+- [Cherry Studio](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#cherry-studio) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [chess-llama (23M) and chessformer (231M)](../classic-cv-audio-signal-search-engines-pre-deep-learning/human-like-game-engines.md#chess-llama-23m-and-chessformer-231m) — Human-like game engines
 - [Chess_diagram_to_FEN](../robotics-games-simulation/board-photo-to-position-fen.md#chess_diagram_to_fen) — Board photo to position (FEN)
 - [ChessCam](../robotics-games-simulation/board-photo-to-position-fen.md#chesscam) — Board photo to position (FEN)
 - [chesscog](../robotics-games-simulation/board-photo-to-position-fen.md#chesscog) — Board photo to position (FEN)
+- [ChessFly (FlyWire connectome chess player)](../robotics-games-simulation/game-playing-and-npc-agents.md#chessfly-flywire-connectome-chess-player) — Game-playing and NPC agents
 - [chessformer (232M GPT-2)](../robotics-games-simulation/game-playing-and-npc-agents.md#chessformer-232m-gpt-2) — Game-playing and NPC agents
 - [ChessGPT (Waterhorse)](../robotics-games-simulation/game-playing-and-npc-agents.md#chessgpt-waterhorse) — Game-playing and NPC agents
 - [ChessQueries (ChessQ V6 Nano / Lite / ViT-L)](../robotics-games-simulation/board-photo-to-position-fen.md#chessqueries-chessq-v6-nano--lite--vit-l) — Board photo to position (FEN)
@@ -235,9 +244,12 @@
 - [ChordMini (ChordNet and app)](../long-tail-domains/chord-recognition.md#chordmini-chordnet-and-app) — Chord recognition
 - [ChordMini ONNX (musetric)](../long-tail-domains/chord-recognition.md#chordmini-onnx-musetric) — Chord recognition
 - [Chroma](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#chroma) — Vector indexes and local vector databases
+- [chroma-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#chroma-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [chroma-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#chroma-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Chroma1-HD](../generation-image-3d-animation/text-to-image-general.md#chroma1-hd) — Text-to-image (general)
 - [Chromaprint / fpcalc (AcoustID)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#chromaprint--fpcalc-acoustid) — Music and audio embeddings / similarity
 - [Chromaprint and AcoustID (fpcalc)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#chromaprint-and-acoustid-fpcalc) — Audio fingerprinting
+- [Chrome DevTools MCP](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#chrome-devtools-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [ChronoEdit 14B (fp8)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#chronoedit-14b-fp8) — Video editing, inpainting and camera re-direction
 - [Chronos (original T5 family)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#chronos-original-t5-family) — Time-series foundation models (zero-shot forecasting)
 - [Chronos and Chronos-Bolt](../security-ops/metric-anomaly-detection.md#chronos-and-chronos-bolt) — Metric anomaly detection
@@ -250,15 +262,18 @@
 - [Chronos-Bolt (tiny, mini, small, base)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#chronos-bolt-tiny-mini-small-base) — Time-series foundation models (zero-shot forecasting)
 - [ChunkFormer gender-emotion-dialect-age classifier](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#chunkformer-gender-emotion-dialect-age-classifier) — Speaker traits (age, gender, emotion from voice)
 - [CHURRO](../documents-text/historical-archival-and-non-latin-script-ocr-htr.md#churro) — Historical, archival and non-Latin-script OCR/HTR
+- [CICFlowMeter](../security-ops/network-and-runtime-intrusion-detection.md#cicflowmeter) — Network and runtime intrusion detection
 - [CICFlowMeter](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#cicflowmeter) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
 - [CIRCL CWE parent and attack-technique classifiers](../security-ops/cve-severity-and-exploit-prediction.md#circl-cwe-parent-and-attack-technique-classifiers) — CVE severity and exploit prediction
 - [CIRCL VLAI vulnerability models](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#circl-vlai-vulnerability-models) — Threat-intel extraction: security NER and ATT&CK mapping
+- [circuit-tracer](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#circuit-tracer) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [CISA KEV (Known Exploited Vulnerabilities)](../security-ops/cve-severity-and-exploit-prediction.md#cisa-kev-known-exploited-vulnerabilities) — CVE severity and exploit prediction
 - [CISA Vulnrichment](../security-ops/cve-severity-and-exploit-prediction.md#cisa-vulnrichment) — CVE severity and exploit prediction
 - [Cisco Mercury](../security-ops/network-protocol-and-tls-fingerprinting-ja3-ja4-p0f-dhcp-fingerprints.md#cisco-mercury) — Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)
 - [Cisco Mercury and Joy (extraction side)](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#cisco-mercury-and-joy-extraction-side) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
 - [Cisco Talos binary_function_similarity](../security-ops/binary-code-similarity-and-function-matching.md#cisco-talos-binary_function_similarity) — Binary code similarity and function matching
 - [Cisco Time Series Model 1.0](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#cisco-time-series-model-10) — Time-series foundation models (zero-shot forecasting)
+- [cisco-ai-mcp-scanner (mcp-scanner)](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#cisco-ai-mcp-scanner-mcp-scanner) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [citeparse](../documents-text/scholarly-pdf-and-reference-parsing.md#citeparse) — Scholarly PDF and reference parsing
 - [city2graph](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#city2graph) — Graph neural network libraries and toolkits
 - [Civitai (civitai.com)](../ecosystems-hubs-catalogs/civitai.md#civitai-civitaicom) — Civitai
@@ -268,8 +283,8 @@
 - [ClaimBuster-style check-worthiness classifiers](../documents-text/claim-extraction.md#claimbuster-style-check-worthiness-classifiers) — Claim extraction
 - [Clairic-flash](../documents-text/receipt-and-invoice-extraction-to-json.md#clairic-flash) — Receipt and invoice extraction to JSON
 - [CLAM and TRIDENT](../science-bio-medical/pathology-and-histology-foundation-models.md#clam-and-trident) — Pathology and histology foundation models
-- [ClamAV](../security-ops/malware-classification.md#clamav) — Malware classification
 - [ClamAV](../security-ops/malware-and-file-scanning-static.md#clamav) — Malware and file scanning (static)
+- [ClamAV](../security-ops/malware-classification.md#clamav) — Malware classification
 - [CLaMP 3](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#clamp-3) — Music and audio embeddings / similarity
 - [CLAP (clap-asm and clap-text)](../security-ops/binary-code-similarity-and-function-matching.md#clap-clap-asm-and-clap-text) — Binary code similarity and function matching
 - [CLAP (LAION CLAP and CLAP2)](../speech-audio/sound-event-tagging.md#clap-laion-clap-and-clap2) — Sound-event tagging
@@ -290,6 +305,7 @@
 - [Classical PDE solvers (FEniCSx, scikit-fem, SciPy and finite-difference code)](../science-bio-medical/neural-pde-surrogates-and-physics-informed-models.md#classical-pde-solvers-fenicsx-scikit-fem-scipy-and-finite-difference-code) — Neural PDE surrogates and physics-informed models
 - [Classical pose methods: AprilTag/ArUco markers, PnP with RANSAC, ICP, point-pair features](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#classical-pose-methods-apriltagaruco-markers-pnp-with-ransac-icp-point-pair-features) — 6-DoF object pose estimation (FoundationPose and similar)
 - [Classical speckle filters (Lee, refined Lee, Frost)](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#classical-speckle-filters-lee-refined-lee-frost) — SAR imagery analysis and ship detection
+- [Claude plugins (packaging local MCP servers)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#claude-plugins-packaging-local-mcp-servers) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [ClawRouter](../agents-safety/model-routers.md#clawrouter) — Model routers
 - [Clay v1.5](../geospatial-earth-observation/earth-observation-foundation-models.md#clay-v15) — Earth-observation foundation models
 - [Clay v1.5 and Clay training-data embeddings](../geospatial-earth-observation/precomputed-earth-embedding-data-products-tessera-clay-alphaearth-olmo.md#clay-v15-and-clay-training-data-embeddings) — Precomputed Earth embedding data products (TESSERA, Clay, AlphaEarth, OlmoEarth)
@@ -297,16 +313,19 @@
 - [CLD3](../documents-text/language-identification.md#cld3) — Language identification
 - [clean-text](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#clean-text) — Fuzzy string matching and text clean-up utilities
 - [cleanlab](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#cleanlab) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [cleanlab](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#cleanlab) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [CleanRL](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#cleanrl) — Reinforcement learning (agents that learn by trial and error)
 - [CLEAR (mask-free video subtitle removal)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#clear-mask-free-video-subtitle-removal) — Video editing, inpainting and camera re-direction
 - [ClearerVoice MossFormer2_SR_48K](../speech-audio/audio-super-resolution-bandwidth-extension.md#clearervoice-mossformer2_sr_48k) — Audio super-resolution (bandwidth extension)
 - [ClearerVoice-Studio (MossFormer2_SE_48K)](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#clearervoice-studio-mossformer2_se_48k) — Tiny audio event tagging and denoise
 - [ClearerVoice-Studio (MossFormer2_SE_48K, FRCRN_SE_16K, MossFormerGAN)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#clearervoice-studio-mossformer2_se_48k-frcrn_se_16k-mossformergan) — Speech enhancement, isolation and echo cancellation
 - [ClearerVoice-Studio (toolkit)](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#clearervoice-studio-toolkit) — Target-speaker extraction and multi-speaker speech separation
+- [ClearML](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#clearml) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [CleverKeys](../documents-text/swipe-keyboard-decoding.md#cleverkeys) — Swipe-keyboard decoding
 - [ClimaX](../geospatial-earth-observation/ml-weather-prediction.md#climax) — ML weather prediction
 - [ClimaX](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#climax) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [Cline](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#cline) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [Cline](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#cline) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [clingo](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#clingo) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
 - [clingo (Answer Set Programming)](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#clingo-answer-set-programming) — Puzzle solvers
 - [clingo / clasp (answer set programming)](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#clingo--clasp-answer-set-programming) — Constraint, SAT and optimisation solvers
@@ -320,9 +339,10 @@
 - [clip-retrieval](../vision/zero-shot-image-classification-and-image-search-clip.md#clip-retrieval) — Zero-shot image classification and image search (CLIP)
 - [CLIP4STR](../vision/scene-text-detection-and-recognition.md#clip4str) — Scene text detection and recognition
 - [CLIPS](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#clips) — Rule engines and expert systems
-- [CLIPSeg](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#clipseg) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [CLIPSeg](../vision/promptable-segmentation-cut-out-by-click-or-text.md#clipseg) — Promptable segmentation (cut out by click or text)
+- [CLIPSeg](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#clipseg) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [CLIPSeg](../vision/semantic-and-panoptic-segmentation.md#clipseg) — Semantic and panoptic segmentation
+- [CLM-v0.1-8B (Contrastive Language Model)](../retrieval-embeddings/rerankers.md#clm-v01-8b-contrastive-language-model) — Rerankers
 - [Cloth-Segmentation U2Net (LiteRT build)](../vision/human-parsing-and-human-centric-dense-prediction.md#cloth-segmentation-u2net-litert-build) — Human parsing and human-centric dense prediction
 - [CloudCompare](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#cloudcompare) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
 - [CloudCompare](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#cloudcompare) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
@@ -342,15 +362,15 @@
 - [CMSIS-DSP](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#cmsis-dsp) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
 - [CMSIS-NN](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#cmsis-nn) — Microcontroller model compilers and quantisers
 - [CMUdict and ipa-dict](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#cmudict-and-ipa-dict) — Grapheme-to-phoneme and phonemizers
-- [CoANet](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#coanet) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [Coba](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#coba) — Contextual bandits and online learning (Vowpal Wabbit, River)
 - [Cobra](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#cobra) — Line-art colourisation and paint-bucket automation
 - [Cobra (voice activity detection)](../ecosystems-hubs-catalogs/picovoice-proprietary-voice-stack.md#cobra-voice-activity-detection) — Picovoice (proprietary voice stack)
 - [COCO (Comparing Continuous Optimisers)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#coco-comparing-continuous-optimisers) — Evolutionary and black-box optimisation
 - [CoDA-1.7B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#coda-17b-instruct) — Diffusion language models
+- [code-index-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#code-index-mcp) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [CodeBERT / UniXcoder fine-tunes on Devign (community)](../security-ops/source-code-vulnerability-detection.md#codebert--unixcoder-fine-tunes-on-devign-community) — Source-code vulnerability detection
-- [codebert-base-finetuned-detect-insecure-code](../security-ops/source-code-vulnerability-detection.md#codebert-base-finetuned-detect-insecure-code) — Source-code vulnerability detection
 - [Codec 2](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#codec-2) — Neural audio codecs and vocoders
+- [CodeCompanion.nvim](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#codecompanionnvim) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [CodeFormer](../vision/photo-and-footage-restoration-and-colourisation.md#codeformer) — Photo and footage restoration and colourisation
 - [CodeFormer](../vision/face-restoration.md#codeformer) — Face restoration
 - [CodeFormulaV2](../documents-text/math-formula-ocr.md#codeformulav2) — Math formula OCR
@@ -359,7 +379,6 @@
 - [CodeQL](../security-ops/source-code-vulnerability-detection.md#codeql) — Source-code vulnerability detection
 - [CodeRankEmbed](../retrieval-embeddings/code-embeddings-and-code-search.md#coderankembed) — Code embeddings and code search
 - [CodeReviewer](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#codereviewer) — Commit message and PR review models
-- [CodeRL (CodeT5 770M)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#coderl-codet5-770m) — Competitive-programming reasoners (14B and under, RL-trained)
 - [CodeS (1B, 3B, 7B)](../documents-text/text-to-sql.md#codes-1b-3b-7b) — Text-to-SQL
 - [CodeSage v2 (small / base / large)](../retrieval-embeddings/code-embeddings-and-code-search.md#codesage-v2-small--base--large) — Code embeddings and code search
 - [Codestral 22B v0.1](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#codestral-22b-v01) — Fill-in-the-middle code completion
@@ -370,21 +389,29 @@
 - [CodeV-SVA (8B, 14B)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#codev-sva-8b-14b) — Hardware description (Verilog/RTL) coders
 - [Codex CLI (open-source mode)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#codex-cli-open-source-mode) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [Codex CLI Linux sandbox (codex-linux-sandbox)](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#codex-cli-linux-sandbox-codex-linux-sandbox) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [Codex CLI sandbox](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#codex-cli-sandbox) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [Codex execpolicy](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#codex-execpolicy) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [Codex execpolicy (prefix-rule policy engine)](../agents-safety/shell-command-risk-classification.md#codex-execpolicy-prefix-rule-policy-engine) — Shell-command risk classification
 - [CoEdIT (large / xl / xxl)](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#coedit-large--xl--xxl) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
 - [CoEdIT (large, xl, xxl)](../documents-text/text-simplification-and-generation-from-tables.md#coedit-large-xl-xxl) — Text simplification and generation-from-tables
 - [CoEdIT (small, large, xl, xxl)](../documents-text/spelling-and-grammar-checking.md#coedit-small-large-xl-xxl) — Spelling and grammar checking
 - [CoEdIT-small (community port)](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#coedit-small-community-port) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
+- [Cog](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#cog) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [CogAgent-9B (20241220)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#cogagent-9b-20241220) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [CogAgent-9B (20241220)](../vision/screen-and-gui-parsing.md#cogagent-9b-20241220) — Screen and GUI parsing
 - [CogDL](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#cogdl) — Graph neural network libraries and toolkits
+- [Cognee](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#cognee) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
+- [Cognee](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#cognee) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [CogVideoX-2B](../generation-video-music-sound/text-and-image-to-video-generation.md#cogvideox-2b) — Text and image to video generation
 - [CogVideoX-2B / 5B](../generation-video-music-sound/text-to-video.md#cogvideox-2b--5b) — Text-to-video
 - [CogVideoX-5B (and I2V)](../generation-video-music-sound/text-and-image-to-video-generation.md#cogvideox-5b-and-i2v) — Text and image to video generation
 - [CogView4-6B](../generation-image-3d-animation/text-to-image-general.md#cogview4-6b) — Text-to-image (general)
 - [Cohere Transcribe 03-2026](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#cohere-transcribe-03-2026) — Desktop dictation apps
 - [Cohere Transcribe 03-2026](../speech-audio/speech-to-text-offline-transcription.md#cohere-transcribe-03-2026) — Speech-to-text (offline transcription)
+- [Cohere Transcribe 2](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#cohere-transcribe-2) — Desktop dictation apps
+- [Cohere Transcribe 2 (2B)](../speech-audio/speech-to-text-offline-transcription.md#cohere-transcribe-2-2b) — Speech-to-text (offline transcription)
+- [Cohere Transcribe 2 Nano](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#cohere-transcribe-2-nano) — Desktop dictation apps
+- [Cohere Transcribe 2 Nano](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#cohere-transcribe-2-nano) — Tiny speech recognition (CPU/phone)
 - [COIN-OR CBC and Ipopt](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#coin-or-cbc-and-ipopt) — Constraint, SAT and optimisation solvers
 - [cointegrated rubert-tiny-toxicity](../documents-text/toxicity-and-profanity-detection.md#cointegrated-rubert-tiny-toxicity) — Toxicity and profanity detection
 - [ColabFold](../science-bio-medical/protein-structure-and-complex-prediction.md#colabfold) — Protein structure and complex prediction
@@ -396,6 +423,7 @@
 - [ColBERTv2](../retrieval-embeddings/late-interaction-retrieval-colbert.md#colbertv2) — Late-interaction retrieval (ColBERT)
 - [ColFlor](../retrieval-embeddings/visual-document-retrieval.md#colflor) — Visual document retrieval
 - [ColGREP / NextPlaid](../retrieval-embeddings/code-embeddings-and-code-search.md#colgrep--nextplaid) — Code embeddings and code search
+- [COLIPRI](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#colipri) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [COLMAP](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#colmap) — Photogrammetry (photos to 3D)
 - [COLMAP](../vision/multi-view-3d-reconstruction.md#colmap) — Multi-view 3D reconstruction
 - [COLMAP and GLOMAP (pose front-ends)](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#colmap-and-glomap-pose-front-ends) — Gaussian-splat and NeRF training from posed photos
@@ -404,6 +432,7 @@
 - [ColNomic Embed Multimodal (3B / 7B)](../retrieval-embeddings/visual-document-retrieval.md#colnomic-embed-multimodal-3b--7b) — Visual document retrieval
 - [Colorful Image Colorization (eccv16 / siggraph17)](../vision/photo-and-footage-restoration-and-colourisation.md#colorful-image-colorization-eccv16--siggraph17) — Photo and footage restoration and colourisation
 - [ColorizeDiffusion](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#colorizediffusion) — Line-art colourisation and paint-bucket automation
+- [Colossal-AI](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#colossal-ai) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [Colour and motion rule-based flame and smoke detection](../vision/fire-and-smoke-detection.md#colour-and-motion-rule-based-flame-and-smoke-detection) — Fire and smoke detection
 - [Colour-histogram difference cut detection](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#colour-histogram-difference-cut-detection) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
 - [ColPali v1.3](../retrieval-embeddings/visual-document-retrieval.md#colpali-v13) — Visual document retrieval
@@ -419,7 +448,9 @@
 - [COMET-QE legacy (wmt20-comet-qe-da)](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#comet-qe-legacy-wmt20-comet-qe-da) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
 - [CometKiwi (wmt22-cometkiwi-da)](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#cometkiwi-wmt22-cometkiwi-da) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
 - [CometKiwi XL / XXL (wmt23-cometkiwi-da)](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#cometkiwi-xl--xxl-wmt23-cometkiwi-da) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
+- [comfy-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#comfy-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [ComfyUI](../generation-image-3d-animation/text-to-image-general.md#comfyui) — Text-to-image (general)
+- [ComfyUI](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#comfyui) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [ComfyUI](../generation-video-music-sound/text-to-video.md#comfyui) — Text-to-video
 - [ComfyUI (memory management and offload)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#comfyui-memory-management-and-offload) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
 - [ComfyUI-3D-Pack](../generation-image-3d-animation/scene-texturing-projection.md#comfyui-3d-pack) — Scene texturing / projection
@@ -428,8 +459,10 @@
 - [ComfyUI-GGUF](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#comfyui-gguf) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
 - [ComfyUI-HY-Motion1](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#comfyui-hy-motion1) — Text-to-motion (3D character animation)
 - [ComfyUI-MakeSeamlessTexture](../generation-image-3d-animation/seamless-texture-tiling.md#comfyui-makeseamlesstexture) — Seamless texture tiling
+- [ComfyUI-Manager](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#comfyui-manager) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [ComfyUI-MatAnyone nodes](../vision/video-matting.md#comfyui-matanyone-nodes) — Video matting
 - [ComfyUI-Matchering](../speech-audio/automatic-mixing-and-mastering.md#comfyui-matchering) — Automatic mixing and mastering
+- [comfyui-mcp (artokun)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#comfyui-mcp-artokun) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [ComfyUI-PartField and ComfyUI-SegviGen](../generation-image-3d-animation/3d-part-segmentation.md#comfyui-partfield-and-comfyui-segvigen) — 3D part segmentation
 - [ComfyUI-PixelArt-Detector](../generation-image-3d-animation/pixel-art-and-sprites.md#comfyui-pixelart-detector) — Pixel art and sprites
 - [ComfyUI-PixelArt-Unfaker](../generation-image-3d-animation/pixel-art-clean-up-and-downscaling.md#comfyui-pixelart-unfaker) — Pixel-art clean-up and downscaling
@@ -440,11 +473,11 @@
 - [ComfyUI-See-through](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#comfyui-see-through) — 2D puppet rigging (Live2D-style)
 - [ComfyUI-WanVideoWrapper](../generation-video-music-sound/character-and-pose-driven-animation.md#comfyui-wanvideowrapper) — Character and pose-driven animation
 - [comma worldmodel-4B](../robotics-games-simulation/world-models-and-interactive-video.md#comma-worldmodel-4b) — World models and interactive video
+- [Command R7B (Cohere Labs, 8B)](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#command-r7b-cohere-labs-8b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [commit-message-quality-codebert](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#commit-message-quality-codebert) — Commit message and PR review models
 - [commitlint, Commitizen and git-cliff](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#commitlint-commitizen-and-git-cliff) — Commit message and PR review models
 - [Common Crawl](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#common-crawl) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
 - [Community bert-hash fine-tunes (Turkish ColBERT, Arabic, STS, prompt-injection)](../tiny-tinyml-on-device/hash-embeddings.md#community-bert-hash-fine-tunes-turkish-colbert-arabic-sts-prompt-injection) — Hash embeddings
-- [Community cough and COVID classifiers on COUGHVID-style data](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#community-cough-and-covid-classifiers-on-coughvid-style-data) — Medical audio: cough, heart and lung sound classification
 - [Community fine-tunes of AST and wav2vec2 for heart sounds](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#community-fine-tunes-of-ast-and-wav2vec2-for-heart-sounds) — Medical audio: cough, heart and lung sound classification
 - [Community Forensics DeepfakeDet-ViT](../security-ops/image-and-video-deepfake-detection.md#community-forensics-deepfakedet-vit) — Image and video deepfake detection
 - [Community FUTO keyboard LMs (French, Russian, German)](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#community-futo-keyboard-lms-french-russian-german) — Keyboard next-word prediction and autocorrect language models
@@ -486,9 +519,11 @@
 - [Contact-GraspNet](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#contact-graspnet) — Robot grasp detection (GraspNet, Contact-GraspNet)
 - [Contextualized Topic Models (CombinedTM, ZeroShotTM)](../time-series-tabular-classic-ml/topic-modelling.md#contextualized-topic-models-combinedtm-zeroshottm) — Topic modelling
 - [Continue](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#continue) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [Continue](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#continue) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [Continue (autocomplete)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#continue-autocomplete) — Fill-in-the-middle code completion
 - [Continuous Remeshing for Inverse Rendering](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#continuous-remeshing-for-inverse-rendering) — Mesh repair, remeshing and retopology
 - [contrastors](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#contrastors) — Embedding fine-tuning and distillation toolkits
+- [ControlFlow](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#controlflow) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [ControlFoley](../generation-video-music-sound/video-to-audio-foley.md#controlfoley) — Video-to-audio (foley)
 - [ControlNet 1.0 / 1.1 (SD1.5)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#controlnet-10--11-sd15) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [ControlNet Union SDXL 1.0 (ProMax)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#controlnet-union-sdxl-10-promax) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
@@ -502,9 +537,9 @@
 - [ConvSearch-R1 query rewriters (Qwen2.5-3B, Llama-3.2-3B)](../agents-safety/memory-extraction-and-query-expansion.md#convsearch-r1-query-rewriters-qwen25-3b-llama-32-3b) — Memory extraction and query expansion
 - [Copernicus-FM](../geospatial-earth-observation/earth-observation-foundation-models.md#copernicus-fm) — Earth-observation foundation models
 - [copisteria (copista)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#copisteria-copista) — Optical music recognition (sheet music to MusicXML)
-- [Coqui STT](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#coqui-stt) — Classic speech recognition (Kaldi-era)
 - [Coqui STT](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#coqui-stt) — OS built-in and SDK speech recognition
 - [Coqui STT and Mozilla DeepSpeech](../speech-audio/low-resource-and-dialect-speech-recognition.md#coqui-stt-and-mozilla-deepspeech) — Low-resource and dialect speech recognition
+- [Coral model catalogue (Edge TPU)](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#coral-model-catalogue-edge-tpu) — Vendor model zoos and edge-device catalogs
 - [Coral platform (RISC-V NPU, LiteRT/PyTorch/JAX via MLIR)](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#coral-platform-risc-v-npu-litertpytorchjax-via-mlir) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [Coral test_data (Edge TPU models)](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#coral-test_data-edge-tpu-models) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [CoralNPU](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#coralnpu) — Other hardware-vendor edge model zoos
@@ -515,6 +550,7 @@
 - [Core ML and coremltools](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#core-ml-and-coremltools) — Apple Core ML models and Foundation Models adapters
 - [Core ML DETR semantic segmentation](../vision/semantic-and-panoptic-segmentation.md#core-ml-detr-semantic-segmentation) — Semantic and panoptic segmentation
 - [Core ML Stable Diffusion (apple/ml-stable-diffusion) and coreml-community SD models](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#core-ml-stable-diffusion-appleml-stable-diffusion-and-coreml-community-sd-models) — Apple Core ML models and Foundation Models adapters
+- [Core ML Tools](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#core-ml-tools) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Coreferee](../documents-text/coreference-resolution.md#coreferee) — Coreference resolution
 - [CorEx topic model](../time-series-tabular-classic-ml/topic-modelling.md#corex-topic-model) — Topic modelling
 - [Cornac](../time-series-tabular-classic-ml/recommender-systems.md#cornac) — Recommender systems
@@ -544,17 +580,19 @@
 - [CRAFT](../vision/scene-text-detection-and-recognition.md#craft) — Scene text detection and recognition
 - [Craftax](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#craftax) — Reinforcement learning (agents that learn by trial and error)
 - [Crawl4AI](../documents-text/html-to-markdown-conversion.md#crawl4ai) — HTML to Markdown conversion
+- [Crawl4AI](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#crawl4ai) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
+- [create-server (@modelcontextprotocol/create-server)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#create-server-modelcontextprotocolcreate-server) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [creative-writing-control-vectors (jukofyork)](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#creative-writing-control-vectors-jukofyork) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [creative-writing-control-vectors-v3.0](../mid-size-single-job-llms/creative-writing-and-roleplay.md#creative-writing-control-vectors-v30) — Creative writing and roleplay
 - [CredSweeper](../security-ops/secret-detection-in-code-and-logs.md#credsweeper) — Secret detection in code and logs
-- [crema](../long-tail-domains/chord-recognition.md#crema) — Chord recognition
 - [CREPE](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#crepe) — Pitch (F0) and vocal melody tracking
 - [CREPE (monophonic pitch tracker)](../speech-audio/audio-to-midi-transcription.md#crepe-monophonic-pitch-tracker) — Audio-to-MIDI transcription
 - [CREPE LiteRT build](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#crepe-litert-build) — Pitch (F0) and vocal melody tracking
 - [crepes](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#crepes) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
-- [CRESI (City-scale Road Extraction from Satellite Imagery)](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#cresi-city-scale-road-extraction-from-satellite-imagery) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [CREST](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#crest) — Machine-learned interatomic potentials and MD engines
 - [CREStereo](../vision/stereo-matching-and-disparity.md#crestereo) — Stereo matching and disparity
+- [CrewAI](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#crewai) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [CrewAI](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#crewai) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [CRF++](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#crf) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [CRFsuite](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#crfsuite) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [CrispEmbed OMR GGUF set (SMT, TrOMR, Transcoda, Flova)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#crispembed-omr-gguf-set-smt-tromr-transcoda-flova) — Optical music recognition (sheet music to MusicXML)
@@ -568,6 +606,7 @@
 - [crowbarr](../long-tail-domains/subtitle-generation.md#crowbarr) — Subtitle generation
 - [CrowdSec](../security-ops/bot-and-scraper-defence.md#crowdsec) — Bot and scraper defence
 - [CrowdSec AppSec](../security-ops/web-attack-and-waf-request-classification-coraza-plus-owasp-crs-crowds.md#crowdsec-appsec) — Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)
+- [CrowdSec Security Engine](../security-ops/network-and-runtime-intrusion-detection.md#crowdsec-security-engine) — Network and runtime intrusion detection
 - [CrowdSec Security Engine](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#crowdsec-security-engine) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
 - [CrowdSec Security Engine](../security-ops/network-intrusion-detection-signatures-and-ml.md#crowdsec-security-engine) — Network intrusion detection (signatures and ML)
 - [CryptoMiniSat and PySAT](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#cryptominisat-and-pysat) — Constraint, SAT and optimisation solvers
@@ -591,6 +630,7 @@
 - [CTranslate2](../long-tail-domains/subtitle-translation-and-matching.md#ctranslate2) — Subtitle translation and matching
 - [CTranslate2](../tiny-tinyml-on-device/on-device-translation.md#ctranslate2) — On-device translation
 - [ctxl-rerank-v2-instruct-multilingual](../retrieval-embeddings/rerankers.md#ctxl-rerank-v2-instruct-multilingual) — Rerankers
+- [Cua (cua SDK)](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#cua-cua-sdk) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [Cube 3D v0.5](../generation-image-3d-animation/text-to-3d.md#cube-3d-v05) — Text-to-3D
 - [CubePart](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#cubepart) — Part-aware and artist-style meshes
 - [CubiCasa5K model and dataset](../vision/floor-plan-raster-parsing.md#cubicasa5k-model-and-dataset) — Floor-plan raster parsing

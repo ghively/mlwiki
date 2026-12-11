@@ -1,6 +1,6 @@
 # Keypoint and pose estimation
 
-*Family: [Vision](README.md) · 19 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 18 entries · maturity: mature · researched 2026-12-02*
 
 Finds body, hand, face or animal landmarks (joints, eyes, paws) in an image or video frame.
 
@@ -34,7 +34,6 @@ No permissively licensed, CPU-friendly, truly multi-person whole-body 3D model; 
 | [SynthPose (ViTPose-huge fine-tune)](#synthpose-vitpose-huge-fine-tune) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Ultralytics YOLO pose (YOLO11 / YOLO26-pose)](#ultralytics-yolo-pose-yolo11--yolo26-pose) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple, phone, npu | AGPL-3.0 (enterprise licence sold separately) | active |
 | [ViTPose](#vitpose) | neural-model | 0.5 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | maintained |
-| [AlphaPose](#alphapose) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | free for non-commercial use only; commercial use needs a separate agreement from the authors | stale |
 | [MoveNet (Lightning / Thunder)](#movenet-lightning--thunder) | neural-model | 50 MB | ≤16 GB | cpu, phone, browser, mcu | Apache-2.0 (per NVIDIA NGC mirror of the model card) | stale |
 | [OpenPose](#openpose) | neural-model | 2 GB | ≤16 GB | nvidia, amd, cpu | Academic / non-commercial; commercial licence sold via CMU | superseded |
 
@@ -233,17 +232,6 @@ No permissively licensed, CPU-friendly, truly multi-person whole-body 3D model; 
 - **Discussion:** [1](https://blog.roboflow.com/best-pose-estimation-models/)
 - **Popularity:** 37 Hugging Face likes · 328,670 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49702489)
-
-### AlphaPose
-
-**neural-model** · by MVIG-SJTU · detector plus pose net (tens of M) params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: free for non-commercial use only; commercial use needs a separate agreement from the authors · released 2016 · stale
-
-- **What it does:** Multi-person top-down pose estimator and tracker with COCO 17, Halpe 26 and Halpe 136 whole-body keypoint sets, PoseFlow tracking and HybrIK 3D body mesh.
-- **Good at:** Many keypoint formats including whole-body and crowded scenes; built-in tracking.
-- **Weak at:** Non-commercial licence; heavy install; newest README news item is from late 2022 so it looks quiet next to RTMPose.
-- **Research note (no link, unverified):** Still cited as a classic baseline, but the licence terms push product builders to RTMPose or ViTPose instead.
-- **Links:** [Repo](https://github.com/MVIG-SJTU/AlphaPose)
-- **Popularity:** 8,633 GitHub stars
 
 ### MoveNet (Lightning / Thunder)
 

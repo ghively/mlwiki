@@ -1,6 +1,6 @@
 # Room layout estimation
 
-*Family: [Vision](README.md) · 13 entries · maturity: early · researched 2026-12-02*
+*Family: [Vision](README.md) · 11 entries · maturity: early · researched 2026-12-02*
 
 Recovers the structure of a room (wall corners, floor and ceiling, doors and windows) from a panorama, a point cloud or a scan.
 
@@ -25,11 +25,9 @@ No maintained open small model turns a casual RGB video or a few photos directly
 | [PolyLayout](#polylayout) | neural-model | ? | ? | nvidia | unknown (code release not confirmed) | active |
 | [SceneScript](#scenescript) | neural-model | ? | ? | nvidia | CC-BY-NC 4.0 | active |
 | [SpatialLM](#spatiallm) | neural-model | 4 GB | ≤16 GB | nvidia | SpatialLM1.1-Qwen-0.5B: CC-BY-NC-4.0; Llama-1B variants follow the Llama 3.2 community licence | maintained |
-| [AtlantaNet](#atlantanet) | neural-model | 1.5 GB | ≤16 GB | nvidia | MIT | stale |
 | [DuLa-Net](#dula-net) | neural-model | 1 GB | ≤16 GB | nvidia | no licence stated | superseded |
 | [HoHoNet](#hohonet) | neural-model | 1.5 GB | ≤16 GB | nvidia | MIT | stale |
 | [LayoutNet and LayoutNet v2](#layoutnet-and-layoutnet-v2) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | MIT | superseded |
-| [LED2-Net](#led2-net) | neural-model | 1.5 GB | ≤16 GB | nvidia | MIT | stale |
 | [RoomFormer](#roomformer) | neural-model | 2 GB | ≤16 GB | nvidia | MIT | stale |
 
 ## Entries
@@ -117,17 +115,6 @@ No maintained open small model turns a casual RGB video or a few photos directly
 - **How it works, from the project's page** (picked by a model, not rewritten): “SpatialLM is a 3D large language model designed to process 3D point cloud data and generate structured 3D scene understanding outputs.” [source](https://huggingface.co/manycore-research/SpatialLM1.1-Qwen-0.5B)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Layout Estimation: Detect walls, doors, windows.” [source](https://huggingface.co/manycore-research/SpatialLM1.1-Qwen-0.5B)
 
-### AtlantaNet
-
-**neural-model** · by CRS4 · ResNet-50 scale params · needs about 1.5 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2020-08 · stale
-
-- **What it does:** Infers 3D layout from a single 360 image under the Atlanta (non-Manhattan vertical-wall) assumption.
-- **Good at:** Handles non-Manhattan rooms.
-- **Weak at:** Dated; limited upkeep.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/crs4/AtlantaNet)
-- **Popularity:** 84 GitHub stars · licence on record: MIT
-
 ### DuLa-Net
 
 **neural-model** · by academic (Yang et al.) · small CNN params · needs about 1 GB of memory (estimate) · runs on nvidia · licence: no licence stated · released 2018-11 · superseded
@@ -161,17 +148,6 @@ No maintained open small model turns a casual RGB video or a few photos directly
 - **Links:** [Repo](https://github.com/zouchuhang/LayoutNetv2) · [Paper](https://arxiv.org/abs/1910.04099)
 - **Popularity:** 239 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/zouchuhang/LayoutNetv2/issues/7) · [2](https://github.com/zouchuhang/LayoutNetv2/issues/12) · [3](https://github.com/zouchuhang/LayoutNetv2/issues/5) · [4](https://github.com/zouchuhang/LayoutNetv2/issues/6) · [5](https://github.com/zouchuhang/LayoutNetv2/issues/3)
-
-### LED2-Net
-
-**neural-model** · by academic (Wang et al.) · ResNet-50 scale params · needs about 1.5 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2021-06 · stale
-
-- **What it does:** Monocular 360 layout estimation with differentiable depth rendering of the layout.
-- **Good at:** Handles layout as depth so it also gives a room depth map.
-- **Weak at:** Repo quiet since early 2024.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/fuenwang/LED2-Net)
-- **Popularity:** 115 GitHub stars · licence on record: MIT
 
 ### RoomFormer
 

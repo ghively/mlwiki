@@ -103,7 +103,9 @@ On-device fine-tuning on phones and MCUs has no maintained open end-to-end toolk
 - **What it does:** Trains PyTorch models with differential privacy, often combined with FL for privacy guarantees.
 - **Good at:** Adding per-sample gradient clipping and noise with little code change.
 - **Weak at:** Slower and more memory-hungry than ordinary training; accuracy costs from the privacy budget.
+- **What people say:** One thread asks how DPSGD noise fits into federated training with Opacus. Another reports a RecursionError when wrapping a PyTorch Lightning model with the PrivacyEngine.
 - **Links:** [Repo](https://github.com/meta-pytorch/opacus)
+- **Discussion:** [1](https://stackoverflow.com/questions/73502727) · [2](https://stackoverflow.com/questions/79573774)
 - **Popularity:** 1,975 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=24919097)
 
@@ -126,7 +128,9 @@ On-device fine-tuning on phones and MCUs has no maintained open end-to-end toolk
 - **What it does:** A framework for machine learning and computations on decentralised data with a federated core language and simulation runtime.
 - **Good at:** Research simulations and algorithm prototyping in TensorFlow.
 - **Weak at:** TensorFlow-only; more simulation than production deployment.
+- **What people say:** Users ask how to federate custom Keras models with tff.learning.from_keras_model, especially models with several inputs and DenseFeature layers. Other questions cover loading Fashion-MNIST or EMNIST client data and controlling the level of non-IID heterogeneity.
 - **Links:** [Repo](https://github.com/google-parfait/tensorflow-federated)
+- **Discussion:** [1](https://stackoverflow.com/questions/55434004) · [2](https://stackoverflow.com/questions/61458419) · [3](https://stackoverflow.com/questions/64760396) · [4](https://stackoverflow.com/questions/64970504)
 - **Popularity:** 2,453 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=30699361)
 
@@ -137,7 +141,9 @@ On-device fine-tuning on phones and MCUs has no maintained open end-to-end toolk
 - **What it does:** Local training and run UI and library that lets consumer GPUs fine-tune small LMs with low memory; the common choice for personal-machine tuning.
 - **Good at:** Low-VRAM LoRA/QLoRA fine-tuning on a single consumer GPU.
 - **Weak at:** Single-machine training; not federated.
+- **What people say:** Users ask how to load Unsloth-trained 4-bit or PEFT models with other libraries, and how to save and load models with resized token embeddings. Several threads report attribute errors after loading, and others report that GGUF export cannot find llama.cpp.
 - **Links:** [Repo](https://github.com/unslothai/unsloth)
+- **Discussion:** [1](https://stackoverflow.com/questions/78634439) · [2](https://stackoverflow.com/questions/78763914) · [3](https://stackoverflow.com/questions/79633111) · [4](https://stackoverflow.com/questions/79630930)
 - **Popularity:** 80,694 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50736824) · [2](https://news.ycombinator.com/item?id=50724576)
 

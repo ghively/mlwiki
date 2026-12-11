@@ -1,6 +1,6 @@
 # W
 
-194 entries. [All letters](../INDEX.md) · [families](../README.md)
+218 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [W1-4B-dLLM-Base](../mid-size-single-job-llms/diffusion-language-models.md#w1-4b-dllm-base) — Diffusion language models
 - [W2V2-AASIST (SSL anti-spoofing)](../speech-audio/audio-deepfake-and-ai-music-detection.md#w2v2-aasist-ssl-anti-spoofing) — Audio deepfake and AI-music detection
@@ -42,6 +42,7 @@
 - [Wan2.2-S2V-14B](../generation-video-music-sound/speech-to-video-full-body-avatars.md#wan22-s2v-14b) — Speech-to-video full-body avatars
 - [Wan2GP (WanGP)](../generation-video-music-sound/text-to-video.md#wan2gp-wangp) — Text-to-video
 - [Wan2GP (WanGP)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#wan2gp-wangp) — Speech-to-video full-body avatars
+- [Wanda (pruning by weights and activations)](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#wanda-pruning-by-weights-and-activations) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [WanGP (Wan2GP)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#wangp-wan2gp) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
 - [Warraq Arabic HTR 7B](../documents-text/handwriting-recognition.md#warraq-arabic-htr-7b) — Handwriting recognition
 - [WASM Postflop](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#wasm-postflop) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
@@ -67,6 +68,7 @@
 - [Wayfarer-2-12B](../mid-size-single-job-llms/creative-writing-and-roleplay.md#wayfarer-2-12b) — Creative writing and roleplay
 - [Waypoint-1.5 (1B and 1B-360P)](../robotics-games-simulation/world-models-and-interactive-video.md#waypoint-15-1b-and-1b-360p) — World models and interactive video
 - [Waypoint-1.5 (1B)](../generation-video-music-sound/real-time-streaming-video-generation.md#waypoint-15-1b) — Real-time / streaming video generation
+- [Wazuh](../security-ops/network-and-runtime-intrusion-detection.md#wazuh) — Network and runtime intrusion detection
 - [Wazuh](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#wazuh) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
 - [Wazuh](../security-ops/soc-alert-triage.md#wazuh) — SOC alert triage
 - [Wazuh FIM and SCA](../security-ops/config-drift-detection.md#wazuh-fim-and-sca) — Config drift detection
@@ -78,6 +80,7 @@
 - [Weaviate hybrid search](../retrieval-embeddings/hybrid-search-fusion.md#weaviate-hybrid-search) — Hybrid search fusion
 - [Web Speech API (SpeechRecognition) with on-device mode](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#web-speech-api-speechrecognition-with-on-device-mode) — OS built-in and SDK speech recognition
 - [Web-SSL DINO](../vision/image-feature-backbones.md#web-ssl-dino) — Image feature backbones
+- [WebArena](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#webarena) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [WebGazer.js](../how-people-use-them-app-level-categories/accessibility-input-voice-control-and-eye-gaze-aac-talon-optikey.md#webgazerjs) — Accessibility input: voice control and eye-gaze AAC (Talon, OptiKey)
 - [WebGazer.js](../long-tail-domains/gaze-tracking.md#webgazerjs) — Gaze tracking
 - [WebLLM (MLC)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#webllm-mlc) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
@@ -90,9 +93,11 @@
 - [WeDLM-8B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#wedlm-8b-instruct) — Diffusion language models
 - [weedblaster-vision-yolov8s](../long-tail-domains/precision-agriculture-vision-weeds-crop-disease-fruit-counting-livesto.md#weedblaster-vision-yolov8s) — Precision agriculture vision (weeds, crop disease, fruit counting, livestock monitoring)
 - [Weibull and Cox survival models (methods)](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#weibull-and-cox-survival-models-methods) — Predictive maintenance and remaining-useful-life estimation
+- [Weights & Biases client (wandb)](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#weights--biases-client-wandb) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Weka](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#weka) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [Weka Apriori and FP-Growth](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#weka-apriori-and-fp-growth) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
 - [WeKws (WeNet keyword spotting)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#wekws-wenet-keyword-spotting) — Keyword spotting on microcontrollers
+- [WeMM-Embedding (2B / 9B)](../retrieval-embeddings/visual-document-retrieval.md#wemm-embedding-2b--9b) — Visual document retrieval
 - [WeMM-Video (2B / 4B / 9B, GGUF)](../vision/video-question-answering-small-video-llms.md#wemm-video-2b--4b--9b-gguf) — Video question answering (small video LLMs)
 - [WeNet](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#wenet) — Classic speech recognition (Kaldi-era)
 - [WeSep](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#wesep) — Target-speaker extraction and multi-speaker speech separation
@@ -124,13 +129,17 @@
 - [whisper-diarization](../speech-audio/joint-transcription-diarization.md#whisper-diarization) — Joint transcription + diarization
 - [Whisper-Flamingo and mWhisper-Flamingo](../speech-audio/lip-reading.md#whisper-flamingo-and-mwhisper-flamingo) — Lip reading
 - [Whisper-large-v3 speech emotion classifier (firdhokk)](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#whisper-large-v3-speech-emotion-classifier-firdhokk) — Speaker traits (age, gender, emotion from voice)
+- [Whisper-Medium (Hailo-10H build)](../ecosystems-hubs-catalogs/hailo-model-zoo-and-raspberry-pi-ai-hat.md#whisper-medium-hailo-10h-build) — Hailo Model Zoo and Raspberry Pi AI HAT
 - [Whisper-medium FLEURS language-ID fine-tune](../speech-audio/spoken-language-identification.md#whisper-medium-fleurs-language-id-fine-tune) — Spoken language identification
+- [whisper-telegram-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#whisper-telegram-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [whisper-timestamped and stable-ts (Whisper-based word times)](../speech-audio/forced-alignment.md#whisper-timestamped-and-stable-ts-whisper-based-word-times) — Forced alignment
+- [whisper-transcribe-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#whisper-transcribe-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [whisper.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#whispercpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [whisper.cpp](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#whispercpp) — OS built-in and SDK speech recognition
 - [whisper.cpp](../long-tail-domains/subtitle-generation.md#whispercpp) — Subtitle generation
 - [whisper.cpp](../speech-audio/speech-to-text-offline-transcription.md#whispercpp) — Speech-to-text (offline transcription)
-- [whisper.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#whispercpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [whisper.cpp](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#whispercpp) — Tiny speech recognition (CPU/phone)
+- [whisper.cpp server](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#whispercpp-server) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [whisper.cpp Silero VAD build](../speech-audio/voice-activity-detection.md#whispercpp-silero-vad-build) — Voice activity detection
 - [whisper.unity](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#whisperunity) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
 - [Whispering (Epicenter)](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#whispering-epicenter) — Dictation transcript clean-up and rewrite models
@@ -138,41 +147,52 @@
 - [WhisperKit and Argmax open-source Swift speech kits](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#whisperkit-and-argmax-open-source-swift-speech-kits) — Apple Core ML models and Foundation Models adapters
 - [WhisperKit CoreML models](../ecosystems-hubs-catalogs/hugging-face-hub.md#whisperkit-coreml-models) — Hugging Face Hub
 - [WhisperLive](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#whisperlive) — Desktop dictation apps
+- [WhisperLive](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#whisperlive) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [WhisperSubs (Jellyfin plugin)](../long-tail-domains/subtitle-generation.md#whispersubs-jellyfin-plugin) — Subtitle generation
 - [WhisperSubs (Jellyfin)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#whispersubs-jellyfin) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
 - [WhisperWriter](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#whisperwriter) — Desktop dictation apps
 - [WhisperX](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#whisperx) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
 - [WhisperX](../long-tail-domains/subtitle-generation.md#whisperx) — Subtitle generation
 - [WhisperX](../speech-audio/speech-to-text-offline-transcription.md#whisperx) — Speech-to-text (offline transcription)
+- [WhisperX](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#whisperx) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [WhisperX](../speech-audio/joint-transcription-diarization.md#whisperx) — Joint transcription + diarization
 - [WhisperX alignment (wav2vec2 CTC)](../speech-audio/forced-alignment.md#whisperx-alignment-wav2vec2-ctc) — Forced alignment
 - [Whistle](../speech-audio/speech-to-text-offline-transcription.md#whistle) — Speech-to-text (offline transcription)
 - [WhiteRabbitNeo V3-7B (now DeepHat-V1-7B)](../security-ops/security-domain-and-offensive-security-llms.md#whiterabbitneo-v3-7b-now-deephat-v1-7b) — Security-domain and offensive-security LLMs
 - [WhiteRabbitNeo-33B v1.5 (Q4_K_M)](../security-ops/security-domain-and-offensive-security-llms.md#whiterabbitneo-33b-v15-q4_k_m) — Security-domain and offensive-security LLMs
-- [Whombat](../speech-audio/bioacoustics-birds-bats-wildlife.md#whombat) — Bioacoustics (birds, bats, wildlife)
 - [Whombat](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#whombat) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [Whombat](../speech-audio/bioacoustics-birds-bats-wildlife.md#whombat) — Bioacoustics (birds, bats, wildlife)
+- [Whoogle Search](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#whoogle-search) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [Whoosh](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#whoosh) — Classic keyword search ranking (BM25)
 - [whospeaks (WhoSpeaksLive)](../speech-audio/joint-transcription-diarization.md#whospeaks-whospeakslive) — Joint transcription + diarization
 - [WHU UNet++ EfficientNet-B4 building model](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#whu-unet-efficientnet-b4-building-model) — Aerial building and feature segmentation
 - [whylogs](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#whylogs) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [Wildbook (WBIA) platform](../vision/animal-individual-re-identification.md#wildbook-wbia-platform) — Animal individual re-identification
 - [WildCamera](../vision/single-image-camera-calibration.md#wildcamera) — Single-image camera calibration
+- [WildDet3D](../vision/object-detection.md#wilddet3d) — Object detection
 - [WildGuard (7B)](../agents-safety/safety-and-content-moderation-guards.md#wildguard-7b) — Safety and content-moderation guards
 - [WildGuard 7B](../long-tail-domains/kids-safe-text-filtering.md#wildguard-7b) — Kids-safe text filtering
 - [wildlife-datasets](../vision/animal-individual-re-identification.md#wildlife-datasets) — Animal individual re-identification
 - [wildlife-tools](../vision/animal-individual-re-identification.md#wildlife-tools) — Animal individual re-identification
 - [Willow (ESP32-S3-BOX voice assistant)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#willow-esp32-s3-box-voice-assistant) — Keyword spotting on microcontrollers
 - [WinCLIP](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#winclip) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
+- [Windmill](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#windmill) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
+- [Windows AI APIs (built-in Phi Silica model)](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#windows-ai-apis-built-in-phi-silica-model) — Microsoft Foundry Local and Windows on-device AI
 - [Windows App SDK Text Recognition (TextRecognizer)](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#windows-app-sdk-text-recognition-textrecognizer) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [Windows Live Captions and voice typing](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#windows-live-captions-and-voice-typing) — OS built-in and SDK speech recognition
+- [Windows ML](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#windows-ml) — Microsoft Foundry Local and Windows on-device AI
 - [Windows ML (execution-provider catalog)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#windows-ml-execution-provider-catalog) — Other hardware-vendor edge model zoos
+- [Windows ML (ONNX Runtime on Windows)](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#windows-ml-onnx-runtime-on-windows) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
+- [Windows-MCP (CursorTouch)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#windows-mcp-cursortouch) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Windows.Media.Ocr (OcrEngine)](../how-people-use-them-app-level-categories/classic-ocr-engines.md#windowsmediaocr-ocrengine) — Classic OCR engines
 - [Windows.Media.Ocr (OcrEngine)](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#windowsmediaocr-ocrengine) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [WindowSeat reflection removal](../generation-image-3d-animation/image-editing-and-inpainting.md#windowseat-reflection-removal) — Image editing and inpainting
 - [winocr](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#winocr) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
+- [Wireshark](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#wireshark) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [WiroAI-Finance-Qwen-1.5B](../mid-size-single-job-llms/finance-llms.md#wiroai-finance-qwen-15b) — Finance LLMs
 - [WiSense (Wi-Fi CSI presence, falls, breathing)](../tiny-tinyml-on-device/fall-detection.md#wisense-wi-fi-csi-presence-falls-breathing) — Fall detection
 - [withoutBG open weights](../vision/background-removal-and-matting.md#withoutbg-open-weights) — Background removal and matting
+- [Witsy](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#witsy) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [wllama](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#wllama) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [WmForger](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#wmforger) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
 - [Wolf Defender (edge / small / base)](../agents-safety/prompt-injection-detection.md#wolf-defender-edge--small--base) — Prompt-injection detection
@@ -194,5 +214,9 @@
 - [wtpsplit (SaT and WtP)](../documents-text/semantic-chunking-for-search.md#wtpsplit-sat-and-wtp) — Semantic chunking for search
 - [WVY-Blender-5m](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#wvy-blender-5m) — Blender / bpy and 3D scripting coders
 - [Wyoming protocol](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#wyoming-protocol) — Voice agent frameworks and pipeline orchestration
+- [Wyoming protocol](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#wyoming-protocol) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [Wyoming protocol (OHF-Voice/wyoming)](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#wyoming-protocol-ohf-voicewyoming) — Home Assistant add-ons and HACS
+- [wyoming-faster-whisper](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#wyoming-faster-whisper) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
+- [wyoming-openai](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#wyoming-openai) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [wyoming-openwakeword](../speech-audio/wake-word-detection.md#wyoming-openwakeword) — Wake word detection
+- [wyoming-piper](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#wyoming-piper) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)

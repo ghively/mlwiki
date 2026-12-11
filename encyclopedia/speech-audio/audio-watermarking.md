@@ -23,7 +23,7 @@ No open audio watermark is shown to survive neural-codec re-synthesis or voice c
 | [AWARE (Audio Watermarking via Adversarial Resistance to Edits)](#aware-audio-watermarking-via-adversarial-resistance-to-edits) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Perth (Resemble)](#perth-resemble) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT | maintained |
 | [RAW-Bench and AudioMarkBench](#raw-bench-and-audiomarkbench) | library | ? | ? | cpu, nvidia | MIT (RAW-Bench); MPL-2.0 (AudioMarkBench) | active |
-| [vocoder watermark detectors (small and large)](#vocoder-watermark-detectors-small-and-large) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | unknown | early |
+| [vocoder watermark detectors (small and large)](#vocoder-watermark-detectors-small-and-large) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | cc-by-4.0 | active |
 | [IDEAW](#ideaw) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [SilentCipher](#silentcipher) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [WavMark](#wavmark) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
@@ -97,7 +97,7 @@ No open audio watermark is shown to survive neural-codec re-synthesis or voice c
 
 ### vocoder watermark detectors (small and large)
 
-**neural-model** · by mlr2000 (community) · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: unknown · released 2026-07 · early
+**neural-model** · by mlr2000 (community) · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: cc-by-4.0 · released 2026-07 · active
 
 - **What it does:** Hub models that detect whether audio was produced by a watermarked vocoder.
 - **Good at:** Tiny detector checkpoints.

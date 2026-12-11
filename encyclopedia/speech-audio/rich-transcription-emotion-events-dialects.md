@@ -38,8 +38,9 @@ No small open model reliably gives emotion, laughter, sarcasm and dialect labels
 - **What it does:** A wav2vec2 model that predicts arousal, dominance and valence as continuous values rather than fixed emotion labels.
 - **Good at:** Research and prototyping of dimensional emotion; 190k downloads show wide reuse.
 - **Weak at:** Non-commercial licence; trained on a limited corpus.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report a shape error (1, 16000) versus (16000, 1) when running the model card code, which the author later fixed. Others report arousal, valence and dominance values clustered around 3.2 to 3.4 from the inference API, and ask how to run the model on a WAV file.
 - **Links:** [Hugging Face](https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim)
+- **Discussion:** [1](https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim/discussions/2) · [2](https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim/discussions/11) · [3](https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim/discussions/4) · [4](https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim/discussions/1)
 - **Popularity:** 177 Hugging Face likes · 198,989 recent downloads · licence on record: cc-by-nc-sa-4.0
 
 ### Audio Spectrogram Transformer (AudioSet)

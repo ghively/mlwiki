@@ -1,6 +1,6 @@
 # Vector indexes and local vector databases
 
-*Family: [Retrieval & embeddings](README.md) · 21 entries · maturity: mature · researched 2026-12-02*
+*Family: [Retrieval & embeddings](README.md) · 23 entries · maturity: mature · researched 2026-12-10*
 
 Store embedding vectors (dense, sparse or multi-vector) and return the nearest ones to a query quickly, either as an in-process library or as a small database.
 
@@ -26,6 +26,7 @@ No single embedded engine does filtered approximate search, incremental updates 
 | [FAISS](#faiss) | library | 0.1 GB | ≤16 GB | cpu, nvidia, amd | MIT | active |
 | [hnswlib](#hnswlib) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
 | [LanceDB](#lancedb) | library | 0.3 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
+| [Milvus Lite](#milvus-lite) | library | ? | ? | cpu, apple | Apache-2.0 | active |
 | [NextPlaid and fast-plaid](#nextplaid-and-fast-plaid) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (NextPlaid); MIT (fast-plaid) | active |
 | [pgvector](#pgvector) | library | 0.5 GB | ≤16 GB | cpu | PostgreSQL License | active |
 | [pgvectorscale](#pgvectorscale) | library | 1 GB | ≤16 GB | cpu | PostgreSQL License | maintained |
@@ -38,6 +39,7 @@ No single embedded engine does filtered approximate search, incremental updates 
 | [USearch](#usearch) | library | 0.1 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
 | [vec1 (SQLite official vector module)](#vec1-sqlite-official-vector-module) | library | 50 MB | ≤16 GB | cpu | SQLite public-domain blessing (check the project page) | active |
 | [Voyager](#voyager) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | active |
+| [zvec](#zvec) | library | ? | ? | cpu | Apache-2.0 | active |
 | [sqlite-vss](#sqlite-vss) | library | 0.2 GB | ≤16 GB | cpu | MIT | superseded |
 
 ## Entries
@@ -148,6 +150,17 @@ No single embedded engine does filtered approximate search, incremental updates 
 - **Popularity:** 12,027 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “LanceDB is designed for fast, scalable, and production-ready vector search.” [source](https://github.com/lancedb/lancedb)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49924724) · [2](https://news.ycombinator.com/item?id=50087011)
+
+### Milvus Lite
+
+**library** · by Zilliz (Milvus project) · memory need unknown · runs on cpu, apple · licence: Apache-2.0 · released 2026-05 · active
+
+- **What it does:** The lightweight local edition of the Milvus vector database, published on PyPI and described there as intended for local development and testing. Its 3.0 line began in May 2026, and the 3.2 line was current on PyPI at the time of writing.
+- **Good at:** Local development and testing without running a Milvus cluster.
+- **Weak at:** Its PyPI description positions it for development and testing rather than large production clusters, which need the full Milvus deployment.
+- **What people say:** Commenters describe Milvus Lite as an in-process, SQLite-like option that is easy to run locally, including with LlamaIndex.
+- **Links:** [Repo](https://github.com/milvus-io/milvus-lite) · [Home](https://pypi.org/project/milvus-lite/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=37771042) · [2](https://news.ycombinator.com/item?id=40535007)
 
 ### NextPlaid and fast-plaid
 
@@ -303,6 +316,17 @@ No single embedded engine does filtered approximate search, incremental updates 
 - **Links:** [Repo](https://github.com/spotify/voyager)
 - **Popularity:** 1,612 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/spotify/voyager/pull/61) · [2](https://github.com/spotify/voyager/issues/106)
+
+### zvec
+
+**library** · by Alibaba (zvec project) · memory need unknown · runs on cpu · licence: Apache-2.0 · released 2026-04 · active
+
+- **What it does:** A vector database engine with a native C++ backend and Python bindings, published on PyPI by the zvec project. It is a library-level engine that a local application can call directly.
+- **Good at:** Installs with pip and offers a native C++ core behind a Python interface.
+- **Weak at:** Short public release history, since the first PyPI release dates from April 2026, so it has less track record than the long-established engines in this category.
+- **What people say:** One commenter suggests it as a good fit for a local corpus, since it runs in-process with no separate server.
+- **Links:** [Repo](https://github.com/alibaba/zvec) · [Home](https://zvec.org)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48681548)
 
 ### sqlite-vss
 

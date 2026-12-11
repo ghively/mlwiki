@@ -1,7 +1,8 @@
 # F
 
-430 entries. [All letters](../INDEX.md) · [families](../README.md)
+461 entries. [All letters](../INDEX.md) · [families](../README.md)
 
+- [F1-VLA](../robotics-games-simulation/robot-vision-language-action-policies.md#f1-vla) — Robot vision-language-action policies
 - [F2LLM-v2 (80M to 4B)](../retrieval-embeddings/text-embeddings.md#f2llm-v2-80m-to-4b) — Text embeddings
 - [F5-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#f5-tts) — Voice cloning and expressive speech
 - [F5-TTS](../tiny-tinyml-on-device/tiny-text-to-speech.md#f5-tts) — Tiny text-to-speech
@@ -32,6 +33,7 @@
 - [fake-bpy-module](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#fake-bpy-module) — Blender / bpy and 3D scripting coders
 - [Falco](../security-ops/network-and-runtime-intrusion-detection.md#falco) — Network and runtime intrusion detection
 - [Falcon (remote-sensing vision-language model)](../geospatial-earth-observation/earth-observation-foundation-models.md#falcon-remote-sensing-vision-language-model) — Earth-observation foundation models
+- [Falcon Perception](../vision/promptable-segmentation-cut-out-by-click-or-text.md#falcon-perception) — Promptable segmentation (cut out by click or text)
 - [Falcon-E 1B / 3B and Falcon3 1.58-bit](../tiny-tinyml-on-device/1-bit-ternary-llms.md#falcon-e-1b--3b-and-falcon3-158-bit) — 1-bit / ternary LLMs
 - [Falcon-H1 (0.5B to 7B instruct)](../mid-size-single-job-llms/long-context-specialists.md#falcon-h1-05b-to-7b-instruct) — Long-context specialists
 - [Falcon-H1 (up to 7B)](../long-tail-domains/book-and-long-document-summarisation.md#falcon-h1-up-to-7b) — Book and long-document summarisation
@@ -40,6 +42,8 @@
 - [Falcon-H1-Tiny-Multilingual-100M-Instruct](../mid-size-single-job-llms/multilingual-small-chat.md#falcon-h1-tiny-multilingual-100m-instruct) — Multilingual small chat
 - [Falcon-H1-Tiny-Tool-Calling 90M](../agents-safety/tool-function-calling-small-llms.md#falcon-h1-tiny-tool-calling-90m) — Tool / function calling small LLMs
 - [Falcon-H1-Tiny-Tool-Calling-90M](../tiny-tinyml-on-device/tiny-tool-callers.md#falcon-h1-tiny-tool-calling-90m) — Tiny tool callers
+- [Falcon-H1R-7B](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#falcon-h1r-7b) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [Falcon-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#falcon-ocr) — Document OCR and parsing (small VLMs)
 - [Falcon-OCR](../documents-text/cpu-only-ocr.md#falcon-ocr) — CPU-only OCR
 - [Falcon-OCR](../how-people-use-them-app-level-categories/classic-ocr-engines.md#falcon-ocr) — Classic OCR engines
 - [Falconsai text_summarization (T5-small)](../documents-text/summarization.md#falconsai-text_summarization-t5-small) — Summarization
@@ -53,6 +57,7 @@
 - [Fara1.5 (4B / 9B)](../vision/screen-and-gui-parsing.md#fara15-4b--9b) — Screen and GUI parsing
 - [Fara1.5 (4B and 9B)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#fara15-4b-and-9b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [Fara1.5-27B (Q4_K_M)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#fara15-27b-q4_k_m) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Farfalle](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#farfalle) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [FashionCLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#fashionclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [FASHN Human Parser](../vision/human-parsing-and-human-centric-dense-prediction.md#fashn-human-parser) — Human parsing and human-centric dense prediction
 - [FASHN VTON v1.5](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#fashn-vton-v15) — Virtual try-on (CatVTON, IDM-VTON class)
@@ -61,11 +66,13 @@
 - [Fast Neural Style (PyTorch example, ExecuTorch exports)](../generation-image-3d-animation/neural-style-transfer.md#fast-neural-style-pytorch-example-executorch-exports) — Neural style transfer
 - [Fast Stylometry](../documents-text/authorship-attribution-and-stylometry.md#fast-stylometry) — Authorship attribution and stylometry
 - [FAST, Harris, Shi-Tomasi corners and MSER regions](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#fast-harris-shi-tomasi-corners-and-mser-regions) — Classic feature detection and image processing (OpenCV)
+- [fast-agent](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#fast-agent) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [fast-alpr](../vision/licence-plate-recognition.md#fast-alpr) — Licence plate recognition
 - [fast-alpr and fast-plate-ocr (adjacent: plate reading)](../vision/vehicle-make-model-colour-and-vehicle-re-identification.md#fast-alpr-and-fast-plate-ocr-adjacent-plate-reading) — Vehicle make, model, colour and vehicle re-identification
 - [Fast-DetectGPT](../documents-text/ai-text-slop-detection.md#fast-detectgpt) — AI-text ("slop") detection
 - [Fast-dLLM v2 (1.5B and 7B)](../mid-size-single-job-llms/diffusion-language-models.md#fast-dllm-v2-15b-and-7b) — Diffusion language models
 - [fast-forced-aligner (CUDA kernels)](../speech-audio/forced-alignment.md#fast-forced-aligner-cuda-kernels) — Forced alignment
+- [fast-graphrag](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#fast-graphrag) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [FAST-LIO / FAST-LIO2](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#fast-lio--fast-lio2) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
 - [FAST-LIO / FAST-LIO2](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#fast-lio--fast-lio2) — Kalman filters and state estimation
 - [FAST-LIO and FAST-LIO2 (with Point-LIO)](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#fast-lio-and-fast-lio2-with-point-lio) — SLAM (live mapping and localisation)
@@ -76,23 +83,28 @@
 - [Fast3R](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#fast3r) — Photogrammetry (photos to 3D)
 - [Fast3R](../vision/multi-view-3d-reconstruction.md#fast3r) — Multi-view 3D reconstruction
 - [fastai](../vision/image-classification.md#fastai) — Image classification
+- [FastAPI](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#fastapi) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
+- [FastAPI-MCP](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#fastapi-mcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [fastchess and cutechess](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#fastchess-and-cutechess) — Game-tree search engines (chess, Go)
 - [fastcoref (FCoref)](../documents-text/coreference-resolution.md#fastcoref-fcoref) — Coreference resolution
-- [FastEmbed](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#fastembed) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
 - [FastEmbed](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#fastembed) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
+- [FastEmbed](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#fastembed) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
 - [FastEmbed](../retrieval-embeddings/text-embeddings.md#fastembed) — Text embeddings
 - [FastEmbed](../retrieval-embeddings/sparse-retrieval-encoders.md#fastembed) — Sparse retrieval encoders
 - [Faster cascades via speculative decoding](../agents-safety/small-model-cascades-and-escalation-answer-cheaply-escalate-on-low-con.md#faster-cascades-via-speculative-decoding) — Small-model cascades and escalation (answer cheaply, escalate on low confidence)
 - [Faster-WeatherNext](../geospatial-earth-observation/ml-weather-prediction.md#faster-weathernext) — ML weather prediction
+- [faster-whisper](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#faster-whisper) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [faster-whisper](../long-tail-domains/subtitle-generation.md#faster-whisper) — Subtitle generation
 - [faster-whisper](../speech-audio/speech-to-text-offline-transcription.md#faster-whisper) — Speech-to-text (offline transcription)
-- [faster-whisper](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#faster-whisper) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [faster-whisper](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#faster-whisper) — Tiny speech recognition (CPU/phone)
 - [FasterLivePortrait](../generation-image-3d-animation/portrait-animation.md#fasterliveportrait) — Portrait animation
 - [FastFit](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#fastfit) — Virtual try-on (CatVTON, IDM-VTON class)
 - [FastFlow / CFlow / STFPM / Reverse Distillation (Anomalib models)](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#fastflow--cflow--stfpm--reverse-distillation-anomalib-models) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
 - [FastFlowLM (NPU-native LLM runtime)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#fastflowlm-npu-native-llm-runtime) — AMD Ryzen AI / Vitis AI
 - [FastFrames-S (and LingBot camera control)](../generation-video-music-sound/real-time-streaming-video-generation.md#fastframes-s-and-lingbot-camera-control) — Real-time / streaming video generation
+- [FastMCP](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#fastmcp) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [FastMCP](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#fastmcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [FastMCP in-memory Client (testing)](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#fastmcp-in-memory-client-testing) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [fastmrz](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#fastmrz) — Barcode, QR code and machine-readable-zone reading
 - [FastNoiseLite and FastNoise2](../robotics-games-simulation/level-and-content-generation.md#fastnoiselite-and-fastnoise2) — Level and content generation
 - [FASTopic](../time-series-tabular-classic-ml/topic-modelling.md#fastopic) — Topic modelling
@@ -133,6 +145,7 @@
 - [Ferret](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#ferret) — Visual grounding and pointing (referring expressions to boxes or points)
 - [Festival](../speech-audio/classic-speech-synthesis.md#festival) — Classic speech synthesis
 - [Festvox](../speech-audio/classic-speech-synthesis.md#festvox) — Classic speech synthesis
+- [Fetch server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#fetch-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [FeyNoBg and nobg library](../vision/background-removal-and-matting.md#feynobg-and-nobg-library) — Background removal and matting
 - [FFDNet-L and FFDNet-S (CommonForms)](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#ffdnet-l-and-ffdnet-s-commonforms) — Marks, signatures, stamps and checkbox detection
 - [ffmpeg / PySceneDetect frame sampling + local VLM or ASR](../vision/video-question-answering-small-video-llms.md#ffmpeg--pyscenedetect-frame-sampling--local-vlm-or-asr) — Video question answering (small video LLMs)
@@ -153,6 +166,7 @@
 - [Fields of the World baselines and ftw CLI](../geospatial-earth-observation/field-boundary-and-agricultural-parcel-delineation-delineate-anything-.md#fields-of-the-world-baselines-and-ftw-cli) — Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)
 - [FiftyOne](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#fiftyone) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
 - [FiftyOne (with model zoo)](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#fiftyone-with-model-zoo) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [Filesystem server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#filesystem-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [FILM (Frame Interpolation for Large Motion)](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#film-frame-interpolation-for-large-motion) — 2D in-betweening (cartoon frame interpolation)
 - [FILM (Frame Interpolation for Large Motion)](../generation-video-music-sound/frame-interpolation.md#film-frame-interpolation-for-large-motion) — Frame interpolation
 - [FilterPy](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#filterpy) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
@@ -186,17 +200,21 @@
 - [Fino1-8B](../mid-size-single-job-llms/finance-llms.md#fino1-8b) — Finance LLMs
 - [FinRL](../time-series-tabular-classic-ml/financial-candlestick-models.md#finrl) — Financial candlestick models
 - [FinText TimesFM finance variants (8M, 20M)](../time-series-tabular-classic-ml/financial-candlestick-models.md#fintext-timesfm-finance-variants-8m-20m) — Financial candlestick models
+- [fio](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#fio) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [FIORA](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#fiora) — Spectroscopy and mass-spec machine learning
 - [Fire-Detection-Siglip2 and vit-fire-detection](../vision/fire-and-smoke-detection.md#fire-detection-siglip2-and-vit-fire-detection) — Fire and smoke detection
 - [Firecracker](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firecracker) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [Firecracker](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#firecracker) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
+- [Firecracker](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#firecracker) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Firecrawl (self-hosted)](../documents-text/html-to-markdown-conversion.md#firecrawl-self-hosted) — HTML to Markdown conversion
+- [Firecrawl (self-hosted)](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#firecrawl-self-hosted) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [Firejail](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firejail) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
-- [FireNET and YOLOv5 fire detection repos](../vision/fire-and-smoke-detection.md#firenet-and-yolov5-fire-detection-repos) — Fire and smoke detection
 - [FireRed-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#firered-ocr) — Document OCR and parsing (small VLMs)
 - [FireRedASR2 (AED and LLM)](../speech-audio/speech-to-text-offline-transcription.md#fireredasr2-aed-and-llm) — Speech-to-text (offline transcription)
 - [FireRedChat](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#fireredchat) — Voice agent frameworks and pipeline orchestration
 - [FireRedChat turn detector](../speech-audio/end-of-turn-turn-taking-detection.md#fireredchat-turn-detector) — End-of-turn (turn-taking) detection
 - [FireRedVAD](../speech-audio/voice-activity-detection.md#fireredvad) — Voice activity detection
+- [Fish Audio S2 Pro](../long-tail-domains/ebook-to-audiobook.md#fish-audio-s2-pro) — Ebook to audiobook
 - [Fish Audio S2 Pro](../speech-audio/voice-cloning-and-expressive-speech.md#fish-audio-s2-pro) — Voice cloning and expressive speech
 - [FitDiT](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#fitdit) — Virtual try-on (CatVTON, IDM-VTON class)
 - [fixelart](../generation-image-3d-animation/pixel-art-clean-up-and-downscaling.md#fixelart) — Pixel-art clean-up and downscaling
@@ -211,6 +229,8 @@
 - [Flan-T5 (base, large)](../documents-text/summarization.md#flan-t5-base-large) — Summarization
 - [Flan-T5 level-generation fine-tunes](../robotics-games-simulation/level-and-content-generation.md#flan-t5-level-generation-fine-tunes) — Level and content generation
 - [flan-t5-large-grammar-synthesis (and base, small, XL)](../documents-text/spelling-and-grammar-checking.md#flan-t5-large-grammar-synthesis-and-base-small-xl) — Spelling and grammar checking
+- [FlashAttention-2 (flash-attn package)](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#flashattention-2-flash-attn-package) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
+- [FlashAttention-3](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#flashattention-3) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [FlashDepth](../vision/video-depth-with-temporal-consistency.md#flashdepth) — Video depth with temporal consistency
 - [FlashDrive DFlash draft models for Alpamayo](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#flashdrive-dflash-draft-models-for-alpamayo) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
 - [FlashRank](../retrieval-embeddings/rerankers.md#flashrank) — Rerankers
@@ -241,6 +261,7 @@
 - [FlorisBoard](../documents-text/swipe-keyboard-decoding.md#florisboard) — Swipe-keyboard decoding
 - [FlorisBoard](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#florisboard) — Keyboard next-word prediction and autocorrect language models
 - [FLOSS](../security-ops/malware-classification.md#floss) — Malware classification
+- [FLOSS (FLARE Obfuscated String Solver)](../security-ops/malware-and-file-scanning-static.md#floss-flare-obfuscated-string-solver) — Malware and file scanning (static)
 - [Flow-Judge-v0.1](../agents-safety/judges-and-reward-models.md#flow-judge-v01) — Judges and reward models
 - [FlowDroid](../security-ops/android-app-malware-analysis.md#flowdroid) — Android app malware analysis
 - [Flower](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#flower) — Federated and on-device training (Flower, on-device fine-tuning)
@@ -248,6 +269,7 @@
 - [Flowframes](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#flowframes) — 2D in-betweening (cartoon frame interpolation)
 - [Flowframes](../generation-video-music-sound/frame-interpolation.md#flowframes) — Frame interpolation
 - [FLowHigh](../speech-audio/audio-super-resolution-bandwidth-extension.md#flowhigh) — Audio super-resolution (bandwidth extension)
+- [Flowise](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#flowise) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [FlowPic and tcbench](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#flowpic-and-tcbench) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
 - [FlowState](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#flowstate) — Time-series foundation models (zero-shot forecasting)
 - [Fluid Speech Pro](../speech-audio/speech-to-text-offline-transcription.md#fluid-speech-pro) — Speech-to-text (offline transcription)
@@ -266,9 +288,9 @@
 - [FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-controlnet-union-pro-20-and-instantx-union) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [FLUX.1 Fill dev](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-fill-dev) — Image editing and inpainting
 - [FLUX.1 IP-Adapters (InstantX, XLabs)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-ip-adapters-instantx-xlabs) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
+- [FLUX.1 Kontext dev](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux1-kontext-dev) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [FLUX.1 Kontext dev](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-kontext-dev) — Image editing and inpainting
 - [FLUX.1 Kontext dev](../generation-image-3d-animation/identity-preserving-portraits.md#flux1-kontext-dev) — Identity-preserving portraits
-- [FLUX.1 Kontext dev](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux1-kontext-dev) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [FLUX.1 Kontext dev (bf16)](../vision/photo-and-footage-restoration-and-colourisation.md#flux1-kontext-dev-bf16) — Photo and footage restoration and colourisation
 - [FLUX.1 Kontext relighting LoRAs](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#flux1-kontext-relighting-loras) — Image relighting (IC-Light and relighting models)
 - [FLUX.1 Krea \[dev\]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) — Text-to-image (general)
@@ -281,11 +303,12 @@
 - [FLUX.1-Krea-dev (bf16)](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev-bf16) — Text-to-image (general)
 - [FLUX.2 \[dev\] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf) — Text-to-image (general)
 - [FLUX.2 klein 4B](../generation-image-3d-animation/text-to-image-general.md#flux2-klein-4b) — Text-to-image (general)
-- [FLUX.2 klein 4B](../generation-image-3d-animation/identity-preserving-portraits.md#flux2-klein-4b) — Identity-preserving portraits
 - [FLUX.2 klein 4B](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux2-klein-4b) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [FLUX.2 klein 4B](../generation-image-3d-animation/identity-preserving-portraits.md#flux2-klein-4b) — Identity-preserving portraits
 - [FLUX.2 klein 4B / 9B (edit)](../generation-image-3d-animation/image-editing-and-inpainting.md#flux2-klein-4b--9b-edit) — Image editing and inpainting
 - [FLUX.2 klein 4B 2x2 Sprite Sheet LoRA](../generation-image-3d-animation/sprite-animation.md#flux2-klein-4b-2x2-sprite-sheet-lora) — Sprite animation
 - [FLUX.2 klein 9B](../generation-image-3d-animation/text-to-image-general.md#flux2-klein-9b) — Text-to-image (general)
+- [FLUX.2 klein 9B Consistency LoRA](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux2-klein-9b-consistency-lora) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [FLUX.2 klein try-on LoRAs (fal 9B, xocialize 4B)](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#flux2-klein-try-on-loras-fal-9b-xocialize-4b) — Virtual try-on (CatVTON, IDM-VTON class)
 - [FLUX.2 small decoder](../generation-image-3d-animation/fast-preview-decoders.md#flux2-small-decoder) — Fast preview decoders
 - [FLUX.2 Tiny AutoEncoder](../generation-image-3d-animation/fast-preview-decoders.md#flux2-tiny-autoencoder) — Fast preview decoders
@@ -337,15 +360,17 @@
 - [FoundationPose](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#foundationpose) — 6-DoF object pose estimation (FoundationPose and similar)
 - [FoundationStereo](../vision/stereo-matching-and-disparity.md#foundationstereo) — Stereo matching and disparity
 - [Foundry Local](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#foundry-local) — Microsoft Foundry Local and Windows on-device AI
+- [Foundry Local Python SDK (foundry-local-sdk)](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#foundry-local-python-sdk-foundry-local-sdk) — Microsoft Foundry Local and Windows on-device AI
 - [FourCastNet 3 (and Makani)](../geospatial-earth-observation/ml-weather-prediction.md#fourcastnet-3-and-makani) — ML weather prediction
 - [fpocket](../science-bio-medical/molecular-docking-and-virtual-screening.md#fpocket) — Molecular docking and virtual screening
 - [Frame differencing and optical flow (OpenCV)](../vision/video-understanding-action-recognition.md#frame-differencing-and-optical-flow-opencv) — Video understanding (action recognition)
 - [Frame differencing and running-average background](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#frame-differencing-and-running-average-background) — Motion and background-subtraction detection
 - [Frame-difference and SSIM stall checks](../long-tail-domains/3d-print-failure-detection.md#frame-difference-and-ssim-stall-checks) — 3D-print failure detection
-- [FramePack](../generation-video-music-sound/image-to-video.md#framepack) — Image-to-video
 - [FramePack](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#framepack) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [FramePack](../generation-video-music-sound/image-to-video.md#framepack) — Image-to-video
 - [Fraud Detection Handbook](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#fraud-detection-handbook) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
 - [Free Law Project ModernBERT embeddings and caselaw tagger](../long-tail-domains/legal-text-models.md#free-law-project-modernbert-embeddings-and-caselaw-tagger) — Legal text models
+- [FreeCAD MCP (neka-nat)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#freecad-mcp-neka-nat) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [FreeMoCap](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#freemocap) — 3D human pose, mesh recovery and markerless motion capture
 - [Freepik/nsfw_image_detector](../vision/nsfw-image-detection.md#freepiknsfw_image_detector) — NSFW image detection
 - [FreeSplatter](../generation-image-3d-animation/image-to-gaussian-splat.md#freesplatter) — Image-to-Gaussian splat
@@ -361,17 +386,21 @@
 - [Frigate](../long-tail-domains/pet-breed-and-animal-pose.md#frigate) — Pet breed and animal pose
 - [Frigate](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#frigate) — Person detection / visual wake word
 - [Frigate (NVR, open source core)](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-nvr-open-source-core) — Frigate+ and Roboflow Universe
+- [Frigate (NVR, open source core)](../ecosystems-hubs-catalogs/open-source-nvr-hubs-scrypted.md#frigate-nvr-open-source-core) — Open-source NVR hubs (Scrypted)
 - [Frigate audio detection](../speech-audio/sound-event-tagging.md#frigate-audio-detection) — Sound-event tagging
 - [Frigate bird classification (MobileNet iNat)](../science-bio-medical/bird-photo-classification.md#frigate-bird-classification-mobilenet-inat) — Bird photo classification
 - [Frigate default detectors (SSD MobileDet on Coral, CPU TFLite)](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-default-detectors-ssd-mobiledet-on-coral-cpu-tflite) — Frigate+ and Roboflow Universe
+- [Frigate Edge TPU detector](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#frigate-edge-tpu-detector) — Luxonis OAK and Coral Edge TPU model zoos
 - [Frigate face recognition](../vision/face-recognition-and-clustering.md#frigate-face-recognition) — Face recognition and clustering
 - [Frigate GenAI (object and review descriptions)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-genai-object-and-review-descriptions) — NVR / camera AI descriptions
 - [Frigate GenAI review](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#frigate-genai-review) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
 - [Frigate license plate recognition (YOLOv9 plate detector + PaddleOCR)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-license-plate-recognition-yolov9-plate-detector--paddleocr) — NVR / camera AI descriptions
 - [Frigate LPR](../vision/licence-plate-recognition.md#frigate-lpr) — Licence plate recognition
 - [Frigate NVR](../vision/object-detection.md#frigate-nvr) — Object detection
+- [Frigate NVR](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#frigate-nvr) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [Frigate NVR](../vision/video-understanding-action-recognition.md#frigate-nvr) — Video understanding (action recognition)
 - [Frigate object classification](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#frigate-object-classification) — Few-shot camera-state sensors (Local vision)
+- [Frigate object detector (Hailo backend)](../ecosystems-hubs-catalogs/hailo-model-zoo-and-raspberry-pi-ai-hat.md#frigate-object-detector-hailo-backend) — Hailo Model Zoo and Raspberry Pi AI HAT
 - [Frigate object detectors (YOLOv9, YOLO-NAS, YOLOv6n, SSD MobileNet)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-object-detectors-yolov9-yolo-nas-yolov6n-ssd-mobilenet) — NVR / camera AI descriptions
 - [Frigate Semantic Search (Jina CLIP)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-semantic-search-jina-clip) — NVR / camera AI descriptions
 - [Frigate state classification](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#frigate-state-classification) — Few-shot camera-state sensors (Local vision)
@@ -420,7 +449,9 @@
 - [FungiTastic baselines (BVRA timm checkpoints)](../science-bio-medical/fungi-identification.md#fungitastic-baselines-bvra-timm-checkpoints) — Fungi identification
 - [FungiTastic DINOv3 ViT-S/16 (TFLite, Android)](../science-bio-medical/fungi-identification.md#fungitastic-dinov3-vit-s16-tflite-android) — Fungi identification
 - [Fuse.js, uFuzzy and nucleo](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#fusejs-ufuzzy-and-nucleo) — Fuzzy string matching and text clean-up utilities
+- [FuseChat](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#fusechat) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [fuseji-ja-pii-310m](../documents-text/pii-detection-and-scrubbing.md#fuseji-ja-pii-310m) — PII detection and scrubbing
+- [FuseLLM (knowledge fusion of LLMs)](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#fusellm-knowledge-fusion-of-llms) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [Fusion (x-io Technologies)](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#fusion-x-io-technologies) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
 - [Fusion (xioTechnologies)](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#fusion-xiotechnologies) — Kalman filters and state estimation
 - [FUTO Keyboard](../documents-text/swipe-keyboard-decoding.md#futo-keyboard) — Swipe-keyboard decoding

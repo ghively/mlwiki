@@ -74,9 +74,11 @@ No maintained, widely adopted pretrained matcher on Hugging Face Hub (only a few
 - **What it does:** Very fast fuzzy string metrics (Levenshtein, Jaro-Winkler, token set ratio) in C++ with a Python API, used as the comparison step in many matching pipelines.
 - **Good at:** The quick way to compare names and addresses at scale; a building block for custom linkage.
 - **Weak at:** String similarity only; no blocking, clustering or learning.
+- **What people say:** Commenters describe it as a clean C and Python integration whose algorithms are easy to check against published pseudocode, and say it is a lot faster than fuzzywuzzy, which it can be swapped in for.
 - **Links:** [Repo](https://github.com/rapidfuzz/RapidFuzz)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41187129) · [2](https://news.ycombinator.com/item?id=26259678)
 - **Popularity:** 4,234 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41187129) · [2](https://news.ycombinator.com/item?id=26259678) · [3](https://news.ycombinator.com/item?id=41916354)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41916354)
 
 ### recordlinkage (Python Record Linkage Toolkit)
 
@@ -151,7 +153,9 @@ No maintained, widely adopted pretrained matcher on Hugging Face Hub (only a few
 - **What it does:** A how-to-guide-driven entity matching toolkit with blocking, feature generation and machine-learning matchers on pandas.
 - **Good at:** Careful end-to-end workflow with debugging tools.
 - **Weak at:** Last release February 2024; pandas-bound scale.
+- **What people say:** Several threads report a PyQt4 ImportError when using the labelling step, and a ModuleNotFoundError for py_entitymatching when installed in PyCharm.
 - **Links:** [Repo](https://github.com/anhaidgroup/py_entitymatching) · [Home](https://pypi.org/project/py-entitymatching/)
+- **Discussion:** [1](https://stackoverflow.com/questions/41944134) · [2](https://stackoverflow.com/questions/69162951)
 - **Popularity:** 195 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/anhaidgroup/py_entitymatching/issues/156) · [2](https://github.com/anhaidgroup/py_entitymatching/pull/3)
 

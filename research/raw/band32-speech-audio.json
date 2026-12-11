@@ -25,11 +25,17 @@
      "does": "Open audio foundation model that takes speech/audio in and returns text or speech, covering ASR, audio QA, captioning and spoken conversation.",
      "good_at": "One model for recognition, audio understanding and spoken chat.",
      "weak_at": "Needs a CUDA-style stack; little quantised or Apple support.",
-     "people_say": "no thread read",
+     "people_say": "Users ask for example prompts for audio question answering, captioning, emotion recognition and sound classification. One thread reports that long (about a minute) spoken output ignores the start of the text and the style controls. Others ask which languages are supported and what the Whisper encoder weights in the repo are for.",
      "links": {
       "hf": "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct/discussions/3",
+      "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct/discussions/2",
+      "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct/discussions/12",
+      "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct/discussions/11"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLM-4-Voice-9B (bf16)",
@@ -88,11 +94,17 @@
      "does": "Open end-to-end audio model for speech understanding and speech-to-speech conversation, with tool calling.",
      "good_at": "Strong open licence; speech and paralinguistic understanding.",
      "weak_at": "bf16 sits just above 16 GB; quantised paths are not mainstream.",
-     "people_say": "no thread read",
+     "people_say": "Users ask how the audio codec and token rate work, whether common toolkits can fine-tune it or add languages such as Hindi, and whether it runs under vLLM or SGLang, which the authors point to the GitHub readme for. A question about real-time chat code is answered with a future release.",
      "links": {
       "hf": "https://huggingface.co/stepfun-ai/Step-Audio-2-mini"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/1",
+      "https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/9",
+      "https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/11",
+      "https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Step-Audio-R1 (33B, 4-bit estimate)",
@@ -109,11 +121,14 @@
      "does": "Audio reasoning model built on a 32B-class LLM that reasons over speech, sound and music before answering.",
      "good_at": "Deliberate audio reasoning; open weights.",
      "weak_at": "bf16 is ~67 GB; 21 GB assumes 4-bit quantisation, which I did not find verified for this model.",
-     "people_say": "no thread read",
+     "people_say": "One thread reports a modeling file missing from the repo, which the user copied from the Step-Audio-2-mini repo. The same user reports running an NVFP4 quant on a single RTX 5090 with a custom vLLM image.",
      "links": {
       "hf": "https://huggingface.co/stepfun-ai/Step-Audio-R1"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/stepfun-ai/Step-Audio-R1/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LLaMA-Omni (Llama-3.1-8B-Omni, bf16)",
@@ -130,11 +145,14 @@
      "does": "Speech-interaction model on Llama 3.1 8B that streams text and speech responses from speech input.",
      "good_at": "Early, simple low-latency speech-to-speech design.",
      "weak_at": "Older; licence terms need checking before reuse.",
-     "people_say": "no thread read",
+     "people_say": "One commenter from late 2024 says the open speech models, including this one, were far from GPT-4o at the language-model level and lacked llama.cpp or Ollama support.",
      "links": {
       "hf": "https://huggingface.co/ICTNLP/Llama-3.1-8B-Omni"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41748593"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -163,11 +181,16 @@
      "does": "Thinker-talker omni model: text, image, audio and video in; text and streaming speech out.",
      "good_at": "Realtime-style multimodal chat with speech output.",
      "weak_at": "bf16 is ~21.5 GB plus context; tight on 24 GB with video input.",
-     "people_say": "no thread read",
+     "people_say": "Users ask how to run it on macOS and whether Apple Silicon is supported. Others ask how the 7B name relates to a 10.7B file size, which the thread explains as the LLM part alone. One thread asks about running it on an Android phone and gets pointers to CPU-only apps.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen2.5-Omni-7B/discussions/30",
+      "https://huggingface.co/Qwen/Qwen2.5-Omni-7B/discussions/17",
+      "https://huggingface.co/Qwen/Qwen2.5-Omni-7B/discussions/31"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-Omni-30B-A3B-Instruct (4-bit estimate)",
@@ -185,11 +208,15 @@
      "does": "MoE omni model: text, image, audio, video in; text and speech out, with only about 3B parameters active per token.",
      "good_at": "Fast for its size because few parameters are active; broad modality coverage.",
      "weak_at": "bf16 is ~70 GB; 21 GB assumes a 4-bit quant; speech-output path is poorly supported outside the reference stack.",
-     "people_say": "no thread read",
+     "people_say": "A company that deploys it for low-latency speech-to-speech describes it as one of the leading open speech models. Another notes that the open weights are slightly behind the closed Flash variant.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46279196",
+      "https://news.ycombinator.com/item?id=46222530"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -217,11 +244,14 @@
      "does": "Audio-language model answering questions about speech, sound and music, including long audio.",
      "good_at": "Long-audio understanding and reasoning across speech, sound and music.",
      "weak_at": "Non-commercial licence.",
-     "people_say": "no thread read",
+     "people_say": "One thread reports that the example code fails because the installed transformers release lacks the model class. A reply says support was merged and advises installing transformers from source.",
      "links": {
       "hf": "https://huggingface.co/nvidia/audio-flamingo-3-hf"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/nvidia/audio-flamingo-3-hf/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen2-Audio-7B-Instruct (bf16)",
@@ -239,11 +269,16 @@
      "does": "Audio chat and analysis model for voice conversation and audio question answering.",
      "good_at": "Permissive licence; widely supported in transformers.",
      "weak_at": "Superseded by Qwen2.5-Omni and Qwen3-Omni.",
-     "people_say": "no thread read",
+     "people_say": "Users ask whether the model can produce audio output, which a reply says it cannot, and request a step-by-step fine-tuning guide, with one commenter finding label construction unclear. Several ask about vLLM, and one thread reports an error running vLLM 0.6.4 in Docker on a cloud GPU.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/4",
+      "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/14",
+      "https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/10"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -272,11 +307,15 @@
      "does": "Speech-understanding LLM: transcription, translation and audio question answering, with function calling from voice.",
      "good_at": "Long audio context, many languages, Apache-2.0.",
      "weak_at": "bf16 is ~48 GB; 8-bit is ~26 GB (estimate); a 4-bit quant is under 16 GB and falls in the core tier.",
-     "people_say": "no thread read",
+     "people_say": "Commenters note that the 24B build needs a lot of GPU memory at full precision, far more than the small 3B model.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Voxtral-Small-24B-2507"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44575140",
+      "https://news.ycombinator.com/item?id=44573897"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -304,11 +343,17 @@
      "does": "Speech-to-text and speech translation model built on Granite 3.3 8B.",
      "good_at": "Apache-2.0 enterprise-oriented ASR with translation.",
      "weak_at": "Much heavier than small dedicated ASR models for the same job.",
-     "people_say": "no thread read",
+     "people_say": "Users ask for fine-tuning scripts and for multilingual fine-tuning. One thread reports word insertions and hallucinations under vLLM serving, especially near the end of audio files, and another reports the README prompt makes the model describe the audio instead of transcribing it in about one case in ten.",
      "links": {
       "hf": "https://huggingface.co/ibm-granite/granite-speech-3.3-8b"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-speech-3.3-8b/discussions/9",
+      "https://huggingface.co/ibm-granite/granite-speech-3.3-8b/discussions/21",
+      "https://huggingface.co/ibm-granite/granite-speech-3.3-8b/discussions/4",
+      "https://huggingface.co/ibm-granite/granite-speech-3.3-8b/discussions/18"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -336,11 +381,15 @@
      "does": "Long-form, multi-speaker conversational speech synthesis (podcast-style) up to roughly an hour.",
      "good_at": "Natural multi-speaker long-form dialogue.",
      "weak_at": "Large for TTS; risk of misuse led to repo takedowns and mirrors; verify provenance.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether this is an earlier, pre-update version, and a reply says it is the same model. Another reports background noise and occasional music in generated speech, with both the community voices and custom voices.",
      "links": {
       "hf": "https://huggingface.co/vibevoice/VibeVoice-7B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/vibevoice/VibeVoice-7B/discussions/2",
+      "https://huggingface.co/vibevoice/VibeVoice-7B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -368,11 +417,14 @@
      "does": "Llama-based TTS using the X-codec2 speech codec, with zero-shot voice cloning and scaling-oriented training.",
      "good_at": "Expressive TTS and cloning from short reference audio.",
      "weak_at": "Non-commercial licence; needs codec model alongside.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks what the CC 4.0 licence allows for a derivative of Llama, in particular whether quantised builds may be published.",
      "links": {
       "hf": "https://huggingface.co/HKUST-Audio/Llasa-8B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/HKUST-Audio/Llasa-8B/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

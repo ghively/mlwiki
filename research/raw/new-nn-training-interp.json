@@ -1,0 +1,961 @@
+{
+ "chunk": "new-nn-training-interp",
+ "family": "Neural networks and graph learning",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)",
+   "family": "Neural networks and graph learning",
+   "does": "Libraries and techniques that let a model be trained or fine-tuned on hardware with less memory or across several GPUs by sharding state, recomputing activations, lowering precision or fusing kernels.",
+   "uses": [
+    "Fine-tuning a 7-8B parameter model on a single 24 GB GPU by combining 4-bit or 8-bit weights, gradient checkpointing and an 8-bit optimiser",
+    "Sharding optimiser states, gradients and parameters across two or more local GPUs with DeepSpeed ZeRO or PyTorch FSDP",
+    "Offloading optimiser state to CPU RAM when GPU memory is the limit, at the cost of speed",
+    "Cutting peak memory of large-vocabulary loss and normalisation layers with fused Triton kernels such as Liger Kernel",
+    "Speeding up attention and reducing its memory use in long-context training with FlashAttention or xFormers",
+    "Writing a single training script that runs on one GPU, several GPUs or a CPU with Hugging Face Accelerate"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Most local training on consumer hardware now relies on a small set of mature tools. Hugging Face Accelerate and PyTorch FSDP handle device placement and sharding in the standard PyTorch stack, while DeepSpeed adds ZeRO sharding and CPU or NVMe offload with its own config files. Fused attention and kernel libraries (FlashAttention, xFormers, Liger Kernel) reduce memory and time per step without changing the model. Memory-saving optimisers and low-precision state (bitsandbytes 8-bit optimisers, GaLore, APOLLO, Muon) are used alongside these, and their trade-offs are still being measured in the research literature. Recent work has concentrated on FP8 and FlashAttention-3-class kernels for Hopper-class data-centre GPUs, which most single-machine users do not have. Multi-node frameworks such as Megatron-Core and Colossal-AI are designed for clusters and bring more setup than a single workstation needs.",
+   "gap": "Many of the fastest kernels target specific GPU generations, so the same recipe can behave differently on consumer cards, AMD GPUs or Apple silicon. Several optimisers and some Muon and APOLLO implementations carry non-commercial or unclear licences, so check each licence before using it in a product. Offload and sharding trade memory for wall-clock time, and that trade is rarely documented for small single-GPU setups. Fully local training of models above about 13 billion parameters usually needs quantised base weights plus adapters, not full fine-tuning.",
+   "watch": [
+    "https://pypi.org/project/deepspeed/",
+    "https://huggingface.co/docs/accelerate",
+    "https://pytorch.org/docs/stable/fsdp.html",
+    "https://pypi.org/project/liger-kernel/",
+    "https://pypi.org/project/flash-attn/",
+    "https://huggingface.co/docs/bitsandbytes",
+    "https://pytorch.org/ao"
+   ],
+   "entries": [
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47948951"
+     ],
+     "people_say": "One commenter reports that the DeepSpeed package on PyPI is source-only, so installs often mean compiling from source.",
+     "name": "DeepSpeed",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-10",
+     "status": "active",
+     "does": "A training library whose ZeRO stages shard optimiser state, gradients and parameters across devices, with optional CPU and NVMe offload.",
+     "good_at": "Fitting larger models or batches on a fixed number of GPUs through configuration files; offload for memory-limited machines.",
+     "weak_at": "Setup is heavier than Accelerate alone, and offload makes training slower; configuration errors are common for new users.",
+     "links": {
+      "home": "https://www.deepspeed.ai",
+      "repo": "https://github.com/deepspeedai/DeepSpeed",
+      "paper": "https://arxiv.org/abs/1910.02054"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46784462",
+      "https://news.ycombinator.com/item?id=35381946"
+     ],
+     "people_say": "One commenter reports writing a minimal FSDP re-implementation after finding the PyTorch codebase powerful but hard to navigate. Another describes training 7B and 13B models with FSDP on eight A100 GPUs, with cost cut through spot instances.",
+     "name": "PyTorch FSDP (Fully Sharded Data Parallel, FSDP2 fully_shard)",
+     "org": "PyTorch (Meta)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2022",
+     "status": "active",
+     "does": "PyTorch's built-in sharding of parameters, gradients and optimiser state across data-parallel ranks, with the fully_shard API in newer releases.",
+     "good_at": "Staying inside the core PyTorch stack with no extra framework; works with torch.compile and mixed precision settings.",
+     "weak_at": "Requires understanding of sharding strategies to tune; checkpoint formats differ between versions.",
+     "links": {
+      "home": "https://pytorch.org/docs/stable/distributed.fsdp.fully_shard.html",
+      "paper": "https://arxiv.org/abs/2304.11277"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35755211"
+     ],
+     "people_say": "One commenter reports their team found Accelerate very good and easy to use, with simple code they can adapt as needed.",
+     "name": "Hugging Face Accelerate",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-10",
+     "status": "active",
+     "does": "A thin wrapper that runs an ordinary PyTorch loop on one device, several GPUs, DeepSpeed or FSDP with a few lines of change.",
+     "good_at": "Moving a script between a laptop CPU, one GPU and multi-GPU setups without rewriting the training loop.",
+     "weak_at": "It does not add memory savings on its own; those come from the backends it wraps.",
+     "links": {
+      "home": "https://huggingface.co/docs/accelerate",
+      "repo": "https://github.com/huggingface/accelerate"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35447004",
+      "https://news.ycombinator.com/item?id=35392191"
+     ],
+     "people_say": "One 2023 commenter recommends Colossal-AI's Apache-licensed RLHF pipeline and says a write-up on it suggests better quality and lower cost than an Alpaca baseline.",
+     "name": "Colossal-AI",
+     "org": "HPC-AI Tech",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-01",
+     "status": "maintained",
+     "does": "A large-model training system that combines data, tensor and pipeline parallelism with sharding and offload strategies.",
+     "good_at": "Offering many parallelism options in one package for experiments on several GPUs.",
+     "weak_at": "Designed mainly for clusters; on one machine the benefit over simpler tools is limited, and the API has changed across versions.",
+     "links": {
+      "home": "https://www.colossalai.org",
+      "repo": "https://github.com/hpcaitech/ColossalAI",
+      "paper": "https://arxiv.org/abs/2110.14883"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50620082"
+     ],
+     "people_say": "One commenter says NVIDIA's Megatron code and papers have been open and foundational for tensor and sequence parallelism.",
+     "name": "Megatron-Core (Megatron-LM)",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (PyPI metadata also lists BSD; check the repository LICENSE)",
+     "released": "2019-09",
+     "status": "active",
+     "does": "NVIDIA's library of tensor, pipeline, sequence and expert parallel building blocks for transformer pretraining.",
+     "good_at": "Large-scale pretraining on NVIDIA clusters with mature parallelism; single-node runs are possible for smaller models and for testing.",
+     "weak_at": "Built for multi-GPU and multi-node clusters, so most of its benefit is lost on one workstation; setup is involved.",
+     "links": {
+      "home": "https://docs.nvidia.com/megatron-core/developer-guide/latest/index.html",
+      "repo": "https://github.com/NVIDIA/Megatron-LM",
+      "paper": "https://arxiv.org/abs/1909.08053"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41333693",
+      "https://news.ycombinator.com/item?id=47693224"
+     ],
+     "people_say": "One commenter says Liger Kernel support was merged into Axolotl with an example config, which made it easy to try. Another suggests that anyone writing a custom training loop should use a third-party kernel such as Liger for fused losses.",
+     "name": "Liger Kernel",
+     "org": "LinkedIn",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2024-08",
+     "status": "active",
+     "does": "A set of Triton kernels for common LLM layers and losses that fuse operations to cut peak memory and step time.",
+     "good_at": "Drop-in patches for popular Hugging Face architectures that reduce memory of large-vocabulary losses during fine-tuning.",
+     "weak_at": "Depends on Triton and recent NVIDIA GPUs; coverage is per model family, so unsupported architectures get no benefit.",
+     "links": {
+      "home": "https://pypi.org/project/liger-kernel/",
+      "repo": "https://github.com/linkedin/Liger-Kernel",
+      "paper": "https://arxiv.org/abs/2410.10989"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48557677",
+      "https://news.ycombinator.com/item?id=48560996"
+     ],
+     "people_say": "Commenters say FlashAttention-2 is now superseded. One says it has not been widely used for about two years, and another notes that newer FlashAttention versions exist, so comparisons against it look dated.",
+     "name": "FlashAttention-2 (flash-attn package)",
+     "org": "Dao-AILab (Tri Dao and collaborators)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD (see LICENSE in repository)",
+     "released": "2023-07",
+     "status": "active",
+     "does": "An exact attention kernel that avoids materialising the full attention matrix in GPU memory, so memory grows linearly with sequence length.",
+     "good_at": "Long-context training and inference with lower memory; a drop-in replacement in many Hugging Face models.",
+     "weak_at": "Needs compiled CUDA extensions, which are slow to build; support depends on GPU generation and driver stack.",
+     "links": {
+      "home": "https://pypi.org/project/flash-attn/",
+      "repo": "https://github.com/Dao-AILab/flash-attention",
+      "paper": "https://arxiv.org/abs/2307.08691"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41194485",
+      "https://news.ycombinator.com/item?id=41194303",
+      "https://news.ycombinator.com/item?id=41134279"
+     ],
+     "people_say": "Commenters report that FlashAttention-3 gives little or no gain over FlashAttention-2 on Ampere GPUs but is faster on Hopper, where one quotes it as faster than FlashAttention-2. Another notes FlexAttention reaches a large share of its speed on Hopper, and one says a joint blog post brought it to PyTorch.",
+     "name": "FlashAttention-3",
+     "org": "Dao-AILab and collaborators",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD License",
+     "released": "2024-07",
+     "status": "active",
+     "does": "A newer attention kernel that uses asynchrony and low-precision support aimed at Hopper-class NVIDIA GPUs.",
+     "good_at": "Faster attention on Hopper-class GPUs as described in the paper.",
+     "weak_at": "Targets data-centre GPUs; most consumer and older cards are not the intended target, and licence terms need checking.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2407.08608",
+      "home": "https://pypi.org/project/flash-attn/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46177259",
+      "https://news.ycombinator.com/item?id=44281211",
+      "https://news.ycombinator.com/item?id=41723493",
+      "https://news.ycombinator.com/item?id=44896418"
+     ],
+     "people_say": "Commenters report xFormers working well on recent NVIDIA cards, with one running image generation on a 5090 with xFormers and diffusers. AMD support has lagged: one calls it still pretty iffy, another says it works on a 7900-series card under ROCm, and one describes the pain of building CUDA extensions without matching wheels.",
+     "name": "xFormers",
+     "org": "Meta (Facebook Research)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-10",
+     "status": "active",
+     "does": "A collection of composable transformer building blocks, including memory-efficient attention and fused layers.",
+     "good_at": "Swapping in efficient attention and feed-forward blocks in custom PyTorch models.",
+     "weak_at": "Many of its kernels are tied to specific PyTorch and CUDA versions, which can make installs fragile.",
+     "links": {
+      "home": "https://facebookresearch.github.io/xformers/",
+      "repo": "https://pypi.org/project/xformers/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://stackoverflow.com/questions/76924239",
+      "https://stackoverflow.com/questions/76921201"
+     ],
+     "people_say": "Users report an ImportError asking for Accelerate when loading a model with 8-bit quantisation, even after installing both packages and restarting the kernel. Another reports CUDA out-of-memory errors that appear only when evaluation runs during Trainer fine-tuning, while training alone works.",
+     "name": "bitsandbytes",
+     "org": "bitsandbytes-foundation (Hugging Face ecosystem)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-08",
+     "status": "active",
+     "does": "Low-bit (8-bit and 4-bit) matrix multiplication and 8-bit optimiser implementations used for quantised fine-tuning.",
+     "good_at": "Quantised LoRA-style fine-tuning through Hugging Face integrations; 8-bit AdamW-style optimisers that halve optimiser memory.",
+     "weak_at": "Best support is on NVIDIA CUDA; other backends are partial and change between versions.",
+     "links": {
+      "home": "https://huggingface.co/docs/bitsandbytes",
+      "repo": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+      "paper": "https://arxiv.org/abs/2110.02861"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "8-bit optimisers (Adam, AdamW and momentum with block-wise quantised state)",
+     "org": "community (introduced by Dettmers et al.)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "n/a (published technique; implementations under their own licences)",
+     "released": "2021-10",
+     "status": "maintained",
+     "does": "Optimisers that store their moment estimates in 8-bit blocks, cutting optimiser memory while keeping update rules close to the 32-bit versions.",
+     "good_at": "Reducing optimiser memory by a large share when fine-tuning on one GPU.",
+     "weak_at": "Works best with GPU kernels; the quantised state can behave differently on small models or unusual learning rates.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2110.02861",
+      "home": "https://huggingface.co/docs/bitsandbytes"
+     }
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "GaLore (galore-torch)",
+     "org": "academic authors (Zhao et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "An optimiser wrapper that projects gradients into a low-rank subspace so that the optimiser state is much smaller than in full-rank training.",
+     "good_at": "Full-parameter training with lower optimiser memory and no separate adapter step.",
+     "weak_at": "Projection updates add compute; the PyPI release is from 2024-03 and newer variants exist.",
+     "links": {
+      "home": "https://pypi.org/project/galore-torch/",
+      "paper": "https://arxiv.org/abs/2403.03507"
+     }
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "APOLLO (apollo-torch)",
+     "org": "academic authors (Zhu et al.)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-NC (non-commercial)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "A memory-light optimiser that estimates scaling from low-rank random projections so that the state looks like SGD with AdamW-like updates.",
+     "good_at": "Low optimiser memory for pretraining and fine-tuning in research settings.",
+     "weak_at": "The licence bars commercial use; the code is research-grade with few releases on PyPI.",
+     "links": {
+      "home": "https://pypi.org/project/apollo-torch/",
+      "paper": "https://arxiv.org/abs/2412.05270"
+     }
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48498123"
+     ],
+     "people_say": "One commenter, who had read only the first section of a paper, finds its claimed training-time gains for the Muon optimiser impressive.",
+     "name": "Muon optimiser",
+     "org": "community (Keller Jordan and collaborators)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (check the reference implementation)",
+     "released": "2025-02",
+     "status": "active",
+     "does": "An optimiser for matrix-shaped weights that orthogonalises the momentum with a Newton-Schulz iteration before each update.",
+     "good_at": "Described in the paper as a scalable way to train LLM matrix weights, often used in place of AdamW for those weights.",
+     "weak_at": "Usually applied to hidden matrices only, with AdamW still used for embeddings and norms; the extra orthogonalisation adds cost and memory, as NVIDIA's Megatron write-up notes.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2502.16982",
+      "home": "https://kellerjordan.github.io/posts/muon/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "torchao",
+     "org": "PyTorch",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023-11",
+     "status": "active",
+     "does": "PyTorch's architecture-optimisation package for quantisation, sparsity and low-precision training and inference.",
+     "good_at": "Native quantisation paths for PyTorch models without a separate runtime.",
+     "weak_at": "Feature coverage shifts quickly; some paths need specific GPUs or PyTorch builds.",
+     "links": {
+      "home": "https://pytorch.org/ao",
+      "repo": "https://pypi.org/project/torchao/"
+     }
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41704323"
+     ],
+     "people_say": "One commenter explains that TorchTitan, like torchao and torchtune, was moved out of the core PyTorch repository so that its own development and CI are easier to manage.",
+     "name": "TorchTitan",
+     "org": "PyTorch (Meta)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-04",
+     "status": "active",
+     "does": "A reference platform for pretraining generative models with FSDP2, activation checkpointing and mixed precision built in.",
+     "good_at": "A readable, native-PyTorch example of the memory techniques above in one place.",
+     "weak_at": "Oriented to pretraining at scale; the configuration surface is large for a single-GPU user.",
+     "links": {
+      "home": "https://pypi.org/project/torchtitan/",
+      "repo": "https://github.com/pytorch/torchtitan"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44628138",
+      "https://news.ycombinator.com/item?id=42537182",
+      "https://news.ycombinator.com/item?id=37063828",
+      "https://news.ycombinator.com/item?id=49730249"
+     ],
+     "people_say": "Practitioners report that gradient checkpointing made large fine-tunes fit in memory. One author says it kept peak memory very low while fine-tuning on an 8 GB laptop, another says it enabled full fine-tuning of 34B models on multi-GPU servers, and a third used it with other tricks to fine-tune SDXL on a free Colab GPU. One author used it to fix register spills in a GPU kernel.",
+     "name": "Gradient checkpointing (activation recomputation)",
+     "org": "community (Chen et al., 2016)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "n/a (published technique)",
+     "released": "2016-04",
+     "status": "active",
+     "does": "Storing only some activations during the forward pass and recomputing the rest during the backward pass, trading compute for memory.",
+     "good_at": "Fitting deeper models or longer sequences into the same memory, available in every major framework.",
+     "weak_at": "Adds roughly one extra forward pass of compute per step.",
+     "links": {
+      "paper": "https://arxiv.org/abs/1604.06174",
+      "home": "https://huggingface.co/docs/transformers/main/en/perf_train_gpu_one"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50373986",
+      "https://news.ycombinator.com/item?id=43126738"
+     ],
+     "people_say": "One commenter argues that much published fine-tuning code skips the fp32 master copy of weights, so only the smallest weights effectively update. Another says mixed precision is one of several sources of run-to-run and hardware differences that make training hard to reproduce.",
+     "name": "Mixed-precision training (fp16, bf16 and fp8 variants)",
+     "org": "community (Micikevicius et al., 2017)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "n/a (published technique)",
+     "released": "2017-10",
+     "status": "active",
+     "does": "Running most matrix operations in 16-bit or 8-bit floats while keeping a 32-bit master copy of the weights for stable updates.",
+     "good_at": "Roughly halving activation memory and speeding up matrix math on hardware with tensor cores or equivalent units.",
+     "weak_at": "Needs loss scaling for fp16 and careful handling for fp8; numerics differ across hardware.",
+     "links": {
+      "paper": "https://arxiv.org/abs/1710.03740",
+      "home": "https://huggingface.co/docs/transformers/main/en/perf_train_gpu_one"
+     },
+     "voices_checked": "2026-12-10"
+    }
+   ]
+  },
+  {
+   "name": "Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)",
+   "family": "Neural networks and graph learning",
+   "does": "Software and pretrained artefacts that let people read, record, edit and trace the activations and internal features of a neural network, along with viewers for model files.",
+   "uses": [
+    "Recording residual-stream activations of a small open model at chosen layers and patching them to test a hypothesis",
+    "Training or loading sparse autoencoders on a model's activations to find candidate features",
+    "Running causal interventions on a model's internal states with a tracing API on a single machine",
+    "Tracing which earlier features contribute to a given output token with attribution graphs",
+    "Inspecting a model's graph, layers and tensor shapes in a viewer before conversion or deployment",
+    "Comparing the layer-by-layer predictions of a model with a tuned lens"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Mechanistic interpretability has settled on a few open libraries that run on one machine. TransformerLens gives hook-level access to many open transformer architectures, while nnsight and pyvene offer tracing and intervention APIs that can run locally or against shared inference. Sparse autoencoders are the most common feature-finding method, and SAELens loads and trains them and includes support for Google's Gemma Scope releases. Public SAE sets now cover Gemma 2 and Gemma 3, Llama 3.1 and Llama 3.3, and circuit tracing uses transcoders published for Gemma-family models. Neuronpedia offers a browser front end for feature and attribution-graph exploration, and Netron remains the standard viewer for inspecting saved model graphs. Much of the recent activity concerns making attribution graphs and SAE features reproducible across model versions.",
+   "gap": "Pretrained SAEs exist only for a limited set of models, and each release covers its own layers and widths, so results do not transfer between models. Some public SAE sets come with restrictive model licences, and Goodfire's demo tools and API are reported as deprecated. Circuit-tracing workflows need transcoders and enough memory for attribution passes, which pushes larger models out of reach on one machine. Several interpretability libraries have uneven maintenance, so check the latest release date before depending on one.",
+   "watch": [
+    "https://pypi.org/project/transformer-lens/",
+    "https://pypi.org/project/sae-lens/",
+    "https://pypi.org/project/circuit-tracer/",
+    "https://huggingface.co/google/gemma-scope-2",
+    "https://pypi.org/project/nnsight/",
+    "https://nnsight.net/",
+    "https://www.anthropic.com/research/open-source-circuit-tracing",
+    "https://docs.neuronpedia.org/"
+   ],
+   "entries": [
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40107782",
+      "https://news.ycombinator.com/item?id=44131329"
+     ],
+     "people_say": "One commenter calls TransformerLens the leading open-source tool for model-internals work, noting it loads dozens of models and supports hooks for activations. Another paper author notes their attribution-graph tool builds on similar introspection libraries such as TransformerLens.",
+     "name": "TransformerLens",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2022-12",
+     "status": "active",
+     "does": "A transformer implementation that exposes every internal activation through named hooks so that activations can be read, cached and edited.",
+     "good_at": "Activation caching and patching on the open architectures it supports; a common starting point for interpretability notebooks.",
+     "weak_at": "Model support is limited to implemented architectures; it is not built for sharded or very large models.",
+     "links": {
+      "home": "https://transformerlensorg.github.io/TransformerLens/",
+      "repo": "https://pypi.org/project/transformer-lens/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "nnsight",
+     "org": "NDIF (National Deep Inference Fabric)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-10",
+     "status": "active",
+     "does": "A tracing API for reading and editing the internals of PyTorch models, usable on a local model or against remote inference through NDIF.",
+     "good_at": "Local runs with a simple context-manager syntax; the same code can later target larger hosted models.",
+     "weak_at": "Remote mode depends on an external service; local runs are limited by the machine's memory.",
+     "links": {
+      "home": "https://nnsight.net/",
+      "repo": "https://pypi.org/project/nnsight/",
+      "paper": "https://ndif.us"
+     }
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "pyvene",
+     "org": "Stanford NLP group",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "A library for defining causal interventions on model internals and for saving and reusing intervention configurations.",
+     "good_at": "Structured causal-abstraction experiments and reusable intervention setups.",
+     "weak_at": "Steeper learning curve than TransformerLens for simple activation edits; release cadence has slowed.",
+     "links": {
+      "home": "https://stanfordnlp.github.io/pyvene",
+      "repo": "https://github.com/stanfordnlp/pyvene.git"
+     }
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "SAELens",
+     "org": "Decode Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "A library for training, loading and analysing sparse autoencoders on transformer activations, with a registry of pretrained SAEs.",
+     "good_at": "Loading published SAEs such as Gemma Scope and training new ones with standard settings.",
+     "weak_at": "Training SAEs on larger models needs substantial GPU memory and storage for activations.",
+     "links": {
+      "home": "https://decoderesearch.github.io/SAELens",
+      "repo": "https://pypi.org/project/sae-lens/"
+     }
+    },
+    {
+     "community_links": [
+      "https://huggingface.co/google/gemma-scope/discussions/9",
+      "https://huggingface.co/google/gemma-scope/discussions/10"
+     ],
+     "people_say": "Users ask which SAE checkpoint to use, since the canonical default folder was removed and file names are hard to match to a configuration. One thread asks for release IDs or hashes so that a downloaded params file can be traced to its variant.",
+     "name": "Gemma Scope (Gemma 2 SAEs)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2024-08",
+     "status": "maintained",
+     "does": "A public suite of JumpReLU sparse autoencoders trained on the layers of Gemma 2 base models.",
+     "good_at": "Feature analysis on Gemma 2 without training SAEs from scratch.",
+     "weak_at": "Covers Gemma 2 models only, so it does not transfer to other architectures.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-scope",
+      "paper": "https://arxiv.org/abs/2408.05147",
+      "home": "https://deepmind.google/models/gemma/gemma-scope/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://huggingface.co/google/gemma-scope-2/discussions/2"
+     ],
+     "people_say": "One thread reports that the example release name for Gemma SAEs in the documentation fails, and says the correct name differs.",
+     "name": "Gemma Scope 2 (Gemma 3 SAEs and transcoders)",
+     "org": "Google DeepMind",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "CC-BY-4.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "SAEs and transcoders for Gemma 3 base and instruction-tuned models at several sizes, with skip and cross-layer transcoders.",
+     "good_at": "Analysis of Gemma 3 internals with a SAELens-compatible format.",
+     "weak_at": "The repository holds metadata and links rather than model weights for every variant; check the model card for exact file layouts.",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-scope-2",
+      "home": "https://ai.google.dev/gemma/docs/gemma_scope"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://huggingface.co/OpenMOSS-Team/Llama-Scope/discussions/1"
+     ],
+     "people_say": "One thread asks whether SAELens supports Llama Scope; the reply points to the pretrained names list and says SAE.from_pretrained should work.",
+     "name": "Llama Scope",
+     "org": "OpenMOSS-Team (Fudan University)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A set of top-k sparse autoencoders covering the residual stream and sublayers of Llama-3.1-8B, at two feature widths.",
+     "good_at": "Reusing published features for Llama-3.1-8B without training a full SAE suite.",
+     "weak_at": "Covers one base model; the model card advises against some attention-output checkpoints.",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/Llama-Scope",
+      "paper": "https://huggingface.co/papers/2410.20526"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "Goodfire open SAEs for Llama 3",
+     "org": "Goodfire",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Llama community licence (see each model card)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Released sparse autoencoders for Llama 3.1 8B Instruct and Llama 3.3 70B Instruct, hosted on Hugging Face.",
+     "good_at": "Feature analysis on instruction-tuned Llama 3 models without training an SAE.",
+     "weak_at": "The company's demo tool and API are reported as deprecated, so the weights are the main remaining artefact; licence terms follow Llama.",
+     "links": {
+      "hf": "https://huggingface.co/Goodfire/Llama-3.1-8B-Instruct-SAE-l19",
+      "home": "https://www.goodfire.ai/blog/sae-open-source-announcement"
+     }
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48666585"
+     ],
+     "people_say": "One commenter links an arXiv paper that applies Circuit Tracer to Gemma-2-2b to analyse how a model detects software vulnerabilities.",
+     "name": "circuit-tracer",
+     "org": "Anthropic (with Decode Research and Neuronpedia)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (check the package repository)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "A library for building attribution graphs of cross-layer transcoder features that explain how a model reached a particular output.",
+     "good_at": "Producing and sharing attribution graphs for supported open-weight models, including Gemma-family transcoders.",
+     "weak_at": "Needs enough GPU memory for attribution passes; graphs are tied to the transcoders available for each model.",
+     "links": {
+      "home": "https://www.anthropic.com/research/open-source-circuit-tracing",
+      "repo": "https://pypi.org/project/circuit-tracer/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49761900"
+     ],
+     "people_say": "One commenter lists Neuronpedia as the hosting site for interactive demos of an explanation method and an attribution-graph tool.",
+     "name": "Neuronpedia",
+     "org": "Decode Research",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "browser"
+     ],
+     "licence": "MIT (per the project's reported licence; check the repository)",
+     "released": "2024-11",
+     "status": "active",
+     "does": "A web platform for exploring SAE features and attribution graphs, which can also be self-hosted with your own models and data.",
+     "good_at": "Browsing feature explanations and interactive attribution graphs without local setup; self-hosting for private work.",
+     "weak_at": "Self-hosting needs a server and GPU for model inference; the hosted service has its own limits.",
+     "links": {
+      "home": "https://docs.neuronpedia.org/",
+      "repo": "https://pypi.org/project/neuronpedia/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://stackoverflow.com/questions/79247672"
+     ],
+     "people_say": "One thread reports an error when using Captum integrated gradients to find influential words in a BERT text classifier.",
+     "name": "Captum",
+     "org": "PyTorch",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-09",
+     "status": "active",
+     "does": "A PyTorch library implementing attribution methods such as integrated gradients and layer-wise relevance for model interpretability.",
+     "good_at": "Feature-attribution baselines for classification and tabular or vision models in PyTorch.",
+     "weak_at": "Attribution methods are not circuit-level; results need careful interpretation for generative models.",
+     "links": {
+      "home": "https://captum.ai",
+      "repo": "https://pypi.org/project/captum/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "Inseq",
+     "org": "Inseq team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "A library for attributing the output tokens of sequence-generation models to their input tokens with several attribution methods.",
+     "good_at": "Token-level attribution for translation and text generation models on a single machine.",
+     "weak_at": "Attribution quality depends on the method chosen; interpretation still requires expertise.",
+     "links": {
+      "home": "https://inseq.org",
+      "repo": "https://github.com/inseq-team/inseq"
+     }
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "Tuned lens",
+     "org": "community (AlignmentResearch repository)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "Learned affine probes that decode a transformer's intermediate residual stream into vocabulary predictions layer by layer.",
+     "good_at": "Following how predictions form across layers, with fewer distortions than raw unembedding.",
+     "weak_at": "Probes must be trained per model; the PyPI release is from 2023-07.",
+     "links": {
+      "home": "https://pypi.org/project/tuned-lens/",
+      "paper": "https://arxiv.org/abs/2303.08112"
+     }
+    },
+    {
+     "community_links": [
+      "https://stackoverflow.com/questions/65824714",
+      "https://stackoverflow.com/questions/50646958",
+      "https://stackoverflow.com/questions/64794378",
+      "https://stackoverflow.com/questions/57264865"
+     ],
+     "people_say": "Users ask how to read the input and output node names and shapes of converted TFLite, ONNX and TensorFlow files, and Netron is often named as the way to see them. One thread reports that the graph Netron displays changes with the save method used for a TensorFlow model.",
+     "name": "Netron",
+     "org": "Lutz Roeder (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "browser",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A viewer that draws the graph, layers, tensors and attributes of saved neural network model files in many formats.",
+     "good_at": "Inspecting exported ONNX, TensorFlow, PyTorch and other model files without writing code.",
+     "weak_at": "Shows structure rather than activations; large graphs can be slow to render.",
+     "links": {
+      "home": "https://netron.app",
+      "repo": "https://pypi.org/project/netron/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50214501",
+      "https://news.ycombinator.com/item?id=47076503"
+     ],
+     "people_say": "Commenters find TensorBoard dated: one says it seems to be on life support and has been extending their own log reader with Claude. Another, the author of a competing tracker, says that past a few hundred experiments the limit is structure for managing many runs, not speed.",
+     "name": "TensorBoard",
+     "org": "Google (TensorFlow team)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-02",
+     "status": "active",
+     "does": "A local dashboard for scalars, histograms, graphs and embeddings logged during training.",
+     "good_at": "Logging and comparing training runs and inspecting embedding projections on one machine.",
+     "weak_at": "Not designed for activation-level interpretability; the graph view is for training graphs.",
+     "links": {
+      "home": "https://pypi.org/project/tensorboard/"
+     },
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "community_links": [],
+     "people_say": "",
+     "name": "vit-prisma",
+     "org": "community (Sonia Joseph and collaborators)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2024-02",
+     "status": "stale",
+     "does": "A vision-transformer library that exposes activation hooks in the style of TransformerLens for interpretability work.",
+     "good_at": "Hook-based activation access for ViT models in research notebooks.",
+     "weak_at": "The PyPI release is from 2024-03 and coverage of newer ViT variants is limited.",
+     "links": {
+      "home": "https://pypi.org/project/vit-prisma/"
+     }
+    }
+   ]
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)",
+   "family": "Neural networks and graph learning",
+   "why": "Training-memory and multi-GPU libraries and techniques (ZeRO, FSDP, low-bit optimisers, fused kernels) are not grouped in the catalog."
+  },
+  {
+   "name": "Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)",
+   "family": "Neural networks and graph learning",
+   "why": "Activation-level interpretability libraries, sparse autoencoder releases and model viewers have no category of their own."
+  }
+ ]
+}

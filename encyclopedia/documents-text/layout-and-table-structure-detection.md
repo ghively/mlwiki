@@ -91,7 +91,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 
 ### gmft
 
-**library** · by community (conjuncts) · n/a (wraps Table Transformer) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released unknown · maintained
+**library** · by community (conjuncts) · n/a (wraps Table Transformer) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2024-06 · maintained
 
 - **What it does:** Lightweight deep table extraction wrapper around Table Transformer that works from PDF text positions and avoids heavy OCR.
 - **Good at:** Fast table extraction from digital PDFs with neural structure.
@@ -119,7 +119,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 
 ### img2table
 
-**library** · by community (xavctn) · needs about 0.3 GB of memory (estimate) · runs on cpu · licence: MIT · released unknown · active
+**library** · by community (xavctn) · needs about 0.3 GB of memory (estimate) · runs on cpu · licence: MIT · released 2023-02 · active
 
 - **What it does:** OpenCV-based table identification and extraction for images and PDFs that pairs with Tesseract, PaddleOCR or docTR for cell text.
 - **Good at:** No model weights to download, works on scans with ruled tables.
@@ -239,7 +239,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 
 ### pypdfium2
 
-**library** · by community (pypdfium2-team) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: permissive (Apache-2.0 or BSD-3-Clause; wraps Chrome's PDFium) · released unknown · active
+**library** · by community (pypdfium2-team) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: permissive (Apache-2.0 or BSD-3-Clause; wraps Chrome's PDFium) · released 2021-12 · active
 
 - **What it does:** Python bindings to PDFium for fast, accurate page rendering and text extraction; the usual way to rasterise PDF pages for OCR models.
 - **Good at:** Reliable rendering for the first step of any VLM pipeline.
@@ -253,7 +253,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 
 ### RapidLayout and RapidTable
 
-**library** · by RapidAI (community) · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released unknown · maintained
+**library** · by RapidAI (community) · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2022-11 · maintained
 
 - **What it does:** ONNX Runtime wrappers that run Paddle layout and table models (PP-Structure, SLANet and others) without the Paddle framework.
 - **Good at:** Light CPU deployment of layout and table detection.
@@ -358,9 +358,10 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 - **What it does:** Ultralytics YOLO fine-tunes on DocLayNet that detect 11 classes (text, title, section-header, table, picture, caption, list-item, formula, page header/footer, footnote). A YOLO26 version followed in 2026-03.
 - **Good at:** Very small and fast; permissive licence on the weights.
 - **Weak at:** Needs 1280 px input (quality drops at 640, especially footnotes and captions); note upstream Ultralytics code licence is AGPL.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the YOLO26 version was fine-tuned on the same data, and the author later reports a YOLO26 fine-tune on DocLayNet v1.2. One thread reports an ImportError from a Colab notebook that the author says they do not recall sharing.
 - **Links:** [Hugging Face](https://huggingface.co/Armaggheddon/yolo11-document-layout)
 - **Family** (as declared on Hugging Face): fine-tuned from [Ultralytics/YOLO11](https://huggingface.co/Ultralytics/YOLO11); superseded by [Armaggheddon/yolo26-document-layout](https://huggingface.co/Armaggheddon/yolo26-document-layout)
+- **Discussion:** [1](https://huggingface.co/Armaggheddon/yolo11-document-layout/discussions/1) · [2](https://huggingface.co/Armaggheddon/yolo11-document-layout/discussions/2)
 - **Popularity:** 17 Hugging Face likes · 3,800 recent downloads · licence on record: mit
 
 ### LayoutLMv3 and LayoutXLM

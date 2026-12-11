@@ -198,7 +198,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **Weak at:** Needs the OpenHands SDK for input formatting; full-length contexts need substantial memory; card gives no accuracy results; served through vLLM's classification task.
 - **Research note (no link, unverified):** The main discussion is the OpenHands announcement material, with little independent testing.
 - **Links:** [Hugging Face](https://huggingface.co/OpenHands/openhands-critic-4b-v1.0) · [Repo](https://github.com/OpenHands/OpenHands)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 94,783 GitHub stars · 10 Hugging Face likes · 115 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “A 4B parameter critic model for evaluating AI agent trajectories, trained to predict behavioral rubrics and task success.” [source](https://huggingface.co/OpenHands/openhands-critic-4b-v1.0)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “A 4B parameter critic model for evaluating AI agent trajectories, trained to predict behavioral rubrics and task success.” [source](https://huggingface.co/OpenHands/openhands-critic-4b-v1.0)
@@ -246,7 +246,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **Weak at:** One criterion per run; Russian only; the card warns of errors and bias.
 - **Research note (no link, unverified):** Niche; limited discussion outside Russian-language communities.
 - **Links:** [Hugging Face](https://huggingface.co/ai-forever/Pollux-4B-Judge)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 8 Hugging Face likes · 530 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Pollux-4B-Judge is a 4-billion parameter generative language model specifically designed to evaluate the quality of other language models' responses in Russian.” [source](https://huggingface.co/ai-forever/Pollux-4B-Judge)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Pollux-4B-Judge is specifically designed for assessing text responses against a single, predefined criterion per evaluation run.” [source](https://huggingface.co/ai-forever/Pollux-4B-Judge)
@@ -270,8 +270,9 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** Evaluation toolkit for LLM and RAG applications with metrics and test-set generation; judge metrics call an LLM you configure.
 - **Good at:** Open source and self-hostable.
 - **Weak at:** The page's example uses a hosted OpenAI model; local judges are not described, and metrics were tuned on large judges. The repository page showed a different organisation name, so it may have moved.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether Ragas can run without an OpenAI key, since the default evaluation asks for one, and how to use local models instead. One thread reports a ModuleNotFoundError for ragas.metrics.critique after the import path changed.
 - **Links:** [Repo](https://github.com/explodinggradients/ragas) · [Home](https://pypi.org/project/ragas/)
+- **Discussion:** [1](https://stackoverflow.com/questions/77940468) · [2](https://stackoverflow.com/questions/79512981)
 
 ### RewardAnything-8B-v1
 
@@ -282,7 +283,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **Weak at:** 8B generative judge is slower than a scalar RM; limited independent evidence.
 - **Research note (no link, unverified):** Small but real interest (about two dozen likes).
 - **Links:** [Hugging Face](https://huggingface.co/WisdomShell/RewardAnything-8B-v1)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 24 Hugging Face likes · 71 recent downloads · licence on record: apache-2.0
 
 ### RM-R1 (7B, 14B)
@@ -307,7 +308,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **Weak at:** Needs the Llama-3 chat template and Atla's prompt templates for best results; 8B is not tiny; the company has since focused on its hosted product.
 - **What people say:** Launch discussion on Hacker News was brief and positive but light on hands-on detail; independent write-ups warn that any small judge, Selene included, needs checking against human labels.
 - **Links:** [Hugging Face](https://huggingface.co/AtlaAI/Selene-1-Mini-Llama-3.1-8B) · [Paper](https://arxiv.org/pdf/2501.17195) · [Home](https://huggingface.co/blog/AtlaAI/selene-1-mini)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=42866216)
 - **Popularity:** 108 Hugging Face likes · 3,362 recent downloads · licence on record: apache-2.0
 
@@ -320,7 +321,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **Weak at:** Same single-number output as the 0.6B; Llama variants inherit Llama licence terms; long contexts beyond 16k are out of distribution.
 - **What people say:** Commonly used as the 'reference' reward model in recent RL and preference-data work; the RewardBench-2 results dataset maintainers note the seven V2 models are the entries with cleanly formatted per-item files.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-Reward-V2-Qwen3-4B) · [Paper](https://arxiv.org/abs/2507.01352v1)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Discussion:** [1](https://github.com/allenai/reward-bench/issues/273)
 - **Popularity:** 11 Hugging Face likes · 2,280 recent downloads · licence on record: apache-2.0
 
@@ -449,9 +450,10 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** Scalar reward model for ranking responses (bf16 is 54.5 GB; Q4 footprint estimated).
 - **Good at:** Preference scoring.
 - **Weak at:** Superseded by Skywork-Reward-V2 line (smaller).
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the sample code did not reproduce the published scores and gave NaN values when loaded in float16. Maintainers replied that their results held on several machines and recommended pinned package versions and bfloat16 with flash attention.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-2-27b-it](https://huggingface.co/google/gemma-2-27b-it)
+- **Discussion:** [1](https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2/discussions/1)
 - **Popularity:** 34 Hugging Face likes · 3,792 recent downloads
 
 ## Where to watch

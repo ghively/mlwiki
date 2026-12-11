@@ -1,6 +1,6 @@
 # Rerankers
 
-*Family: [Retrieval & embeddings](README.md) · 25 entries · maturity: mature · researched 2026-12-02*
+*Family: [Retrieval & embeddings](README.md) · 26 entries · maturity: mature · researched 2026-12-10*
 
 Reads a query together with each candidate result and re-sorts the shortlist so the best match comes first.
 
@@ -19,6 +19,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [bge-reranker-v2-m3](#bge-reranker-v2-m3) | neural-model | 1.1 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
+| [CLM-v0.1-8B (Contrastive Language Model)](#clm-v01-8b-contrastive-language-model) | neural-model | 19.7 GB | 32 GB class | nvidia | Apache-2.0 | active |
 | [ctxl-rerank-v2-instruct-multilingual](#ctxl-rerank-v2-instruct-multilingual) | neural-model | 2.7 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [Decision-model reranking ('Jev' / bag of decisions)](#decision-model-reranking-jev--bag-of-decisions) | classical-method | ? | ? | cpu, nvidia, apple | varies | active |
 | [ettin-reranker (17M / 32M / 68M / 150M)](#ettin-reranker-17m--32m--68m--150m) | neural-model | 50 MB | ≤16 GB | cpu, nvidia, apple, browser | not stated on the card (trained on the open Ettin encoders, which are MIT) | active |
@@ -59,6 +60,17 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **Discussion:** [1](https://jacar.es/en/local-reranking-llama-cpp-pgvector/)
 - **Popularity:** 12,384 GitHub stars · 1,232 Hugging Face likes · 14,108,645 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47161787)
+
+### CLM-v0.1-8B (Contrastive Language Model)
+
+**neural-model** · by Contrastive-LM · 8B params · needs about 19.7 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-09 · active
+
+- **What it does:** A scorer that adds two small projection heads on a frozen Qwen3-8B encoder and ranks candidate actions or tool calls for a given state using contrastive similarity. It is served through a companion Python package together with a separate vLLM encoder server.
+- **Good at:** Ranking many candidate actions for one state, where action and state embeddings are encoded separately and can be reused.
+- **Weak at:** Built for agent action ranking rather than general document search, and it needs a second model server running alongside it.
+- **What people say:** One thread asks why the model uses Qwen3-8B as its base, and the reply clarifies that Qwen3-8B serves only as a frozen encoder.
+- **Links:** [Hugging Face](https://huggingface.co/Contrastive-LM/CLM-v0.1-8B) · [Home](https://contrastive-lm.notion.site)
+- **Discussion:** [1](https://huggingface.co/Contrastive-LM/CLM-v0.1-8B/discussions/3)
 
 ### ctxl-rerank-v2-instruct-multilingual
 
@@ -262,8 +274,10 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** Text cross-encoder-style reranker built on Qwen3-8B.
 - **Good at:** Multilingual reranking at full precision (about 16.4 GB weights); instruction-aware.
 - **Weak at:** Q8/Q4 variants fit in under 16 GB, so the band only applies to bf16 serving.
+- **What people say:** Users report errors when starting the reranker under vLLM, and a reply asks which vLLM version is used. Questions ask whether the reranker can be fine-tuned, and a comment points to SWIFT with pointwise and listwise options. Users ask for a rerank score API, and a reply says it is now supported.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-Reranker-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B-Base](https://huggingface.co/Qwen/Qwen3-8B-Base)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-Reranker-8B/discussions/2) · [2](https://huggingface.co/Qwen/Qwen3-Reranker-8B/discussions/5) · [3](https://huggingface.co/Qwen/Qwen3-Reranker-8B/discussions/1)
 - **Popularity:** 292 Hugging Face likes · 57,984 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44753164)
 
@@ -336,7 +350,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **Weak at:** Slow compared to BERT cross-encoders; Q4 GGUFs are community-made.
 - **Research note (no link, unverified):** zerank-2 has 151 likes and community GGUFs.
 - **Links:** [Hugging Face](https://huggingface.co/zeroentropy/zerank-1-small-reranker)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 68 Hugging Face likes · 24,035 recent downloads · licence on record: apache-2.0
 
 ### bge-reranker-base

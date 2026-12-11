@@ -1,6 +1,6 @@
 # M
 
-787 entries. [All letters](../INDEX.md) · [families](../README.md)
+901 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [M-Prometheus (3B, 7B, 14B)](../long-tail-domains/automated-essay-and-short-answer-grading.md#m-prometheus-3b-7b-14b) — Automated essay and short-answer grading
 - [m2cgen](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#m2cgen) — Gradient-boosted trees for tables
@@ -16,6 +16,7 @@
 - [Machine-Learning-Based PV Forecast](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#machine-learning-based-pv-forecast) — Home Assistant add-ons and HACS
 - [Macondo](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#macondo) — Game-tree search engines (chess, Go)
 - [macOS Dictation and SFSpeechRecognizer](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#macos-dictation-and-sfspeechrecognizer) — OS built-in and SDK speech recognition
+- [macOS-MCP (jeomon)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#macos-mcp-jeomon) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [macos-vision-mcp](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#macos-vision-mcp) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [MacWhisper](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#macwhisper) — Desktop dictation apps
 - [Madgwick filter](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#madgwick-filter) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
@@ -35,16 +36,20 @@
 - [Magenta RealTime (v1)](../generation-video-music-sound/live-music-jamming.md#magenta-realtime-v1) — Live music jamming
 - [Magenta RealTime 2 (as an instrumental generator)](../generation-video-music-sound/instrumental-music-generation.md#magenta-realtime-2-as-an-instrumental-generator) — Instrumental music generation
 - [Magenta RealTime 2 (Small 230M / Base 2.4B)](../generation-video-music-sound/live-music-jamming.md#magenta-realtime-2-small-230m--base-24b) — Live music jamming
+- [Magenta RealTime 3](../generation-video-music-sound/live-music-jamming.md#magenta-realtime-3) — Live music jamming
 - [Magenta Studio (Max for Live plugins)](../generation-video-music-sound/drum-pattern-generation.md#magenta-studio-max-for-live-plugins) — Drum pattern generation
 - [Magenta.js (MusicRNN, ImprovRNN, Piano Genie, MusicVAE)](../generation-video-music-sound/live-music-jamming.md#magentajs-musicrnn-improvrnn-piano-genie-musicvae) — Live music jamming
 - [magic-html](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#magic-html) — Web main-content extraction and boilerplate removal
 - [Magic-number libraries (file-type, infer, mimetype, filetype.py, puremagic)](../security-ops/file-type-identification.md#magic-number-libraries-file-type-infer-mimetype-filetypepy-puremagic) — File type identification
 - [MagicArticulate](../generation-image-3d-animation/automatic-rigging.md#magicarticulate) — Automatic rigging
 - [MagicPrompt (Stable Diffusion)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#magicprompt-stable-diffusion) — Prompt enhancers and text-encoder LLMs for image and video generators
+- [Magika](../security-ops/malware-and-file-scanning-static.md#magika) — Malware and file scanning (static)
 - [Magika](../security-ops/file-type-identification.md#magika) — File type identification
+- [Magistral Small 1.2 (2509, vision reasoning)](../mid-size-single-job-llms/mid-size-vision-language-models.md#magistral-small-12-2509-vision-reasoning) — Mid-size vision-language models
+- [Magistral Small 2509](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#magistral-small-2509) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Magistral Small 2509 (24B)](../mid-size-single-job-llms/small-math-reasoners.md#magistral-small-2509-24b) — Small math reasoners
-- [Magma-8B](../vision/screen-and-gui-parsing.md#magma-8b) — Screen and GUI parsing
 - [Magma-8B](../robotics-games-simulation/robot-vision-language-action-policies.md#magma-8b) — Robot vision-language-action policies
+- [Magma-8B](../vision/screen-and-gui-parsing.md#magma-8b) — Screen and GUI parsing
 - [magnum-v4-12b](../mid-size-single-job-llms/creative-writing-and-roleplay.md#magnum-v4-12b) — Creative writing and roleplay
 - [magnum-v4-27b (Q4_K_M)](../mid-size-single-job-llms/creative-writing-and-roleplay.md#magnum-v4-27b-q4_k_m) — Creative writing and roleplay
 - [Magpie TTS Multilingual 357M](../speech-audio/text-to-speech.md#magpie-tts-multilingual-357m) — Text-to-speech
@@ -67,9 +72,11 @@
 - [MalConv and MalConv2](../security-ops/malware-classification.md#malconv-and-malconv2) — Malware classification
 - [MalGraphIQ](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#malgraphiq) — Dynamic malware analysis and sandbox report classification
 - [MALLET](../time-series-tabular-classic-ml/topic-modelling.md#mallet) — Topic modelling
+- [Maltrail](../security-ops/network-and-runtime-intrusion-detection.md#maltrail) — Network and runtime intrusion detection
 - [Maltrail](../security-ops/network-intrusion-detection-signatures-and-ml.md#maltrail) — Network intrusion detection (signatures and ML)
 - [MalwareGPT (string-based family classification with LLMs and RAG)](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#malwaregpt-string-based-family-classification-with-llms-and-rag) — Dynamic malware analysis and sandbox report classification
 - [Mamba (state-space models)](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#mamba-state-space-models) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [Mamba-3 (state-space language models, 187M to 1.5B)](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#mamba-3-state-space-language-models-187m-to-15b) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
 - [manga-colorization-v2](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#manga-colorization-v2) — Line-art colourisation and paint-bucket automation
 - [manga-image-translator](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#manga-image-translator) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
 - [manga-ocr](../documents-text/cpu-only-ocr.md#manga-ocr) — CPU-only OCR
@@ -98,6 +105,7 @@
 - [MAPIE](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#mapie) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
 - [MAR (autoregressive without vector quantisation)](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#mar-autoregressive-without-vector-quantisation) — Unconditional / class-conditional image generation
 - [MARDM](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#mardm) — Text-to-motion (3D character animation)
+- [Marginalia Search](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#marginalia-search) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [Marian NMT](../tiny-tinyml-on-device/on-device-translation.md#marian-nmt) — On-device translation
 - [Marigold depth v1.1](../vision/relative-depth-estimation.md#marigold-depth-v11) — Relative depth estimation
 - [Marigold IID (appearance and lighting)](../vision/surface-normals-and-intrinsic-image-decomposition.md#marigold-iid-appearance-and-lighting) — Surface normals and intrinsic image decomposition
@@ -108,10 +116,12 @@
 - [Marigold V2 roughness adapter (test)](../generation-image-3d-animation/pbr-texture-and-material-generation.md#marigold-v2-roughness-adapter-test) — PBR texture and material generation
 - [Marigold-DC](../vision/depth-completion-and-lidar-prompted-depth.md#marigold-dc) — Depth completion and LiDAR-prompted depth
 - [Marigold-DC](../vision/metric-depth-estimation.md#marigold-dc) — Metric depth estimation
+- [marimo](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#marimo) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Marine vessel YOLO models for Sentinel-2](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#marine-vessel-yolo-models-for-sentinel-2) — SAR imagery analysis and ship detection
 - [MarioGPT](../robotics-games-simulation/level-and-content-generation.md#mariogpt) — Level and content generation
-- [Maris3D SLM Blender 0.5B](../generation-image-3d-animation/text-to-3d.md#maris3d-slm-blender-05b) — Text-to-3D
 - [Maris3D SLM Blender 0.5B](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#maris3d-slm-blender-05b) — Blender / bpy and 3D scripting coders
+- [Maris3D SLM Blender 0.5B](../generation-image-3d-animation/text-to-3d.md#maris3d-slm-blender-05b) — Text-to-3D
+- [markdown-vault-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#markdown-vault-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [markdownify](../documents-text/html-to-markdown-conversion.md#markdownify) — HTML to Markdown conversion
 - [Marker](../documents-text/document-ocr-and-parsing-small-vlms.md#marker) — Document OCR and parsing (small VLMs)
 - [MarkItDown](../documents-text/document-ocr-and-parsing-small-vlms.md#markitdown) — Document OCR and parsing (small VLMs)
@@ -138,6 +148,7 @@
 - [MASt3R and MASt3R-SfM](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#mast3r-and-mast3r-sfm) — Photogrammetry (photos to 3D)
 - [MASt3R and MASt3R-SfM / MASt3R-SLAM](../vision/multi-view-3d-reconstruction.md#mast3r-and-mast3r-sfm--mast3r-slam) — Multi-view 3D reconstruction
 - [MASt3R-SLAM](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#mast3r-slam) — SLAM (live mapping and localisation)
+- [Mastra](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#mastra) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [MatAnyone](../vision/video-matting.md#matanyone) — Video matting
 - [MatAnyone 2](../vision/video-matting.md#matanyone-2) — Video matting
 - [MatCha](../documents-text/chart-and-figure-to-data-table.md#matcha) — Chart and figure to data table
@@ -158,6 +169,7 @@
 - [Math-Verify](../mid-size-single-job-llms/small-math-reasoners.md#math-verify) — Small math reasoners
 - [Mathics3](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#mathics3) — Computer algebra systems (SymPy, Maxima, PARI/GP)
 - [Mathstral-7B and DeepSeekMath-7B](../mid-size-single-job-llms/small-math-reasoners.md#mathstral-7b-and-deepseekmath-7b) — Small math reasoners
+- [Matplotlib](../time-series-tabular-classic-ml/data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md#matplotlib) — Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)
 - [Matrix-Game 2.0](../generation-video-music-sound/real-time-streaming-video-generation.md#matrix-game-20) — Real-time / streaming video generation
 - [Matrix-Game 2.0 and 3.0](../robotics-games-simulation/world-models-and-interactive-video.md#matrix-game-20-and-30) — World models and interactive video
 - [Matrix-Game 3.0 / 4.0](../generation-video-music-sound/real-time-streaming-video-generation.md#matrix-game-30--40) — Real-time / streaming video generation
@@ -179,8 +191,62 @@
 - [mCaptcha](../security-ops/bot-and-scraper-defence.md#mcaptcha) — Bot and scraper defence
 - [McFly (shell history ranking)](../retrieval-embeddings/command-line-embeddings.md#mcfly-shell-history-ranking) — Command-line embeddings
 - [MCLDNN](../security-ops/radio-frequency-signal-classification-for-sdr-modulation-recognition.md#mcldnn) — Radio-frequency signal classification for SDR (modulation recognition)
+- [MCP Apps SDK (@modelcontextprotocol/ext-apps)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#mcp-apps-sdk-modelcontextprotocolext-apps) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [MCP Bundles (.mcpb) and the mcpb CLI](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#mcp-bundles-mcpb-and-the-mcpb-cli) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
+- [MCP C# SDK (ModelContextProtocol)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-c-sdk-modelcontextprotocol) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [MCP Go SDK (go-sdk)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-go-sdk-go-sdk) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [MCP Inspector](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-inspector) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [MCP Inspector](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcp-inspector) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [MCP Java SDK](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-java-sdk) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [MCP Kotlin SDK](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-kotlin-sdk) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [MCP Python SDK (mcp)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-python-sdk-mcp) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [MCP Rust SDK (rmcp)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-rust-sdk-rmcp) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
 - [MCP ToolRank 33M](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#mcp-toolrank-33m) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
 - [MCP ToolRank 33M](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#mcp-toolrank-33m) — Tool and skill retrieval for agents
+- [MCP TypeScript SDK (@modelcontextprotocol/sdk)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-typescript-sdk-modelcontextprotocolsdk) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [mcp-audit-scanner (Credenzo)](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#mcp-audit-scanner-credenzo) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [mcp-cli (chrishayuk)](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#mcp-cli-chrishayuk) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
+- [mcp-context-protector](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#mcp-context-protector) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [mcp-evals](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcp-evals) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [mcp-for-blender (formerly blender-mcp)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#mcp-for-blender-formerly-blender-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
+- [mcp-framework](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#mcp-framework) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [mcp-go](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#mcp-go) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [mcp-language-server (LSP bridge)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#mcp-language-server-lsp-bridge) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [mcp-ollama](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#mcp-ollama) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [mcp-ollama-python](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#mcp-ollama-python) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [mcp-protocol-conformance](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcp-protocol-conformance) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [mcp-proxy (sparfenyuk)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-proxy-sparfenyuk) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [mcp-publisher CLI](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#mcp-publisher-cli) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
+- [mcp-qdrant](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#mcp-qdrant) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [mcp-rec](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcp-rec) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [mcp-remote](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-remote) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [mcp-replay](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcp-replay) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [mcp-searxng](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#mcp-searxng) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
+- [mcp-security-guard](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#mcp-security-guard) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [mcp-server-docker](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#mcp-server-docker) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [mcp-server-duckdb](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#mcp-server-duckdb) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [mcp-server-kicad](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#mcp-server-kicad) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
+- [mcp-server-kubernetes](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#mcp-server-kubernetes) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [mcp-server-milvus](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#mcp-server-milvus) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [mcp-server-motherduck (local DuckDB mode)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#mcp-server-motherduck-local-duckdb-mode) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
+- [mcp-server-qdrant](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#mcp-server-qdrant) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [mcp-server-security-scanner](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#mcp-server-security-scanner) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [mcp-server-tree-sitter](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#mcp-server-tree-sitter) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [mcp-shell-server](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#mcp-shell-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [mcp-shield (riseandignite)](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#mcp-shield-riseandignite) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [mcp-sqlite-tools](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#mcp-sqlite-tools) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
+- [mcp-test-framework](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcp-test-framework) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [mcp-tester (Rust crate)](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcp-tester-rust-crate) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [MCP-UI server SDK (@mcp-ui/server)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#mcp-ui-server-sdk-mcp-uiserver) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [MCP-Universe](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcp-universe) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [mcp-use](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcp-use) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [mcp.so directory](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#mcpso-directory) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
+- [mcphost](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#mcphost) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
+- [MCPJam Inspector](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcpjam-inspector) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [mcpo (MCP-to-OpenAPI proxy)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#mcpo-mcp-to-openapi-proxy) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [mcpscan-cli](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#mcpscan-cli) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [mcpshield-cli (MCPShield)](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#mcpshield-cli-mcpshield) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [mcptools (f/mcptools)](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#mcptools-fmcptools) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [mctx](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#mctx) — Game-tree search engines (chess, Go)
 - [MCUNet and TinyEngine](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#mcunet-and-tinyengine) — Microcontroller model compilers and quantisers
 - [MCUNet classification networks (TinyNAS)](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#mcunet-classification-networks-tinynas) — Tiny image backbones and zero-shot
@@ -205,6 +271,7 @@
 - [MedGemma 27B text-it (Q4_K_M)](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#medgemma-27b-text-it-q4_k_m) — Clinical and biomedical text NLP, including de-identification
 - [MedGemma 27B text-it (v1)](../mid-size-single-job-llms/medical-llms.md#medgemma-27b-text-it-v1) — Medical LLMs
 - [MedGemma 4B (and MedGemma 1.5 4B)](../science-bio-medical/medical-imaging-zero-shot.md#medgemma-4b-and-medgemma-15-4b) — Medical imaging zero-shot
+- [MediaMTX](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#mediamtx) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [MediaPipe Audio Classifier (YAMNet)](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-audio-classifier-yamnet) — MediaPipe task bundles
 - [MediaPipe Audio Transcriber (Parakeet TDT 0.6B v3 INT8)](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-audio-transcriber-parakeet-tdt-06b-v3-int8) — MediaPipe task bundles
 - [MediaPipe Decision Maker (Laya, GLiNER2.5-Decide, EmbeddingGemma)](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-decision-maker-laya-gliner25-decide-embeddinggemma) — MediaPipe task bundles
@@ -236,8 +303,8 @@
 - [MediaPipe pose / holistic + rule or small classifier](../vision/video-understanding-action-recognition.md#mediapipe-pose--holistic--rule-or-small-classifier) — Video understanding (action recognition)
 - [MediaPipe Pose Landmarker (BlazePose GHUM 3D)](../long-tail-domains/exercise-pose-and-rep-counting.md#mediapipe-pose-landmarker-blazepose-ghum-3d) — Exercise pose and rep counting
 - [MediaPipe Pose Landmarker (BlazePose GHUM lite, full, heavy)](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-pose-landmarker-blazepose-ghum-lite-full-heavy) — MediaPipe task bundles
-- [MediaPipe Pose Landmarker (BlazePose)](../vision/keypoint-and-pose-estimation.md#mediapipe-pose-landmarker-blazepose) — Keypoint and pose estimation
 - [MediaPipe Pose Landmarker (BlazePose)](../tiny-tinyml-on-device/fall-detection.md#mediapipe-pose-landmarker-blazepose) — Fall detection
+- [MediaPipe Pose Landmarker (BlazePose)](../vision/keypoint-and-pose-estimation.md#mediapipe-pose-landmarker-blazepose) — Keypoint and pose estimation
 - [MediaPipe Solutions and samples](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#mediapipe-solutions-and-samples) — Vendor model zoos and edge-device catalogs
 - [MediaPipe Text Classifier, Text Embedder and Language Detector](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-text-classifier-text-embedder-and-language-detector) — MediaPipe task bundles
 - [MediaPipe Text Proofreader and Text Summarizer (200M Gemma)](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-text-proofreader-and-text-summarizer-200m-gemma) — MediaPipe task bundles
@@ -249,9 +316,9 @@
 - [MedSAM (v1)](../science-bio-medical/medical-image-segmentation.md#medsam-v1) — Medical image segmentation
 - [MedSAM and MedSAM2](../science-bio-medical/medical-imaging-zero-shot.md#medsam-and-medsam2) — Medical imaging zero-shot
 - [MedSAM2](../science-bio-medical/medical-image-segmentation.md#medsam2) — Medical image segmentation
+- [MedSigLIP-448](../science-bio-medical/medical-imaging-zero-shot.md#medsiglip-448) — Medical imaging zero-shot
 - [MedSigLIP-448](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#medsiglip-448) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [MedSigLIP-448](../vision/zero-shot-image-classification-and-image-search-clip.md#medsiglip-448) — Zero-shot image classification and image search (CLIP)
-- [MedSigLIP-448](../science-bio-medical/medical-imaging-zero-shot.md#medsiglip-448) — Medical imaging zero-shot
 - [medspaCy](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#medspacy) — Clinical and biomedical text NLP, including de-identification
 - [Medusa](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#medusa) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
 - [Medusa and Lookahead decoding](../agents-safety/speculative-decoding-drafters.md#medusa-and-lookahead-decoding) — Speculative-decoding drafters
@@ -269,7 +336,7 @@
 - [megadetector (PyPI package)](../science-bio-medical/camera-trap-wildlife-detection.md#megadetector-pypi-package) — Camera-trap wildlife detection
 - [MegaLoc](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#megaloc) — Photo geolocation (GeoCLIP, StreetCLIP)
 - [MegaLoc](../vision/visual-place-recognition-and-loop-closure.md#megaloc) — Visual place recognition and loop closure
-- [MegaPose](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#megapose) — 6-DoF object pose estimation (FoundationPose and similar)
+- [Megatron-Core (Megatron-LM)](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#megatron-core-megatron-lm) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [Meilisearch](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#meilisearch) — Classic keyword search ranking (BM25)
 - [Meilisearch hybrid search](../retrieval-embeddings/hybrid-search-fusion.md#meilisearch-hybrid-search) — Hybrid search fusion
 - [Meissonic](../generation-image-3d-animation/tiny-trainable-text-to-image.md#meissonic) — Tiny / trainable text-to-image
@@ -281,16 +348,28 @@
 - [MeloTTS](../speech-audio/text-to-speech.md#melotts) — Text-to-speech
 - [MeloTTS](../tiny-tinyml-on-device/tiny-text-to-speech.md#melotts) — Tiny text-to-speech
 - [mem-agent (4B)](../agents-safety/memory-extraction-and-query-expansion.md#mem-agent-4b) — Memory extraction and query expansion
+- [mem0](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#mem0) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [mem0 (open-source memory layer)](../agents-safety/memory-extraction-and-query-expansion.md#mem0-open-source-memory-layer) — Memory extraction and query expansion
+- [Memary](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#memary) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [MEMFOF](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#memfof) — Motion and background-subtraction detection
 - [MEMFOF](../vision/optical-flow-and-point-tracking.md#memfof) — Optical flow and point tracking
+- [Memobase](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#memobase) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
+- [Memoripy](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#memoripy) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
+- [Memory server (knowledge graph, reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#memory-server-knowledge-graph-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [MemOS](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#memos) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [MemOS (PyPI package MemoryOS)](../agents-safety/memory-extraction-and-query-expansion.md#memos-pypi-package-memoryos) — Memory extraction and query expansion
+- [MemryX Model Explorer and developer hub](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#memryx-model-explorer-and-developer-hub) — Vendor model zoos and edge-device catalogs
 - [MemT-1.0 (Nano, Flash, Pro; and Strata GGUF)](../agents-safety/memory-extraction-and-query-expansion.md#memt-10-nano-flash-pro-and-strata-gguf) — Memory extraction and query expansion
+- [Memtest86+](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#memtest86) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [Menelaus](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#menelaus) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [Menge](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#menge) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
 - [mergekit](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#mergekit) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
-- [Merlion](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#merlion) — Time-series anomaly, imputation and classification
+- [mergekit](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#mergekit) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
+- [mergekitty](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#mergekitty) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
+- [Mergenetic](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#mergenetic) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
+- [mergoo](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#mergoo) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [Merlion](../security-ops/metric-anomaly-detection.md#merlion) — Metric anomaly detection
+- [Merlion](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#merlion) — Time-series anomaly, imputation and classification
 - [MERT](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#mert) — Music tagging, key, mood and genre analysis
 - [MERT v1 (95M / 330M)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#mert-v1-95m--330m) — Music and audio embeddings / similarity
 - [MERT v2 (30s and FullSong)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#mert-v2-30s-and-fullsong) — Music and audio embeddings / similarity
@@ -306,6 +385,7 @@
 - [Meshroom and AliceVision](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#meshroom-and-alicevision) — Photogrammetry (photos to 3D)
 - [mesmer-ai-detector (4B and 9B)](../documents-text/ai-text-slop-detection.md#mesmer-ai-detector-4b-and-9b) — AI-text ("slop") detection
 - [MesoNet](../security-ops/image-and-video-deepfake-detection.md#mesonet) — Image and video deepfake detection
+- [Mesop](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#mesop) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Mesorch](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#mesorch) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
 - [Message passing neural network (MPNN)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#message-passing-neural-network-mpnn) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
 - [Meta MMS ASR (mms-1b-all)](../speech-audio/speech-to-text-offline-transcription.md#meta-mms-asr-mms-1b-all) — Speech-to-text (offline transcription)
@@ -315,9 +395,11 @@
 - [Meta-Chunking (lmchunker)](../documents-text/semantic-chunking-for-search.md#meta-chunking-lmchunker) — Semantic chunking for search
 - [MetaCLIP 2](../vision/image-feature-backbones.md#metaclip-2) — Image feature backbones
 - [MetaCLIP 2 (worldwide)](../vision/zero-shot-image-classification-and-image-search-clip.md#metaclip-2-worldwide) — Zero-shot image classification and image search (CLIP)
+- [Metaflow](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#metaflow) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
+- [MetaGPT](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#metagpt) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [Metamon](../robotics-games-simulation/game-playing-and-npc-agents.md#metamon) — Game-playing and NPC agents
-- [Metarank](../time-series-tabular-classic-ml/recommender-systems.md#metarank) — Recommender systems
 - [Metarank](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#metarank) — Learning-to-rank and personalised reranking
+- [Metarank](../time-series-tabular-classic-ml/recommender-systems.md#metarank) — Recommender systems
 - [MetNet and MetNet-2 (PyTorch port)](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#metnet-and-metnet-2-pytorch-port) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [MetPy](../geospatial-earth-observation/ml-weather-prediction.md#metpy) — ML weather prediction
 - [Metric3D v2](../vision/metric-depth-estimation.md#metric3d-v2) — Metric depth estimation
@@ -334,15 +416,21 @@
 - [micro-sam (Segment Anything for Microscopy)](../science-bio-medical/medical-imaging-zero-shot.md#micro-sam-segment-anything-for-microscopy) — Medical imaging zero-shot
 - [micro-tcn](../speech-audio/neural-amp-and-audio-effect-modelling.md#micro-tcn) — Neural amp and audio-effect modelling
 - [MicroDiT (micro_diffusion)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#microdit-micro_diffusion) — Tiny / trainable text-to-image
+- [microduck policy set (pollen-robotics/microduck-policies)](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#microduck-policy-set-pollen-roboticsmicroduck-policies) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
 - [MicroFlow](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#microflow) — Microcontroller model compilers and quantisers
 - [micrograd](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#micrograd) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [micropython-fusion](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#micropython-fusion) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
 - [microsandbox](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#microsandbox) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [microsandbox](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#microsandbox) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
+- [Microsoft Agent Framework](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#microsoft-agent-framework) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [Microsoft Agent Framework](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#microsoft-agent-framework) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [Microsoft Agent Governance Toolkit](../agents-safety/agent-defence-frameworks.md#microsoft-agent-governance-toolkit) — Agent defence frameworks
 - [Microsoft AI for Good flood model (ai4g-flood)](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#microsoft-ai-for-good-flood-model-ai4g-flood) — Land cover, flood and change detection from satellite imagery
 - [Microsoft AI for Good SAR flood model](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#microsoft-ai-for-good-sar-flood-model) — SAR imagery analysis and ship detection
 - [Microsoft EdgeML (Bonsai, ProtoNN, FastGRNN, SeeDot)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#microsoft-edgeml-bonsai-protonn-fastgrnn-seedot) — Microcontroller model compilers and quantisers
 - [Microsoft GlobalML Building Footprints](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#microsoft-globalml-building-footprints) — Aerial building and feature segmentation
+- [Microsoft GraphRAG](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#microsoft-graphrag) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
+- [Microsoft NNI (Neural Network Intelligence)](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#microsoft-nni-neural-network-intelligence) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [Microsoft Presidio](../agents-safety/child-safety-grooming-and-personal-information-detection-roblox-pii-cl.md#microsoft-presidio) — Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)
 - [Microsoft Presidio](../documents-text/pii-detection-and-scrubbing.md#microsoft-presidio) — PII detection and scrubbing
 - [Microsoft Presidio](../long-tail-domains/kids-safe-text-filtering.md#microsoft-presidio) — Kids-safe text filtering
@@ -369,6 +457,7 @@
 - [MIGC / MIGC++](../generation-image-3d-animation/layout-controlled-and-structured-prompt-image-generation-json-captions.md#migc--migc) — Layout-controlled and structured-prompt image generation (JSON captions, boxes, palettes: Bria FIBO, MOSS-Image)
 - [MILCO-650M](../retrieval-embeddings/sparse-retrieval-encoders.md#milco-650m) — Sparse retrieval encoders
 - [millet](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#millet) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [Milvus Lite](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#milvus-lite) — Vector indexes and local vector databases
 - [Mimi](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#mimi) — Neural audio codecs and vocoders
 - [Mimic 1 (Flite-based)](../speech-audio/classic-speech-synthesis.md#mimic-1-flite-based) — Classic speech synthesis
 - [MimicGen](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#mimicgen) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
@@ -376,6 +465,7 @@
 - [MimicTalk](../generation-image-3d-animation/portrait-animation.md#mimictalk) — Portrait animation
 - [MiMo-7B-RL](../mid-size-single-job-llms/small-math-reasoners.md#mimo-7b-rl) — Small math reasoners
 - [MiMo-7B-RL (and RL-0530)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#mimo-7b-rl-and-rl-0530) — Competitive-programming reasoners (14B and under, RL-trained)
+- [MiMo-Audio-7B-Instruct](../speech-audio/audio-question-decision-models.md#mimo-audio-7b-instruct) — Audio question ("decision") models
 - [MiMo-Embodied-7B](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#mimo-embodied-7b) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [Min-P, top-n-sigma and other truncation samplers](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#min-p-top-n-sigma-and-other-truncation-samplers) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
 - [MindSpore](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#mindspore) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
@@ -387,6 +477,7 @@
 - [MinerU2.5-Pro](../documents-text/document-ocr-and-parsing-small-vlms.md#mineru25-pro) — Document OCR and parsing (small VLMs)
 - [MInference](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#minference) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
 - [Ming 3.0 Audio Tiny](../speech-audio/small-audio-llms-and-speech-to-speech.md#ming-30-audio-tiny) — Small audio LLMs and speech-to-speech
+- [Ming-3.0-tts-0.5B](../speech-audio/voice-cloning-and-expressive-speech.md#ming-30-tts-05b) — Voice cloning and expressive speech
 - [Ming-Image-0.2-Design](../generation-image-3d-animation/text-to-image-general.md#ming-image-02-design) — Text-to-image (general)
 - [MinHash with locality-sensitive hashing (MinHash-LSH)](../documents-text/text-corpus-deduplication-and-quality-filtering-pipelines-datatrove-te.md#minhash-with-locality-sensitive-hashing-minhash-lsh) — Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)
 - [mini-bart-g2p](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#mini-bart-g2p) — Grapheme-to-phoneme and phonemizers
@@ -411,9 +502,9 @@
 - [MiniCPM-V 4.7 1B](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#minicpm-v-47-1b) — NVR / camera AI descriptions
 - [MiniCPM-V 4.7 1B (and 4.6)](../vision/small-vision-language-models-image-chat.md#minicpm-v-47-1b-and-46) — Small vision-language models (image chat)
 - [MiniCPM-V 4.7 1B (as a captioner)](../vision/image-captioning.md#minicpm-v-47-1b-as-a-captioner) — Image captioning
-- [Minigo](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#minigo) — Game-tree search engines (chess, Go)
 - [minilm-uncased-squad2](../documents-text/extractive-question-answering-legacy.md#minilm-uncased-squad2) — Extractive question answering (legacy)
 - [MINIMA](../vision/feature-matching.md#minima) — Feature matching
+- [Minimax H3 Latent Upscaler (2D and 3D conv variants)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#minimax-h3-latent-upscaler-2d-and-3d-conv-variants) — Video-to-video and video upscaling
 - [MiniMax-H3](../generation-video-music-sound/joint-video-audio-generation.md#minimax-h3) — Joint video + audio generation
 - [MiniMax-H3 (pruned, quantised)](../generation-video-music-sound/text-to-video.md#minimax-h3-pruned-quantised) — Text-to-video
 - [MiniMax-H3 (pruned, quantised)](../generation-video-music-sound/image-to-video.md#minimax-h3-pruned-quantised) — Image-to-video
@@ -424,6 +515,7 @@
 - [MiniMax-Remover](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#minimax-remover) — Video editing, inpainting and camera re-direction
 - [Minions (local-remote collaboration protocol)](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#minions-local-remote-collaboration-protocol) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
 - [MinionsLLM](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#minionsllm) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [MiniRAG](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#minirag) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [miniSD / nano-SD (256 and 128 px SD fine-tunes)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#minisd--nano-sd-256-and-128-px-sd-fine-tunes) — Tiny / trainable text-to-image
 - [MiniSearch](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#minisearch) — Classic keyword search ranking (BM25)
 - [Ministral 3 (3B, 8B, 14B Instruct)](../mid-size-single-job-llms/small-coding-agents.md#ministral-3-3b-8b-14b-instruct) — Small coding agents
@@ -433,8 +525,10 @@
 - [Ministral 3 (3B, 8B, 14B)](../vision/small-vision-language-models-image-chat.md#ministral-3-3b-8b-14b) — Small vision-language models (image chat)
 - [Ministral 3 14B and 8B Reasoning](../mid-size-single-job-llms/small-math-reasoners.md#ministral-3-14b-and-8b-reasoning) — Small math reasoners
 - [Ministral 3 3B](../agents-safety/tool-function-calling-small-llms.md#ministral-3-3b) — Tool / function calling small LLMs
+- [Ministral 8B Instruct 2410](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#ministral-8b-instruct-2410) — General-purpose small chat and reasoning LLMs (1-14B)
 - [MiniT2I (B-16-MF compact)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#minit2i-b-16-mf-compact) — Tiny / trainable text-to-image
 - [MiniTranslator-2B](../documents-text/machine-translation.md#minitranslator-2b) — Machine translation
+- [Minitron pruning and distillation recipe](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#minitron-pruning-and-distillation-recipe) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [MiniZinc](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#minizinc) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
 - [MiniZinc (with Gecode and Chuffed)](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#minizinc-with-gecode-and-chuffed) — Constraint, SAT and optimisation solvers
 - [MinneApple](../long-tail-domains/precision-agriculture-vision-weeds-crop-disease-fruit-counting-livesto.md#minneapple) — Precision agriculture vision (weeds, crop disease, fruit counting, livestock monitoring)
@@ -443,38 +537,47 @@
 - [Mirage](../vision/small-vision-language-models-image-chat.md#mirage) — Small vision-language models (image chat)
 - [Mirage](../vision/open-vocabulary-detection.md#mirage) — Open-vocabulary detection
 - [Miril-DroneVLM-2B-2](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#miril-dronevlm-2b-2) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
-- [MIRNet and MIRNet-v2](../long-tail-domains/image-denoise-and-low-light-enhancement.md#mirnet-and-mirnet-v2) — Image denoise and low-light enhancement
+- [MIRIX](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#mirix) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [Misaki](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#misaki) — Grapheme-to-phoneme and phonemizers
 - [MIST](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#mist) — Spectroscopy and mass-spec machine learning
 - [Mistral Multimodal Embed 1B (Clipstral)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#mistral-multimodal-embed-1b-clipstral) — Multimodal embeddings (text + image + audio)
+- [Mistral Nemo Instruct 2407](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#mistral-nemo-instruct-2407) — General-purpose small chat and reasoning LLMs (1-14B)
+- [Mistral Small 3.1 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-31-24b-instruct-vision) — Mid-size vision-language models
 - [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision) — Small vision-language models (image chat)
 - [Mistral Small 3.2 24B Instruct (Q6_K / Q8_0)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-instruct-q6_k--q8_0) — Small vision-language models (image chat)
 - [Mistral Small 3.2 24B Instruct (Q8_0)](../documents-text/document-ocr-and-parsing-small-vlms.md#mistral-small-32-24b-instruct-q8_0) — Document OCR and parsing (small VLMs)
 - [Mistral Small 3.2 24B Instruct (Q8_0)](../documents-text/summarization.md#mistral-small-32-24b-instruct-q8_0) — Summarization
 - [Mistral Small 3.2 24B Instruct (Q8_0)](../documents-text/schema-driven-structured-information-extraction.md#mistral-small-32-24b-instruct-q8_0) — Schema-driven structured information extraction
 - [Mistral Small 3.2 24B Instruct (Q8_0)](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#mistral-small-32-24b-instruct-q8_0) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
+- [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision) — Mid-size vision-language models
+- [Mistral Small 3.2 24B Instruct 2506](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#mistral-small-32-24b-instruct-2506) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Mistral-Nemo-12B-ArliAI-RPMax v1.2/v1.3](../mid-size-single-job-llms/creative-writing-and-roleplay.md#mistral-nemo-12b-arliai-rpmax-v12v13) — Creative writing and roleplay
 - [Mistral-Small-3.1-DRAFT-0.5B (vocab-transplanted draft)](../agents-safety/speculative-decoding-drafters.md#mistral-small-31-draft-05b-vocab-transplanted-draft) — Speculative-decoding drafters
+- [mistral.rs](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#mistralrs) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [mistral.rs](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#mistralrs) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
 - [Mithi Tiny](../tiny-tinyml-on-device/tiny-text-to-speech.md#mithi-tiny) — Tiny text-to-speech
 - [Mitra (v1 and v2)](../time-series-tabular-classic-ml/tabular-foundation-models.md#mitra-v1-and-v2) — Tabular foundation models
 - [Mixaify (Mixamo to Rigify)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#mixaify-mixamo-to-rigify) — Motion retargeting and skeleton mapping
+- [Mixed-precision training (fp16, bf16 and fp8 variants)](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#mixed-precision-training-fp16-bf16-and-fp8-variants) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [MixTeX](../documents-text/math-formula-ocr.md#mixtex) — Math formula OCR
 - [Mixture of experts](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#mixture-of-experts) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
 - [Mixture-of-Agents (MoA) reference code](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#mixture-of-agents-moa-reference-code) — Ensembles, voting and mixture-of-agents with small models
 - [MixVPR](../vision/visual-place-recognition-and-loop-closure.md#mixvpr) — Visual place recognition and loop closure
+- [Mizan-27B Turkish Legal LLM (Q4_K_M GGUF)](../mid-size-single-job-llms/legal-llms.md#mizan-27b-turkish-legal-llm-q4_k_m-gguf) — Legal LLMs
 - [mjlab](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#mjlab) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
 - [Mjolnir and Draupnir](../security-ops/chat-spam-detection.md#mjolnir-and-draupnir) — Chat spam detection
 - [ML Kit GenAI Speech Recognition](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#ml-kit-genai-speech-recognition) — OS built-in and SDK speech recognition
 - [ML Kit Text Recognition v2](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#ml-kit-text-recognition-v2) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [ML PV Forecast for Home Assistant](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#ml-pv-forecast-for-home-assistant) — Solar PV and home-energy forecasting
-- [ml6team keyphrase-extraction-distilbert-inspec](../documents-text/keyword-and-keyphrase-extraction.md#ml6team-keyphrase-extraction-distilbert-inspec) — Keyword and keyphrase extraction
 - [ml6team keyphrase-extraction-kbir-inspec](../documents-text/keyword-and-keyphrase-extraction.md#ml6team-keyphrase-extraction-kbir-inspec) — Keyword and keyphrase extraction
 - [ml6team keyphrase-generation-t5-small-inspec](../documents-text/keyword-and-keyphrase-extraction.md#ml6team-keyphrase-generation-t5-small-inspec) — Keyword and keyphrase extraction
 - [MLC LLM](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#mlc-llm) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [MLC LLM](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#mlc-llm) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
 - [MLC LLM](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#mlc-llm) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
 - [MLCommons Croissant (mlcroissant)](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#mlcommons-croissant-mlcroissant) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
+- [MLflow](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#mlflow) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
+- [MLflow MCP server (bundled with MLflow)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#mlflow-mcp-server-bundled-with-mlflow) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [MLflow model serving (mlflow models serve)](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#mlflow-model-serving-mlflow-models-serve) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [MLflow Tracing](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#mlflow-tracing) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
 - [MLForecast](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#mlforecast) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [MLJ.jl](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#mljjl) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
@@ -484,10 +587,14 @@
 - [MLPerf Tiny anomaly detection reference (ToyADMOS autoencoder)](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#mlperf-tiny-anomaly-detection-reference-toyadmos-autoencoder) — Machine sound anomaly on microcontrollers
 - [MLPerf Tiny benchmark suite](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#mlperf-tiny-benchmark-suite) — Microcontroller model compilers and quantisers
 - [MLPerf Tiny keyword spotting (DS-CNN)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#mlperf-tiny-keyword-spotting-ds-cnn) — Keyword spotting on microcontrollers
+- [MLRun](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#mlrun) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
+- [MLServer](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#mlserver) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [MLX (Apple array framework and mlx-community conversions)](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#mlx-apple-array-framework-and-mlx-community-conversions) — Apple Core ML models and Foundation Models adapters
 - [MLX ports of TRM and HRM](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#mlx-ports-of-trm-and-hrm) — Tiny recursive puzzle solvers
 - [mlx-community (MLX conversions)](../ecosystems-hubs-catalogs/hugging-face-hub.md#mlx-community-mlx-conversions) — Hugging Face Hub
 - [mlx-community NAFNet and Restormer ports](../long-tail-domains/image-denoise-and-low-light-enhancement.md#mlx-community-nafnet-and-restormer-ports) — Image denoise and low-light enhancement
+- [MLX-LM](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#mlx-lm) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
+- [MLX-LM (LoRA and fine-tuning module)](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#mlx-lm-lora-and-fine-tuning-module) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [mlx-lm (LoRA fine-tuning on Apple silicon)](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#mlx-lm-lora-fine-tuning-on-apple-silicon) — Federated and on-device training (Flower, on-device fine-tuning)
 - [mlx-lm speculative decoding](../agents-safety/speculative-decoding-drafters.md#mlx-lm-speculative-decoding) — Speculative-decoding drafters
 - [MLX-VLM](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#mlx-vlm) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
@@ -504,7 +611,6 @@
 - [MMDetection (OpenMMLab)](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#mmdetection-openmmlab) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [MMDetection and RTMDet](../vision/object-detection.md#mmdetection-and-rtmdet) — Object detection
 - [MMDetection3D](../vision/3d-lidar-object-detection.md#mmdetection3d) — 3D lidar object detection
-- [mmFall (4D mmWave radar + variational RNN autoencoder)](../tiny-tinyml-on-device/fall-detection.md#mmfall-4d-mmwave-radar--variational-rnn-autoencoder) — Fall detection
 - [MMLW retrieval models (roberta-base, roberta-large-v2, e5-small)](../retrieval-embeddings/language-specific-retrieval-models.md#mmlw-retrieval-models-roberta-base-roberta-large-v2-e5-small) — Language-specific retrieval models
 - [MMOCR](../documents-text/cpu-only-ocr.md#mmocr) — CPU-only OCR
 - [MMPose](../long-tail-domains/exercise-pose-and-rep-counting.md#mmpose) — Exercise pose and rep counting
@@ -524,6 +630,7 @@
 - [MNE-ICALabel](../science-bio-medical/eeg-and-brain-computer-interface-models.md#mne-icalabel) — EEG and brain-computer-interface models
 - [MNE-Python](../science-bio-medical/eeg-and-brain-computer-interface-models.md#mne-python) — EEG and brain-computer-interface models
 - [MNE-Python](../science-bio-medical/biosignals-sleep-ecg-ppg.md#mne-python) — Biosignals: sleep, ECG, PPG
+- [MNN](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#mnn) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [MNN and MNN Chat](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#mnn-and-mnn-chat) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
 - [MNN and MNN Chat (Qwen2.5-Omni on phones)](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#mnn-and-mnn-chat-qwen25-omni-on-phones) — Small omni (any-to-any) models with text, image and audio in and speech out
 - [MNN and MNN-LLM](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#mnn-and-mnn-llm) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
@@ -558,8 +665,11 @@
 - [Mochi 1 (preview)](../generation-video-music-sound/text-and-image-to-video-generation.md#mochi-1-preview) — Text and image to video generation
 - [Mochi 1 preview](../generation-video-music-sound/text-to-video.md#mochi-1-preview) — Text-to-video
 - [Mochi 1 preview (10B, bf16 with offload)](../generation-video-music-sound/text-to-video.md#mochi-1-preview-10b-bf16-with-offload) — Text-to-video
+- [Mochi Diffusion](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#mochi-diffusion) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [modAL](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#modal) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
 - [modded-nanogpt (NanoGPT speedrun)](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#modded-nanogpt-nanogpt-speedrun) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [Model soups](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#model-soups) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
+- [Model Stock](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#model-stock) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [Model Swarms](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#model-swarms) — Ensembles, voting and mixture-of-agents with small models
 - [Model2Vec](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#model2vec) — Embedding fine-tuning and distillation toolkits
 - [Model2Vec (library)](../retrieval-embeddings/static-lookup-table-embeddings.md#model2vec-library) — Static (lookup-table) embeddings
@@ -600,24 +710,25 @@
 - [Moirai 1.x and Moirai-MoE](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#moirai-1x-and-moirai-moe) — Time-series foundation models (zero-shot forecasting)
 - [Moirai 2.0 (small)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#moirai-20-small) — Solar PV and home-energy forecasting
 - [Moirai 2.0 (small)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#moirai-20-small) — Time-series foundation models (zero-shot forecasting)
+- [MoiraiAgent (expert selection over candidate forecasts)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#moiraiagent-expert-selection-over-candidate-forecasts) — Time-series foundation models (zero-shot forecasting)
 - [Molecular Transformer](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#molecular-transformer) — Retrosynthesis and reaction prediction
-- [MoLeR](../science-bio-medical/molecular-generation-and-de-novo-design.md#moler) — Molecular generation and de novo design
 - [molfeat](../science-bio-medical/cheminformatics-toolkits.md#molfeat) — Cheminformatics toolkits
 - [MoLFormer-XL](../science-bio-medical/cheminformatics-toolkits.md#molformer-xl) — Cheminformatics toolkits
 - [MoLFormer-XL (10 percent checkpoint)](../science-bio-medical/molecular-property-prediction.md#molformer-xl-10-percent-checkpoint) — Molecular property prediction
 - [MolGen (zjunlp)](../science-bio-medical/molecular-generation-and-de-novo-design.md#molgen-zjunlp) — Molecular generation and de novo design
-- [MolGPT](../science-bio-medical/molecular-generation-and-de-novo-design.md#molgpt) — Molecular generation and de novo design
 - [Molmo 7B-D](../vision/small-vision-language-models-image-chat.md#molmo-7b-d) — Small vision-language models (image chat)
 - [Molmo-7B-D](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#molmo-7b-d) — Visual grounding and pointing (referring expressions to boxes or points)
 - [Molmo2 (4B / 8B)](../vision/video-question-answering-small-video-llms.md#molmo2-4b--8b) — Video question answering (small video LLMs)
 - [Molmo2 (4B, 8B)](../vision/small-vision-language-models-image-chat.md#molmo2-4b-8b) — Small vision-language models (image chat)
+- [Molmo3 (4B and 8B)](../vision/small-vision-language-models-image-chat.md#molmo3-4b-and-8b) — Small vision-language models (image chat)
+- [Molmo3 (4B and 8B)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#molmo3-4b-and-8b) — Visual grounding and pointing (referring expressions to boxes or points)
 - [MolmoAct / MolmoAct2](../robotics-games-simulation/robot-vision-language-action-policies.md#molmoact--molmoact2) — Robot vision-language-action policies
 - [MolmoPoint (8B image, GUI-8B, Vid-4B)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#molmopoint-8b-image-gui-8b-vid-4b) — Visual grounding and pointing (referring expressions to boxes or points)
 - [MolScribe](../science-bio-medical/cheminformatics-toolkits.md#molscribe) — Cheminformatics toolkits
 - [MolT5 (base, small)](../science-bio-medical/molecular-property-prediction.md#molt5-base-small) — Molecular property prediction
 - [MoMask](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#momask) — Text-to-motion (3D character animation)
-- [MOMENT](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#moment) — Time-series foundation models (zero-shot forecasting)
 - [MOMENT](../security-ops/metric-anomaly-detection.md#moment) — Metric anomaly detection
+- [MOMENT](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#moment) — Time-series foundation models (zero-shot forecasting)
 - [MOMENT (anomaly / classification / imputation heads)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#moment-anomaly--classification--imputation-heads) — Time-series anomaly, imputation and classification
 - [MOMENT (small / base / large)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#moment-small--base--large) — Human activity recognition (IMU)
 - [MOMENT anomaly detection mode](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#moment-anomaly-detection-mode) — Machine sound anomaly on microcontrollers
@@ -637,13 +748,12 @@
 - [Moondream (query / detect skills)](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#moondream-query--detect-skills) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
 - [moondream (v2)](../ecosystems-hubs-catalogs/ollama-library.md#moondream-v2) — Ollama library
 - [Moondream 2](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#moondream-2) — NVR / camera AI descriptions
-- [Moondream 2](../vision/small-vision-language-models-image-chat.md#moondream-2) — Small vision-language models (image chat)
 - [Moondream 2](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#moondream-2) — Tiny image backbones and zero-shot
+- [Moondream 2](../vision/small-vision-language-models-image-chat.md#moondream-2) — Small vision-language models (image chat)
 - [Moondream 3.1 (9B-A2B)](../vision/small-vision-language-models-image-chat.md#moondream-31-9b-a2b) — Small vision-language models (image chat)
 - [Moondream 3.1 and Moondream 2 (detect, point)](../vision/open-vocabulary-detection.md#moondream-31-and-moondream-2-detect-point) — Open-vocabulary detection
 - [Moondream query skill](../vision/visual-question-answering-classic.md#moondream-query-skill) — Visual question answering (classic)
 - [Moonfire NVR](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#moonfire-nvr) — Motion and background-subtraction detection
-- [Moonlight (TensorFlow)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#moonlight-tensorflow) — Optical music recognition (sheet music to MusicXML)
 - [Moonshine](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#moonshine) — Desktop dictation apps
 - [Moonshine (base/tiny)](../long-tail-domains/subtitle-generation.md#moonshine-basetiny) — Subtitle generation
 - [Moonshine (tiny/base and streaming tiny/small/medium)](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#moonshine-tinybase-and-streaming-tinysmallmedium) — Tiny speech recognition (CPU/phone)
@@ -673,6 +783,8 @@
 - [MOSS-Image PixelArt 16x16](../generation-image-3d-animation/pixel-art-and-sprites.md#moss-image-pixelart-16x16) — Pixel art and sprites
 - [MOSS-SoundEffect v2.0](../generation-video-music-sound/sound-effects-generation.md#moss-soundeffect-v20) — Sound effects generation
 - [MOSS-Transcribe-Diarize](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#moss-transcribe-diarize) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [MOSS-Transcribe-Diarize](../speech-audio/speaker-diarization-who-spoke-when.md#moss-transcribe-diarize) — Speaker diarization (who spoke when)
+- [MOSS-TTS family](../speech-audio/voice-cloning-and-expressive-speech.md#moss-tts-family) — Voice cloning and expressive speech
 - [MOSS-VL-Realtime](../vision/video-question-answering-small-video-llms.md#moss-vl-realtime) — Video question answering (small video LLMs)
 - [MossFormer2 speech separation](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#mossformer2-speech-separation) — Target-speaker extraction and multi-speaker speech separation
 - [MOSTLY AI SDK](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#mostly-ai-sdk) — Synthetic tabular data generation (SDV, CTGAN)
@@ -695,9 +807,7 @@
 - [MoveNet (Lightning / Thunder)](../vision/keypoint-and-pose-estimation.md#movenet-lightning--thunder) — Keypoint and pose estimation
 - [MoveNet (Lightning and Thunder)](../long-tail-domains/exercise-pose-and-rep-counting.md#movenet-lightning-and-thunder) — Exercise pose and rep counting
 - [MoverScore](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#moverscore) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
-- [Mozilla DeepSpeech](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#mozilla-deepspeech) — Classic speech recognition (Kaldi-era)
 - [Mozilla DeepSpeech](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#mozilla-deepspeech) — OS built-in and SDK speech recognition
-- [Mozilla DeepSpeech / Coqui STT](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#mozilla-deepspeech--coqui-stt) — Tiny speech recognition (CPU/phone)
 - [Mozilla query-intent-detection (MobileBERT)](../documents-text/query-rewriting.md#mozilla-query-intent-detection-mobilebert) — Query rewriting
 - [Mozilla Readability.js](../documents-text/html-to-markdown-conversion.md#mozilla-readabilityjs) — HTML to Markdown conversion
 - [Mozilla smart-pii-redactor v1](../documents-text/pii-detection-and-scrubbing.md#mozilla-smart-pii-redactor-v1) — PII detection and scrubbing
@@ -715,15 +825,18 @@
 - [ms-marco-MiniLM-L6-v2 cross-encoder](../ecosystems-hubs-catalogs/hugging-face-hub.md#ms-marco-minilm-l6-v2-cross-encoder) — Hugging Face Hub
 - [ms-marco-TinyBERT-L2-v2](../retrieval-embeddings/rerankers.md#ms-marco-tinybert-l2-v2) — Rerankers
 - [ms-swift](../ecosystems-hubs-catalogs/modelscope.md#ms-swift) — ModelScope
+- [ms-swift (Scalable lightWeight Infrastructure for Fine-Tuning)](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#ms-swift-scalable-lightweight-infrastructure-for-fine-tuning) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [MS2DeepScore](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#ms2deepscore) — Spectroscopy and mass-spec machine learning
 - [MS2Query](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#ms2query) — Spectroscopy and mass-spec machine learning
 - [MSI-Net](../vision/saliency-prediction-and-smart-cropping.md#msi-net) — Saliency prediction and smart cropping
+- [Msty Studio](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#msty-studio) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [MT3](../long-tail-domains/guitar-tab-conversion-and-transcription.md#mt3) — Guitar tab conversion and transcription
 - [MT3 (Music Transformer 3)](../speech-audio/audio-to-midi-transcription.md#mt3-music-transformer-3) — Audio-to-MIDI transcription
 - [mT5 multilingual XL-Sum](../documents-text/summarization.md#mt5-multilingual-xl-sum) — Summarization
 - [mt5-base-romanian-diacritics](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#mt5-base-romanian-diacritics) — Transliteration, romanisation and diacritic restoration
 - [MTCNN (ipazc/mtcnn)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#mtcnn-ipazcmtcnn) — Face detection on microcontrollers
 - [MTEB (evaluation harness)](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#mteb-evaluation-harness) — Embedding fine-tuning and distillation toolkits
+- [mtr](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#mtr) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [mu-Matting (alphaMatte4K)](../vision/video-matting.md#mu-matting-alphamatte4k) — Video matting
 - [Muesli](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#muesli) — Desktop dictation apps
 - [MuJoCo](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#mujoco) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
@@ -743,6 +856,7 @@
 - [Multispecies whale model](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#multispecies-whale-model) — Underwater and marine passive acoustic monitoring
 - [MultiTalk](../generation-video-music-sound/speech-to-video-full-body-avatars.md#multitalk) — Speech-to-video full-body avatars
 - [Multitalker Parakeet Streaming 0.6B](../speech-audio/joint-transcription-diarization.md#multitalker-parakeet-streaming-06b) — Joint transcription + diarization
+- [Muon optimiser](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#muon-optimiser) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [MUPET (Mouse Ultrasonic Profile ExTractor)](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#mupet-mouse-ultrasonic-profile-extractor) — Laboratory ultrasonic vocalisation analysis
 - [MuQ (large-msd-iter)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#muq-large-msd-iter) — Music and audio embeddings / similarity
 - [MuQ and MuQ-MuLan](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#muq-and-muq-mulan) — Music tagging, key, mood and genre analysis
@@ -753,6 +867,8 @@
 - [MuseTalk 1.5](../generation-image-3d-animation/portrait-animation.md#musetalk-15) — Portrait animation
 - [MuseTalk 1.5](../generation-video-music-sound/lip-sync.md#musetalk-15) — Lip-sync
 - [MuseTalk 1.5](../generation-video-music-sound/talking-head-video.md#musetalk-15) — Talking-head video
+- [Music Flamingo (2601 release)](../speech-audio/audio-question-decision-models.md#music-flamingo-2601-release) — Audio question ("decision") models
+- [Music Flamingo (2601)](../speech-audio/audio-question-decision-models.md#music-flamingo-2601) — Audio question ("decision") models
 - [Music mixing style transfer (MixingStyleTransfer)](../speech-audio/automatic-mixing-and-mastering.md#music-mixing-style-transfer-mixingstyletransfer) — Automatic mixing and mastering
 - [Music-Source-Separation-Training (ZFTurbo)](../speech-audio/cinematic-dialogue-music-effects-separation.md#music-source-separation-training-zfturbo) — Cinematic dialogue / music / effects separation
 - [Music-Source-Separation-Training (ZFTurbo)](../speech-audio/music-stem-separation.md#music-source-separation-training-zfturbo) — Music stem separation
@@ -763,7 +879,6 @@
 - [musicnn](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#musicnn) — Music tagging, key, mood and genre analysis
 - [MUSIQ](../long-tail-domains/photo-quality-metrics.md#musiq) — Photo quality metrics
 - [MUSIQ](../vision/aesthetic-scoring-and-photo-culling.md#musiq) — Aesthetic scoring and photo culling
-- [MUSS](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#muss) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
 - [MUSS (Multilingual Unsupervised Sentence Simplification)](../documents-text/text-simplification-and-generation-from-tables.md#muss-multilingual-unsupervised-sentence-simplification) — Text simplification and generation-from-tables
 - [Mustang Project and Factur-X libraries (e-invoice XML)](../documents-text/receipt-and-invoice-extraction-to-json.md#mustang-project-and-factur-x-libraries-e-invoice-xml) — Receipt and invoice extraction to JSON
 - [Mustango](../generation-video-music-sound/instrumental-music-generation.md#mustango) — Instrumental music generation
@@ -787,5 +902,4 @@
 - [mxbai-rerank-base-v2](../tiny-tinyml-on-device/tiny-rerankers.md#mxbai-rerank-base-v2) — Tiny rerankers
 - [mxbai-rerank-v2 (base 0.5B / large 1.5B)](../retrieval-embeddings/rerankers.md#mxbai-rerank-v2-base-05b--large-15b) — Rerankers
 - [mxbai-rerank-xsmall-v1](../retrieval-embeddings/rerankers.md#mxbai-rerank-xsmall-v1) — Rerankers
-- [Mycroft Precise](../speech-audio/wake-word-detection.md#mycroft-precise) — Wake word detection
 - [Mycroft Precise](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#mycroft-precise) — Keyword spotting on microcontrollers

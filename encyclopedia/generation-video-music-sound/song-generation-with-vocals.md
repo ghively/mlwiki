@@ -21,18 +21,18 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 | [ACE-Step 1.5 (Turbo / SFT / Base + 5Hz LM)](#ace-step-15-turbo--sft--base--5hz-lm) | neural-model | 4 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT (HF tag and GitHub; the weights repo has no LICENSE file, which users have asked the authors to add) | active |
 | [ACE-Step 1.5 XL (Turbo / SFT / Base)](#ace-step-15-xl-turbo--sft--base) | neural-model | 8 GB | ≤16 GB | nvidia, amd, apple | MIT (HF tag) | active |
 | [acestep.cpp](#acestepcpp) | library | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
-| [DiffRhythm (v1 / 1.2)](#diffrhythm-v1--12) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
-| [DiffRhythm 2](#diffrhythm-2) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [DiffRhythm (v1 / 1.2)](#diffrhythm-v1--12) | neural-model | 2.7 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
+| [DiffRhythm 2](#diffrhythm-2) | neural-model | 5.5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [HeartMuLa-oss-3B (with HeartCodec)](#heartmula-oss-3b-with-heartcodec) | neural-model | 8 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [MiniMax-Music3](#minimax-music3) | neural-model | 10 GB | ≤16 GB | nvidia, apple | MiniMax licence (not an SPDX licence; reported to require written permission for commercial use above $20M revenue, read the LICENSE file) | active |
-| [MuLaCover](#mulacover) | neural-model | ? | ? | nvidia, apple | CC-BY-NC-4.0 (non-commercial) | active |
+| [MuLaCover](#mulacover) | neural-model | 10.5 GB | ≤16 GB | nvidia, apple | CC-BY-NC-4.0 (non-commercial) | active |
 | [Remiqora](#remiqora) | tool-app | 8 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
 | [Ruach Studio](#ruach-studio) | tool-app | 6 GB | ≤16 GB | nvidia, apple | AGPL-3.0 | active |
-| [SongBloom](#songbloom) | neural-model | ? | ? | nvidia | Apache-2.0 on the community mirror; the original may differ | maintained |
-| [SongGeneration v2 (LeVo, medium / large)](#songgeneration-v2-levo-medium--large) | neural-model | ? | ? | nvidia, apple | Not stated on the community mirrors (HF shows 'unknown'); check the official Tencent repo before use | maintained |
+| [SongBloom](#songbloom) | neural-model | 10.2 GB | ≤16 GB | nvidia | Apache-2.0 on the community mirror; the original may differ | maintained |
+| [SongGeneration v2 (LeVo, medium / large)](#songgeneration-v2-levo-medium--large) | neural-model | 15.5 GB | ≤16 GB | nvidia, apple | Not stated on the community mirrors (HF shows 'unknown'); check the official Tencent repo before use | maintained |
 | [YuE2 community fine-tunes (OpenBeats-1, Ruach Studio merges, genre LoRAs)](#yue2-community-fine-tunes-openbeats-1-ruach-studio-merges-genre-loras) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | CC-BY-NC-4.0 (inherited from YuE2) | active |
 | [YuE2-3B](#yue2-3b) | neural-model | 4 GB | ≤16 GB | nvidia, amd, apple, cpu | CC-BY-NC-4.0 (non-commercial) | active |
-| [ACE-Step v1 (3.5B)](#ace-step-v1-35b) | neural-model | ? | ? | nvidia | Apache-2.0 | superseded |
+| [ACE-Step v1 (3.5B)](#ace-step-v1-35b) | neural-model | 9.9 GB | ≤16 GB | nvidia | Apache-2.0 | superseded |
 | [JAM-0.5](#jam-05) | neural-model | 8 GB | ≤16 GB | nvidia | Non-commercial, academic and entertainment use only (Jamify licence) | stale |
 | [YuE (v1, 7B)](#yue-v1-7b) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 per the GitHub repo; v1 code and licence are preserved on the YuE-v1 branch | superseded |
 
@@ -47,7 +47,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 - **Weak at:** Skips or slurs lyric lines and syllables, especially on long or syllable-heavy lyrics; the 4B planner in Simple mode can ignore the requested style; 'Enhance caption' is called unhelpful; first-named instrument tends to take over the lead.
 - **What people say:** Users report dropped words and sections (the maintainers advise the Turbo/SFT model, an LM planner and tighter prompting) and one user found the musicality well below commercial tools. Others run it happily on 8 GB cards via the C++ port.
 - **Links:** [Hugging Face](https://huggingface.co/ACE-Music/Ace-Step1.5) · [Repo](https://github.com/ACE-Step/ACE-Step-1.5) · [Paper](https://arxiv.org/abs/2602.00744)
-- **Family** (as declared on Hugging Face): others here built on it: [acestep.cpp](../generation-video-music-sound/song-generation-with-vocals.md#acestepcpp), [audio.cpp GGUF packages](../ecosystems-hubs-catalogs/hugging-face-hub.md#audiocpp-gguf-packages)
+- **Family** (as declared on Hugging Face): others here built on it: [acestep.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#acestepcpp), [audio.cpp GGUF packages](../ecosystems-hubs-catalogs/hugging-face-hub.md#audiocpp-gguf-packages)
 - **Discussion:** [1](https://github.com/ACE-Music/ACE-Step-1.5/issues/391) · [2](https://github.com/ACE-Music/ACE-Step-1.5/issues/424) · [3](https://huggingface.co/ACE-Music/Ace-Step1.5/discussions/26) · [4](https://huggingface.co/ACE-Music/Ace-Step1.5/discussions/27) · [5](https://news.ycombinator.com/item?id=46948483)
 - **Popularity:** 15,425 GitHub stars · 997 Hugging Face likes · 107,439 recent downloads · licence on record: mit
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47051106) · [2](https://news.ycombinator.com/item?id=50641138)
@@ -81,7 +81,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 
 ### DiffRhythm (v1 / 1.2)
 
-**neural-model** · by ASLP-lab (Northwestern Polytechnical University) · about 1B-class (base checkpoint 2.2 GB) params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-03 · maintained
+**neural-model** · by ASLP-lab (Northwestern Polytechnical University) · about 1B-class (base checkpoint 2.2 GB) params · needs about 2.7 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-03 · maintained
 
 - **What it does:** First open latent-diffusion model to write full-length songs with vocals; v1.2 refreshed the weights in 2025-09.
 - **Good at:** Very fast full-length generation; permissive licence.
@@ -94,7 +94,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 
 ### DiffRhythm 2
 
-**neural-model** · by ASLP-lab (Northwestern Polytechnical University) · 1.1B params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-10 · maintained
+**neural-model** · by ASLP-lab (Northwestern Polytechnical University) · 1.1B params · needs about 5.5 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-10 · maintained
 
 - **What it does:** Semi-autoregressive block flow-matching song generator with strong lyric alignment and long-form structure.
 - **Good at:** Permissive licence; efficient full-length songs; ONNX conversion exists.
@@ -134,7 +134,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 
 ### MuLaCover
 
-**neural-model** · by MuLa Labs · 4.4B params · memory need unknown · runs on nvidia, apple · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-09 · active
+**neural-model** · by MuLa Labs · 4.4B params · needs about 10.5 GB of memory (estimate) · runs on nvidia, apple · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-09 · active
 
 - **What it does:** Cover and remix generator: takes reference music plus lyrics and a structured style prompt, or melody/chord MIDI, and renders a new version.
 - **Good at:** Cover and remix of an existing track; also generates from MIDI.
@@ -173,7 +173,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 
 ### SongBloom
 
-**neural-model** · by Cypress Yang et al. (community research release) · about 2B (150 s checkpoint 7.8 GB fp32) params · memory need unknown · runs on nvidia · licence: Apache-2.0 on the community mirror; the original may differ · released 2025-06 · maintained
+**neural-model** · by Cypress Yang et al. (community research release) · about 2B (150 s checkpoint 7.8 GB fp32) params · needs about 10.2 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 on the community mirror; the original may differ · released 2025-06 · maintained
 
 - **What it does:** Interleaved autoregressive sketching and diffusion refinement for coherent full-length songs up to 150 seconds, with a DPO-tuned checkpoint.
 - **Good at:** Coherent long songs; DPO variant available.
@@ -185,7 +185,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 
 ### SongGeneration v2 (LeVo, medium / large)
 
-**neural-model** · by Tencent AI Lab · about 5B (large) params · memory need unknown · runs on nvidia, apple · licence: Not stated on the community mirrors (HF shows 'unknown'); check the official Tencent repo before use · released 2026-02 · maintained
+**neural-model** · by Tencent AI Lab · about 5B (large) params · needs about 15.5 GB of memory (estimate) · runs on nvidia, apple · licence: Not stated on the community mirrors (HF shows 'unknown'); check the official Tencent repo before use · released 2026-02 · maintained
 
 - **What it does:** Language-model-plus-diffusion song generator with separate vocal and accompaniment tracks, released in base, large and v2 medium/large sizes.
 - **Good at:** Two-track vocals plus backing; Q6/Q8 GGUF and 4/8-bit MLX conversions exist.
@@ -222,7 +222,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 
 ### ACE-Step v1 (3.5B)
 
-**neural-model** · by ACE-Step team (ACE Studio) · 3.5B params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-04 · superseded
+**neural-model** · by ACE-Step team (ACE Studio) · 3.5B params · needs about 9.9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-04 · superseded
 
 - **What it does:** First ACE-Step release: diffusion transformer with a music autoencoder, text-to-music with lyrics.
 - **Good at:** Still has Chinese-rap and other community LoRAs.

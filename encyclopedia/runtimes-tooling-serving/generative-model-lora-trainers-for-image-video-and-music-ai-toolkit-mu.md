@@ -68,6 +68,8 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **Good at:** Character and style LoRAs for FLUX on a consumer card.
 - **Weak at:** Nvidia only; 24 GB is near the floor.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/ostris/ai-toolkit) · [Home](https://replicate.com/ostris/flux-dev-lora-trainer/readme)
+- **Popularity:** 12,762 GitHub stars · licence on record: MIT
 
 ### DiffSynth-Studio
 
@@ -125,6 +127,8 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **Good at:** Video LoRA training on a 24 GB GPU.
 - **Weak at:** Slow; needs lots of system RAM.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/kohya-ss/musubi-tuner/releases) · [Home](https://civitai.com/articles/17740)
+- **Popularity:** 2,154 GitHub stars
 
 ### OneTrainer
 
@@ -133,9 +137,10 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **What it does:** GUI and CLI trainer for full fine-tune, LoRA and embeddings on Flux, Qwen Image, Z-Image, Chroma, SD 1.5 to 3.5, SDXL, PixArt, Sana and HunyuanVideo.
 - **Good at:** A single desktop app covering many image models.
 - **Weak at:** The README gives no VRAM figures; AGPL licence matters if you build services on it.
+- **What people say:** One commenter says it used to be the industry standard for a solid local LoRA trainer, though many people now use CivitAI's online training tools. Another calls it an easy option.
 - **Links:** [Repo](https://github.com/Nerogar/OneTrainer)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48358079) · [2](https://news.ycombinator.com/item?id=44137806)
 - **Popularity:** 3,281 GitHub stars · licence on record: AGPL-3.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48358079) · [2](https://news.ycombinator.com/item?id=44137806)
 
 ### sd-scripts
 
@@ -156,9 +161,11 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **What it does:** Fine-tuning kit for image, video and audio diffusion models (LTX Video, Wan, Hunyuan Video, Sana Video, ACE-Step, Flux, Qwen Image and about 40 more) with a web UI, LoRA, LyCORIS and DeepSpeed or FSDP2.
 - **Good at:** States VRAM tiers: under 2B models need 12 GB+, 2B to 8B LoRA 16 GB+, 12B+ LoRA 24 GB+; also verified on AMD 7900 XTX and Apple M3 Max.
 - **Weak at:** Several supported models carry non-commercial or conditional licences.
+- **What people say:** Setup reports are mixed. One says it depends on DeepSpeed, which does not work on Windows, so another toolkit is the better choice there. Another found it easy enough to train a LoRA without learning the underlying Python libraries.
 - **Links:** [Repo](https://github.com/bghira/SimpleTuner)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44130971) · [2](https://news.ycombinator.com/item?id=44129221)
 - **Popularity:** 2,965 GitHub stars · licence on record: AGPL-3.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44129221) · [2](https://news.ycombinator.com/item?id=44130971) · [3](https://github.com/bghira/SimpleTuner/issues/656) · [4](https://github.com/bghira/SimpleTuner/issues/1776)
+- **Discussions that name it:** [1](https://github.com/bghira/SimpleTuner/issues/656) · [2](https://github.com/bghira/SimpleTuner/issues/1776)
 
 ### stable-audio-tools
 

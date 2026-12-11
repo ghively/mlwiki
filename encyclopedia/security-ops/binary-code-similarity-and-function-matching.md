@@ -1,6 +1,6 @@
 # Binary code similarity and function matching
 
-*Family: [Security & ops](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Security & ops](README.md) · 12 entries · maturity: moving-fast · researched 2026-12-02*
 
 Compares compiled functions or whole binaries across compilers, optimisation levels or architectures to find the same or related code, either with learned embeddings or with classical graph matching.
 
@@ -30,7 +30,6 @@ No pretrained, maintained, cross-architecture function-embedding model with perm
 | [HermesSim](#hermessim) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | not declared in repo metadata | stale |
 | [PalmTree](#palmtree) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [SAFE (Self-Attentive Function Embeddings)](#safe-self-attentive-function-embeddings) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | none declared | stale |
-| [Trex](#trex) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 
 ## Entries
 
@@ -128,8 +127,9 @@ No pretrained, maintained, cross-architecture function-embedding model with perm
 - **What it does:** Generative language model for assembly with hierarchical attention and contrastive training across optimisation levels; used for decompilation and for binary similarity.
 - **Good at:** Handling optimised assembly where plain code LLMs struggle; one model for generation and understanding.
 - **Weak at:** Research artifact with limited tooling; Hub downloads are in the low hundreds.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether the model takes assembly code as input and returns embeddings; a reply explains that the base model outputs per-token embeddings, while the causal-LM class auto-completes the input assembly.
 - **Links:** [Hugging Face](https://huggingface.co/lt-asset/nova-1.3b) · [Repo](https://github.com/lt-asset/nova)
+- **Discussion:** [1](https://huggingface.co/lt-asset/nova-1.3b/discussions/1)
 - **Popularity:** 4 GitHub stars · 6 Hugging Face likes · 94 recent downloads · licence on record: bsd-3-clause-clear
 
 ### asm2vec (unofficial implementations)
@@ -175,17 +175,6 @@ No pretrained, maintained, cross-architecture function-embedding model with perm
 - **Links:** [Repo](https://github.com/gadiluna/SAFE)
 - **Popularity:** 177 GitHub stars
 - **Discussions that name it:** [1](https://github.com/gadiluna/SAFE/issues/2)
-
-### Trex
-
-**neural-model** · by CUMLSec (Columbia and collaborators) · transformer (size not stated) params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2020-12 · stale
-
-- **What it does:** Transfer-learning transformer over micro-traces of assembly functions for cross-architecture and cross-optimisation similarity.
-- **Good at:** Uses execution-like micro-traces, which helps across architectures.
-- **Weak at:** Last push October 2024; research code with heavy preprocessing.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/CUMLSec/trex)
-- **Popularity:** 107 GitHub stars · licence on record: MIT
 
 ## Where to watch
 

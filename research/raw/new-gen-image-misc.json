@@ -128,7 +128,7 @@
      "org": "Boyuan Jiang et al. (commercial route via Tencent Cloud)",
      "kind": "neural-model",
      "params": "DiT-based (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 10.5,
      "runs_on": [
       "nvidia"
      ],
@@ -182,7 +182,7 @@
      "org": "Zheng Chong et al., supported by LavieAI",
      "kind": "neural-model",
      "params": "SD1.5 inpainting based (exact total not stated)",
-     "footprint_gb": null,
+     "footprint_gb": 2.0,
      "runs_on": [
       "nvidia"
      ],
@@ -205,7 +205,7 @@
      "org": "TML Lab authors (tmllab)",
      "kind": "neural-model",
      "params": "n/a (not stated in the abstract or card)",
-     "footprint_gb": null,
+     "footprint_gb": 4.5,
      "runs_on": [
       "phone"
      ],
@@ -432,29 +432,6 @@
      "links": {
       "repo": "https://github.com/tensorflow/magenta/tree/main/magenta/models/arbitrary_image_stylization",
       "paper": "https://arxiv.org/abs/1705.06830"
-     },
-     "community_links": []
-    },
-    {
-     "name": "StyTR-2",
-     "org": "CASIA and collaborators (Yingying Deng et al.)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": null,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "not stated on the repository page",
-     "released": "2022",
-     "status": "stale",
-     "does": "CVPR 2022 transformer style transfer with separate content and style encoders and a transformer decoder, aimed at keeping content structure and avoiding the content leak seen in CNN methods.",
-     "good_at": "Better content preservation than AdaIN-style methods in the authors' comparisons.",
-     "weak_at": "Weights hosted on Google Drive, pinned to Python 3.6 and PyTorch 1.4, no stated licence, 21 open issues.",
-     "people_say": "Used as a comparison baseline in later papers; the repo has 444 stars and no recent changes visible.",
-     "links": {
-      "repo": "https://github.com/diyiiyiii/StyTR-2",
-      "paper": "https://arxiv.org/abs/2105.14576"
      },
      "community_links": []
     },
@@ -805,7 +782,7 @@
      "org": "community authors (Junjun2333 / PlantPotatoOnMoon)",
      "kind": "neural-model",
      "params": "8B (Qwen3-VL-8B with a capability encoder and FiLM head)",
-     "footprint_gb": null,
+     "footprint_gb": 21.1,
      "runs_on": [
       "nvidia"
      ],

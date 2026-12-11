@@ -250,12 +250,15 @@
      "does": "Autoregressive pyramidal flow-matching video model that generates up to about 10 seconds with image-to-video.",
      "good_at": "Efficient training and long clips for its size.",
      "weak_at": "Older, lower fidelity than Wan.",
-     "people_say": "Little current discussion read.",
+     "people_say": "One commenter, frustrated by the lack of open video diffusion transformers that run locally, calls Pyramid Flow one of a few options worth trying, alongside Mochi 1 and LTX Video.",
      "links": {
       "hf": "https://huggingface.co/rain1011/pyramid-flow-miniflux",
       "paper": "https://arxiv.org/abs/2410.05954"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42253334"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Stable Video Diffusion (img2vid-xt)",
@@ -515,7 +518,7 @@
      "org": "MuLa Labs",
      "kind": "neural-model",
      "params": "4.4B",
-     "footprint_gb": null,
+     "footprint_gb": 10.5,
      "runs_on": [
       "nvidia",
       "apple"
@@ -538,7 +541,7 @@
      "org": "Tencent AI Lab",
      "kind": "neural-model",
      "params": "about 5B (large)",
-     "footprint_gb": null,
+     "footprint_gb": 15.5,
      "runs_on": [
       "nvidia",
       "apple"
@@ -560,7 +563,7 @@
      "org": "ASLP-lab (Northwestern Polytechnical University)",
      "kind": "neural-model",
      "params": "1.1B",
-     "footprint_gb": null,
+     "footprint_gb": 5.5,
      "runs_on": [
       "nvidia"
      ],
@@ -584,7 +587,7 @@
      "org": "ASLP-lab (Northwestern Polytechnical University)",
      "kind": "neural-model",
      "params": "about 1B-class (base checkpoint 2.2 GB)",
-     "footprint_gb": null,
+     "footprint_gb": 2.7,
      "runs_on": [
       "nvidia"
      ],
@@ -609,7 +612,7 @@
      "org": "Cypress Yang et al. (community research release)",
      "kind": "neural-model",
      "params": "about 2B (150 s checkpoint 7.8 GB fp32)",
-     "footprint_gb": null,
+     "footprint_gb": 10.2,
      "runs_on": [
       "nvidia"
      ],
@@ -679,7 +682,7 @@
      "org": "ACE-Step team (ACE Studio)",
      "kind": "neural-model",
      "params": "3.5B",
-     "footprint_gb": null,
+     "footprint_gb": 9.9,
      "runs_on": [
       "nvidia"
      ],
@@ -981,7 +984,7 @@
      "org": "declare-lab",
      "kind": "neural-model",
      "params": "unknown (about 12 GB of files)",
-     "footprint_gb": null,
+     "footprint_gb": 14.9,
      "runs_on": [
       "nvidia"
      ],
@@ -2126,7 +2129,7 @@
      "org": "Alibaba Tongyi / FunAudioLLM",
      "kind": "neural-model",
      "params": "about 1.3B (2.7 GB checkpoint)",
-     "footprint_gb": null,
+     "footprint_gb": 7.4,
      "runs_on": [
       "nvidia"
      ],
@@ -2148,7 +2151,7 @@
      "org": "Xiaomi MiLM Plus",
      "kind": "neural-model",
      "params": "about 2.8B (11 GB fp32 checkpoint)",
-     "footprint_gb": null,
+     "footprint_gb": 19.9,
      "runs_on": [
       "nvidia"
      ],
@@ -2465,7 +2468,7 @@
      "org": "Metacreation Lab (Simon Fraser University)",
      "kind": "neural-model",
      "params": "unknown (about 1.9 GB of files)",
-     "footprint_gb": null,
+     "footprint_gb": 2.2,
      "runs_on": [
       "nvidia",
       "cpu"

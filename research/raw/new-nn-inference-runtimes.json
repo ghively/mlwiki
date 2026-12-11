@@ -1,0 +1,541 @@
+{
+ "chunk": "new-nn-inference-runtimes",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Runs an already-trained network on a given device by loading a model file and executing it through optimised kernels or compiled code.",
+   "uses": [
+    "Serving one exported ONNX model on an NVIDIA workstation with the TensorRT or CUDA execution provider.",
+    "Running an image classifier on an Intel laptop NPU through OpenVINO.",
+    "Shipping a small vision model inside a phone app with ncnn or MNN.",
+    "Compiling a model for a microcontroller or a WebGPU browser target with Apache TVM.",
+    "Running an ONNX model fully client-side in a web page with onnxruntime-web."
+   ],
+   "maturity": "mature",
+   "state_of_play": "ONNX is the common exchange format, and ONNX Runtime is the most widely used general runtime because it hands work to vendor execution providers. On NVIDIA hardware TensorRT is the usual high-performance choice, and on Intel hardware OpenVINO plays the same role. Compilers such as Apache TVM and IREE target more hardware, including microcontrollers and browsers, but need more setup. Mobile-first runtimes (ncnn, MNN, LiteRT) are small and dependency-light, while Windows ML and DirectML cover Windows GPUs and NPUs. The large language model runtimes are a separate category in this catalog.",
+   "gap": "Operator coverage still lags for newly released architectures, so exports often need custom ops or fall back to CPU. Engine files are tied to the hardware and runtime version they were built with. The strongest vendor runtimes (TensorRT, OpenVINO's Intel build) carry proprietary or EULA terms, and the open source parts do not always cover the full path.",
+   "watch": [
+    "https://github.com/microsoft/onnxruntime/releases",
+    "https://github.com/openvinotoolkit/openvino/releases",
+    "https://onnxruntime.ai/docs/",
+    "https://tvm.apache.org/docs/",
+    "https://iree.dev/",
+    "https://tvm.apache.org/"
+   ],
+   "entries": [
+    {
+     "name": "ONNX Runtime",
+     "org": "Microsoft (community contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2018-09",
+     "status": "active",
+     "does": "Cross-platform engine that runs ONNX graphs and hands supported subgraphs to hardware-specific execution providers (CUDA, TensorRT, DirectML, OpenVINO, QNN, CoreML and others).",
+     "good_at": "Broad hardware coverage behind one API; the same model file can run on CPU, NVIDIA, AMD, Apple and NPUs by changing the provider list.",
+     "weak_at": "Speed depends on the provider and on which operators fall back to CPU; the provider set differs by platform and version.",
+     "people_say": "Several commenters in 2026 noted that Microsoft's ONNX Runtime GitHub repositories went offline for a while and asked whether the project was dead. One commenter reports rebuilding an object tracker on ONNX Runtime so it runs locally without cloud APIs.",
+     "links": {
+      "home": "https://onnxruntime.ai",
+      "repo": "https://github.com/microsoft/onnxruntime",
+      "docs": "https://onnxruntime.ai/docs/",
+      "pypi": "https://pypi.org/pypi/onnxruntime/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50800409",
+      "https://news.ycombinator.com/item?id=50782446",
+      "https://news.ycombinator.com/item?id=50700847",
+      "https://news.ycombinator.com/item?id=50660658"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "ONNX Runtime Web (onnxruntime-web)",
+     "org": "Microsoft (community contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "browser",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "JavaScript and WebAssembly build of ONNX Runtime that runs ONNX models in the browser, with a WebGPU or WebAssembly backend.",
+     "good_at": "Runs models fully client-side in a web page with no server, using the same ONNX files as the desktop runtime.",
+     "weak_at": "Browser memory limits and backend support vary; large models are constrained by what the browser allows.",
+     "people_say": "Commenters use ONNX Runtime Web to run small CNNs and pose models in the browser or a Chrome extension. One reports the WebAssembly runtime adds a few megabytes before the first inference and that a Chrome extension needed a CSP change to run wasm. Another reports noticeable latency and uneven WebGPU and WebAssembly support across browsers.",
+     "links": {
+      "home": "https://onnxruntime.ai/docs/tutorials/web/",
+      "npm": "https://registry.npmjs.org/onnxruntime-web"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48966097",
+      "https://news.ycombinator.com/item?id=48097478",
+      "https://news.ycombinator.com/item?id=47961598"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "OpenVINO",
+     "org": "Intel (open-source project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-03",
+     "status": "active",
+     "does": "Intel's open-source inference toolkit that converts and optimises models for Intel CPUs and NPUs, with a plugin system for other devices.",
+     "good_at": "Strong on Intel CPUs and NPUs; ships model conversion and weight-compression tools (NNCF) and an ONNX Runtime execution provider.",
+     "weak_at": "Best fit is Intel hardware; the Intel-distributed build uses a separate EULA from the Apache-2.0 open-source build.",
+     "people_say": "One commenter reports that a llama.cpp server on a mixed NVIDIA setup pulled in the integrated GPU through OpenVINO, which slowed generation sharply, and says mixing OpenVINO and CUDA seems wrong. Another reports embedding a large archive on an Intel laptop's integrated GPU through OpenVINO.",
+     "links": {
+      "home": "https://docs.openvino.ai/2025/index.html",
+      "repo": "https://github.com/openvinotoolkit/openvino",
+      "pypi": "https://pypi.org/pypi/openvino/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50607121",
+      "https://news.ycombinator.com/item?id=50290768"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "NVIDIA TensorRT",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "proprietary (NVIDIA SDK licence, free download)",
+     "released": "unknown",
+     "status": "active",
+     "does": "NVIDIA's inference optimiser and runtime that builds fused, precision-tuned engines for a specific NVIDIA GPU and TensorRT version.",
+     "good_at": "Typically the highest-throughput option on NVIDIA GPUs for supported models; supports FP16, INT8 and FP8 precision paths.",
+     "weak_at": "Engines are tied to a GPU and TensorRT version, and the core SDK is not open source; the open-source parts are plugins and samples.",
+     "people_say": "One commenter quotes a company's description of its TensorRT-LLM serving stack as very fast on H100 GPUs.",
+     "links": {
+      "home": "https://developer.nvidia.com/tensorrt",
+      "licence_page": "https://docs.nvidia.com/deeplearning/tensorrt/sla/index.html",
+      "pypi": "https://pypi.org/pypi/tensorrt-cu12/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41461374"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Apache TVM",
+     "org": "Apache Software Foundation (originated at the University of Washington)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone",
+      "browser",
+      "mcu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Compiler stack that lowers models from many frameworks to tuned machine code for CPUs, GPUs, WebGPU and microcontrollers.",
+     "good_at": "Compiles one model to many targets, including microcontrollers through microTVM and browsers through WebGPU.",
+     "weak_at": "Tuning takes time per target, and setup is heavier than a pre-built runtime.",
+     "people_say": "Commenters describe TVM as a compiler stack that takes a framework's computation graph and generates kernels specialised to tensor shapes, which they say can beat generic PyTorch kernels. One notes that shape specialisation has long been an easy source of speedups.",
+     "links": {
+      "home": "https://tvm.apache.org/",
+      "docs": "https://tvm.apache.org/docs/",
+      "repo": "https://github.com/apache/tvm"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44145235",
+      "https://news.ycombinator.com/item?id=44151956"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "IREE",
+     "org": "community (LF AI & Data Foundation sandbox project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0 WITH LLVM-exception",
+     "released": "unknown",
+     "status": "active",
+     "does": "MLIR-based compiler and runtime that lowers ML programs to many backends and ships a small runtime for embedded and web targets.",
+     "good_at": "Portable compilation through MLIR with a small runtime footprint, useful for embedded and edge deployments.",
+     "weak_at": "Less turnkey than ONNX Runtime; model coverage depends on the MLIR import path.",
+     "people_say": "One commenter reports building a Lean 4 framework that compiles to StableHLO MLIR and runs on GPU through IREE.",
+     "links": {
+      "home": "https://iree.dev/",
+      "guides": "https://iree.dev/guides/",
+      "repo": "https://github.com/iree-org/iree",
+      "pypi": "https://pypi.org/pypi/iree-base-compiler/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48088624"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "ncnn",
+     "org": "Tencent",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2021-05",
+     "status": "active",
+     "does": "Inference framework written in C++ with no third-party dependencies, aimed at mobile and embedded CPUs and Vulkan GPUs.",
+     "good_at": "Small, dependency-free library for phones and embedded boards, with a model converter from common frameworks.",
+     "weak_at": "Fewer server-GPU backends than ONNX Runtime or TensorRT.",
+     "people_say": "One 2019 commenter suggests running object detection with ncnn on a Raspberry Pi, expecting slow frame rates without a GPU and much faster speeds on a Jetson Nano.",
+     "links": {
+      "home": "https://ncnn.readthedocs.io/",
+      "repo": "https://github.com/Tencent/ncnn",
+      "pypi": "https://pypi.org/pypi/ncnn/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=19532243"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "MNN",
+     "org": "Alibaba",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2020-05",
+     "status": "active",
+     "does": "Lightweight inference engine from Alibaba that runs on mobile, desktop and embedded targets through backend-specific kernels.",
+     "good_at": "Mobile and desktop deployment with a Python package and an LLM-oriented sub-project (MNN-LLM).",
+     "weak_at": "Documentation is split across sites and is mainly in Chinese and English; fewer third-party tutorials than ONNX Runtime.",
+     "people_say": "One developer reports shipping an offline document-chat app on Android that runs a local LLM and embeddings through MNN on the phone's CPU.",
+     "links": {
+      "home": "https://mnn-docs.readthedocs.io/",
+      "site": "https://www.mnn.zone/",
+      "pypi": "https://pypi.org/pypi/mnn/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47016560"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "LiteRT (formerly TensorFlow Lite)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "phone",
+      "cpu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Google's on-device runtime for TensorFlow Lite-format and converted models, with delegates for GPU and NPU hardware.",
+     "good_at": "Standard path to run models on Android and embedded devices with NPU delegates.",
+     "weak_at": "Conversion from other frameworks adds steps; the LLM-specific path is a separate runtime.",
+     "people_say": "Users ask how to convert and quantise custom YOLOX models to TFLite, and one reports that the ai-edge-torch tooling needed for this is only available on Linux, which blocks Windows users. Another asks how to call TFLite model signatures such as serving_default through InterpreterApi from Google Play Services, which exposes only run methods.",
+     "links": {
+      "home": "https://ai.google.dev/edge/litert",
+      "pypi": "https://pypi.org/pypi/ai-edge-litert/json"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/79710042",
+      "https://stackoverflow.com/questions/79914968"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Core ML Tools",
+     "org": "Apple",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017-06",
+     "status": "active",
+     "does": "Python converter that turns PyTorch, TensorFlow and ONNX models into Core ML packages that run on Apple devices.",
+     "good_at": "Produces Apple-native models that use the Neural Engine and GPU through the system runtime.",
+     "weak_at": "Converts only; the runtime is Apple's and only runs on Apple platforms.",
+     "people_say": "Commenters describe coremltools as the usual route for converting PyTorch models to Apple formats, and one says people go to great lengths to convert models rather than rewrite them. Others find the overlap between Core ML, Core AI and MLX confusing and say Apple's documentation does not explain their differences. One notes coreai-opt is the successor to coremltools for optimisation.",
+     "links": {
+      "home": "https://apple.github.io/coremltools/",
+      "repo": "https://github.com/apple/coremltools",
+      "pypi": "https://pypi.org/pypi/coremltools/json"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45215061",
+      "https://news.ycombinator.com/item?id=46726698",
+      "https://news.ycombinator.com/item?id=48452712",
+      "https://news.ycombinator.com/item?id=48459443"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Hugging Face Optimum",
+     "org": "Hugging Face",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2021-09",
+     "status": "active",
+     "does": "Extension of Transformers that exports and optimises models for ONNX Runtime, OpenVINO, TensorRT and other backends.",
+     "good_at": "Exports Hub models to ONNX and applies graph optimisation or quantisation for a chosen backend.",
+     "weak_at": "Each backend has its own export path and coverage limits; it is a wrapper rather than a runtime.",
+     "people_say": "One thread reports a CSV parsing error, with pyarrow failing to read a value as int64, when running an Optimum Graphcore text-classification example on a local dataset.",
+     "links": {
+      "home": "https://huggingface.co/docs/optimum/index",
+      "repo": "https://github.com/huggingface/optimum",
+      "pypi": "https://pypi.org/pypi/optimum/json"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/73292528"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "torch.compile and AOTInductor",
+     "org": "PyTorch (Meta)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023-03",
+     "status": "active",
+     "does": "PyTorch's graph compiler (Dynamo and Inductor) that generates fused kernels, plus AOTInductor, which packages a compiled model for deployment without Python.",
+     "good_at": "Speeds up PyTorch models in place and can export a compiled artifact for a C++ server.",
+     "weak_at": "Compile time is significant; dynamic shapes and some custom ops can fall back to eager mode.",
+     "people_say": "",
+     "links": {
+      "home": "https://pytorch.org/docs/stable/torch.compiler.html",
+      "aoti": "https://docs.pytorch.org/docs/stable/torch.compiler_aot_inductor.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Paddle Inference",
+     "org": "Baidu (PaddlePaddle project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-09",
+     "status": "active",
+     "does": "C++ and Python inference library for PaddlePaddle models with TensorRT and MKL-DNN integration.",
+     "good_at": "Deploys PaddlePaddle models on servers and workstations with optional TensorRT acceleration.",
+     "weak_at": "Mainly useful for PaddlePaddle-format models; documentation is largely in Chinese and English.",
+     "people_say": "",
+     "links": {
+      "home": "https://paddle-inference.readthedocs.io/",
+      "site": "https://www.paddlepaddle.org.cn/",
+      "pypi": "https://pypi.org/pypi/paddlepaddle/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Windows ML (ONNX Runtime on Windows)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu",
+      "npu"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Windows-supplied runtime built on ONNX Runtime that downloads vendor execution providers for CPUs, GPUs and NPUs.",
+     "good_at": "Lets a Windows app target NVIDIA, AMD, Intel and Qualcomm hardware through one ONNX API without bundling providers.",
+     "weak_at": "Windows only; hardware-optimised providers need recent Windows 11 builds.",
+     "people_say": "One commenter complains that Windows ML's C++ and Python tooling is better than its C# support. Another describes it as vendor-neutral inference across CPUs, NPUs and GPUs.",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview",
+      "providers": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/supported-execution-providers"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50639480",
+      "https://news.ycombinator.com/item?id=50027716"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "DirectML",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu",
+      "npu"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "DirectX 12 machine learning API that runs ONNX Runtime's DirectML execution provider on any DirectX 12 GPU.",
+     "good_at": "Vendor-neutral GPU inference on Windows without CUDA.",
+     "weak_at": "In sustained engineering; new feature work has moved to Windows ML.",
+     "people_say": "Commenters describe DirectML as raw and hard to rely on. One game developer calls ONNX and DirectML promising but immature, and another reports that hardware vendors and Microsoft blamed each other over bugs. One says DirectML is now retired, and another says Microsoft's internal LLM team is a heavy user.",
+     "links": {
+      "home": "https://learn.microsoft.com/en-us/windows/ai/directml/dml-intro",
+      "runtime_notes": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47572169",
+      "https://news.ycombinator.com/item?id=46563047",
+      "https://news.ycombinator.com/item?id=45407466",
+      "https://news.ycombinator.com/item?id=44854436"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "OpenCV DNN module",
+     "org": "OpenCV",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-05",
+     "status": "active",
+     "does": "Inference module inside OpenCV that loads ONNX, Caffe, TensorFlow and Darknet models for vision tasks.",
+     "good_at": "Adds neural inference to an existing OpenCV pipeline with no extra runtime dependency.",
+     "weak_at": "Fewer model operators and slower than dedicated runtimes for large networks.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/pypi/opencv-python/json",
+      "repo": "https://github.com/opencv/opencv-python"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Burn",
+     "org": "tracel-ai (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "browser"
+     ],
+     "licence": "MIT OR Apache-2.0",
+     "released": "2022-07",
+     "status": "active",
+     "does": "Rust deep learning framework with a tensor library, training and inference, and GPU backends through CubeCL.",
+     "good_at": "Rust-native training and inference with ONNX import through burn-onnx.",
+     "weak_at": "Younger ecosystem; the API still changes between releases.",
+     "people_say": "",
+     "links": {
+      "home": "https://burn.dev/",
+      "repo": "https://github.com/tracel-ai/burn",
+      "docs": "https://docs.rs/crate/burn/latest"
+     },
+     "community_links": []
+    },
+    {
+     "name": "tract",
+     "org": "Sonos (open-source)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT OR Apache-2.0",
+     "released": "2018-11",
+     "status": "active",
+     "does": "Rust neural network inference engine for ONNX and TensorFlow models with a small, dependency-light core.",
+     "good_at": "Embedding inference in Rust or Python applications on CPUs and small devices.",
+     "weak_at": "TensorFlow 2 is not supported directly; models are converted to ONNX first.",
+     "people_say": "One 2019 commenter, from a company that uses Rust, points to an optimized neural network library it open-sourced, which is written in Rust.",
+     "links": {
+      "home": "https://docs.rs/tract/latest/tract/",
+      "repo": "https://github.com/sonos/tract"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=19911149"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

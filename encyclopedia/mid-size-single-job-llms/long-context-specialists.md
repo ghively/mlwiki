@@ -54,8 +54,9 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** A text model for maths, code and reasoning, designed to stay efficient over long inputs (up to about 64K tokens). It mixes Mamba-2 state-space layers, sparse mixture-of-experts layers and attention.
 - **Good at:** Efficient handling of long contexts, with speed advantages that grow as the input gets longer. Its tokenizer suits morphologically rich Indian and other Global South languages.
 - **Weak at:** The reinforcement learning phase is not yet done. Native vLLM support is still in progress, so it needs a patch to run there. Quantized it still needs a fair amount of memory for its size.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for a GGUF build for Ollama or LM Studio and for API access, and the authors say both are coming. One thread asks for independent benchmarking, and the authors say they will add it.
 - **Links:** [Hugging Face](https://huggingface.co/soketlabs/EKA-1)
+- **Discussion:** [1](https://huggingface.co/soketlabs/EKA-1/discussions/1) · [2](https://huggingface.co/soketlabs/EKA-1/discussions/2) · [3](https://huggingface.co/soketlabs/EKA-1/discussions/4)
 
 ### Falcon-H1 (0.5B to 7B instruct)
 
@@ -102,10 +103,11 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** Hybrid Mamba MoE designed for long context; UD-Q4_K_XL GGUF is 22.8 GB.
 - **Good at:** Long context with low KV growth from Mamba layers.
 - **Weak at:** Larger quant footprint than comparable MoEs.
+- **What people say:** Commenters call it a very impressive local model that handles tool calling well and works with llama.cpp and coding front ends such as Roo Code. Another finds it extremely fast on good hardware and quite smart, with long context at reasonable accuracy.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46832562) · [2](https://news.ycombinator.com/item?id=46306133)
 - **Popularity:** 832 Hugging Face likes · 493,296 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Nemotron-3-Nano-30B-A3B-BF16 is a large language model (LLM) trained from scratch by NVIDIA, and designed as a unified model for both reasoning and non-reasoning tasks.” [source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46832562) · [2](https://news.ycombinator.com/item?id=46306133)
 
 ### NVIDIA-Nemotron-Nano-9B-v2
 
@@ -127,10 +129,11 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** MoE with 262k-token native context; Q4_K_M GGUF is 18.6 GB.
 - **Good at:** Long documents at fast speed.
 - **Weak at:** Real context past 32k needs several extra GB for KV cache.
+- **What people say:** Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../documents-text/summarization.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=47370701) · [3](https://news.ycombinator.com/item?id=46537097) · [4](https://news.ycombinator.com/item?id=46526698) · [5](https://news.ycombinator.com/item?id=46522661)
 - **Popularity:** 847 Hugging Face likes · 716,047 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=46537097) · [3](https://news.ycombinator.com/item?id=46526698) · [4](https://news.ycombinator.com/item?id=46522661)
 
 ### Qwen3.5-9B
 
@@ -178,8 +181,9 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** Dense 36B model advertised with very long native context; Q4_K_M GGUF is 21.8 GB.
 - **Good at:** Long-context reasoning with a thinking budget.
 - **Weak at:** Leaves little room for KV cache on 24 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask why the chat template mixes Chinese and English comments and whether a line is intended, and replies say it is intentional. A vLLM startup error about a missing kernel operator is reported, and a workaround removes an environment variable. Others ask about the training lineage, and a reply says the instruct model was trained on the base model.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct)
+- **Discussion:** [1](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/8) · [2](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/17) · [3](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/4) · [4](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/27)
 - **Popularity:** 506 Hugging Face likes · 51,085 recent downloads · licence on record: apache-2.0
 
 ### Llama-3.1-Nemotron-8B-UltraLong (1M / 2M / 4M)

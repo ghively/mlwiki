@@ -1,6 +1,6 @@
 # Small math reasoners
 
-*Family: [Mid-size single-job LLMs](README.md) · 35 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Mid-size single-job LLMs](README.md) · 37 entries · maturity: moving-fast · researched 2026-12-10*
 
 Small models trained to solve competition and school maths step by step, often with long chains of thought, and the tools that check or replace their arithmetic.
 
@@ -23,6 +23,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 | [DeepSeek-R1-0528-Qwen3-8B](#deepseek-r1-0528-qwen3-8b) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
 | [Intern-S1-mini](#intern-s1-mini) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [JustRL-DeepSeek-1.5B](#justrl-deepseek-15b) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
+| [LFM2-350M-Math](#lfm2-350m-math) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | LFM 1.0 licence (lfm1.0) | active |
 | [Magistral Small 2509 (24B)](#magistral-small-2509-24b) | neural-model | 14.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Math-Verify](#math-verify) | library | ? | ? | cpu | Apache-2.0 | maintained |
 | [Ministral 3 14B and 8B Reasoning](#ministral-3-14b-and-8b-reasoning) | neural-model | 9.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
@@ -35,12 +36,13 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 | [OpenReasoning-Nemotron (1.5B, 7B, 14B)](#openreasoning-nemotron-15b-7b-14b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | CC-BY-4.0 | maintained |
 | [Phi-4-mini-reasoning](#phi-4-mini-reasoning) | neural-model | 3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | MIT | maintained |
 | [Phi-4-reasoning (14B)](#phi-4-reasoning-14b) | neural-model | 10 GB | ≤16 GB | nvidia, amd, apple, cpu | MIT | maintained |
+| [QED-Nano](#qed-nano) | neural-model | 9.6 GB | ≤16 GB | cpu, nvidia, amd, apple | apache-2.0 | active |
 | [Qwen2.5-Math-PRM-7B](#qwen25-math-prm-7b) | neural-model | 5.5 GB | ≤16 GB | nvidia, amd, apple, cpu | Qwen licence (other; read terms) | maintained |
 | [Qwen3-30B-A3B-Thinking-2507 (Q4_K_M)](#qwen3-30b-a3b-thinking-2507-q4_k_m) | neural-model | 20 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | maintained |
 | [Qwen3-4B-Thinking-2507](#qwen3-4b-thinking-2507) | neural-model | 3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Apache-2.0 | maintained |
 | [Qwen3.5-4B (thinking)](#qwen35-4b-thinking) | neural-model | 3.5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Apache-2.0 | active |
 | [Qwen3.5-9B (thinking)](#qwen35-9b-thinking) | neural-model | 7 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Apache-2.0 | active |
-| [rStar2-Agent 14B](#rstar2-agent-14b) | neural-model | 9.5 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | research-only |
+| [rStar2-Agent 14B](#rstar2-agent-14b) | neural-model | 9.5 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [Skywork-OR1-32B (Q4_K_M)](#skywork-or1-32b-q4_k_m) | neural-model | 21.5 GB | 32 GB class | nvidia, apple, amd, cpu | see model card | maintained |
 | [SymPy](#sympy) | library | ? | ? | cpu, browser | BSD-3-Clause | active |
 | [Z3 SMT solver](#z3-smt-solver) | classical-method | ? | ? | cpu | MIT | active |
@@ -101,8 +103,9 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** Science-oriented multimodal reasoning model (chemistry, materials, maths) at 8B.
 - **Good at:** Handles science figures and formulas as well as text.
 - **Weak at:** Not a pure maths model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the tokenizer splits bracketed inorganic SMILES, such as ions, into fragments, and the maintainers reply that the vocabulary is built from word frequency rather than atomic units. Users ask whether FlashAttention 2 is supported, and the reply says the attention implementation can be set through the transformers attention interface.
 - **Links:** [Hugging Face](https://huggingface.co/internlm/Intern-S1-mini)
+- **Discussion:** [1](https://huggingface.co/internlm/Intern-S1-mini/discussions/8) · [2](https://huggingface.co/internlm/Intern-S1-mini/discussions/4)
 - **Popularity:** 114 Hugging Face likes · 14,640 recent downloads · licence on record: apache-2.0
 
 ### JustRL-DeepSeek-1.5B
@@ -118,6 +121,16 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Discussion:** [1](https://github.com/thunlp/JustRL/issues/3) · [2](https://github.com/thunlp/JustRL/issues/4) · [3](https://github.com/thunlp/JustRL/issues/5)
 - **Popularity:** 316 GitHub stars · 12 Hugging Face likes · 1,668 recent downloads · licence on record: apache-2.0
 
+### LFM2-350M-Math
+
+**neural-model** · by Liquid AI · 0.35B params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple, phone · licence: LFM 1.0 licence (lfm1.0) · released 2025-08 · active
+
+- **What it does:** A 350M-parameter reasoning model from Liquid AI, fine-tuned for math problems on top of LFM2-350M.
+- **Good at:** Short math problems on phones and other small devices.
+- **Weak at:** Limited capacity at 350M parameters, so harder multi-step problems may fail.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2-350M-Math)
+
 ### Magistral Small 2509 (24B)
 
 **neural-model** · by Mistral AI · 24B (with vision) params · needs about 14.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-09 · active
@@ -127,7 +140,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Tight fit in 16 GB; a vLLM example bug left the answer unset; not maths-only.
 - **What people say:** HF threads cover a vLLM inference bug and wanting JSON-schema enforcement; widely downloaded in GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Magistral-Small-2509)
-- **Family** (as declared on Hugging Face): fine-tuned from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): fine-tuned from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
 - **Discussion:** [1](https://huggingface.co/mistralai/Magistral-Small-2509/discussions/9) · [2](https://huggingface.co/mistralai/Magistral-Small-2509/discussions/8)
 - **Popularity:** 306 Hugging Face likes · 20,553 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46134276) · [2](https://news.ycombinator.com/item?id=45642739)
@@ -203,9 +216,10 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** Fully open 32B thinking model with open data and training recipe; Q4_K_M GGUF is 19.5 GB.
 - **Good at:** Transparent reasoning model for research and math.
 - **Weak at:** Behind Qwen3.5-class models on practical coding.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks why the chat template omits the opening thinking tag when earlier assistant turns are included, and a maintainer reply says the behaviour is intentional.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/Olmo-3.1-32B-Think)
 - **Family** (as declared on Hugging Face): fine-tuned from [allenai/Olmo-3-32B-Think-DPO](https://huggingface.co/allenai/Olmo-3-32B-Think-DPO)
+- **Discussion:** [1](https://huggingface.co/allenai/Olmo-3.1-32B-Think/discussions/3)
 - **Popularity:** 124 Hugging Face likes · 8,043 recent downloads · licence on record: apache-2.0
 
 ### OpenMath-Nemotron (1.5B, 7B, 14B)
@@ -276,6 +290,17 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44834571) · [2](https://news.ycombinator.com/item?id=44392540) · [3](https://news.ycombinator.com/item?id=43859587) · [4](https://news.ycombinator.com/item?id=44238042)
 - **Popularity:** 230 Hugging Face likes · 20,419 recent downloads · licence on record: mit
 
+### QED-Nano
+
+**neural-model** · by lm-provers (community) · 4B params · needs about 9.6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: apache-2.0 · released 2026-02 · active
+
+- **What it does:** A 4B model post-trained to write natural-language mathematical proofs. It is built on Qwen3-4B-Thinking-2507 and its page describes an agent scaffold for longer inference.
+- **Good at:** Writing olympiad-style proofs in English at a small size.
+- **Weak at:** Aimed at proof writing rather than short numeric answers. The page says the scaffold matters for its best results.
+- **What people say:** Users ask whether the model can write Lean 4 formal proofs or use tools, and the maintainers reply that it was trained only for natural-language proofs with no tool-calling fine-tune. One thread asks about training costs, which the maintainers answered by adding figures to the model card.
+- **Links:** [Hugging Face](https://huggingface.co/lm-provers/QED-Nano)
+- **Discussion:** [1](https://huggingface.co/lm-provers/QED-Nano/discussions/2) · [2](https://huggingface.co/lm-provers/QED-Nano/discussions/1)
+
 ### Qwen2.5-Math-PRM-7B
 
 **neural-model** · by Qwen (Alibaba) · 7.6B params · needs about 5.5 GB of memory (estimate) · runs on nvidia, amd, apple, cpu · licence: Qwen licence (other; read terms) · released 2025-01 · maintained
@@ -295,7 +320,9 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** Thinking-only MoE; Q4_K_M GGUF is 18.6 GB.
 - **Good at:** Fast chain-of-thought reasoning thanks to 3B active parameters.
 - **Weak at:** Always thinks, so short answers cost extra tokens.
+- **What people say:** A DeepSpeed ZeRO-3 training run hangs at the first step with this MoE model, and one user reports it was solved with a code snippet. With vLLM 0.10.0, reasoning text appears in the content field instead of reasoning_content. One thread reports the model breaks into repeated output after it admits an error in a conversation, and another asks for a hybrid version.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/9) · [2](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/2) · [3](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/7) · [4](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/8)
 - **Popularity:** 382 Hugging Face likes · 66,439 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49165158) · [2](https://news.ycombinator.com/item?id=44815442) · [3](https://news.ycombinator.com/item?id=44735733)
 
@@ -342,7 +369,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 
 ### rStar2-Agent 14B
 
-**neural-model** · by Microsoft Research (weights by community reproducers) · 14.8B params · needs about 9.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-08 · research-only
+**neural-model** · by Microsoft Research (weights by community reproducers) · 14.8B params · needs about 9.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-08 · active
 
 - **What it does:** 14B model trained with agentic RL to write and run Python while reasoning about maths; the HF repo is a reproduction release, not an official Microsoft upload.
 - **Good at:** Tool-using maths reasoning; shorter chains than plain thinking models.
@@ -358,9 +385,10 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** RL-trained 32B reasoner for math and code; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Math and code reasoning.
 - **Weak at:** Long outputs; older RL recipe.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls the vendor's claimed math and coding results impressive, if true, and notes that the data selection and training code were released in full.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-OR1-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#deepseek-r1-distill-qwen-32b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43673908)
 - **Popularity:** 22 Hugging Face likes · 193 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Skywork-OR1 (Open Reasoner 1) model series consists of powerful math and code reasoning models trained using large-scale rule-based reinforcement learning with carefully designed datasets and training recipes.” [source](https://huggingface.co/Skywork/Skywork-OR1-32B)
 
@@ -396,9 +424,10 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** Qwen2.5-32B distilled from R1 reasoning traces; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Math and reasoning at 24 GB.
 - **Weak at:** Verbose reasoning; older than 2026 models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter found the responses of a Gemma 3 27B build better than those from this distill, and its image recognition stronger than expected. Another says the distilled 32B version is good enough to run on older GPUs with most of the performance.
 - **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B)
 - **Family** (as declared on Hugging Face): others here built on it: [Skywork-OR1-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#skywork-or1-32b-q4_k_m), [StepFun-Prover-Preview-32B (Q4_K_M)](../mid-size-single-job-llms/theorem-proving-lean-4.md#stepfun-prover-preview-32b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43743810) · [2](https://news.ycombinator.com/item?id=43539939)
 - **Popularity:** 1,651 Hugging Face likes · 590,087 recent downloads · licence on record: mit
 
 ### Fathom-R1-14B
@@ -410,7 +439,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Short context by design; older.
 - **Research note (no link, unverified):** Over 280 likes.
 - **Links:** [Hugging Face](https://huggingface.co/FractalAIResearch/Fathom-R1-14B)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-14B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-14b)
 - **Popularity:** 284 Hugging Face likes · 125 recent downloads · licence on record: mit
 
 ### Light-R1-14B-DS
@@ -422,7 +451,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Maths-specific; long reasoning chains; ageing.
 - **Research note (no link, unverified):** Liked on HF (dozens of likes).
 - **Links:** [Hugging Face](https://huggingface.co/qihoo360/Light-R1-14B-DS)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-14B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-14b)
 - **Popularity:** 37 Hugging Face likes · 77 recent downloads · licence on record: apache-2.0
 
 ### Mathstral-7B and DeepSeekMath-7B
@@ -443,8 +472,9 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** 7B model trained from scratch for reasoning with RL on maths and code.
 - **Good at:** MIT-licensed from-scratch reasoning base.
 - **Weak at:** Older; superseded by newer 4-9B models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that MiMo-7B-RL answers a simple prompt mostly in English rather than Chinese, so calls it English-first. Others mention GGUF builds for Ollama and LM Studio, and one notes that an unofficial demo kept generating the user's turns.
 - **Links:** [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-7B-RL)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43854613) · [2](https://news.ycombinator.com/item?id=43848182) · [3](https://news.ycombinator.com/item?id=43843428)
 - **Popularity:** 282 Hugging Face likes · 27,506 recent downloads · licence on record: mit
 
 ### Polaris-4B-Preview
@@ -456,7 +486,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Preview release; overtaken by Qwen3.5.
 - **Research note (no link, unverified):** Over 140 likes.
 - **Links:** [Hugging Face](https://huggingface.co/POLARIS-Project/Polaris-4B-Preview) · [Repo](https://github.com/ChenxinAn-fdu/POLARIS)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 698 GitHub stars · 142 Hugging Face likes · 143 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Polaris is an open-source post-training method that uses reinforcement learning (RL) scaling to refine and enhance models with advanced reasoning abilities.” [source](https://huggingface.co/POLARIS-Project/Polaris-4B-Preview)
 
@@ -480,9 +510,10 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** RL-trained 32B reasoning model; Q4_K_M is about 20 GB.
 - **Good at:** Long chain-of-thought math and logic.
 - **Weak at:** Very long outputs; superseded by Qwen3 and Qwen3.5 thinking modes.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe it as prone to endless reasoning loops, which one says took a lot of tweaking to curb. Another was surprised by how well its thinking phase kept it on track when role-playing an assigned persona.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/QwQ-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-32B](https://huggingface.co/Qwen/Qwen2.5-32B)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49204374) · [2](https://news.ycombinator.com/item?id=44837088)
 - **Popularity:** 2,919 Hugging Face likes · 30,089 recent downloads · licence on record: apache-2.0
 
 ### Skywork-OR1 (Math-7B, 7B)
@@ -494,7 +525,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Licence not stated in metadata; long outputs; overtaken by Qwen3 thinking models.
 - **What people say:** A user posted an M1 Max test on the card; otherwise sparse discussion.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-OR1-7B)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-7B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-7b)
 - **Discussion:** [1](https://huggingface.co/Skywork/Skywork-OR1-7B/discussions/1)
 - **Popularity:** 14 Hugging Face likes · 2,111 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Skywork-OR1 (Open Reasoner 1) model series consists of powerful math and code reasoning models trained using large-scale rule-based reinforcement learning with carefully designed datasets and training recipes.” [source](https://huggingface.co/Skywork/Skywork-OR1-7B)

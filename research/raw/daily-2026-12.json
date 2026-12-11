@@ -104,7 +104,7 @@
      "does": "Small English chat model with tool calling and a 32K context window, built as a hybrid of Gated DeltaNet-2 and attention layers and tuned for conversation, instruction following and reasoning.",
      "good_at": "Following detailed instructions and multi-turn chat, and making function calls, for a model of its size.",
      "weak_at": "Knowledge-heavy and arithmetic tasks such as MMLU and GSM8K, and some harder instruction benchmarks; it is English-only and can still fall into repetitive loops on some prompts.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "Users ask for GGUF builds for Ollama or llama.cpp, and a reply says there are no plans yet and suggests a fork. One thread reports that the KV cache was not allocated when run on Kaggle T4 GPUs, and the authors reply by thanking the reporter. One commenter calls it the best small chat model they have tried.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 0.2,
@@ -116,9 +116,13 @@
      "links": {
       "hf": "https://huggingface.co/MinimaLabs/KLM-1.6-Chat"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/MinimaLabs/KLM-1.6-Chat/discussions/2",
+      "https://huggingface.co/MinimaLabs/KLM-1.6-Chat/discussions/3",
+      "https://huggingface.co/MinimaLabs/KLM-1.6-Chat/discussions/1"
+     ],
      "added": "2026-12-03",
-     "voices_checked": "2026-12-04"
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -267,7 +271,7 @@
      "does": "Text-to-speech for Modern Standard Arabic with English words mixed in, with two synthetic voices (male and female). Runs from PyTorch or as an ONNX graph with Python text front end.",
      "good_at": "Reading Arabic sentences with embedded English terms such as tech and work words, with the Arabic article attached to English words; small enough for CPU use.",
      "weak_at": "English is spoken with an Arabic accent; long all-English sentences are outside training; pauses run longer than in the recordings; the front end depends on a diacritizer that sometimes picks the wrong vowelling.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "One thread asks how it differs from tiny-voca-arabic v2.1. The reply says this version can mix English words into Arabic text.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 0.1,
@@ -278,9 +282,12 @@
      "links": {
       "hf": "https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching/discussions/1"
+     ],
      "added": "2026-12-06",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -327,7 +334,7 @@
      "does": "Generates full songs from style lines and lyrics in several languages, growing YuE2-3B by adding ten new layers to 28 original ones.",
      "good_at": "Lyrics-to-song generation with sung vocals across many musical styles and languages, from a model that runs locally.",
      "weak_at": "Non-commercial licence only; the card gives no independent evaluation, and its listening samples are the authors' own selections.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "Users ask whether the model handles rap and spoken-word narration, which one commenter says the original YuE2 does weakly. Others ask for a LoRA fine-tuning recipe, which the authors say is possible, and one thread says a ComfyUI loader for the BF16 checkpoint was added in a community node pack.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 5,
@@ -335,9 +342,13 @@
      "links": {
       "hf": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions/1",
+      "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions/3",
+      "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions/2"
+     ],
      "added": "2026-12-03",
-     "voices_checked": "2026-12-04"
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -354,7 +365,7 @@
      "does": "One-step diffusion upscaler that enhances an image at its own size or upscales it x2 and x4, redrawing lost detail such as skin, hair, fur, foliage and fabric. A pruned and distilled version of kandinskylab's model, with 12 of 20 attention heads and half the feed-forward width kept in every block, plus an int8 build.",
      "good_at": "Uses less GPU memory and runs faster than the official model while keeping similar fidelity and fine detail at x1, x2 and x4. Int8 build fits GPUs with 8 to 12 GB VRAM. Comes with ComfyUI nodes for PyTorch and Apple MLX.",
      "weak_at": "Pruned blocks do not load in standard ComfyUI loaders, so it needs the custom nodes provided. Fidelity is within 0.3 dB of the official model rather than identical.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "Users find it slower than expected at larger output sizes and hope for a native ComfyUI implementation for speed. Others mention a Rust inference engine that supports the model, and a community video-upscaling node built on it.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 2.17,
@@ -366,9 +377,13 @@
      "links": {
       "hf": "https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B/discussions/2",
+      "https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B/discussions/4",
+      "https://huggingface.co/lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B/discussions/5"
+     ],
      "added": "2026-12-03",
-     "voices_checked": "2026-12-04"
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -467,7 +482,7 @@
      "does": "Provides GGUF quantised builds of the Qwen4-35B-A3B image-and-text model, a mixture-of-experts language model with a vision encoder and a 1 million token context window, for local use with llama.cpp or Unsloth Desktop.",
      "good_at": "Running a large sparse model locally at reduced memory cost, with optional multi-token prediction for faster generation and long-context work.",
      "weak_at": "Benchmark results were not yet published on the card, so its quality versus other models is unverified; the card's memory claim comes from the vendor.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "One commenter ran a small quant with the vision encoder on the CPU to categorise thousands of photos and found it fine for visual tasks. Another finds it feels very fast on a MacBook Pro with the Unsloth Q4 build.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 18,
@@ -480,9 +495,13 @@
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
      },
-     "community_links": [],
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50794455",
+      "https://news.ycombinator.com/item?id=50756539"
+     ],
      "added": "2026-12-04",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Swift Inkling 2 Mini GSQ-RCO GGUF",
@@ -493,7 +512,7 @@
      "does": "Compact mixed-precision GGUF quantisation of Swift Inkling 2 Mini, a reasoning model trained to use fewer thinking tokens while keeping accuracy close to its base model.",
      "good_at": "Producing shorter reasoning traces with less overthinking, running locally in llama.cpp-compatible tools.",
      "weak_at": "Card reports benchmark results only for the BF16 model; the card gives no detailed quality figures for this quantised build.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "One thread reports that this quant gives worse output than the ISTA Daslab IQ3_S build, although it is faster, and advises leaving the thinking loop alone.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 10,
@@ -505,9 +524,12 @@
      "links": {
       "hf": "https://huggingface.co/ukisai/Swift-Inkling-2-GSQ-RCO-GGUF"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/ukisai/Swift-Inkling-2-GSQ-RCO-GGUF/discussions/2"
+     ],
      "added": "2026-12-07",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -524,7 +546,7 @@
      "does": "Provides non-uniform GGUF quantizations of Inkling-2-Mini at four sizes (IQ2_S, Q2_K_XL, IQ3_XXS, IQ3_S), with each tensor assigned its own quantization type by a gradient-based search under a size budget. Includes a vision projector and a draft model for speculative decoding.",
      "good_at": "Keeping quality close to the base model at low bit-widths; the IQ3_S build is described as closest to the base model.",
      "weak_at": "Needs about 9 to 11 GB for the builds listed, and the card gives no notes on languages or other limits beyond the benchmarks it omits.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "Users ask for multi-token prediction draft support, and one reply reports faster decoding when pairing a draft model with the IQ3_S quant. Some report endless reasoning loops at IQ3_S, and others ask for larger quants, which the maintainers say falls outside the release's aim of running on small hardware.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 8.98,
@@ -532,8 +554,14 @@
      "links": {
       "hf": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
      },
-     "community_links": [],
-     "added": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/discussions/2",
+      "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/discussions/9",
+      "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/discussions/6",
+      "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/discussions/15"
+     ],
+     "added": "2026-12-02",
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -603,7 +631,7 @@
      "does": "Generates full songs with sung vocals from style prompts and lyrics, in several languages. It is a depth-expanded version of m-a-p's YuE2-3B, with 38 layers instead of 28.",
      "good_at": "Lyrics-to-song generation across many genres and languages, with sung vocals, and it runs from GGUF builds on local hardware.",
      "weak_at": "Long or complex arrangements may drift, and the non-commercial licence rules out commercial use. Output quality is shown only through the author's own curated examples.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "Users ask whether the model handles rap and spoken-word narration, which one commenter says the original YuE2 does weakly. Others ask for a LoRA fine-tuning recipe, which the authors say is possible, and one thread says a ComfyUI loader for the BF16 checkpoint was added in a community node pack.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 3,
@@ -614,8 +642,13 @@
      "links": {
       "hf": "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B"
      },
-     "community_links": [],
-     "added": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions/1",
+      "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions/3",
+      "https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions/2"
+     ],
+     "added": "2026-12-02",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen-Audio-3.1-Jev-Tiny",
@@ -737,7 +770,7 @@
      "does": "Image-and-text medical assistant, instruction-tuned for chat (inferred from name and tags; model card is empty)",
      "good_at": "Not stated in the card",
      "weak_at": "Not stated in the card",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "Users ask whether the Gemma MTP drafter can be used with this model, and a reply says it may not speed things up much because the model is fine-tuned. One thread describes a third-party port to C++ and CUDA.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 15,
@@ -748,9 +781,13 @@
      "links": {
       "hf": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/google/medgemma-2-26B-A4B-it/discussions/1",
+      "https://huggingface.co/google/medgemma-2-26B-A4B-it/discussions/2"
+     ],
      "added": "2026-12-04",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MedGemma 2 E4B (instruction-tuned) GGUF",
@@ -794,7 +831,7 @@
      "does": "Chat and general text generation by drafting 128-token blocks as noise and refining them in parallel, rather than one token at a time.",
      "good_at": "Math, code and instruction following at open-source diffusion-model level; decodes several tokens per forward pass.",
      "weak_at": "Not for commercial or production use; the authors describe it as a research artifact.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "One thread asks whether it can be used for LaTeX editing and code fixing, and the authors reply that it was post-trained for chat and can be prompted for both.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 18,
@@ -804,9 +841,12 @@
      "links": {
       "hf": "https://huggingface.co/black-forest-labs/flung-8b"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/black-forest-labs/flung-8b/discussions/4"
+     ],
      "added": "2026-12-05",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -879,12 +919,12 @@
      "name": "Qwen4-35B-A3B-Dflash2",
      "org": "RadixArk",
      "params": "395M",
-     "licence": "Unknown (not stated on the model card)",
+     "licence": "apache-2.0",
      "released": "2026-12",
      "does": "A draft model that proposes several tokens in parallel, which the larger Qwen4-35B-A3B target model then verifies, speeding up generation in SGLang. It has five causal attention layers and ships as one BF16 safetensors file; the target model must be served alongside it.",
      "good_at": "Raising output speed for the Qwen4-35B-A3B target on SGLang, with strong acceptance on math and coding prompts and weaker acceptance on multi-turn chat.",
      "weak_at": "It cannot generate useful text alone, needs the target model and an SGLang build with Qwen4 support, and acceptance quality at the full configured context length is not established.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "Users asked for a license file, which the authors added as Apache-2.0. One thread points to a llama.cpp pull request for support, and another reports a port to the Gufo engine on AMD Strix Halo hardware.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 0.8,
@@ -894,9 +934,15 @@
      "links": {
       "hf": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/1",
+      "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/7",
+      "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/5",
+      "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/4"
+     ],
      "added": "2026-12-06",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Amazon Ergo DSpark",
@@ -938,7 +984,7 @@
      "does": "An uncensored chat and reasoning model made by abliterating a Qwen4-based MoE model with a tensor-transplant method, with the refusal-related dense writers and routed expert down projections re-encoded in Strata's quantised block format. Also offered as llama.cpp-compatible GGUF builds at several quantisation tiers.",
      "good_at": "General chat and reasoning with long context, with fewer refusals than the base model. Quantised GGUF tiers allow running on consumer GPUs and CPUs.",
      "weak_at": "The native .strata packs are slower at prompt processing and have some engine feature limits, so the GGUF releases are recommended. Output quality depends on the chosen quantisation tier.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "One thread reports reasoning loops in long agentic and tool-call contexts on the compact tier. Several report trouble loading local files in the Strata desktop app, where a renamed file fails a pinned SHA-256 check and the app fetches the default model instead of an installed one. One thread notes that vision does not work with MTP drafting.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 12,
@@ -951,9 +997,15 @@
      "links": {
       "hf": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata/discussions/8",
+      "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata/discussions/4",
+      "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata/discussions/12",
+      "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata/discussions/2"
+     ],
      "added": "2026-12-07",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen4-35B-A3B-Heretic-GGUF",
@@ -964,7 +1016,7 @@
      "does": "Runs a Heretic-abliterated Qwen 4 mixture-of-experts model in several GGUF quantisations, including two hardware-aware mixed-precision builds, plus an optional small dense-only LoRA that further reduces refusals.",
      "good_at": "General chat and reasoning with far fewer refusals than the stock model, usable locally through llama.cpp at a range of memory sizes.",
      "weak_at": "The card says the LoRA version is not lossless: unfinished thinking blocks, some repetition loops and a small drop on hard science questions. Early V1 refusal counts were underestimated.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "The maintainers post a write-up saying the first version still refused often in chat, and describe a V2 in response. One thread reports that MTP drafting freezes output after the first token inside the thinking block. Another shares a hybrid CPU and GPU llama.cpp run on an 8 GB laptop GPU.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 16,
@@ -977,9 +1029,14 @@
      "links": {
       "hf": "https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF/discussions/3",
+      "https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF/discussions/1",
+      "https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF/discussions/2"
+     ],
      "added": "2026-12-07",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen4-35B-A3B-UNCENSORED-GGUF",
@@ -1022,7 +1079,7 @@
      "does": "A text model for maths, code and reasoning, designed to stay efficient over long inputs (up to about 64K tokens). It mixes Mamba-2 state-space layers, sparse mixture-of-experts layers and attention.",
      "good_at": "Efficient handling of long contexts, with speed advantages that grow as the input gets longer. Its tokenizer suits morphologically rich Indian and other Global South languages.",
      "weak_at": "The reinforcement learning phase is not yet done. Native vLLM support is still in progress, so it needs a patch to run there. Quantized it still needs a fair amount of memory for its size.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "Users ask for a GGUF build for Ollama or LM Studio and for API access, and the authors say both are coming. One thread asks for independent benchmarking, and the authors say they will add it.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 15,
@@ -1034,9 +1091,14 @@
      "links": {
       "hf": "https://huggingface.co/soketlabs/EKA-1"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/soketlabs/EKA-1/discussions/1",
+      "https://huggingface.co/soketlabs/EKA-1/discussions/2",
+      "https://huggingface.co/soketlabs/EKA-1/discussions/4"
+     ],
      "added": "2026-12-07",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -1113,7 +1175,7 @@
      "does": "Turns a text scene description into a standalone Three.js HTML file that can be opened in a browser and explored.",
      "good_at": "Writing interactive Three.js scenes in one HTML file, often using fewer output tokens than the base model in the author's tests.",
      "weak_at": "Early preview with a small set of tested scenes; the author reports some scenes still fail the browser check, and the model is large for a small-model encyclopedia.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "Users ask for a smaller quant for 12 GiB cards and for the LoRA adapter without the merge, and the author uploads both. One user asks about the training method for a similar Blender model and gets a reply asking how much RAM they have.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 15,
@@ -1125,9 +1187,14 @@
      "links": {
       "hf": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder"
      },
-     "community_links": [],
+     "community_links": [
+      "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder/discussions/3",
+      "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder/discussions/4",
+      "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder/discussions/6"
+     ],
      "added": "2026-12-07",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     }
    ]
   },

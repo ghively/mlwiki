@@ -13,6 +13,11 @@ import safety  # noqa: E402
 
 MAX_NEW_ENTRIES = 60
 MAX_FAILURE_RATE = 0.2
+STATUSES = {"active", "maintained", "stale", "superseded"}
+MATURITIES = {"mature", "moving-fast", "early", "research-only", "unsolved"}
+KINDS = {"neural-model", "classical-method", "library", "tool-app"}
+
+
 def entries(docs):
     out = {}
     for f, d in docs.items():
@@ -43,6 +48,8 @@ def category_problems(old_docs, new_docs):
     old, found = categories(old_docs), []
     for k, c in categories(new_docs).items():
         was = old.get(k, {})
+        if c.get("maturity") not in (None, "", was.get("maturity")) and c["maturity"] not in MATURITIES:
+            found.append(f"unknown maturity in category {k}: {c['maturity']!r}"[:200])
         for field in safety.CATEGORY_TEXT:
             if field in c and c[field] != was.get(field) and c[field] not in (None, ""):
                 found += text_problems(c[field], f"{field} of category {k}")
@@ -84,6 +91,10 @@ def problems(old_docs, new_docs, new_ledger):
             if field in ("links", "community_links"):
                 urls = v.values() if isinstance(v, dict) else v or []
                 found += [f"unsafe link in {field} of {k}: {u!r}" for u in urls if u and not safety.safe_url(u)]
+            if field == "status" and v is not None and v not in STATUSES:
+                found.append(f"unknown status in {k}: {v!r}"[:200])
+            if field == "kind" and v not in KINDS:
+                found.append(f"unknown kind in {k}: {v!r}"[:200])
             if field == "runs_on" and isinstance(v, list):
                 found += [f"unknown hardware label in {k}: {r!r}" for r in v if r not in safety.RUNTIMES]
             if field == "footprint_gb" and isinstance(v, (int, float)) and not 0 <= v <= safety.MAX_FOOTPRINT_GB:

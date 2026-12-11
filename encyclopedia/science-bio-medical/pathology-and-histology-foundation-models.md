@@ -153,7 +153,9 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** Two-stage model: a giant tile encoder plus a LongNet slide encoder that aggregates thousands of tiles into one slide embedding.
 - **Good at:** Gives a slide-level embedding out of the box, which most tile-only encoders do not; Apache-2.0 licence on the Hub card.
 - **Weak at:** 4.5 GB checkpoint; long-sequence slide encoder needs care and memory; gated download.
+- **What people say:** Users ask about access to the gated repository, and one thread reports a pending access request that was later approved. Other questions cover whether a smaller 23M-parameter model and a vision-language model will be released, a flash-attention assertion error when running the slide encoder, and whether the PCam embeddings were computed after converting HSV images to RGB.
 - **Links:** [Hugging Face](https://huggingface.co/prov-gigapath/prov-gigapath)
+- **Discussion:** [1](https://huggingface.co/prov-gigapath/prov-gigapath/discussions/6) · [2](https://huggingface.co/prov-gigapath/prov-gigapath/discussions/1) · [3](https://huggingface.co/prov-gigapath/prov-gigapath/discussions/16) · [4](https://huggingface.co/prov-gigapath/prov-gigapath/discussions/13)
 - **Popularity:** 226 Hugging Face likes · 44,672 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45910400)
 
@@ -177,8 +179,9 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** Slide-level multimodal model that turns a bag of CONCH 1.5 tile features into one slide embedding and aligns it with pathology reports.
 - **Good at:** Slide embeddings for retrieval and zero-shot slide classification without training a MIL head.
 - **Weak at:** Depends on CONCH 1.5 tile features first; same non-commercial gated licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to load CONCH v1.5 with TITAN, since CONCH v1 features and the 768-dimensional TITAN input do not match. Other threads report a 403 error from the gated repository after access was granted, even with a token logged in, and ask whether the text encoder can produce text features; maintainers point to the built-in encoder and a zero-shot demo.
 - **Links:** [Hugging Face](https://huggingface.co/MahmoodLab/TITAN)
+- **Discussion:** [1](https://huggingface.co/MahmoodLab/TITAN/discussions/1) · [2](https://huggingface.co/MahmoodLab/TITAN/discussions/5) · [3](https://huggingface.co/MahmoodLab/TITAN/discussions/4)
 - **Popularity:** 143 Hugging Face likes · 76,703 recent downloads · licence on record: cc-by-nc-nd-4.0
 
 ### UNI and UNI2-h
@@ -213,8 +216,9 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** CLIP model trained on Quilt-1M, a set of histopathology images with captions drawn from educational YouTube videos.
 - **Good at:** MIT-licensed, ungated vision-language pathology model; OpenCLIP compatible.
 - **Weak at:** Older and smaller than current pathology encoders; no recent updates.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks which weight file to load for QuiltNet-B-32; a reply says the weights can be loaded through Hugging Face or open_clip's hub identifier.
 - **Links:** [Hugging Face](https://huggingface.co/wisdomik/QuiltNet-B-32)
+- **Discussion:** [1](https://huggingface.co/wisdomik/QuiltNet-B-32/discussions/1)
 - **Popularity:** 29 Hugging Face likes · 5,752 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It can perform various vision-language processing (VLP) tasks such as cross-modal retrieval, image classification, and visual question answering.” [source](https://huggingface.co/wisdomik/QuiltNet-B-32)
 

@@ -69,8 +69,9 @@ There is no widely adopted open model trained specifically for chat titles, tags
 - **What it does:** Enterprise-tuned small models with strong instruction following and tool calling used for background tasks.
 - **Good at:** Apache-2.0, structured output, long context in the hybrid versions.
 - **Weak at:** Larger than 0.6B-class task models so slower for per-message calls.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask why the dense Granite 4.0 Micro reports the GraniteMoeHybridForCausalLM architecture, and report that optimized runtimes such as exllamav2 reject that name. The maintainer agrees the name is confusing for the dense variants.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-micro)
+- **Discussion:** [1](https://huggingface.co/ibm-granite/granite-4.0-micro/discussions/4)
 - **Popularity:** 275 Hugging Face likes · 19,441 recent downloads · licence on record: apache-2.0
 
 ### LFM2.5 350M

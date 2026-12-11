@@ -185,11 +185,16 @@
      "does": "Dense general model with native tool calling.",
      "good_at": "Agentic tool use at 27B; Q5_K_M 19.5 GB and Q6_K 22.5 GB also fit.",
      "weak_at": "Dense, slower on unified memory than MoE.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report that Qwen3.6-27B slows on long contexts but speeds up on code when n-gram speculation is enabled. One says the successor Qwen3.8-27B is a large step up and good enough to be a daily driver, while another doubts that 3.6 can replace a hosted model for them.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50134730",
+      "https://news.ycombinator.com/item?id=49902883",
+      "https://news.ycombinator.com/item?id=49898703"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.6-35B-A3B (UD-Q4_K_M)",
@@ -209,11 +214,17 @@
      "does": "MoE general model with tool calling; 22.1 GB at UD-Q4_K_M.",
      "good_at": "Fast decoding for its size; widely downloaded.",
      "weak_at": "Tight on 32 GB with long context.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report that Qwen3.6-35B-A3B runs at a good speed on modest hardware, including a 48 GB MacBook, a 16 GB laptop GPU and an 8 GB desktop GPU with ample system RAM. One uses it for speaker attribution and grammar in an audiobook narration app, and another says speculative decoding makes it very fast on Apple silicon.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50783297",
+      "https://news.ycombinator.com/item?id=50757521",
+      "https://news.ycombinator.com/item?id=50635894",
+      "https://news.ycombinator.com/item?id=50604786"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-Coder-30B-A3B-Instruct (Q4_K_M)",
@@ -233,11 +244,16 @@
      "does": "Coding model with function-calling support for agent harnesses.",
      "good_at": "Popular local coding-agent backbone; fast MoE.",
      "weak_at": "Older than Qwen3.6 line.",
-     "people_say": "no thread read",
+     "people_say": "One commenter calls Qwen3-Coder-30B-A3B an outdated non-reasoning model that newer models from the same family beat at a smaller size. Others use it as a coding agent: one plans to keep running it under llama-server, and another pairs it with a planner model under vLLM and OpenCode.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50181243",
+      "https://news.ycombinator.com/item?id=50178271",
+      "https://news.ycombinator.com/item?id=48522459"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLM-4.7-Flash (Q4_K_M)",
@@ -257,11 +273,15 @@
      "does": "Agentic MoE model with tool calling; MXFP4 17.0 GB, Q4_K_M 18.3 GB.",
      "good_at": "MIT, popular quant base.",
      "weak_at": "Large community fine-tune spread, quality varies.",
-     "people_say": "no thread read",
+     "people_say": "One commenter ran their own laptop action tests and found GLM-4.7-Flash scored lowest of three small local models, behind Gemma 4 26B and a 9B Qwen model. Another says it works on their hardware.",
      "links": {
       "hf": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50088324",
+      "https://news.ycombinator.com/item?id=50220064"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 31B-it (Q4_K_M)",
@@ -281,11 +301,17 @@
      "does": "Dense Gemma 4 with function calling and vision; Q4_K_M 18.3 GB.",
      "good_at": "Strong all-rounder; Q5_K_M 21.7 GB also fits.",
      "weak_at": "Dense; long context KV adds up.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48560960",
+      "https://news.ycombinator.com/item?id=49100850",
+      "https://news.ycombinator.com/item?id=48727874",
+      "https://news.ycombinator.com/item?id=49527182"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 26B-A4B-it (UD-Q4_K_M)",
@@ -305,11 +331,15 @@
      "does": "MoE Gemma 4 with tool calling and vision; 16.9 GB at Q4.",
      "good_at": "Fast decoding; Q6_K 23 GB fits.",
      "weak_at": "MoE routing is sensitive to an 8-bit KV cache.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 26B-A4B as a daily driver on a 16 GB RTX 4080, where its mixture-of-experts speed and a quantized KV cache keep a 32k context usable. On a small RISC-V board, one reports only a few tokens per second, though faster than dense models of the same family, at low power.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50337615",
+      "https://news.ycombinator.com/item?id=49151178"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -339,11 +369,17 @@
      "does": "Multimodal safety classifier for prompts and responses.",
      "good_at": "Image + text moderation in one model; 24 GB bf16 (a w4a16 quant exists, ~8 GB, under band).",
      "weak_at": "Large for a classifier; licence restrictions.",
-     "people_say": "no thread read",
+     "people_say": "Several threads report errors running Llama Guard 4 with vLLM and with transformers, including a ZeroDivisionError and a TypeError in the cache code, and one thread says a specific preview build of transformers got the example running. Users ask how to apply custom safety categories, since the category-passing method used with the earlier Llama Guard 3 appears to no longer work as expected. One thread asks whether it can classify image-only inputs, and maintainers say it is not meant for that.",
      "links": {
       "hf": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/14",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/17",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/21",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/15"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ShieldGemma-27B (Q4, approx)",
@@ -398,11 +434,14 @@
      "does": "Scalar reward model for ranking responses (bf16 is 54.5 GB; Q4 footprint estimated).",
      "good_at": "Preference scoring.",
      "weak_at": "Superseded by Skywork-Reward-V2 line (smaller).",
-     "people_say": "no thread read",
+     "people_say": "One thread reports that the sample code did not reproduce the published scores and gave NaN values when loaded in float16. Maintainers replied that their results held on several machines and recommended pinned package versions and bfloat16 with flash attention.",
      "links": {
       "hf": "https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -433,11 +472,15 @@
      "does": "Coding-agent model for OpenHands-style harnesses; Q8_0 is 25.1 GB, Q6_K 19.3 GB (Q4_K_M 14.3 GB is under band).",
      "good_at": "Strong agent behaviour at Q6/Q8 for 24B.",
      "weak_at": "Q8 leaves little room for context on 32 GB.",
-     "people_say": "no thread read",
+     "people_say": "One commenter on a 32 GB MacBook Air calls a 4-bit build the best local model they have used within opencode. Another is impressed by it behind the Cline extension but finds it slow on a DGX Spark.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47780829",
+      "https://news.ycombinator.com/item?id=46353514"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SWE-agent-LM-32B (Q4, approx)",
@@ -457,11 +500,14 @@
      "does": "Model trained on SWE-agent trajectories for repository issue fixing; Mungert GGUFs exist (size estimated).",
      "good_at": "Purpose-built for SWE-agent.",
      "weak_at": "Older Qwen2.5-based; superseded by newer coder models.",
-     "people_say": "no thread read",
+     "people_say": "One commenter says they could not find an MLX quantisation of this model that was not badly broken. The same thread presents it as an open alternative to paid coding-agent APIs.",
      "links": {
       "hf": "https://huggingface.co/SWE-bench/SWE-agent-LM-32B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44002582"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

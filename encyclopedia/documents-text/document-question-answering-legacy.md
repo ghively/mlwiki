@@ -1,6 +1,6 @@
 # Document question answering (legacy)
 
-*Family: [Documents & text](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 9 entries · maturity: mature · researched 2026-12-02*
 
 Answers a natural-language question about a document image, such as an invoice, form or report page, by reading its text and layout.
 
@@ -24,7 +24,6 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 | [Donut (DocVQA fine-tune)](#donut-docvqa-fine-tune) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, browser | MIT | superseded |
 | [Florence-2 DocVQA fine-tune](#florence-2-docvqa-fine-tune) | neural-model | 1.8 GB | ≤16 GB | nvidia, cpu, apple | not stated on the card (base Florence-2 is MIT) | superseded |
 | [impira layoutlm-document-qa](#impira-layoutlm-document-qa) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | superseded |
-| [impira layoutlm-invoices](#impira-layoutlm-invoices) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0 (non-commercial) | superseded |
 | [PaliGemma 3B DocVQA (896)](#paligemma-3b-docvqa-896) | neural-model | 3 GB | ≤16 GB | nvidia, cpu, apple | Gemma terms (gated, manual approval) | superseded |
 | [Pix2Struct (DocVQA base and large)](#pix2struct-docvqa-base-and-large) | neural-model | 1.2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | superseded |
 | [UDOP](#udop) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | superseded |
@@ -40,7 +39,7 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **Weak at:** Older than Qwen3.5 but widely supported.
 - **What people say:** An HN commenter found Qwen3 8B VL the best at a hard Korean screenshot reading task among local models.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
-- **Family** (as declared on Hugging Face): others here built on it: [Zero-To-CAD-Qwen3-VL-2B](../long-tail-domains/text-to-cad.md#zero-to-cad-qwen3-vl-2b), [FireRed-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#firered-ocr), [InternVLA-A1-3B](../robotics-games-simulation/robot-vision-language-action-policies.md#internvla-a1-3b), [Qwen3-VL-Embedding (2B)](../vision/video-embeddings-and-video-text-retrieval.md#qwen3-vl-embedding-2b), [Qwen3-VL-Reranker-2B](../retrieval-embeddings/rerankers.md#qwen3-vl-reranker-2b), [Qwen3-VL-2B NABirds LoRA (vision-language fine-tune)](../science-bio-medical/bird-photo-classification.md#qwen3-vl-2b-nabirds-lora-vision-language-fine-tune) and 2 more
+- **Family** (as declared on Hugging Face): others here built on it: [Zero-To-CAD-Qwen3-VL-2B](../long-tail-domains/text-to-cad.md#zero-to-cad-qwen3-vl-2b), [FireRed-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#firered-ocr), [InternVLA-A1-3B](../robotics-games-simulation/robot-vision-language-action-policies.md#internvla-a1-3b), [Qwen3-VL-Embedding (2B / 8B)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#qwen3-vl-embedding-2b--8b), [Qwen3-VL-Reranker-2B](../retrieval-embeddings/rerankers.md#qwen3-vl-reranker-2b), [Qwen3-VL-2B NABirds LoRA (vision-language fine-tune)](../science-bio-medical/bird-photo-classification.md#qwen3-vl-2b-nabirds-lora-vision-language-fine-tune) and 2 more
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46924075)
 - **Popularity:** 508 Hugging Face likes · 1,054,943 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47055987) · [2](https://news.ycombinator.com/item?id=45773063)
@@ -54,7 +53,7 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **Weak at:** Specialist OCR models still score better on dense page parsing and guides say general VLMs rank lower on full-page conversion.
 - **What people say:** A 2026 guide says general models like Qwen3.5 and Gemma 4 can read documents but score lower than specialists on whole-page conversion; HN users find Qwen3 VL strong for Korean screenshots.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-2B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-2B-Base](https://huggingface.co/Qwen/Qwen3.5-2B-Base); others here built on it: [RynnBrain 1.1 (2B / 9B)](../vision/video-question-answering-small-video-llms.md#rynnbrain-11-2b--9b), [GameScaling and GameDojo (THUSI-Lab)](../robotics-games-simulation/game-playing-and-npc-agents.md#gamescaling-and-gamedojo-thusi-lab), [FRIDA-Embeddings-V2-2B](../retrieval-embeddings/language-specific-retrieval-models.md#frida-embeddings-v2-2b), [BrailleQwen-2B](../long-tail-domains/braille-ocr.md#brailleqwen-2b), [MiniCPM-OCR Jev](../documents-text/document-ocr-and-parsing-small-vlms.md#minicpm-ocr-jev)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-2B-Base](https://huggingface.co/Qwen/Qwen3.5-2B-Base); others here built on it: [RynnBrain 1.1 (2B and 9B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#rynnbrain-11-2b-and-9b), [GameScaling and GameDojo (THUSI-Lab)](../robotics-games-simulation/game-playing-and-npc-agents.md#gamescaling-and-gamedojo-thusi-lab), [FRIDA-Embeddings-V2-2B](../retrieval-embeddings/language-specific-retrieval-models.md#frida-embeddings-v2-2b), [BrailleQwen-2B](../long-tail-domains/braille-ocr.md#brailleqwen-2b), [MiniCPM-OCR Jev](../documents-text/document-ocr-and-parsing-small-vlms.md#minicpm-ocr-jev)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46924075)
 - **Popularity:** 500 Hugging Face likes · 4,854,633 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50473269) · [2](https://news.ycombinator.com/item?id=50355108) · [3](https://news.ycombinator.com/item?id=50344366)
@@ -113,18 +112,6 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on documents.” [source](https://huggingface.co/impira/layoutlm-document-qa)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on documents.” [source](https://huggingface.co/impira/layoutlm-document-qa)
 
-### impira layoutlm-invoices
-
-**neural-model** · by Impira · about 128M params · needs about 0.6 GB of memory (estimate) · runs on cpu, nvidia · licence: CC-BY-NC-SA-4.0 (non-commercial) · released 2022-09 · superseded
-
-- **What it does:** LayoutLM tuned on invoices for question-based field extraction.
-- **Good at:** Invoice fields from OCR output in a very small model.
-- **Weak at:** Non-commercial licence; English invoices only.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/impira/layoutlm-invoices)
-- **Popularity:** 229 Hugging Face likes · 2,610 recent downloads · licence on record: cc-by-nc-sa-4.0
-- **When to use it, from the project's page** (picked by a model, not rewritten): “This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on invoices and other documents.” [source](https://huggingface.co/impira/layoutlm-invoices)
-
 ### PaliGemma 3B DocVQA (896)
 
 **neural-model** · by Google · 2.9B params · needs about 3 GB of memory (estimate) · runs on nvidia, cpu, apple · licence: Gemma terms (gated, manual approval) · released 2024-05 · superseded
@@ -143,7 +130,9 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** Screenshot-parsing pre-trained model fine-tuned for DocVQA, ChartQA, AI2D and screen tasks, using variable-resolution input patches.
 - **Good at:** Handles screenshots, charts and UI as well as documents; permissive licence.
 - **Weak at:** Old; low downloads; replaced by general VLMs.
+- **What people say:** Users ask how to deploy it on SageMaker and how to export it to ONNX, and one reply says the Optimum command line export works. One thread reports an AutoModel load error for the seq2seq class, and another notes the ONNX export of this model was changed recently.
 - **Links:** [Hugging Face](https://huggingface.co/google/pix2struct-docvqa-base)
+- **Discussion:** [1](https://huggingface.co/google/pix2struct-docvqa-base/discussions/1) · [2](https://huggingface.co/google/pix2struct-docvqa-base/discussions/3) · [3](https://huggingface.co/google/pix2struct-docvqa-base/discussions/5)
 - **Popularity:** 43 Hugging Face likes · 955 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=35341739) · [2](https://news.ycombinator.com/item?id=33169126) · [3](https://news.ycombinator.com/item?id=43591823)
 
@@ -154,7 +143,9 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** Unified document transformer that uses text, image and layout for classification, extraction and QA through one T5-style model.
 - **Good at:** Unified task interface and permissive licence compared with other Microsoft document models.
 - **Weak at:** Needs OCR input; replaced by VLMs.
+- **What people say:** Users ask how to use it for structured extraction from images and scientific articles, and a reply points to tutorial notebooks. One thread reports it scores below LayoutLMv3 on NER, which a reply attributes to the encoder not being pre-trained for discriminative tasks. Another asks for FlashAttention support, and the reply suggests opening an issue on GitHub.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/udop-large) · [Repo](https://github.com/microsoft/unilm)
+- **Discussion:** [1](https://huggingface.co/microsoft/udop-large/discussions/2) · [2](https://huggingface.co/microsoft/udop-large/discussions/7) · [3](https://huggingface.co/microsoft/udop-large/discussions/4) · [4](https://huggingface.co/microsoft/udop-large/discussions/8)
 - **Popularity:** 22,254 GitHub stars · 126 Hugging Face likes · 3,049 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “UDOP adopts an encoder-decoder Transformer architecture based on T5 for document AI tasks like document image classification, document parsing and document visual question answering.” [source](https://huggingface.co/microsoft/udop-large)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “UDOP adopts an encoder-decoder Transformer architecture based on T5 for document AI tasks like document image classification, document parsing and document visual question answering.” “You can use the model for document image classification, document parsing and document visual question answering (DocVQA).” [source](https://huggingface.co/microsoft/udop-large)

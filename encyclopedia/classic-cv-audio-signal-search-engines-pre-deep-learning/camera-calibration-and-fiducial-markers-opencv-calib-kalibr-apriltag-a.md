@@ -185,6 +185,7 @@ Kalibr has no ROS 2 port in its repo, and no single open tool covers camera, IMU
 - **Good at:** Cheap, repeatable single-camera calibration with a printed board.
 - **Weak at:** Needs varied board poses to be accurate; weak on very wide fisheye lenses unless a fisheye model is used.
 - **Research note (no link, unverified):** It is the baseline that the newer tools above are compared against in their own documentation.
+- **Links:** [Paper](https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/)
 
 ### CamOdoCal
 

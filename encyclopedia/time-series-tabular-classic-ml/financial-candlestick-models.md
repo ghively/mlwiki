@@ -53,8 +53,9 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** A linear-time forecaster using causal convolution and variate pooling, pretrained on a synthetic financial corpus that reproduces heavy tails, volatility clustering, jumps and regime shifts.
 - **Good at:** Robust to missing spans; scales linearly with sequence length and variate count.
 - **Weak at:** Non-commercial licence; inference code lives in a separate repository.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks for a live forward-only evaluation and questions a model card claim that the model is the only finance-pretrained time-series model. The maintainers reply that the claim needs a correction.
 - **Links:** [Hugging Face](https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0)
+- **Discussion:** [1](https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0/discussions/1)
 - **Popularity:** 11 Hugging Face likes · 3,043 recent downloads · licence on record: other
 
 ### FinCast
@@ -76,7 +77,9 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** Deep reinforcement learning environments and agents for trading and portfolio allocation using Stable-Baselines-style algorithms.
 - **Good at:** Teaching and experimenting with RL trading pipelines.
 - **Weak at:** Research-grade; RL policies overfit backtests easily.
+- **What people say:** Users report import errors where the finrl modules cannot be found after cloning the repository. Others hit a keyword-argument error in FeatureEngineer and a pickle error ('Can't pickle local object') when saving a trained agent. One thread reports a yfinance JSON decode error during data download.
 - **Links:** [Repo](https://github.com/AI4Finance-Foundation/FinRL)
+- **Discussion:** [1](https://stackoverflow.com/questions/71074868) · [2](https://stackoverflow.com/questions/66641928) · [3](https://stackoverflow.com/questions/74452018) · [4](https://stackoverflow.com/questions/70376524)
 - **Popularity:** 17,235 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/AI4Finance-Foundation/FinRL/issues/573) · [2](https://github.com/AI4Finance-Foundation/FinRL/issues/440) · [3](https://github.com/AI4Finance-Foundation/FinRL/issues/915) · [4](https://github.com/AI4Finance-Foundation/FinRL/issues/339)
 
@@ -183,7 +186,9 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** Downloads historical bars from Yahoo Finance for experiments; the usual data source for open candlestick demos.
 - **Good at:** Fast zero-cost access to OHLCV data for research.
 - **Weak at:** Unofficial scraper of Yahoo; terms of use restrict personal use; can break without notice.
+- **What people say:** Users report SSL certificate verification errors on macOS and recurring JSONDecodeError failures when downloading history. Other questions ask why Ticker.info shows bid and ask but no actual price, and how to remove weekend gaps from Plotly candlestick charts built from its data.
 - **Links:** [Repo](https://github.com/ranaroussi/yfinance)
+- **Discussion:** [1](https://stackoverflow.com/questions/68275857) · [2](https://stackoverflow.com/questions/68331065) · [3](https://stackoverflow.com/questions/61104362) · [4](https://stackoverflow.com/questions/63780293)
 - **Popularity:** 26,080 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/ranaroussi/yfinance/issues/1729) · [2](https://github.com/ranaroussi/yfinance/issues/2422) · [3](https://github.com/ranaroussi/yfinance/issues/363) · [4](https://github.com/ranaroussi/yfinance/issues/1407) · [5](https://github.com/ranaroussi/yfinance/issues/903)
 
@@ -194,9 +199,10 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** A LoRA fine-tune of Llama-2 7B that reads company news and basic financials and writes a market commentary and next-week direction guess (text, not candles).
 - **Good at:** Adjacent text-based approach that runs quantised in about 5 GB; GGUF community conversions exist.
 - **Weak at:** Old base model; not a price-bar model; commentary is not validated trading signal.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that AutoTokenizer loading fails because the repository has no config.json, and one reply suggests using the base Llama tokenizer. Others ask what inputs the inference API expects and where the data for the demo notebook can be found.
 - **Links:** [Hugging Face](https://huggingface.co/FinGPT/fingpt-forecaster_dow30_llama2-7b_lora) · [Repo](https://github.com/AI4Finance-Foundation/FinGPT)
 - **Family** (as declared on Hugging Face): adapter on [meta-llama/Llama-2-7b-chat-hf](https://huggingface.co/meta-llama/Llama-2-7b-chat-hf)
+- **Discussion:** [1](https://huggingface.co/FinGPT/fingpt-forecaster_dow30_llama2-7b_lora/discussions/3) · [2](https://huggingface.co/FinGPT/fingpt-forecaster_dow30_llama2-7b_lora/discussions/2) · [3](https://huggingface.co/FinGPT/fingpt-forecaster_dow30_llama2-7b_lora/discussions/1)
 - **Popularity:** 21,755 GitHub stars · 159 Hugging Face likes · 2,309 recent downloads · licence on record: apache-2.0
 
 ## Where to watch

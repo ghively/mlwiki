@@ -1022,28 +1022,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "RTMDet-Ins",
-     "org": "OpenMMLab",
-     "kind": "neural-model",
-     "params": "5M-100M",
-     "footprint_gb": 0.8,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-12",
-     "status": "stale",
-     "does": "Real-time instance segmentation from MMDetection with tiny to extra-large sizes; OpenVINO conversions exist.",
-     "good_at": "Fast, permissive licence, MMDetection tooling.",
-     "weak_at": "MMDetection hasn't had a push since 2024-08, so expect dependency friction.",
-     "people_say": "OpenVINO published tiny fp16/int8 builds on HF in 2026.",
-     "links": {
-      "repo": "https://github.com/open-mmlab/mmdetection",
-      "hf": "https://huggingface.co/OpenVINO/rtmdet_inst_tiny-int8-ov"
-     }
-    },
-    {
      "name": "YOLACT / YOLACT++",
      "org": "UC Davis (dbolya)",
      "kind": "neural-model",
@@ -1062,46 +1040,6 @@
      "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
      "links": {
       "repo": "https://github.com/dbolya/yolact"
-     }
-    },
-    {
-     "name": "SparseInst",
-     "org": "HUST (hustvl)",
-     "kind": "neural-model",
-     "params": "~30M",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "Fast query-based instance segmentation in Detectron2.",
-     "good_at": "Speed-accuracy balance for its time; permissive.",
-     "weak_at": "Last update 2023.",
-     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
-     "links": {
-      "repo": "https://github.com/hustvl/SparseInst"
-     }
-    },
-    {
-     "name": "SOLOv2 / CondInst (AdelaiDet)",
-     "org": "University of Adelaide",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 1.5,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Academic-use licence (repo licence shown as non-standard; check before commercial use)",
-     "released": "2020-03",
-     "status": "stale",
-     "does": "Box-free and conditional-convolution instance segmentation methods.",
-     "good_at": "Boundary quality and historical significance.",
-     "weak_at": "Licence and maintenance.",
-     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
-     "links": {
-      "repo": "https://github.com/aim-uofa/AdelaiDet"
      }
     },
     {
@@ -1286,26 +1224,6 @@
      "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
      "links": {
       "repo": "https://github.com/open-mmlab/mmyolo"
-     }
-    },
-    {
-     "name": "ReDet",
-     "org": "Wuhan University",
-     "kind": "neural-model",
-     "params": "~30M",
-     "footprint_gb": 2.0,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021-01",
-     "status": "stale",
-     "does": "Rotation-equivariant detector for aerial objects (CVPR 2021).",
-     "good_at": "Reference method for rotated detection.",
-     "weak_at": "Old and unmaintained.",
-     "people_say": "No substantial forum threads found in this sweep (web search was unavailable); the GitHub tracker is the main public discussion.",
-     "links": {
-      "repo": "https://github.com/csuhan/ReDet"
      }
     },
     {

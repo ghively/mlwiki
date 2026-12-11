@@ -24,10 +24,10 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 | [Qwen-Image-Edit Multiple-Angles LoRA (2511 / 2509 / Qwen-Image 2.1)](#qwen-image-edit-multiple-angles-lora-2511--2509--qwen-image-21) | neural-model | 12 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [SyncDreamer](#syncdreamer) | neural-model | ? | ? | nvidia | MIT | maintained |
 | [CharacterGen](#charactergen) | neural-model | ? | ? | nvidia | Apache-2.0 (HF card) | stale |
-| [Era3D](#era3d) | neural-model | ? | ? | nvidia | AGPL-3.0 (GitHub) / Apache-2.0 (HF cards) | stale |
+| [Era3D](#era3d) | neural-model | 2.3 GB | ≤16 GB | nvidia | AGPL-3.0 (GitHub) / Apache-2.0 (HF cards) | stale |
 | [MVDream](#mvdream) | neural-model | ? | ? | nvidia | MIT | superseded |
-| [Stable Video 3D (SV3D) and Stable Zero123](#stable-video-3d-sv3d-and-stable-zero123) | neural-model | ? | ? | nvidia | Stability AI custom terms ('other' on HF); check commercial use | superseded |
-| [Wonder3D / Wonder3D++](#wonder3d--wonder3d) | neural-model | ? | ? | nvidia | MIT (GitHub) but AGPL-3.0 on the HF cards | stale |
+| [Stable Video 3D (SV3D) and Stable Zero123](#stable-video-3d-sv3d-and-stable-zero123) | neural-model | 11.2 GB | ≤16 GB | nvidia | Stability AI custom terms ('other' on HF); check commercial use | superseded |
+| [Wonder3D / Wonder3D++](#wonder3d--wonder3d) | neural-model | 3.1 GB | ≤16 GB | nvidia | MIT (GitHub) but AGPL-3.0 on the HF cards | stale |
 | [Zero123++](#zero123) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 (repo); HF card lists no licence | stale |
 
 ## Entries
@@ -41,7 +41,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 - **Weak at:** Small download counts; consistency of fine costume detail varies.
 - **Research note (no link, unverified):** Used mostly as workflow pieces; the 2511 sheet LoRA has a few hundred downloads and the Kontext one around two hundred.
 - **Links:** [Hugging Face](https://huggingface.co/tarn59/character_turnaround_sheet_qwen_edit_2511)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Popularity:** 10 Hugging Face likes · 827 recent downloads · licence on record: apache-2.0
 
 ### Hunyuan3D-2mv (multi-view shape conditioning)
@@ -79,7 +79,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 - **Weak at:** The 20B base needs a quantised build to fit 12-16 GB; views are not geometrically exact and drift in fine details.
 - **Research note (no link, unverified):** The most downloaded multi-angle adapters on HF (fal about 90,000, dx8152 about 64,000 downloads), with a flurry of re-trained copies.
 - **Links:** [Hugging Face](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Popularity:** 1,608 Hugging Face likes · 94,895 recent downloads · licence on record: apache-2.0
 
 ### SyncDreamer
@@ -107,7 +107,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 
 ### Era3D
 
-**neural-model** · by Peng Li et al. (HKUST) · SD-based, 512 px six views params · memory need unknown · runs on nvidia · licence: AGPL-3.0 (GitHub) / Apache-2.0 (HF cards) · released 2024-05 · stale
+**neural-model** · by Peng Li et al. (HKUST) · SD-based, 512 px six views params · needs about 2.3 GB of memory (estimate) · runs on nvidia · licence: AGPL-3.0 (GitHub) / Apache-2.0 (HF cards) · released 2024-05 · stale
 
 - **What it does:** Efficient high-resolution multi-view diffusion using orthographic cameras and row-wise attention, followed by mesh reconstruction.
 - **Good at:** Sharper views than 256 px predecessors without perspective distortion.
@@ -132,7 +132,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 
 ### Stable Video 3D (SV3D) and Stable Zero123
 
-**neural-model** · by Stability AI · SVD-based (SV3D) / SD-based params · memory need unknown · runs on nvidia · licence: Stability AI custom terms ('other' on HF); check commercial use · released 2023-12 · superseded
+**neural-model** · by Stability AI · SVD-based (SV3D) / SD-based params · needs about 11.2 GB of memory (estimate) · runs on nvidia · licence: Stability AI custom terms ('other' on HF); check commercial use · released 2023-12 · superseded
 
 - **What it does:** SV3D makes orbital video views of an object from one image; Stable Zero123 generates novel views at chosen camera poses.
 - **Good at:** Orbit-style turntables for reconstruction.
@@ -144,7 +144,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 
 ### Wonder3D / Wonder3D++
 
-**neural-model** · by Xiaoxiao Long et al. · SD-based params · memory need unknown · runs on nvidia · licence: MIT (GitHub) but AGPL-3.0 on the HF cards · released 2023-10 · stale
+**neural-model** · by Xiaoxiao Long et al. · SD-based params · needs about 3.1 GB of memory (estimate) · runs on nvidia · licence: MIT (GitHub) but AGPL-3.0 on the HF cards · released 2023-10 · stale
 
 - **What it does:** Generates consistent colour images and normal maps from one image with a cross-domain diffusion model and fuses them into a textured mesh.
 - **Good at:** Normal maps alongside colour views improve geometry detail.

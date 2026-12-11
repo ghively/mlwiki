@@ -60,9 +60,10 @@ No sub-16 GB open model yet matches H3/LTX-2.5 dialogue quality natively; Ovi (1
 - **What it does:** Joint audio-video DiT; fp4 checkpoint 20 GB, fp8 27 GB, plus Gemma text encoder.
 - **Good at:** Synchronized dialogue and sound.
 - **Weak at:** fp4 wants Blackwell; tight on 24 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users say the license is not open source because it restricts large companies, and some replies defend the limits. Several threads report unreliable image-to-video output, with one saying it fails most of the time and another saying it works reliably. Users share example prompts and settings, some report out-of-memory errors on high-end cards, and a request for separate VAE and vocoder files was later met by the repository.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-2)
 - **Family** (as declared on Hugging Face): superseded by [LTX-2.3](../generation-video-music-sound/text-to-video.md#ltx-23)
+- **Discussion:** [1](https://huggingface.co/Lightricks/LTX-2/discussions/33) · [2](https://huggingface.co/Lightricks/LTX-2/discussions/34) · [3](https://huggingface.co/Lightricks/LTX-2/discussions/6) · [4](https://huggingface.co/Lightricks/LTX-2/discussions/11)
 - **Popularity:** 1,775 Hugging Face likes · 565,576 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “LTX-2 is a DiT-based audio-video foundation model designed to generate synchronized video and audio within a single model.” [source](https://huggingface.co/Lightricks/LTX-2)
 
@@ -75,7 +76,7 @@ No sub-16 GB open model yet matches H3/LTX-2.5 dialogue quality natively; Ovi (1
 - **Weak at:** Full bf16 checkpoint is 46 GB so 16 GB cards need GGUF/fp8 plus text-encoder offload; image-to-video sometimes returns a nearly frozen image; the licence is not OSI open and has revenue and competing-product limits.
 - **What people say:** Users on the repo report text-to-video 'works well' while image-to-video can come back frozen unless the prompt describes a scene; a Hub thread says the latent spatial upscaler can distort faces and the first stage, so some people strip upscaling from their workflows. Community guides recommend GGUF Q4-class files for 12-16 GB and say fp8 looks better when VRAM allows.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-2.3) · [Repo](https://github.com/Lightricks/LTX-2) · [Paper](https://arxiv.org/abs/2601.03233) · [Home](https://huggingface.co/unsloth/LTX-2.3-GGUF)
-- **Family** (as declared on Hugging Face): others here built on it: [Sulphur-2 (community LTX-2.3 fine-tune)](../generation-video-music-sound/text-to-video.md#sulphur-2-community-ltx-23-fine-tune), [LTX-2.3 22B distilled (GGUF Q4_0)](../generation-video-music-sound/joint-video-audio-generation.md#ltx-23-22b-distilled-gguf-q4_0)
+- **Family** (as declared on Hugging Face): others here built on it: [Sulphur-2 (community LTX-2.3 fine-tune)](../generation-video-music-sound/text-to-video.md#sulphur-2-community-ltx-23-fine-tune), [LTX-2.3 22B (UD-Q4_K_M GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#ltx-23-22b-ud-q4_k_m-gguf)
 - **Discussion:** [1](https://github.com/Lightricks/LTX-2/issues/11) · [2](https://huggingface.co/Lightricks/LTX-2.3/discussions/41) · [3](https://news.ycombinator.com/item?id=43944974)
 - **Popularity:** 10,494 GitHub stars · 2,038 Hugging Face likes · 962,451 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “LTX-2.3 is a DiT-based audio-video foundation model designed to generate synchronized video and audio within a single model.” [source](https://huggingface.co/Lightricks/LTX-2.3)
@@ -88,9 +89,10 @@ No sub-16 GB open model yet matches H3/LTX-2.5 dialogue quality natively; Ovi (1
 - **What it does:** Updated joint audio-video model; unsloth GGUF distilled Q4_0 is 12.7 GB, plus Gemma encoder and VAE.
 - **Good at:** Runs in ComfyUI on 24 GB cards.
 - **Weak at:** Quant quality loss; footprint estimated.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask what changed when the GGUF dev files were re-uploaded, and one reply says only the metadata formatting changed for the non-UD files. One thread reports glitch frames and over-bright skin texture in the UD dev GGUFs, and maintainers ask for workflows to investigate. Users ask whether the GGUF build supports image-to-video, and one shares a working workflow.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/LTX-2.3-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [LTX-2.3](../generation-video-music-sound/text-to-video.md#ltx-23)
+- **Discussion:** [1](https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/16) · [2](https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/7) · [3](https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/6) · [4](https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/8)
 - **Popularity:** 597 Hugging Face likes · 560,555 recent downloads · licence on record: other
 
 ### LTX-2.5

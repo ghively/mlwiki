@@ -18,13 +18,13 @@ Independent evidence that stacks of small models beat one larger model: none fou
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Can Small Agents Collaborate to Beat a Single Large Language Model?](#can-small-agents-collaborate-to-beat-a-single-large-language-model) | classical-method | ? | ? | nvidia | unknown | research |
+| [Can Small Agents Collaborate to Beat a Single Large Language Model?](#can-small-agents-collaborate-to-beat-a-single-large-language-model) | classical-method | ? | ? | nvidia | unknown | active |
 | [Kern (kern-ai)](#kern-kern-ai) | library | ? | ? | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Minions (local-remote collaboration protocol)](#minions-local-remote-collaboration-protocol) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
-| [MinionsLLM](#minionsllm) | classical-method | ? | ? | cpu, nvidia | unknown | research |
+| [MinionsLLM](#minionsllm) | classical-method | ? | ? | cpu, nvidia | unknown | active |
 | [nano-agent-core](#nano-agent-core) | library | ? | ? | cpu, nvidia, amd, apple | MIT | maintained |
-| [OrchSLM](#orchslm) | classical-method | ? | ? | nvidia | unknown | research |
-| [SLM-MUX](#slm-mux) | classical-method | ? | ? | nvidia | unknown | research |
+| [OrchSLM](#orchslm) | classical-method | ? | ? | nvidia | unknown | active |
+| [SLM-MUX](#slm-mux) | classical-method | ? | ? | nvidia | unknown | active |
 | [Small Language Models are the Future of Agentic AI (position paper)](#small-language-models-are-the-future-of-agentic-ai-position-paper) | classical-method | ? | ? | cpu, nvidia, apple | CC BY 4.0 (paper text) | active |
 | [Small Language Models for Agentic Systems: survey](#small-language-models-for-agentic-systems-survey) | classical-method | ? | ? | cpu, nvidia, apple | unknown | active |
 | [smolagents](#smolagents) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
@@ -33,7 +33,7 @@ Independent evidence that stacks of small models beat one larger model: none fou
 
 ### Can Small Agents Collaborate to Beat a Single Large Language Model?
 
-**classical-method** · by Agata Zywot, Xinyi Chen, Yifei Yuan, Anders Sogaard, Maarten de Rijke · small models (sizes not stated on the page) params · memory need unknown · runs on nvidia · licence: unknown · research
+**classical-method** · by Agata Zywot, Xinyi Chen, Yifei Yuan, Anders Sogaard, Maarten de Rijke · small models (sizes not stated on the page) params · memory need unknown · runs on nvidia · licence: unknown · released 2026-01 · active
 
 - **What it does:** Workshop paper testing one orchestrator plus a few specialised sub-agents with restricted communication on tool-heavy GAIA-style tasks. The authors report that reasoning in the orchestrator gives the biggest gains, reasoning in sub-agents helps little or hurts, and that results depend mainly on orchestrator capacity.
 - **Good at:** Useful design hint: spend the capacity on the orchestrator, keep workers plain.
@@ -65,7 +65,7 @@ Independent evidence that stacks of small models beat one larger model: none fou
 
 ### MinionsLLM
 
-**classical-method** · by Andres Garcia Rincon and Eliseo Ferrante · Gemma 3 1B, 4B and 12B tested params · memory need unknown · runs on cpu, nvidia · licence: unknown · released 2025-08 · research
+**classical-method** · by Andres Garcia Rincon and Eliseo Ferrante · Gemma 3 1B, 4B and 12B tested params · memory need unknown · runs on cpu, nvidia · licence: unknown · released 2025-08 · active
 
 - **What it does:** Framework for steering multi-agent systems in natural language using behaviour trees and formal grammars, with synthetic data to tune small models to produce valid output. The authors report that smaller models gain most from the tuning, which they say favours compact local models. The project is unrelated to HazyResearch Minions despite the similar name.
 - **Good at:** Grammar-constrained output from 1B-4B models for controlling teams of simple agents.
@@ -85,7 +85,7 @@ Independent evidence that stacks of small models beat one larger model: none fou
 
 ### OrchSLM
 
-**classical-method** · by Chengxi Zhang, Yu Yao, Zhenting Qi, Hanjun Luo, Yilun Du (NeurIPS 2026 workshop poster) · heterogeneous small models (sizes not stated on the page) params · memory need unknown · runs on nvidia · licence: unknown · research
+**classical-method** · by Chengxi Zhang, Yu Yao, Zhenting Qi, Hanjun Luo, Yilun Du (NeurIPS 2026 workshop poster) · heterogeneous small models (sizes not stated on the page) params · memory need unknown · runs on nvidia · licence: unknown · released 2026 · active
 
 - **What it does:** Routing framework for pools of small models that each produce candidate answers independently, with a router combining cached outputs. It unifies existing non-interactive orchestration methods and exposes their design choices as parameters to study how results depend on task structure, pool makeup and consensus. The authors argue that debate and iterative verification may be too heavy for small context windows.
 - **Good at:** A way to compare orchestration choices for small-model pools instead of guessing.
@@ -95,7 +95,7 @@ Independent evidence that stacks of small models beat one larger model: none fou
 
 ### SLM-MUX
 
-**classical-method** · by Harvard and collaborators (Chenyu Wang, Yilun Du and others) · several small models (sizes not given on the abstract page) params · memory need unknown · runs on nvidia · licence: unknown · released 2025-10 · research
+**classical-method** · by Harvard and collaborators (Chenyu Wang, Yilun Du and others) · several small models (sizes not given on the abstract page) params · memory need unknown · runs on nvidia · licence: unknown · released 2025-10 · active
 
 - **What it does:** Research architecture for combining several small models without having them exchange text: independent answers are combined, with a search step to pick complementary models and a test-time scaling variant. The authors claim a pair of small models can match or beat a much larger single model on some reasoning tasks (their claim, not checked here).
 - **Good at:** A concrete non-chatty way to team small models; it is the only item in this chunk whose authors claim a stack of small models beats a larger one.

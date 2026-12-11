@@ -249,11 +249,14 @@
      "does": "Segmentation toolkit and model zoo with lightweight real-time networks, human-segmentation models and export to Paddle Lite and ONNX.",
      "good_at": "Mobile and edge deployment, big zoo with permissive licence, strong in China-region toolchains.",
      "weak_at": "Paddle framework is less common in Western stacks; fewer English community write-ups.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One thread reports a 'Target out of upper bound' error when training on custom data, though the bundled data works, and attributes it to the custom data's format.",
      "links": {
       "repo": "https://github.com/PaddlePaddle/PaddleSeg"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/72418877"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "segmentation_models.pytorch",
@@ -871,7 +874,7 @@
      "org": "Prama LLC (BackgroundErase)",
      "kind": "neural-model",
      "params": "unknown (DINOv3 encoder based)",
-     "footprint_gb": null,
+     "footprint_gb": 0.6,
      "runs_on": [
       "nvidia"
      ],
@@ -1179,11 +1182,14 @@
      "does": "Real-time high-resolution matting that needs a second photo of the empty background.",
      "good_at": "Excellent edges when you can take a clean-plate photo; real-time at 4K.",
      "weak_at": "The clean plate requirement rules out most casual use.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter notes that a fixed background is an easier problem and points to this 2020 project as capable of high-resolution real-time matting.",
      "links": {
       "repo": "https://github.com/PeterL1n/BackgroundMattingV2"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50256768"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "withoutBG open weights",
@@ -1683,11 +1689,14 @@
      "does": "Real-time 4K matting that uses a photo of the empty background as a hint, popular for fixed-camera streams.",
      "good_at": "Clean edges for locked-off cameras.",
      "weak_at": "Needs a clean plate and a static camera.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter notes that a fixed background is an easier problem and points to this 2020 project as capable of high-resolution real-time matting.",
      "links": {
       "repo": "https://github.com/PeterL1n/BackgroundMattingV2"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50256768"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ComfyUI-MatAnyone nodes",
@@ -1817,12 +1826,16 @@
      "does": "First Depth Anything model trained on a large pseudo-labelled corpus.",
      "good_at": "Still embedded in many tools and Xenova browser builds.",
      "weak_at": "Superseded by V2 and DA3.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "Users report that the depth output looks inverted, with close objects having higher values, and ask how to scale it to metric depth. Another reports that Transformers did not recognise the depth_anything architecture until a source install was used.",
      "links": {
       "hf": "https://huggingface.co/LiheYoung/depth-anything-small-hf",
       "repo": "https://github.com/LiheYoung/Depth-Anything"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/LiheYoung/depth-anything-small-hf/discussions/2",
+      "https://huggingface.co/LiheYoung/depth-anything-small-hf/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Depth Anything 3 Small and Base",
@@ -2025,7 +2038,7 @@
      "org": "academic (Xu et al.)",
      "kind": "neural-model",
      "params": "500M",
-     "footprint_gb": null,
+     "footprint_gb": 2.4,
      "runs_on": [
       "nvidia"
      ],
@@ -2151,12 +2164,18 @@
      "does": "ViT-based dense prediction architecture that also underlies many later depth heads.",
      "good_at": "Reference implementation in transformers; still the head design in many modern models.",
      "weak_at": "Superseded for depth quality.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "Users report a ValueError when passing grayscale images to the feature extractor, with one workaround that stacks the channel three times. Others ask whether the model predicts absolute depth, and one reports a pipeline loading error and a warning about uninitialised weights.",
      "links": {
       "hf": "https://huggingface.co/Intel/dpt-large",
       "repo": "https://github.com/isl-org/DPT"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Intel/dpt-large/discussions/1",
+      "https://huggingface.co/Intel/dpt-large/discussions/5",
+      "https://huggingface.co/Intel/dpt-large/discussions/12",
+      "https://huggingface.co/Intel/dpt-large/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "depth-anything.cpp",
@@ -2564,12 +2583,16 @@
      "does": "MiDaS backbone with metric bins heads, one of the first widely used metric depth models.",
      "good_at": "Still available in transformers; many tutorials.",
      "weak_at": "Repo archived May 2025; superseded by newer metric models.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter used ZoeDepth in a 3D gameplay demo and describes it as a newer metric depth model. Another suggests pairing an image-to-depth model such as ZoeDepth with a NeRF-style tool to build 3D backgrounds.",
      "links": {
       "hf": "https://huggingface.co/Intel/zoedepth-nyu-kitti",
       "repo": "https://github.com/isl-org/ZoeDepth"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35266272",
+      "https://news.ycombinator.com/item?id=37950842"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Prompt Depth Anything",
@@ -2622,7 +2645,7 @@
      "org": "ETH Zurich (PRS-ETH)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 6.3,
      "runs_on": [
       "nvidia"
      ],
@@ -2888,28 +2911,6 @@
      "people_say": "No thread read for this entry.",
      "links": {
       "repo": "https://github.com/ShngJZ/WildCamera"
-     },
-     "community_links": []
-    },
-    {
-     "name": "DeepCalib",
-     "org": "academic (Bogdan et al.)",
-     "kind": "neural-model",
-     "params": "small CNN",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "no licence stated",
-     "released": "2018",
-     "status": "stale",
-     "does": "CNN that estimates focal length and a distortion parameter for wide field-of-view and fisheye cameras.",
-     "good_at": "Handles fisheye, which most newer models ignore.",
-     "weak_at": "Old, no licence file, built for video frames.",
-     "people_say": "No thread read for this entry.",
-     "links": {
-      "repo": "https://github.com/alexvbogdan/DeepCalib"
      },
      "community_links": []
     },
@@ -3365,7 +3366,7 @@
      ],
      "licence": "Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea)",
      "released": "2025-10",
-     "status": "active",
+     "status": "superseded",
      "does": "Universal feed-forward reconstruction that accepts optional priors (poses, intrinsics, depth) and outputs depth, normals, cameras and 3D Gaussians.",
      "good_at": "Many output types in one model; ICML 2026; popular on the Hub.",
      "weak_at": "Geographic exclusions in the licence.",
@@ -3388,7 +3389,7 @@
      "org": "academic (Kwak et al.)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 0.6,
      "runs_on": [
       "nvidia"
      ],
@@ -3410,7 +3411,7 @@
      "org": "academic (Junyi42 reimplementation)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 6.0,
      "runs_on": [
       "nvidia"
      ],
@@ -3420,13 +3421,16 @@
      "does": "Long-context geometric reconstruction with hybrid memory for long videos.",
      "good_at": "Targets very long sequences.",
      "weak_at": "Reimplementation; licence and memory undocumented.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter notes that the initial release was described as a reimplementation, with full code and models to follow later.",
      "links": {
       "hf": "https://huggingface.co/Junyi42/LoGeR",
       "repo": "https://github.com/Junyi42/LoGeR",
       "paper": "https://arxiv.org/abs/2603.03269"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47320332"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ZipSplat",
@@ -3632,11 +3636,14 @@
      "does": "OpenMVG provides SfM and multiple-view geometry; OpenMVS creates dense point clouds, meshes and textures from it.",
      "good_at": "Modular C++ libraries used inside many products.",
      "weak_at": "OpenMVS's AGPL licence affects closed-source use.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One hobbyist reports running a personal set of photos of a family apartment through OpenMVG and OpenMVS to build a 3D model.",
      "links": {
       "repo": "https://github.com/cdcseacave/openMVS"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36225141"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Meshroom / AliceVision",
@@ -3654,11 +3661,14 @@
      "does": "Free node-based photogrammetry application built on the AliceVision framework, producing textured meshes from photos.",
      "good_at": "Graphical pipeline with no coding; actively updated.",
      "weak_at": "Dense stage wants an NVIDIA GPU with CUDA; slower than feed-forward approaches.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter calls Meshroom a good free photogrammetry tool, while naming Agisoft Metashape as the most popular option.",
      "links": {
       "repo": "https://github.com/alicevision/Meshroom"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33090713"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenSfM",
@@ -3675,11 +3685,14 @@
      "does": "Python/C++ SfM pipeline used for street-level and drone imagery (basis of OpenDroneMap's pipeline).",
      "good_at": "Handles GPS-tagged large collections; BSD.",
      "weak_at": "Less accurate and polished than COLMAP in difficult scenes.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter using OpenDroneMap, which builds on OpenSfM, reports that switching to OpenSfM's non-default planar mode gave much better reliability in the reconstruction stage.",
      "links": {
       "repo": "https://github.com/mapillary/OpenSfM"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44810480"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "hloc (Hierarchical-Localization) with LightGlue",
@@ -3718,11 +3731,14 @@
      "does": "Feature-based real-time visual, visual-inertial and multi-map SLAM.",
      "good_at": "Runs on CPU in real time and gives sparse maps and poses.",
      "weak_at": "Sparse output only; last push mid 2024; GPL.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter reports converting ORB-SLAM3 into a standalone program that does not need ROS, with a built-in interface for saving maps and calibrating the camera.",
      "links": {
       "repo": "https://github.com/UZ-SLAMLab/ORB_SLAM3"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47693455"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -3850,48 +3866,6 @@
       "https://github.com/zhijieshen-bjtu/DOPNet/issues/1"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "LED2-Net",
-     "org": "academic (Wang et al.)",
-     "kind": "neural-model",
-     "params": "ResNet-50 scale",
-     "footprint_gb": 1.5,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-06",
-     "status": "stale",
-     "does": "Monocular 360 layout estimation with differentiable depth rendering of the layout.",
-     "good_at": "Handles layout as depth so it also gives a room depth map.",
-     "weak_at": "Repo quiet since early 2024.",
-     "people_say": "No thread read for this entry.",
-     "links": {
-      "repo": "https://github.com/fuenwang/LED2-Net"
-     },
-     "community_links": []
-    },
-    {
-     "name": "AtlantaNet",
-     "org": "CRS4",
-     "kind": "neural-model",
-     "params": "ResNet-50 scale",
-     "footprint_gb": 1.5,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2020-08",
-     "status": "stale",
-     "does": "Infers 3D layout from a single 360 image under the Atlanta (non-Manhattan vertical-wall) assumption.",
-     "good_at": "Handles non-Manhattan rooms.",
-     "weak_at": "Dated; limited upkeep.",
-     "people_say": "No thread read for this entry.",
-     "links": {
-      "repo": "https://github.com/crs4/AtlantaNet"
-     },
-     "community_links": []
     },
     {
      "name": "HoHoNet",

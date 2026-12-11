@@ -44,6 +44,7 @@ No actively developed open preflop-plus-postflop solver after postflop-solver's 
 - **Good at:** Reliable convergence in two-player zero-sum imperfect-information games.
 - **Weak at:** Memory explodes with game size; multiplayer guarantees are weak.
 - **Research note (no link, unverified):** ReBeL's README notes CFR-based training is pretty slow.
+- **Links:** [Paper](https://arxiv.org/abs/1809.04040)
 
 ### Gambit
 

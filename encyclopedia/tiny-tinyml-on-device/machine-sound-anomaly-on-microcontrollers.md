@@ -1,6 +1,6 @@
 # Machine sound anomaly on microcontrollers
 
-*Family: [Tiny, TinyML & on-device](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
 
 Learns what a healthy machine sounds like (or vibrates like) and flags when the sound or vibration drifts, often with only normal data to train on.
 
@@ -33,7 +33,6 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 | [AE-ASD (autoencoder and IDNN methods)](#ae-asd-autoencoder-and-idnn-methods) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [Noisy-ArcMix / TASTgram-MFN](#noisy-arcmix--tastgram-mfn) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [ssl4asd (self-supervised ASD)](#ssl4asd-self-supervised-asd) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | GPL-3.0 | stale |
-| [STgram-MFN](#stgram-mfn) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | no licence file detected | stale |
 | [TWFR-GMM (time-weighted frequency features + Gaussian mixture)](#twfr-gmm-time-weighted-frequency-features--gaussian-mixture) | classical-method | 0.1 GB | ≤16 GB | cpu, mcu | MIT | stale |
 
 ## Entries
@@ -113,8 +112,9 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** General-purpose outlier detectors trained on 'normal' feature vectors (spectral bands, RMS, crest factor); PyOD 3 bundles dozens of algorithms and now ships agentic helpers.
 - **Good at:** Strong baseline for vibration features on a cheap gateway; trivial to run and explain.
 - **Weak at:** Needs sensible features; not directly an MCU deployment.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to interpret the -1 and 1 labels from scikit-learn's Isolation Forest and how to tune it. Others ask whether training data must be outlier-free, and one reports that GridSearchCV fails because the estimator has no score method. One thread asks how to convert threshold arrays to float32 in a fitted tree.
 - **Links:** [Repo](https://github.com/yzhao062/pyod) · [Home](https://github.com/scikit-learn/scikit-learn)
+- **Discussion:** [1](https://stackoverflow.com/questions/45955186) · [2](https://stackoverflow.com/questions/43063031) · [3](https://stackoverflow.com/questions/58186702) · [4](https://stackoverflow.com/questions/41111084)
 - **Popularity:** 10,112 GitHub stars · licence on record: BSD-2-Clause
 
 ### MLPerf Tiny anomaly detection reference (ToyADMOS autoencoder)
@@ -202,18 +202,6 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **Research note (no link, unverified):** Mainly used by challenge participants.
 - **Links:** [Repo](https://github.com/wilkinghoff/ssl4asd)
 - **Popularity:** 44 GitHub stars · licence on record: GPL-3.0
-
-### STgram-MFN
-
-**neural-model** · by community (liuyoude) · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: no licence file detected · released 2022 · stale
-
-- **What it does:** Anomalous sound detection that fuses spectral and temporal-gram features and uses a MobileFaceNet to classify machine IDs for self-supervised training on DCASE 2020 data.
-- **Good at:** A popular, simple stable baseline for the 2020 challenge.
-- **Weak at:** Last updated 2023, no licence, config tied to the 2020 machine IDs.
-- **What people say:** GitHub issues are mostly about setting the number of ID classes and dataset layout, which is typical of research code.
-- **Links:** [Repo](https://github.com/liuyoude/STgram-MFN)
-- **Discussion:** [1](https://github.com/liuyoude/STgram-MFN/issues/8)
-- **Popularity:** 109 GitHub stars
 
 ### TWFR-GMM (time-weighted frequency features + Gaussian mixture)
 

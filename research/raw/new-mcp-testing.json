@@ -1,0 +1,406 @@
+{
+ "chunk": "new-mcp-testing",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Tools for testing, debugging, recording, conformance-checking and tracing Model Context Protocol servers and the tool calls that clients make to them.",
+   "uses": [
+    "Interactively call an MCP server's tools, resources and prompts while you build it, and watch the raw JSON-RPC exchange",
+    "Run the same checks headless in CI or from a shell script, so a server's behaviour can be gated before release",
+    "Check a server against the protocol specification and its declared spec version (conformance)",
+    "Record real traffic once, replay it as deterministic fixtures in unit tests, and catch regressions in tool schemas or results",
+    "Score whether an LLM picks the right tool with the right arguments (LLM-judged or task-suite evals)",
+    "Trace client and server work end to end with OpenTelemetry trace context carried in the _meta field"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The reference inspector from the MCP project is now a single package with a browser UI, a scriptable CLI and a terminal UI, and its documentation already covers the new 2026-07-28 protocol revision, including protocol-era negotiation, OAuth flows and load testing. The 2026-07-28 specification removes the initialize handshake, protocol-level sessions, ping and logging/setLevel, makes requests stateless with version and capabilities carried in _meta, adds server/discover, and moves tasks into an official extension, so older test harnesses that assume a session will need updating. Several independent projects cover the rest of the space: a Go command-line client (mcptools), MCPJam, and small pytest and npm helpers, but most are young and few are widely used. Conformance checking has an official but still unstable npm package from the MCP project, plus third-party harnesses that target specific spec versions. Record-and-replay tools exist in several forms (npm, PyPI, Rust) and most are alpha or beta. LLM-judged evaluation is common, but several popular packages call a hosted model by default, so they are not fully local.",
+   "gap": "No single agreed test suite or scoring standard exists for MCP servers, so results from different tools are not comparable. Fixture redaction is inconsistent across record-and-replay tools, and recorded traces can contain secrets. Licence traps: @buildwithlayer/mcp-evals is marked UNLICENSED, the MCP Inspector's npm licence field only says SEE LICENSE IN LICENSE (unconfirmed here), and several small packages publish no licence classifier at all. Many LLM-judge evaluators default to a hosted model, which conflicts with a fully local workflow; a local judge needs to be confirmed per tool. Coverage of the 2026-07-28 revision (stateless requests, tasks extension, MRTR) is still catching up in third-party tools.",
+   "watch": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog.md",
+    "https://modelcontextprotocol.io/docs/tools/inspector.md",
+    "https://registry.npmjs.org/@modelcontextprotocol/conformance",
+    "https://registry.npmjs.org/@mcpjam/inspector",
+    "https://pkg.go.dev/github.com/f/mcptools@v0.5.0"
+   ],
+   "entries": [
+    {
+     "name": "MCP Inspector",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "unconfirmed (npm field reads 'SEE LICENSE IN LICENSE'; check the repository LICENSE file)",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Reference developer tool for testing and debugging MCP servers, shipped as one package with a browser UI, a scriptable CLI for CI and coding agents, and a terminal UI.",
+     "good_at": "Covers the 2026-07-28 protocol revision with protocol-era negotiation, OAuth flows, a monitoring sidebar that shows the JSON-RPC exchange, and load testing; the CLI gives the same connection behaviour as the UI.",
+     "weak_at": "Needs Node.js 22.23.4 or newer, 24.22.1 or newer, or 26.12.1 or newer. Its docs warn that the proxy must not be exposed to untrusted networks, and an earlier version had a remote code execution flaw (CVE-2025-49596). It is a debugging tool, not an evaluation suite.",
+     "people_say": "Commenters point to MCP Inspector as a useful interactive and command-line tool for probing servers. One says it is handy for seeing how a client discovers and calls capabilities, and another says few developers actually use it.",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/inspector",
+      "home": "https://modelcontextprotocol.io/docs/tools/inspector.md"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49178388",
+      "https://news.ycombinator.com/item?id=48767873",
+      "https://news.ycombinator.com/item?id=49183047"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "MCPJam Inspector",
+     "org": "MCPJam",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Open-source visual inspector for testing and debugging MCP servers across stdio, SSE and streamable HTTP, with a test-and-evaluation layer for tools, prompts, resources and authorization.",
+     "good_at": "Runs locally with npx or Docker. Its project description says it covers many client configurations and an LLM playground, which suits checking how different models call the same tools.",
+     "weak_at": "Its LLM playground targets hosted providers as well as Ollama, so a fully offline run needs a local model set up by hand. Feature claims come from the project's own listings and were not checked against the code.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/MCPJam/inspector",
+      "home": "https://registry.npmjs.org/@mcpjam/inspector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcptools (f/mcptools)",
+     "org": "f (independent maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Command-line client for MCP servers that lists and calls tools, prompts and resources, with an interactive shell, a proxy mode and a mock server mode.",
+     "good_at": "Quick manual checks from a terminal, a --server-logs flag that shows the server's own output for a request, and table, JSON or pretty output for piping into other tools. Logs for proxy and mock modes go to a folder under the home directory.",
+     "weak_at": "Release date and current version were not confirmed here. A community guide notes that header values use = rather than the : of HTTP syntax, an easy mistake. Its browser UI comes from a community guide and was not checked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/f/mcptools",
+      "home": "https://pkg.go.dev/github.com/f/mcptools@v0.5.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Promptfoo (MCP provider and MCP server)",
+     "org": "Promptfoo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "active",
+     "does": "LLM evaluation toolkit with an mcp provider that connects a test config directly to one or more MCP servers, so tools can be called and checked from YAML-based test cases; it can also run as an MCP server that exposes its own validation and red-team generation tools.",
+     "good_at": "Declarative test configs for MCP tools, with tool allowlists and denylists, local and remote server setup, adjustable per-call timeouts, and a red-team plugin for MCP. Its docs show the config shape directly.",
+     "weak_at": "Its model-driven evals call whichever provider the config names, so a local run needs a local model configured. The provider calls tools directly, so it does not emulate a full agent loop. Config key names differ between doc versions, so check the current page. Also listed in the red-teaming category of this catalog.",
+     "people_say": "One thread asks how to escape double curly braces so that Promptfoo passes them to the prompt verbatim instead of substituting variables.",
+     "links": {
+      "repo": "https://github.com/promptfoo/promptfoo",
+      "home": "https://www.promptfoo.dev/docs/providers/mcp/"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/79599765"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "mcp-evals",
+     "org": "Matt Lenhard (mclenhard)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Node.js package and GitHub Action that runs an evals file against an MCP server, with an LLM scoring each tool call against the expected behaviour.",
+     "good_at": "Simple evals-file format, a CLI taking an evals file and a server file, and a GitHub Action for CI.",
+     "weak_at": "The default judge in its README is a hosted OpenAI model (gpt-4), so it is not fully local. Last npm release was 2025-06, so it may lag current MCP versions. Several unrelated packages share the name, so check the package before installing.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/mclenhard/mcp-evals",
+      "home": "https://registry.npmjs.org/mcp-evals"
+     },
+     "community_links": []
+    },
+    {
+     "name": "@buildwithlayer/mcp-evals",
+     "org": "Layer (buildwithlayer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "UNLICENSED",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "Command-line tool that lists and tests an MCP server's connection, tools, resources and prompts.",
+     "good_at": "Quick connection and inventory checks from the command line.",
+     "weak_at": "Marked UNLICENSED on npm, so no reuse rights are granted by default. Last npm release was 2025-06. Named similarly to mcp-evals, which is a different project.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/buildwithlayer/mcp-evals",
+      "home": "https://registry.npmjs.org/@buildwithlayer/mcp-evals"
+     },
+     "community_links": []
+    },
+    {
+     "name": "@modelcontextprotocol/conformance",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Official framework for checking MCP client and server implementations against the specification, run from npx with a server URL and optional scenario filter.",
+     "good_at": "It comes from the protocol project itself, so its scenarios follow the specification directly. It can target a local HTTP server for a full check, or a single scenario such as initialization.",
+     "weak_at": "The README warns that the repository is a work in progress and unstable. Published versions disagree across sources (0.1.15 and 0.1.16 appear, with 0.2.0 alpha builds mentioned), so pin an exact version after checking npm.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/conformance",
+      "home": "https://registry.npmjs.org/@modelcontextprotocol/conformance"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-protocol-conformance",
+     "org": "studiomeyer-io",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "Third-party conformance harness that checks an MCP server's JSON-RPC 2.0 behaviour, spec-version handshake and transport against a chosen spec version over stdio or HTTP.",
+     "good_at": "Clear exit codes (0 clean, 1 failures, 2 invocation error) for CI, a --spec flag for version targeting, and coverage of both transports.",
+     "weak_at": "Third party, not the official suite, and the spec-version handshake it checks is one that the 2026-07-28 revision removes, so results against new servers need a careful read. Young project with few users to compare against.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/studiomeyer-io/mcp-protocol-conformance",
+      "home": "https://registry.npmjs.org/mcp-protocol-conformance"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-tester (Rust crate)",
+     "org": "unknown",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "Rust command-line tester for MCP servers with a conformance module that checks core, tools, resources, prompts and tasks against the 2025-11-25 specification, with a strict mode that fails on warnings.",
+     "good_at": "Single binary for servers written in any language, and a strict mode for CI gating.",
+     "weak_at": "Targets the 2025-11-25 revision, not the 2026-07-28 revision. Licence and maintainer were not confirmed here. Maintenance status was not checked, so \"maintained\" is provisional.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.rs/crate/mcp-tester/latest"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FastMCP in-memory Client (testing)",
+     "org": "Prefect (PrefectHQ)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Python test client that connects straight to a FastMCP server object in the same process through an in-memory transport, so tests run the real protocol without a subprocess or open port.",
+     "good_at": "Fast, deterministic unit tests of tools, resources and prompts with normal pytest fixtures; the docs recommend in-memory tests as the default and network tests only occasionally.",
+     "weak_at": "Covers servers built with FastMCP. Testing a server built on the bare MCP SDK needs that SDK's own in-memory session helper instead. Does not test real transports unless a separate network test is written.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/PrefectHQ/fastmcp",
+      "home": "https://gofastmcp.com/docs/development/tests"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pytest-mcp-plugin",
+     "org": "yagna-1 (independent)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "pytest plugin that starts an MCP server as a subprocess over stdio or HTTP and gives tests a session-scoped client, a fresh per-test client and a snapshot helper.",
+     "good_at": "Fixtures for subprocess and HTTP transport testing, which in-memory tests skip, and snapshot checks for tool output.",
+     "weak_at": "Marked Beta on PyPI. Last upload 2026-05. Its feature list comes from its description and was not checked against the code.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/yagna-1/mcp-test",
+      "home": "https://pypi.org/project/pytest-mcp-plugin/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-test-framework",
+     "org": "aryanjp1 (independent)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "stale",
+     "does": "Python test framework with an in-process mock client and assertion helpers such as checking that a tool exists.",
+     "good_at": "Small surface for in-process tests of tool presence and basic calls.",
+     "weak_at": "Version 0.1.1 is the only release shown, last uploaded 2026-02. Feature claims were not checked against the code.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/aryanjp1/mcp-test-framework",
+      "home": "https://pypi.org/pypi/mcp-test-framework/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-rec",
+     "org": "yubinkim444 (independent)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Records an MCP server's JSON-RPC traffic to a JSONL file and replays it offline for deterministic tests.",
+     "good_at": "Offline replay with no server needed. Methods that were not recorded return a JSON-RPC -32601 error, so a test can tell that the recording does not cover them.",
+     "weak_at": "Classified Alpha on PyPI, and the licence was taken from the classifier only. No redaction features were confirmed.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/yubinkim444/mcp-rec",
+      "home": "https://pypi.org/project/mcp-rec/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-replay",
+     "org": "unknown (npm package)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "stale",
+     "does": "Record and replay of MCP server interactions for deterministic CI tests, storing fixtures as JSON keyed by a SHA-256 hash of each request.",
+     "good_at": "Describes field scrubbing for sensitive values before fixtures are saved, which matters when fixtures are committed to a repository.",
+     "weak_at": "Version 0.1.0 is the only one shown, and last modified 2026-02. The maintainer and repository were not identified here. Status is stale because the last upload was about ten months before this research date.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/mcp-replay"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Langfuse MCP tracing",
+     "org": "Langfuse",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (open-source core, licence not checked in this pass)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Tracing for MCP calls: the client injects W3C trace context into the tool call's _meta field, and the server restores it so its operations join the same trace.",
+     "good_at": "Joins client and server work into one trace tree, with the documented pattern using the MCP _meta field defined in the OpenTelemetry-compatible convention.",
+     "weak_at": "Self-hosting the trace store is heavy, so footprint is left unknown. The licence of the open-source core was not confirmed here. Also listed under LLM observability in this catalog.",
+     "people_say": "",
+     "links": {
+      "home": "https://langfuse.com/docs/observability/features/mcp-tracing"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP-Universe",
+     "org": "Salesforce AI Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "unknown (repository licence not checked in this pass)",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Evaluation framework and task suite for LLM agents run against real MCP servers, across six domains and 11 servers, with format, static and dynamic (live ground truth) evaluators.",
+     "good_at": "Execution-based evaluation: tasks are checked against live server results, not only the wording of an answer, which covers time-sensitive tasks.",
+     "weak_at": "Needs a model provider to run the agent, so it is not fully local. Describes the task set only; no scores are recorded here. Maintenance and licence were not checked in this pass.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/SalesforceAIResearch/MCP-Universe",
+      "home": "https://mcp-universe.github.io",
+      "paper": "https://arxiv.org/abs/2508.14704"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

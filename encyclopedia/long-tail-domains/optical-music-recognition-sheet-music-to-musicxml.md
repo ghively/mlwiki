@@ -1,6 +1,6 @@
 # Optical music recognition (sheet music to MusicXML)
 
-*Family: [Long-tail domains](README.md) · 19 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
 
 Reads an image of a printed (or handwritten) score and outputs machine-readable notation such as MusicXML, MEI, ABC or Humdrum kern.
 
@@ -33,10 +33,8 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 | [Sheet Music Transformer (SMT and SMT++)](#sheet-music-transformer-smt-and-smt) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [Transcoda (59M zero-shot and v2.1)](#transcoda-59m-zero-shot-and-v21) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | v1: CC-BY-4.0 on the main repo, while the GGUF conversion flags non-commercial because the encoder came from ConvNeXt V2 ImageNet weights; v2.1: CC-BY-NC-4.0 | active |
 | [Zeus and LMX (OmniOMR)](#zeus-and-lmx-omniomr) | neural-model | 0.5 GB | ≤16 GB | nvidia, cpu | MIT | active |
-| [Moonlight (TensorFlow)](#moonlight-tensorflow) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | superseded |
 | [oemer](#oemer) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [omr_transformer (handwritten and whiteboard)](#omr_transformer-handwritten-and-whiteboard) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
-| [Polyphonic-TrOMR](#polyphonic-tromr) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 
 ## Entries
 
@@ -224,17 +222,6 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **Popularity:** 3 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Zeus is a deep learning model for reading staves and grandstaves of music notation.” [source](https://github.com/OmniOMR/zeus)
 
-### Moonlight (TensorFlow)
-
-**neural-model** · by Google (TensorFlow) · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2018-04 · superseded
-
-- **What it does:** Experimental TensorFlow OMR engine that read PNG scores and wrote MusicXML. The repository is archived.
-- **Good at:** Historical reference.
-- **Weak at:** Archived since 2022 and superseded by everything above.
-- **Research note (no link, unverified):** Listed in OMR surveys as an early deep-learning engine.
-- **Links:** [Repo](https://github.com/tensorflow/moonlight)
-- **Popularity:** 331 GitHub stars · licence on record: Apache-2.0
-
 ### oemer
 
 **neural-model** · by community (BreezeWhite) · two U-Nets plus SVM classifiers params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021-11 · stale
@@ -259,17 +246,6 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Flova/omr_transformer)
 - **Popularity:** 14 Hugging Face likes · 84 recent downloads · licence on record: apache-2.0
-
-### Polyphonic-TrOMR
-
-**neural-model** · by NetEase · transformer encoder-decoder params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2022-10 · stale
-
-- **What it does:** Transformer-based polyphonic OMR (TrOMR) code used in the paper; inference code was released, training code promised later. It underlies homr and a GGUF conversion.
-- **Good at:** Per-staff polyphonic recognition of printed music; permissive licence on the code.
-- **Weak at:** No commits since January 2023; training code never fully released.
-- **Research note (no link, unverified):** Seen mostly as an ancestor of homr.
-- **Links:** [Repo](https://github.com/NetEase/Polyphonic-TrOMR)
-- **Popularity:** 93 GitHub stars · licence on record: Apache-2.0
 
 ## Where to watch
 

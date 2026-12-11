@@ -1,6 +1,6 @@
 # Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 
-*Family: [Generation: image, 3D & animation](README.md) · 15 entries · maturity: mature · researched 2026-12-02*
+*Family: [Generation: image, 3D & animation](README.md) · 17 entries · maturity: mature · researched 2026-12-10*
 
 Small add-on networks that steer a frozen text-to-image model with an extra input such as edges, depth, pose, a reference image or a face, without retraining the base model.
 
@@ -22,6 +22,8 @@ No official controlnet from the base-model labs for the newest families (Qwen-Im
 | [controlnet_aux preprocessors (comfyui_controlnet_aux, huggingface/controlnet_aux)](#controlnet_aux-preprocessors-comfyui_controlnet_aux-huggingfacecontrolnet_aux) | library | 1 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Depth Anything V2](#depth-anything-v2) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, amd, apple, browser | Apache-2.0 for the Small model; larger models carry a non-commercial licence (check the repo) | maintained |
 | [FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)](#flux1-controlnet-union-pro-20-and-instantx-union) | neural-model | 14 GB | ≤16 GB | nvidia | FLUX.1-dev non-commercial licence | maintained |
+| [Krea 2 Depth ControlNet-LoRA](#krea-2-depth-controlnet-lora) | neural-model | 10 GB | ≤16 GB | nvidia | Krea 2 Community License (adapter card lists licence type other) | active |
+| [Krea 2 Turbo OpenPose ControlNet LoRA](#krea-2-turbo-openpose-controlnet-lora) | neural-model | 10 GB | ≤16 GB | nvidia | Apache-2.0 for the adapter; the Krea 2 base model has its own Krea 2 Community License | active |
 | [xinsir SDXL controlnets (openpose, canny, depth, tile)](#xinsir-sdxl-controlnets-openpose-canny-depth-tile) | neural-model | 9 GB | ≤16 GB | nvidia, amd, apple | Apache-2.0 | maintained |
 | [Z-Image-Turbo Fun Controlnet Union 2.1](#z-image-turbo-fun-controlnet-union-21) | neural-model | 10 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [ControlNet 1.0 / 1.1 (SD1.5)](#controlnet-10--11-sd15) | neural-model | 4 GB | ≤16 GB | nvidia, amd, apple, cpu | CreativeML OpenRAIL-M weights; Apache-2.0 reference code | stale |
@@ -85,6 +87,28 @@ No official controlnet from the base-model labs for the newest families (Qwen-Im
 - **Links:** [Hugging Face](https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro-2.0)
 - **Family** (as declared on Hugging Face): fine-tuned from [FLUX.1-dev (bf16 transformer)](../generation-image-3d-animation/text-to-image-general.md#flux1-dev-bf16-transformer)
 - **Popularity:** 471 Hugging Face likes · 30,162 recent downloads · licence on record: other
+
+### Krea 2 Depth ControlNet-LoRA
+
+**neural-model** · by Patil · LoRA (862 MB file) on Krea-2-Raw, also works on Krea-2-Turbo params · needs about 10 GB of memory (estimate) · runs on nvidia · licence: Krea 2 Community License (adapter card lists licence type other) · released 2026-07 · active
+
+- **What it does:** Extracts a depth image from an input image and generates a new image with the same 3D structure and composition, with new content and style set by the prompt.
+- **Good at:** Keeping the layout and depth structure of a source image while changing its content and style.
+- **Weak at:** Inherits the base model licence terms. The card's setup route goes through a third-party ComfyUI node guide.
+- **What people say:** Users ask for training details and the training code. The author says the training script has issues that are being fixed, and that a LoRA ControlNet will not match a full ControlNet. One user on NVFP4 models reports that the output follows the depth map but not the pose.
+- **Links:** [Hugging Face](https://huggingface.co/Patil/Krea-2-depth-controlnet)
+- **Discussion:** [1](https://huggingface.co/Patil/Krea-2-depth-controlnet/discussions/3) · [2](https://huggingface.co/Patil/Krea-2-depth-controlnet/discussions/4) · [3](https://huggingface.co/Patil/Krea-2-depth-controlnet/discussions/2)
+
+### Krea 2 Turbo OpenPose ControlNet LoRA
+
+**neural-model** · by thedeoxen · LoRA file on a Krea 2 Turbo base params · needs about 10 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 for the adapter; the Krea 2 base model has its own Krea 2 Community License · released 2026-08 · active
+
+- **What it does:** A LoRA that makes Krea 2 Turbo follow an OpenPose or DWPose skeleton image. The body pose comes from the control image and the appearance, outfit and style come from the prompt.
+- **Good at:** Keeping a body pose from a skeleton image while the prompt sets appearance and scene.
+- **Weak at:** The card says it was trained mainly on humans. It is a plain pose control LoRA, not a reference plus pose model.
+- **What people say:** One user reports that the LoRA did not change the pose when used with ComfyUI's native nodes, and a reply suggests the workflow file the author posted.
+- **Links:** [Hugging Face](https://huggingface.co/thedeoxen/Krea-2-pose-controlnet)
+- **Discussion:** [1](https://huggingface.co/thedeoxen/Krea-2-pose-controlnet/discussions/2)
 
 ### xinsir SDXL controlnets (openpose, canny, depth, tile)
 

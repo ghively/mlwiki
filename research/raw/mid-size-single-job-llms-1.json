@@ -664,12 +664,17 @@
      "does": "Edit-prediction model fine-tuned from Seed-Coder-8B-Base with an SPM-style FIM prompt and numbered region markers. Bartowski GGUFs run it in llama.cpp (Q4_K_M about 5.2 GB).",
      "good_at": "Handles multi-region edits in one pass.",
      "weak_at": "Superseded by Zeta 2.1 two months later.",
-     "people_say": "No separate threads found.",
+     "people_say": "Commenters describe Zeta 2 as a conservative autocomplete model that usually suggests only a few obvious lines. One who uses it finds it useful, while another thinks it is of limited value beyond reducing strain. One commenter calls it one of two very good autocomplete models, and another notes the open weights can be run locally.",
      "links": {
       "hf": "https://huggingface.co/zed-industries/zeta-2",
       "gguf": "https://huggingface.co/bartowski/zed-industries_zeta-2-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49109764",
+      "https://news.ycombinator.com/item?id=47866911",
+      "https://news.ycombinator.com/item?id=48077411"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Zeta 2.1",
@@ -1269,11 +1274,15 @@
      "does": "Terminal pair-programming tool that edits files via diffs and git commits; works with Ollama and llama.cpp servers.",
      "good_at": "Mature edit formats designed for models that cannot do tool calling well, which suits small local models.",
      "weak_at": "Last repo push I saw was May 2026, so slower than newer harnesses.",
-     "people_say": "No thread read.",
+     "people_say": "Commenters credit aider with defining the coding-agent category, saying it was already capable and close to current tools well before them. One says a local Qwen3 30B model at 4-bit runs competently as an aider-style agent on a 24GB GPU.",
      "links": {
       "repo": "https://github.com/Aider-AI/aider"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49056998",
+      "https://news.ycombinator.com/item?id=45335454"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenCode",
@@ -1990,7 +1999,7 @@
      "org": "Tavernari",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.9,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -2244,11 +2253,14 @@
      "does": "Reactive CLI that asks several providers at once, including Ollama, for commit messages; also handles Jujutsu and YADM.",
      "good_at": "Fan-out to local and cloud models for comparison.",
      "weak_at": "Quality still depends on the model you choose.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter says aicommit2 works great and installs easily through npm, and plans to compare it with another commit-message tool.",
      "links": {
       "repo": "https://github.com/tak-bro/aicommit2"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45724850"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "lumen",
@@ -2774,11 +2786,16 @@
      "does": "7B model trained from scratch for reasoning with RL on maths and code.",
      "good_at": "MIT-licensed from-scratch reasoning base.",
      "weak_at": "Older; superseded by newer 4-9B models.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter reports that MiMo-7B-RL answers a simple prompt mostly in English rather than Chinese, so calls it English-first. Others mention GGUF builds for Ollama and LM Studio, and one notes that an unofficial demo kept generating the user's turns.",
      "links": {
       "hf": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43854613",
+      "https://news.ycombinator.com/item?id=43848182",
+      "https://news.ycombinator.com/item?id=43843428"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Fathom-R1-14B",
@@ -2822,11 +2839,15 @@
      "does": "Science-oriented multimodal reasoning model (chemistry, materials, maths) at 8B.",
      "good_at": "Handles science figures and formulas as well as text.",
      "weak_at": "Not a pure maths model.",
-     "people_say": "No thread read.",
+     "people_say": "One thread reports that the tokenizer splits bracketed inorganic SMILES, such as ions, into fragments, and the maintainers reply that the vocabulary is built from word frequency rather than atomic units. Users ask whether FlashAttention 2 is supported, and the reply says the attention implementation can be set through the transformers attention interface.",
      "links": {
       "hf": "https://huggingface.co/internlm/Intern-S1-mini"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/internlm/Intern-S1-mini/discussions/8",
+      "https://huggingface.co/internlm/Intern-S1-mini/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen2.5-Math 1.5B Instruct",
@@ -3059,7 +3080,7 @@
      ],
      "licence": "MIT",
      "released": "2025-08",
-     "status": "research-only",
+     "status": "active",
      "does": "14B model trained with agentic RL to write and run Python while reasoning about maths; the HF repo is a reproduction release, not an official Microsoft upload.",
      "good_at": "Tool-using maths reasoning; shorter chains than plain thinking models.",
      "weak_at": "Needs a Python sandbox in the loop; unofficial weights; little tooling.",
@@ -3392,13 +3413,15 @@
      "does": "Training method (curriculum-guided adaptive recursion) that the repo says makes training of tiny recursive models faster.",
      "good_at": "Aims to cut the compute cost of reproducing TRM-style results.",
      "weak_at": "Small community; one author.",
-     "people_say": "No threads found.",
+     "people_say": "Users ask for a quick-start script to load the checkpoint and evaluate it, since the repo covers data generation and pretraining but not loading. One reporter says that following the git instructions from scratch leaves modules missing.",
      "links": {
       "repo": "https://github.com/Kaleemullahqasim/CGAR",
       "hf": "https://huggingface.co/Kaleemullah/trm-cgar-sudoku"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/Kaleemullah/trm-cgar-sudoku/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Z3 and OR-Tools CP-SAT",
@@ -3641,11 +3664,16 @@
      "does": "Earlier 7B prover with proof-assistant feedback RL and a tree-search variant.",
      "good_at": "Historic baseline; many tutorials use it.",
      "weak_at": "Outclassed by V2 and later models.",
-     "people_say": "No recent threads.",
+     "people_say": "Discussion threads ask whether a vLLM demo exists; one reply notes the released prover runs a multi-step search rather than one-shot generation, so vLLM alone would not reproduce it. A config fix to the llama model type was accepted. One user asks for a 236B version.",
      "links": {
       "hf": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL/discussions/4",
+      "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL/discussions/2",
+      "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "BFS-Prover-V2 7B",

@@ -1,0 +1,665 @@
+{
+ "chunk": "new-image-frontends-speech-servers",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)",
+   "family": "Generation: image, 3D & animation",
+   "does": "These are the applications people open to run image models on their own computer: a browser or desktop interface that loads checkpoints, LoRAs and control models, then runs text-to-image, image-to-image and inpainting jobs.",
+   "uses": [
+    "Text-to-image and image-to-image generation with SD 1.5, SDXL and Flux-family checkpoints on a local GPU",
+    "Inpainting, outpainting and region edits on an existing picture",
+    "Building repeatable multi-step pipelines (upscale, face fix, second pass) as saved graphs",
+    "Painting with generative fill and live canvas inside an image editor such as Krita",
+    "Running a local model server that other tools or scripts can call over HTTP"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Two styles dominate local use. Node editors, chiefly ComfyUI, expose every step as a graph node and are the usual choice for new model families, because new model support often lands there first. Form-based interfaces such as InvokeAI, SwarmUI, SD.Next and Easy Diffusion hide the graph behind panels and presets, which suits people who want a canvas or a set of controls rather than a wiring diagram. Krita AI Diffusion puts a ComfyUI-based backend inside a paint program. The older AUTOMATIC1111 web UI is in maintenance mode, and the original lllyasviel Forge repository had little activity after mid-2025; community forks of both exist and are maintained to different degrees. Apple-silicon users commonly use native apps such as Draw Things or Mochi Diffusion instead of Python stacks. Model licences, not the front end licence, decide what outputs can be used commercially.",
+   "gap": "Setup is still a Python and CUDA or ROCm exercise on Windows and Linux, and custom node packs can conflict with each other or with a new model release. Custom-node repositories vary widely in licence and upkeep, so each one needs checking separately. Several apps are free to run but their own code licence is not always stated clearly on the project page; check the LICENSE file before bundling one. Front ends that depend on A1111 or Forge code can lag behind new model architectures.",
+   "watch": [
+    "https://docs.comfy.org/",
+    "https://github.com/mcmonkeyprojects/SwarmUI",
+    "https://invoke-ai.github.io/InvokeAI/",
+    "https://vladmandic.github.io/sdnext-docs/CHANGELOG",
+    "https://github.com/Acly/krita-ai-diffusion/releases"
+   ],
+   "entries": [
+    {
+     "name": "ComfyUI",
+     "org": "comfyanonymous and contributors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2023",
+     "status": "active",
+     "does": "A node-based graph interface and inference engine for diffusion models. Each step is a node, and a whole workflow can be saved as a file and reloaded. It is the engine that several other front ends wrap, and the official site describes it as open source and free to run on your own computer.",
+     "good_at": "Fine control over every step of a pipeline, early support for new model families, and a very large ecosystem of custom nodes and saved workflows.",
+     "weak_at": "Steep learning curve for beginners, large graphs become hard to read, and custom node packs can break an install.",
+     "people_say": "Commenters use ComfyUI as a back end: one runs headless workflows through its API and has an AI assistant write the workflow JSON, and another runs it on a separate GPU machine. Another says open image models are quite good but need more setup than hosted tools.",
+     "links": {
+      "home": "https://docs.comfy.org/",
+      "hf": "https://huggingface.co/Comfy-Org"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50755824",
+      "https://news.ycombinator.com/item?id=50754064",
+      "https://news.ycombinator.com/item?id=50811289"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "ComfyUI-Manager",
+     "org": "ltdrdata",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0-only",
+     "released": "2025-04",
+     "status": "active",
+     "does": "An add-on for ComfyUI that installs, updates and disables custom nodes and model files from inside the ComfyUI interface. It is distributed as a package and is the usual way people add node packs to a ComfyUI install.",
+     "good_at": "Lets users install and update node packs without using a terminal, and shows which packs are missing for a loaded workflow.",
+     "weak_at": "Installing many packs can leave dependency conflicts, and it depends on the ComfyUI version in use.",
+     "people_say": "Commenters say it makes new workflows easy to start by installing the custom nodes a loaded workflow needs, though it does not fully automate that step. One notes that recent security levels stop a public instance from accepting remote installs by default.",
+     "links": {
+      "home": "https://pypi.org/project/comfyui-manager/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38468010",
+      "https://news.ycombinator.com/item?id=38876970",
+      "https://news.ycombinator.com/item?id=40626735"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "InvokeAI",
+     "org": "invoke-ai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A self-hosted creative engine for image generation with a unified canvas, a model manager and an optional node-based workflow editor. It runs locally on Windows, macOS and Linux and is aimed at people who paint, edit and generate in one place.",
+     "good_at": "Canvas-style editing with inpainting and outpainting, a built-in model manager, and a node editor for more advanced work.",
+     "weak_at": "Fewer community extensions than ComfyUI, and new model families sometimes arrive later.",
+     "people_say": "Commenters describe InvokeAI's canvas-style interface as the easiest route for outpainting, regional and inpainting work. One user reports using it, alongside lemonade-server, for practical tasks such as rendering concept images for a renovation.",
+     "links": {
+      "home": "https://invoke-ai.github.io/InvokeAI/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49274809",
+      "https://news.ycombinator.com/item?id=48734580"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "SwarmUI",
+     "org": "mcmonkeyprojects",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A web interface that puts a form-based generator on top of a backend it can install for you, most often ComfyUI. It can also use an AUTOMATIC1111 instance as its backend, and it handles image and some video and audio models through the same interface.",
+     "good_at": "Gives simple controls for common tasks while still exposing ComfyUI workflows, and can manage its own backend install.",
+     "weak_at": "Its feature set follows the backend it uses, and the installer pulls in other projects with their own licences.",
+     "people_say": "Commenters call SwarmUI an easy way to run ComfyUI-backed generation, with one saying it makes sharing workflows with less technical friends simple. Another praises its built-in SAM2 masking for inpainting, and one user reports it as the easiest way to run locally on a high-VRAM machine.",
+     "links": {
+      "home": "https://swarmui.net",
+      "repo": "https://github.com/mcmonkeyprojects/SwarmUI"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43000758",
+      "https://news.ycombinator.com/item?id=41683746",
+      "https://news.ycombinator.com/item?id=41142528"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "SD.Next",
+     "org": "vladmandic",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A web UI and server for Stable Diffusion-family image and video models that started as a fork of the AUTOMATIC1111 interface and has been independent since 2024. It supports several hardware backends, including NVIDIA, AMD, Intel and ONNX-based paths, and a large set of model families.",
+     "good_at": "Wide model coverage and several hardware backends in one interface, with a documented API.",
+     "weak_at": "Many options can overwhelm new users, and the licence is not confirmed on this page, so check the repository LICENSE file.",
+     "people_say": "Commenters describe SD.Next as an A1111 fork with a cleaned-up UI and a diffusers backend. One prefers its inpainting controls and notes it sometimes gets newer model support before A1111, while another says it runs on an older AMD card with memory-saving flags. One commenter worries the move to diffusers could break A1111 extensions.",
+     "links": {
+      "home": "https://vladmandic.github.io/sdnext-docs/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38514246",
+      "https://news.ycombinator.com/item?id=38086434",
+      "https://news.ycombinator.com/item?id=37258573"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Krita AI Diffusion",
+     "org": "Acly",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A plugin for the open-source paint program Krita that adds generative tools such as text-to-image, inpainting and live painting. The plugin can install and launch a local ComfyUI server, or connect to one that is already running.",
+     "good_at": "Keeps generative steps inside a normal layered paint workflow, and can use the local ComfyUI engine without requiring graph editing.",
+     "weak_at": "Quality and speed depend on the ComfyUI backend and the model chosen; hardware requirements are not restated on the handbook page.",
+     "people_say": "One commenter calls the Krita AI Diffusion plugin a fun tool to use with ComfyUI managed through StabilityMatrix. Another advises against using it in commercial work, without giving a reason.",
+     "links": {
+      "home": "https://docs.interstice.cloud/",
+      "repo": "https://github.com/Acly/krita-ai-diffusion"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46579560",
+      "https://news.ycombinator.com/item?id=44886958"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Draw Things",
+     "org": "Draw Things, Inc.",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "phone"
+     ],
+     "licence": "freeware (licence not stated)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A native app for iPhone, iPad and Mac that generates images and runs some model training on the device. Its free edition runs offline once models are downloaded, and an optional paid tier adds cloud compute.",
+     "good_at": "Works offline on Apple devices with a simple interface, including on phones.",
+     "weak_at": "The app code is not open source as far as this page shows, and advanced workflows are fewer than in node editors.",
+     "people_say": "",
+     "links": {
+      "home": "https://drawthings.ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mochi Diffusion",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A native macOS app that runs Stable Diffusion models in Apple's Core ML format on Apple silicon. Models must be in Core ML form, either downloaded or converted by the user; the app does not bundle them.",
+     "good_at": "Native Mac performance on Apple silicon with a simple interface and no Python setup.",
+     "weak_at": "Only macOS, and models must be prepared in Core ML format, which limits which newer model families are available.",
+     "people_say": "One commenter on an M1 MacBook reports Mochi Diffusion can match Automatic1111 image quality, but needs more time and memory than on Nvidia hardware.",
+     "links": {
+      "home": "https://apps.apple.com/app/id1666309574"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37757327"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Easy Diffusion",
+     "org": "easydiffusion project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "cpu",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "A one-click installer and browser interface for running Stable Diffusion models on Windows, macOS and Linux. Its project blog describes ongoing work to move the engine to a native implementation with fewer Python dependencies.",
+     "good_at": "Simple installation and a short learning curve for people who want a browser UI without a node graph.",
+     "weak_at": "Fewer advanced controls than ComfyUI or InvokeAI, and the licence is not stated on the home page.",
+     "people_say": "Commenters value Easy Diffusion for its near one-click setup, with one saying they avoided the dependency trouble they hit elsewhere and got better images out of the box with the same models. Others report using it day to day for SDXL on modest VRAM.",
+     "links": {
+      "home": "https://easydiffusion.github.io/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42383586",
+      "https://news.ycombinator.com/item?id=37745036",
+      "https://news.ycombinator.com/item?id=36893069",
+      "https://news.ycombinator.com/item?id=36833353"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ]
+  },
+  {
+   "name": "Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)",
+   "family": "Speech & audio",
+   "does": "These are programs that keep speech models loaded on one machine and expose them over a network interface, either as an OpenAI-style HTTP API, as a socket protocol used by home voice assistants, or as a streaming service.",
+   "uses": [
+    "Pointing an existing OpenAI-client application at a local transcription and speech endpoint",
+    "Giving a home voice assistant local speech-to-text and text-to-speech over the Wyoming protocol",
+    "Streaming microphone or browser audio to a local transcription server for near-live captions",
+    "Serving local speech synthesis to a chat front end such as Open WebUI",
+    "Running several speech engines behind one endpoint for different languages or voices"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Most local speech setups now sit behind an OpenAI-compatible endpoint, so existing client code works unchanged. Speaches and LocalAI offer that endpoint with speech-to-text and text-to-speech backends in one server. Kokoro-FastAPI and chatterbox-based servers wrap individual text-to-speech models in Docker images with OpenAI-style routes. Home-automation users mostly use the Wyoming protocol, with separate Whisper and Piper servers that plug into a voice assistant hub. Engines underneath are largely faster-whisper, whisper.cpp, Piper, Kokoro and Chatterbox, with Vosk and sherpa-onnx covering low-power and offline devices. Many wrappers are single-maintainer projects whose release dates vary a lot.",
+   "gap": "Streaming, voice activity detection and speaker handling differ between servers, and most do not share one protocol. Several community wrappers have not released for a long time, and some licences (AGPL-3.0 for at least one wrapper) matter if the server is offered to other users. Voice cloning servers need consent and provenance handling that the servers themselves do not enforce.",
+   "watch": [
+    "https://speaches.ai/",
+    "https://github.com/OHF-voice/wyoming",
+    "https://k2-fsa.github.io/sherpa/onnx/",
+    "https://localai.io/",
+    "https://alphacephei.com/vosk/"
+   ],
+   "entries": [
+    {
+     "name": "Speaches",
+     "org": "speaches-ai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "An OpenAI API-compatible server for speech. It serves streaming transcription with faster-whisper and speech generation with Kokoro or Piper, and it adds voice activity detection and a Realtime-style endpoint. It can host several speech models behind one URL.",
+     "good_at": "Lets OpenAI-compatible clients use local speech-to-text and text-to-speech unchanged, with both engines in one server.",
+     "weak_at": "Quality and speed depend on the chosen models, and the licence is not stated on the documentation page, so check the repository.",
+     "people_say": "",
+     "links": {
+      "home": "https://speaches.ai/",
+      "hf": "https://huggingface.co/speaches-ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "whisper.cpp server",
+     "org": "ggml-org",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A plain C and C++ port of Whisper speech recognition that includes a small HTTP server example for transcription requests. It runs on CPU and on several GPU backends without a Python runtime.",
+     "good_at": "Light, dependency-free deployment on CPUs, Apple silicon and small machines, with quantized model files.",
+     "weak_at": "The bundled server is minimal and does not offer speech synthesis or a full OpenAI API surface, so wrappers are often added on top.",
+     "people_say": "Users ask which Whisper model handles Chinese well, and one thread reports that the large model is too slow for transcription while tiny is too inaccurate. Another thread asks how to convert a fine-tuned Whisper checkpoint to GGML, and reports that the converted file did not work.",
+     "links": {
+      "hf": "https://huggingface.co/ggerganov/whisper.cpp"
+     },
+     "community_links": [
+      "https://huggingface.co/ggerganov/whisper.cpp/discussions/16",
+      "https://huggingface.co/ggerganov/whisper.cpp/discussions/10"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Wyoming protocol",
+     "org": "OHF-Voice (Open Home Foundation)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "active",
+     "does": "A small peer-to-peer protocol that lets speech recognition, synthesis, wake-word and other voice services run as separate processes and connect to a voice assistant. The Python package provides the building blocks that the Wyoming servers use.",
+     "good_at": "Keeps voice services modular, so one speech engine can be swapped without changing the assistant.",
+     "weak_at": "It is a protocol, not a user-facing server, and it is mainly used in home-automation setups.",
+     "people_say": "Commenters describe Wyoming as the protocol Home Assistant uses to connect Whisper, Piper and other voice services. One wishes a tool offered Wyoming support for plug-and-play use with Home Assistant, and another reports that someone has wrapped Kokoro in it.",
+     "links": {
+      "home": "https://pypi.org/project/wyoming/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48826675",
+      "https://news.ycombinator.com/item?id=43368983",
+      "https://news.ycombinator.com/item?id=40748735"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "wyoming-faster-whisper",
+     "org": "OHF-Voice (Open Home Foundation)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "maintained",
+     "does": "A Wyoming-protocol server that provides speech-to-text using faster-whisper, so a voice assistant hub can send it audio and receive transcripts.",
+     "good_at": "Simple local speech-to-text for home voice assistants, with CPU and NVIDIA options.",
+     "weak_at": "Only does speech-to-text on the Wyoming side; synthesis needs a separate server.",
+     "people_say": "One commenter lists wyoming-faster-whisper as the speech-to-text part of a Home Assistant voice setup, alongside Piper for TTS and an Ollama or OpenAI-compatible endpoint.",
+     "links": {
+      "home": "https://pypi.org/project/wyoming-faster-whisper/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49253849"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "wyoming-piper",
+     "org": "rhasspy",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-04",
+     "status": "maintained",
+     "does": "A Wyoming-protocol server that wraps the Piper text-to-speech engine, so a voice assistant can request spoken replies from a local voice model.",
+     "good_at": "Light CPU-only speech synthesis suited to small home servers and single-board computers.",
+     "weak_at": "Voice quality is more limited than larger neural speech models, and it only provides synthesis.",
+     "people_say": "One commenter lists wyoming-piper as the text-to-speech part of a Home Assistant voice setup. Another describes running Piper and Whisper as Wyoming containers with Docker Compose and letting Home Assistant detect them, with little model tuning needed.",
+     "links": {
+      "home": "https://pypi.org/project/wyoming-piper/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49253849",
+      "https://news.ycombinator.com/item?id=41407590"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "wyoming-openai",
+     "org": "roryeckel",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A proxy that turns an OpenAI-compatible speech API into Wyoming-protocol services, so a voice assistant can use any local or remote endpoint that speaks the OpenAI audio routes.",
+     "good_at": "Connects Wyoming voice pipelines to existing OpenAI-style servers such as Speaches or LocalAI.",
+     "weak_at": "It adds a hop and only as good as the upstream server; the licence is not stated on its package page.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/wyoming-openai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kokoro-FastAPI",
+     "org": "remsky",
+     "kind": "tool-app",
+     "params": "82M",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A Docker-packaged FastAPI server around the Kokoro-82M speech model, with an OpenAI-style speech route. It publishes separate CPU and NVIDIA images and is used as a voice back end by several chat and agent tools.",
+     "good_at": "Small, quick-to-start text-to-speech service with a familiar API and streaming output.",
+     "weak_at": "Only text-to-speech, and several unofficial forks exist under similar names; use the upstream repository.",
+     "people_say": "Commenters describe Kokoro-FastAPI as an easy way to run Kokoro locally, with one praising its Mac startup script and another noting the Docker image runs on modest hardware. One reports a dependency build problem during a uv install that was fixed by a separate pip install, and another uses it for Chinese speech.",
+     "links": {
+      "repo": "https://github.com/remsky/Kokoro-FastAPI",
+      "hf": "https://huggingface.co/hexgrad/Kokoro-82M"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48877654",
+      "https://news.ycombinator.com/item?id=48823296",
+      "https://news.ycombinator.com/item?id=45117321",
+      "https://news.ycombinator.com/item?id=42801232"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "LocalAI",
+     "org": "LocalAI project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "active",
+     "does": "A self-hosted server that exposes OpenAI and Anthropic style APIs for chat, images, speech and video, installing the model and the matching backend for the local CPU or GPU. Speech routes cover both transcription and synthesis.",
+     "good_at": "One server for several modalities with an OpenAI-compatible base URL, and a container or desktop install.",
+     "weak_at": "Broad scope means speech is one part of a larger system, and individual backends vary in maturity.",
+     "people_say": "Users report a Docker error, 'no matching manifest for windows/amd64', when starting LocalAI on Windows. One thread reports a Java LocalAiChatModel client that times out with InterruptedIOException even after the timeout was raised.",
+     "links": {
+      "home": "https://localai.io/"
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/77096001",
+      "https://stackoverflow.com/questions/77257074"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "chatterbox-tts-api",
+     "org": "travisvn",
+     "kind": "tool-app",
+     "params": "0.5B",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "A REST wrapper around the Chatterbox text-to-speech model from Resemble AI that exposes an OpenAI-compatible speech route and supports voice cloning from a reference clip.",
+     "good_at": "Gives Chatterbox an OpenAI-style interface that front ends such as Open WebUI can call.",
+     "weak_at": "The package has not had a release since mid-2025, and AGPL terms apply if it is offered as a network service.",
+     "people_say": "One commenter, who presents the wrapper as their own, says it fixes installation and size-limit problems in the upstream Chatterbox repository and rates its voice cloning as the best local option they have used.",
+     "links": {
+      "home": "https://pypi.org/project/chatterbox-tts-api/",
+      "hf": "https://huggingface.co/ResembleAI/chatterbox"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44261229",
+      "https://news.ycombinator.com/item?id=44254723"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "WhisperLive",
+     "org": "collabora",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "A server for nearly live transcription: clients stream microphone or browser audio, and the server returns partial and final text using Whisper-family models.",
+     "good_at": "Streaming captions and short-latency transcripts from a browser or microphone client.",
+     "weak_at": "Not a batch transcription service, and latency and accuracy depend on the model and hardware chosen.",
+     "people_say": "Commenters use WhisperLive for near-real-time transcription. One reports low latency in testing, and another uses it to produce live subtitles through a browser extension. One notes it supports both faster-whisper and TensorRT backends.",
+     "links": {
+      "home": "https://pypi.org/project/whisper-live/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44895311",
+      "https://news.ycombinator.com/item?id=41146170",
+      "https://news.ycombinator.com/item?id=39182448",
+      "https://news.ycombinator.com/item?id=39180974"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "WhisperX",
+     "org": "m-bain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "A Whisper-based speech recognition pipeline that adds word-level timestamps through wav2vec2 alignment and speaker diarization. It is usually run as a Python tool or library rather than as a server, and community wrappers add an HTTP layer.",
+     "good_at": "Accurate word timings and speaker labels for transcripts from local audio files.",
+     "weak_at": "Batch-oriented, and the diarization step needs a separate model and access terms that are outside this package.",
+     "people_say": "Commenters value WhisperX for word-level timestamps and speaker labels. One team used it in a ticket-extraction pipeline but found it struggles with overlapping speech and quick language switches. Setup is a common complaint: one says it needs a downgraded FFmpeg, and another notes its pyannote dependency complicates scripted installs.",
+     "links": {
+      "home": "https://pypi.org/project/whisperx/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50782795",
+      "https://news.ycombinator.com/item?id=49512830",
+      "https://news.ycombinator.com/item?id=48822845",
+      "https://news.ycombinator.com/item?id=48178641"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Vosk server",
+     "org": "Alpha Cephei",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "stale",
+     "does": "An offline speech recognition toolkit based on Kaldi, with a server mode for network clients. It supports many languages with small models that run on Raspberry Pi and phones.",
+     "good_at": "Works offline on very small hardware and supports many languages with compact models.",
+     "weak_at": "Older acoustic models and the latest Python package dates to late 2022, so newer Whisper-era accuracy is not available; licence not stated on the page.",
+     "people_say": "One commenter describes vosk-server as a deployable option with models for many languages and accents, and praises the support channel around it.",
+     "links": {
+      "home": "https://alphacephei.com/vosk/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25103114"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "sherpa-onnx",
+     "org": "k2-fsa",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu",
+      "phone",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A toolkit that runs speech recognition, synthesis, voice activity detection, keyword spotting and speaker tasks through ONNX Runtime. It includes a WebSocket server and client and builds for desktop, mobile, WebAssembly and several embedded chips.",
+     "good_at": "Broad on-device coverage, from phones and browsers to small CPUs and NPUs, with one toolkit for many tasks.",
+     "weak_at": "Usually needs model files chosen per task and some setup work; it is a toolkit more than an end-user server.",
+     "people_say": "Commenters use sherpa-onnx as a fully local runtime for speech tasks. One builds a voice-chat project on it, running Kokoro for speech output and Parakeet for transcription with voice activity detection. Another suggests Parakeet and Whisper as small local speech models that run through it.",
+     "links": {
+      "home": "https://k2-fsa.github.io/sherpa/onnx/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50782251",
+      "https://news.ycombinator.com/item?id=50287289"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "Orpheus-FastAPI",
+     "org": "community (model by Canopy Labs)",
+     "kind": "tool-app",
+     "params": "3B",
+     "footprint_gb": 4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A FastAPI front end with a web UI and an OpenAI-style speech route. It sends token generation to a separate llama.cpp or other OpenAI-compatible server that runs the Orpheus 3B speech model, and it converts the output to audio.",
+     "good_at": "Expressive English speech with emotion tags and a self-hosted OpenAI-style route.",
+     "weak_at": "Two servers must run together, and the model card describes English as the main language; forks differ in voice count and features.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

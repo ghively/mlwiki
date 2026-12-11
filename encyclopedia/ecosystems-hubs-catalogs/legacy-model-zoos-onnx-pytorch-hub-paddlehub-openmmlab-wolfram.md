@@ -44,7 +44,9 @@ The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on
 - **What it does:** Detection and segmentation platform with a checkpoint zoo; still receives occasional pushes (October 2026).
 - **Good at:** Research baselines and instance segmentation recipes.
 - **Weak at:** Models are mostly large; slow release cadence.
+- **What people say:** One thread reports that a model trained from a custom single-class COCO-format dataset did not detect objects.
 - **Links:** [Repo](https://github.com/facebookresearch/detectron2)
+- **Discussion:** [1](https://stackoverflow.com/questions/69074036)
 - **Popularity:** 35,016 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=37320305) · [2](https://github.com/facebookresearch/detectron2/issues/9) · [3](https://github.com/facebookresearch/detectron2/issues/21)
 
@@ -131,7 +133,9 @@ The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on
 - **What it does:** Reference implementations of official, research and community TensorFlow 2 models with an Orbit training loop.
 - **Good at:** Reading and reusing reference training code for MobileNet-class and detection models.
 - **Weak at:** TensorFlow-only and slow-moving relative to PyTorch ecosystems.
+- **What people say:** One thread reports protobuf version conflicts when importing the package on Windows. Another question says it is unclear how to use the official models, such as a TensorFlow version of YOLOv7.
 - **Links:** [Repo](https://github.com/tensorflow/models)
+- **Discussion:** [1](https://stackoverflow.com/questions/72485953) · [2](https://stackoverflow.com/questions/76295686)
 - **Popularity:** 77,630 GitHub stars
 - **Discussions that name it:** [1](https://github.com/tensorflow/models/issues/9033) · [2](https://github.com/tensorflow/models/issues/8892)
 

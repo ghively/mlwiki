@@ -405,7 +405,7 @@
      "org": "StepFun",
      "kind": "neural-model",
      "params": "8.3B",
-     "footprint_gb": null,
+     "footprint_gb": 20.0,
      "runs_on": [
       "nvidia"
      ],
@@ -430,7 +430,7 @@
      "org": "Moonshot AI",
      "kind": "neural-model",
      "params": "9.8B",
-     "footprint_gb": null,
+     "footprint_gb": 23.4,
      "runs_on": [
       "nvidia"
      ],
@@ -1353,7 +1353,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2025-11",
-     "status": "early",
+     "status": "active",
      "does": "One ChunkFormer-based model predicting gender, emotion, dialect and age together, aimed at Vietnamese speech and long audio.",
      "good_at": "Multi-task head with long-form input via chunking.",
      "weak_at": "Very new, little community validation, mostly Vietnamese.",
@@ -2357,27 +2357,6 @@
      ]
     },
     {
-     "name": "VISinger2",
-     "org": "academic (zhangyongmao)",
-     "kind": "neural-model",
-     "params": "about 0.1B",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "no licence file",
-     "released": "2022",
-     "status": "stale",
-     "does": "An end-to-end singing synthesis model (VITS-based) enhanced by a digital signal processing synthesiser.",
-     "good_at": "Compact end-to-end research model.",
-     "weak_at": "No licence file, last update 2024, limited tooling compared with DiffSinger.",
-     "people_say": "Mainly cited in papers; no practitioner threads found.",
-     "links": {
-      "repo": "https://github.com/zhangyongmao/VISinger2"
-     }
-    },
-    {
      "name": "NNSVS",
      "org": "community (r9y9)",
      "kind": "library",
@@ -2804,7 +2783,7 @@
      ],
      "licence": "MIT",
      "released": "2026-07",
-     "status": "early",
+     "status": "active",
      "does": "Recent community anti-spoofing classifiers with a gradio and MCP demo Space.",
      "good_at": "MIT licence, actively updated, easy to try.",
      "weak_at": "No paper or training-data description on the card that I could confirm.",
@@ -3047,9 +3026,9 @@
       "cpu",
       "nvidia"
      ],
-     "licence": "unknown",
+     "licence": "cc-by-4.0",
      "released": "2026-07",
-     "status": "early",
+     "status": "active",
      "does": "Hub models that detect whether audio was produced by a watermarked vocoder.",
      "good_at": "Tiny detector checkpoints.",
      "weak_at": "Almost no documentation or usage.",

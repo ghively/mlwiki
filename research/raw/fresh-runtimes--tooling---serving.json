@@ -1,0 +1,67 @@
+{
+ "chunk": "fresh-runtimes--tooling---serving",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)",
+   "entries": [
+    {
+     "name": "kvcached",
+     "org": "ovg-project (community research group)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A KV cache manager that allocates cache memory on demand through GPU virtual memory, so several LLM servers can share one GPU. It is a library that plugs into serving engines rather than a model.",
+     "good_at": "Growing and shrinking KV cache allocation per model on a shared GPU without reserving the full cache up front.",
+     "weak_at": "Footprint depends on the models served, so no single memory figure applies. Production adoption was not verified in this pass.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/kvcached/",
+      "repo": "https://github.com/ovg-project/kvcached"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)",
+   "entries": [
+    {
+     "name": "vLLM-Omni",
+     "org": "vLLM project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A vLLM extension that serves omni-modality models taking and producing text, image, video, audio and speech, plus text-to-speech models. It exposes a vllm-omni serve command and an offline Python interface.",
+     "good_at": "Serving several modalities through one vLLM-based stack with one command.",
+     "weak_at": "Footprint depends on the model served, so no single memory figure applies. Its usual target is GPU serving rather than a laptop.",
+     "people_say": "One commenter says open-source omni-serving stacks, naming vLLM-Omni, are often too slow for production real-time voice and can have playback issues.",
+     "links": {
+      "home": "https://pypi.org/project/vllm-omni/",
+      "paper": "https://arxiv.org/pdf/2602.02204",
+      "repo": "https://github.com/vllm-project/vllm-omni"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49389953"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

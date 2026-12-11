@@ -1,0 +1,176 @@
+{
+ "chunk": "new-data-visualisation",
+ "family": "Time series, tabular & classic ML",
+ "researched": "2026-12-11",
+ "categories": [
+  {
+   "name": "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)",
+   "family": "Time series, tabular & classic ML",
+   "does": "Open libraries that turn tables and arrays into charts. They run on a local machine, and they export figures as images or, for some libraries, as HTML pages. Static figures come from the Python plotting stack, while interactive views are drawn in a web browser.",
+   "uses": [
+    "Plotting tables and arrays into publication-style static figures from a script",
+    "Exploring a dataframe with statistical plots such as distributions and regression fits",
+    "Interactive charts for notebooks and web pages, with hover and zoom",
+    "Declarative charts described as data and encodings in a few lines of code",
+    "Browser-based dashboards and reports produced from Python",
+    "Charts embedded in a JavaScript front end"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Matplotlib first appeared on PyPI in 2006 and has releases through September 2026, so it remains the base layer that seaborn builds on. Plotly and Bokeh cover interactive browser output, with latest PyPI releases in November and October 2026. Vega-Altair describes charts in the Vega-Lite grammar and has a latest PyPI release from December 2026. Apache ECharts is a JavaScript library with a latest npm release from May 2026, and it is used from the browser rather than from Python. seaborn's latest PyPI release is from January 2024, so it is the least recently updated library in this list.",
+   "gap": "Licence variants for Matplotlib, seaborn, Vega-Altair and Bokeh were not confirmed on official pages in this pass, so the licence field is left as unknown for them. Static export from Plotly depends on the separate Kaleido package and a Chrome or Chromium install. Each library has its own output model, so a single chart in one tool may need rewriting to appear in another.",
+   "watch": [
+    "https://matplotlib.org/",
+    "https://pypi.org/project/plotly/",
+    "https://plotly.com/python/static-image-export/",
+    "https://seaborn.pydata.org/",
+    "https://altair-viz.github.io/",
+    "https://bokeh.org/",
+    "https://echarts.apache.org/en/changelog.html"
+   ],
+   "entries": [
+    {
+     "name": "Matplotlib",
+     "org": "Matplotlib Development Team",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Matplotlib License (PSF-based, per PyPI classifier)",
+     "released": "2006-01",
+     "status": "active",
+     "does": "Comprehensive Python library for creating static, animated and interactive visualizations. Its official description says it makes easy things easy and hard things possible, and figures can be exported to many file formats through savefig.",
+     "good_at": "Publication-style static figures built from arrays and dataframes, with fine control over every element of a figure and export to many image formats.",
+     "weak_at": "Its main focus is figures for documents and analysis rather than web dashboards, so browser-based interactive apps usually need Bokeh, Plotly or another tool from this category.",
+     "people_say": "",
+     "links": {
+      "home": "https://matplotlib.org",
+      "repo": "https://github.com/matplotlib/matplotlib",
+      "pypi": "https://pypi.org/project/matplotlib/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "seaborn",
+     "org": "seaborn project",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD (per PyPI classifier)",
+     "released": "2013-10",
+     "status": "stale",
+     "does": "Python data visualization library based on matplotlib, providing a high-level interface for drawing attractive and informative statistical graphics from dataframes.",
+     "good_at": "Statistical plots such as distributions, categorical comparisons and regression fits, drawn with few lines of code and styled through matplotlib.",
+     "weak_at": "The latest PyPI release is from January 2024, so compatibility with recent matplotlib and Python releases should be checked before use. It is not aimed at interactive output, and it depends on matplotlib.",
+     "people_say": "",
+     "links": {
+      "home": "https://seaborn.pydata.org/",
+      "repo": "https://github.com/mwaskom/seaborn",
+      "pypi": "https://pypi.org/project/seaborn/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Plotly (plotly.py)",
+     "org": "Plotly",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2013-06",
+     "status": "active",
+     "does": "Plotly's Python graphing library, which its official page describes as making interactive, publication-quality graphs. Figures can be shown in notebooks and saved as static images, with an extra package for image export.",
+     "good_at": "Interactive charts that can be embedded in notebooks and web pages, and can be exported as static images once the export package is installed.",
+     "weak_at": "Static image export needs the separate Kaleido package, version 1.0.0 or greater, and a Chrome or Chromium install on the machine.",
+     "people_say": "",
+     "links": {
+      "home": "https://plotly.com/python/",
+      "repo": "https://github.com/plotly/plotly.py",
+      "pypi": "https://pypi.org/project/plotly/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Altair (Vega-Altair)",
+     "org": "Vega-Altair project (not affiliated with Altair Engineering, Inc.)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016-07",
+     "status": "active",
+     "does": "Declarative visualization library for Python, built on the Vega-Lite grammar. A chart is described by its data and visual encodings rather than by drawing commands.",
+     "good_at": "Concise chart specifications from dataframes, with the data and the visual encodings kept separate.",
+     "weak_at": "Charts are expressed in the Vega-Lite grammar, so highly custom graphics that fall outside that grammar usually need a lower-level library.",
+     "people_say": "",
+     "links": {
+      "home": "https://altair-viz.github.io/",
+      "repo": "https://github.com/vega/altair",
+      "pypi": "https://pypi.org/project/altair/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bokeh",
+     "org": "Bokeh project",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2013-10",
+     "status": "active",
+     "does": "Python library for interactive plots and data applications in modern web browsers, as its official site describes it.",
+     "good_at": "Interactive plots and data applications served as web pages, with the interactivity defined from Python.",
+     "weak_at": "Output is rendered in the browser, so very large datasets usually need to be downsampled or aggregated before plotting.",
+     "people_say": "",
+     "links": {
+      "home": "https://bokeh.org/",
+      "repo": "https://github.com/bokeh/bokeh",
+      "pypi": "https://pypi.org/project/bokeh/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache ECharts",
+     "org": "Apache Software Foundation (ECharts project)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-07",
+     "status": "maintained",
+     "does": "Open source JavaScript visualization library, which its official site describes as a declarative framework for building web-based visualizations from configuration.",
+     "good_at": "Interactive charts in a web page, built from a declarative configuration object and rendered in the browser.",
+     "weak_at": "It is a JavaScript library rather than a Python package, so Python code needs a wrapper or a browser step to produce its charts.",
+     "people_say": "",
+     "links": {
+      "home": "https://echarts.apache.org/en/index.html",
+      "repo": "https://github.com/apache/echarts"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

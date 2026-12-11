@@ -200,7 +200,7 @@
      "org": "Meta (FAIR)",
      "kind": "neural-model",
      "params": "small scorer on top of SONAR embeddings (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 0.1,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -211,34 +211,14 @@
      "does": "Takes SONAR sentence embeddings of the source and the translation and predicts a similarity score on the XSTS 1-5 scale. Text and speech embeddings are interchangeable, so it also scores speech translation.",
      "good_at": "The one open QE option that works for speech translation as well as text; fast once embeddings are computed.",
      "weak_at": "Needs the SONAR toolkit and its encoders; card does not list languages or size; non-commercial; embedding-based, so subtle fluency errors are easy to miss.",
-     "people_say": "No threads found.",
+     "people_say": "One thread asks how the CC-BY-NC-4.0 license on the checkpoints relates to the MIT license on the code repository, and whether commercial use is allowed. Replies explain that MIT covers the repository code while CC-BY-NC-4.0 covers the checkpoints.",
      "links": {
       "hf": "https://huggingface.co/facebook/blaser-2.0-qe"
      },
-     "community_links": []
-    },
-    {
-     "name": "TransQuest",
-     "org": "community (Tharindu Ranasinghe, academic)",
-     "kind": "neural-model",
-     "params": "XLM-R base/large encoders",
-     "footprint_gb": 2.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
+     "community_links": [
+      "https://huggingface.co/facebook/blaser-2.0-qe/discussions/2"
      ],
-     "licence": "Apache-2.0",
-     "released": "2020-03",
-     "status": "stale",
-     "does": "Transformer QE framework from the 2020 WMT winner: MonoTransQuest and SiameseTransQuest for sentence-level scores, MicroTransQuest for word-level error tags. Pretrained models exist for about fifteen language pairs.",
-     "good_at": "Permissive licence and word-level QE output in an open package.",
-     "weak_at": "Last commit in 2023; per-language-pair models rather than one multilingual model; behind current COMET and MetricX models.",
-     "people_say": "No threads found; the repo has almost no open issues.",
-     "links": {
-      "hf": "https://huggingface.co/TransQuest/monotransquest-da-multilingual",
-      "repo": "https://github.com/TharinduDR/TransQuest"
-     },
-     "community_links": []
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenKiwi",
@@ -458,11 +438,17 @@
      "does": "Compact document parsing model for OCR, tables, formulas, charts, seals and text spotting. It does not translate; it is the reading half of an OCR-plus-translator pipeline. GGUF builds exist.",
      "good_at": "Strong, permissive OCR front end for a cascade with Hy-MT3 or another small translator.",
      "weak_at": "Recognition only; full-page parsing needs the PaddleOCR toolchain and a Paddle install; the transformers path supports element-level recognition only.",
-     "people_say": "No threads read.",
+     "people_say": "Users ask whether a GGUF build exists; replies say GGUF support has been added, and a follow-up reports that blank table cells disappear in GGUF output. One thread reports that the model fails with transformers 5.0 despite the model card, and describes a workaround with 4.57.6 and a monkey-patch. Other threads ask how to fine-tune on a consumer GPU, with one reporting heavy hallucination after fine-tuning with TRL, and ask for support for Amharic and other low-resource languages.",
      "links": {
       "hf": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/discussions/1",
+      "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/discussions/8",
+      "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/discussions/5",
+      "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "manga-ocr",
@@ -944,11 +930,15 @@
      "does": "Community T5 models that take a sentence and return a corrected one. vennify/t5-base-grammar-correction is among the most downloaded grammar models on Hugging Face.",
      "good_at": "Easy drop-in grammar fixing with transformers or in-browser runtimes.",
      "weak_at": "Licence tags vary and several are non-commercial; short-sentence training; may over-rewrite.",
-     "people_say": "No threads read.",
+     "people_say": "Users ask how to extract the types and locations of grammar errors with this model, and a reply suggests a rule-based checker such as LanguageTool instead. One thread reports that the model flags word choices, such as synonyms, as spelling errors.",
      "links": {
       "hf": "https://huggingface.co/vennify/t5-base-grammar-correction"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/vennify/t5-base-grammar-correction/discussions/1",
+      "https://huggingface.co/vennify/t5-base-grammar-correction/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ParaDetox detoxifiers (bart-base-detox, t5-paranmt-detox)",
@@ -1075,28 +1065,6 @@
      "community_links": []
     },
     {
-     "name": "MUSS",
-     "org": "Meta (FAIR)",
-     "kind": "neural-model",
-     "params": "BART-large based (English, French, Spanish, Portuguese)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "CC-BY-NC, non-commercial",
-     "released": "2021-04",
-     "status": "superseded",
-     "does": "Unsupervised multilingual sentence simplification trained on mined paraphrases, with controllable simplification parameters.",
-     "good_at": "Simplification in four languages without parallel data.",
-     "weak_at": "Repository archived in October 2023; non-commercial; pre-LLM approach.",
-     "people_say": "No threads read.",
-     "links": {
-      "repo": "https://github.com/facebookresearch/muss"
-     },
-     "community_links": []
-    },
-    {
      "name": "chatgpt_paraphraser_on_T5_base",
      "org": "community (humarin)",
      "kind": "neural-model",
@@ -1113,11 +1081,17 @@
      "does": "T5-base paraphraser, one of the most downloaded paraphrase models, with an ONNX port for browsers.",
      "good_at": "Quick local paraphrase with diverse outputs.",
      "weak_at": "Not meaning-controlled; no formal or tone control.",
-     "people_say": "No threads read.",
+     "people_say": "One thread reports a CPU and CUDA device mismatch error, which a reply resolved with device-placement code. Users report that parameters sent to a hosted inference endpoint are not applied, and ask for the exact generation settings behind the demo, since the model card gives no ranges. A citation request was answered in the discussion.",
      "links": {
       "hf": "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/15",
+      "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/12",
+      "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/4",
+      "https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -1510,11 +1484,14 @@
      "does": "Python readability formulas (Flesch, Flesch-Kincaid, Gunning Fog, Coleman-Liau, Dale-Chall, ARI, SMOG, Spache, Linsear Write) behind a simple object API. Based on the repo description; README not read in this pass.",
      "good_at": "Small and simple.",
      "weak_at": "Last commit in 2024; English only.",
-     "people_say": "No thread read.",
+     "people_say": "One Stack Overflow question reports a name collision when py-readability-metrics and readability-lxml are installed together, because both provide a module named readability and the second import overrides the first.",
      "links": {
       "repo": "https://github.com/cdimascio/py-readability-metrics"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77719871"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "agentlans deberta-v3-base-readability-v2",
@@ -1605,11 +1582,14 @@
      "does": "Labels documents High, Medium or Low quality, trained on about 23,000 human-annotated Common Crawl samples judged on accuracy, clarity, coherence, grammar, depth and usefulness.",
      "good_at": "Human-labelled (not LLM-labelled) quality annotations with a permissive licence.",
      "weak_at": "The card admits it is poor at recognising the High class, and that annotators disagree; no language list.",
-     "people_say": "No thread read.",
+     "people_say": "One thread reports a DLL load error (fbgemm.dll) on Windows when running the example, which the reporter says was resolved with a PyTorch forum fix.",
      "links": {
       "hf": "https://huggingface.co/nvidia/quality-classifier-deberta"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/nvidia/quality-classifier-deberta/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "DCLM fastText classifier (OH-2.5 + ELI5)",
@@ -1724,11 +1704,16 @@
      "does": "Scores English text as High, Mid or Low textbook-like quality (0-2 score), inspired by the Textbooks Are All You Need idea; the card says it processes over 2,000 examples a second on CPU.",
      "good_at": "Fast on-the-fly filtering.",
      "weak_at": "Downstream validation is thin on the card and the author flags it as not tested on instruction data.",
-     "people_say": "No thread read.",
+     "people_say": "One thread reports very low scores for short sentences while long repeated text scores high, and a maintainer asks for examples and suggests document length may correlate with score. Other questions ask for a quantized .ftz build, which a reply says was released, and whether Chinese text is supported, which a maintainer says is planned but not yet available.",
      "links": {
       "hf": "https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2/discussions/3",
+      "https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2/discussions/1",
+      "https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Dolma 3 fastText quality classifier",

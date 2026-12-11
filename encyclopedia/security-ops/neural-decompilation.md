@@ -105,8 +105,9 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** Assembly LLM with BCR (binary code recovery) variants that decompile optimised assembly to source.
 - **Good at:** Designed explicitly for optimised assembly.
 - **Weak at:** Less tooling than LLM4Decompile; low download counts.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the bundled utility code stopped working with a newer transformers release, and that the maintainers added a requirements file with pinned versions.
 - **Links:** [Hugging Face](https://huggingface.co/lt-asset/nova-1.3b-bcr) · [Repo](https://github.com/lt-asset/nova)
+- **Discussion:** [1](https://huggingface.co/lt-asset/nova-1.3b-bcr/discussions/1)
 - **Popularity:** 4 GitHub stars · 7 Hugging Face likes · 77 recent downloads · licence on record: bsd-3-clause-clear
 
 ### Qwen3.5-4B-SFT-decompiler-O0 (community fine-tune)
@@ -139,10 +140,12 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** Retargetable LLVM-based machine-code decompiler, usable offline.
 - **Good at:** Standalone and scriptable; handy as a second opinion to Ghidra.
 - **Weak at:** Output quality trails Ghidra and IDA on complex code.
+- **What people say:** Commenters say RetDec is well regarded. One who tried it was impressed that it recovered an early return in deeply nested code, while still calling Ghidra more mature. Another notes that it had no tagged release for a couple of years, though its repository is still active. One commenter says it can be used alongside Ghidra and r2dec inside Cutter.
 - **Links:** [Repo](https://github.com/avast/retdec)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=31123455) · [2](https://news.ycombinator.com/item?id=25120940) · [3](https://news.ycombinator.com/item?id=31125271) · [4](https://news.ycombinator.com/item?id=25120892)
 - **Popularity:** 8,675 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “RetDec is a retargetable machine-code decompiler based on LLVM.” [source](https://github.com/avast/retdec)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=31125271) · [2](https://news.ycombinator.com/item?id=31123455) · [3](https://github.com/avast/retdec/issues/439) · [4](https://github.com/avast/retdec/issues/13)
+- **Discussions that name it:** [1](https://github.com/avast/retdec/issues/439) · [2](https://github.com/avast/retdec/issues/13)
 
 ### SK2Decompile (struct and ident, 6.7B)
 

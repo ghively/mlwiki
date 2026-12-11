@@ -21,7 +21,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 | [Braindecode](#braindecode) | library | 2 GB | ≤16 GB | cpu, nvidia | mostly BSD-3-Clause with some CC BY-NC components | active |
 | [CBraMod](#cbramod) | neural-model | ? | ? | cpu, nvidia | MIT (repo) and Apache-2.0 (Hub weights card) | maintained |
 | [ECG-FM](#ecg-fm) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
-| [ECGFounder](#ecgfounder) | neural-model | ? | ? | cpu, nvidia | MIT | maintained |
+| [ECGFounder](#ecgfounder) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [EEGPT (Braindecode port)](#eegpt-braindecode-port) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | BSD-3-Clause | active |
 | [HuBERT-ECG (base and small)](#hubert-ecg-base-and-small) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0 (non-commercial) | maintained |
 | [LaBraM](#labram) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT (repo) | maintained |
@@ -78,7 +78,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 
 ### ECGFounder
 
-**neural-model** · by Peking University Digital Health · not stated in README params · memory need unknown · runs on cpu, nvidia · licence: MIT · released 2024-10 · maintained
+**neural-model** · by Peking University Digital Health · not stated in README params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2024-10 · maintained
 
 - **What it does:** ECG foundation model trained on more than 10 million recordings with a 150-class classification head and fine-tuning examples.
 - **Good at:** Permissive licence; checkpoint on Hugging Face.
@@ -129,7 +129,9 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 - **What it does:** Standard Python package for EEG, MEG, sEEG and ECoG: loading, preprocessing, source estimation, time-frequency analysis and decoding.
 - **Good at:** De facto base layer for EEG; large documentation.
 - **Weak at:** Needs Python 3.11 or newer; steep learning curve.
+- **What people say:** One thread asks whether a 3D NumPy array of epochs should be loaded as RawArray or EpochsArray in MNE.
 - **Links:** [Repo](https://github.com/mne-tools/mne-python)
+- **Discussion:** [1](https://stackoverflow.com/questions/31954245)
 - **Popularity:** 3,624 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/mne-tools/mne-python/pull/3310) · [2](https://github.com/mne-tools/mne-python/pull/2710) · [3](https://github.com/mne-tools/mne-python/pull/2154) · [4](https://github.com/mne-tools/mne-python/pull/3728) · [5](https://github.com/mne-tools/mne-python/pull/3205)
 
@@ -227,7 +229,9 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 - **What it does:** Reads, writes and plots PhysioNet waveform and annotation files and offers resampling and QRS detection.
 - **Good at:** Direct physionet:// reads of public ECG datasets such as MIT-BIH.
 - **Weak at:** Data I/O, not modelling.
+- **What people say:** Users report a Python 2.7 'non-ASCII character' SyntaxError when importing wfdb's processing module on macOS. Another asks how to read an EEG .rec file that has no .hea header.
 - **Links:** [Repo](https://github.com/MIT-LCP/wfdb-python)
+- **Discussion:** [1](https://stackoverflow.com/questions/54388973) · [2](https://stackoverflow.com/questions/75663099)
 - **Popularity:** 864 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/MIT-LCP/wfdb-python/pull/511) · [2](https://github.com/MIT-LCP/wfdb-python/issues/452)
 

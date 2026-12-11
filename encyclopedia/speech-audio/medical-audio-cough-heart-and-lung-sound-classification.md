@@ -1,6 +1,6 @@
 # Medical audio: cough, heart and lung sound classification
 
-*Family: [Speech & audio](README.md) · 8 entries · maturity: research-only · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 7 entries · maturity: research-only · researched 2026-12-02*
 
 Detects coughs and classifies heart sounds and lung sounds from microphones or digital stethoscopes, mostly as screening or research tools.
 
@@ -20,11 +20,10 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 |---|---|---|---|---|---|---|
 | [Community fine-tunes of AST and wav2vec2 for heart sounds](#community-fine-tunes-of-ast-and-wav2vec2-for-heart-sounds) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Varies by upload; not checked | active |
 | [General audio taggers as cough detectors (YAMNet, PANNs)](#general-audio-taggers-as-cough-detectors-yamnet-panns) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, phone, browser | YAMNet in Apache-2.0 TensorFlow Models; PANNs code MIT | maintained |
-| [HeAR (Health Acoustic Representations)](#hear-health-acoustic-representations) | neural-model | ? | ? | cpu, nvidia | Gated; Health AI Developer Foundations terms of use (not an OSI licence) | maintained |
+| [HeAR (Health Acoustic Representations)](#hear-health-acoustic-representations) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Gated; Health AI Developer Foundations terms of use (not an OSI licence) | maintained |
 | [OPERA (OPEn Respiratory Acoustic foundation models)](#opera-open-respiratory-acoustic-foundation-models) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Code MIT; weights CC-BY-NC-4.0 (non-commercial) per the Hugging Face repo | maintained |
 | [Patch-Mix Contrastive Learning with AST (ICBHI lung sounds)](#patch-mix-contrastive-learning-with-ast-icbhi-lung-sounds) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [Wavelet or MFCC features with an SVM or gradient boosting](#wavelet-or-mfcc-features-with-an-svm-or-gradient-boosting) | classical-method | 0.1 GB | ≤16 GB | cpu, phone, mcu | Varies by repo (libraries such as librosa and scikit-learn are permissive) | maintained |
-| [Community cough and COVID classifiers on COUGHVID-style data](#community-cough-and-covid-classifiers-on-coughvid-style-data) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Varies by repo | stale |
 | [PhysioNet 2016 heart sound segmentation and classifier (Springer HSMM)](#physionet-2016-heart-sound-segmentation-and-classifier-springer-hsmm) | classical-method | 1 GB | ≤16 GB | cpu | Sample code GPL; data Open Data Commons Attribution 1.0 | stale |
 
 ## Entries
@@ -38,7 +37,7 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 - **Weak at:** Cards are sparse, downloads are in the tens, and training data and splits are often unclear.
 - **Research note (no link, unverified):** Treat as student-grade experiments.
 - **Links:** [Hugging Face](https://huggingface.co/Vladimirlv/ast-finetuned-audioset-10-10-0.4593-heart-sounds)
-- **Family** (as declared on Hugging Face): fine-tuned from [Audio Spectrogram Transformer (AudioSet)](../speech-audio/rich-transcription-emotion-events-dialects.md#audio-spectrogram-transformer-audioset)
+- **Family** (as declared on Hugging Face): fine-tuned from [Audio Spectrogram Transformer (AST)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#audio-spectrogram-transformer-ast)
 - **Popularity:** 2 Hugging Face likes · 26 recent downloads · licence on record: bsd-3-clause
 
 ### General audio taggers as cough detectors (YAMNet, PANNs)
@@ -56,7 +55,7 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 
 ### HeAR (Health Acoustic Representations)
 
-**neural-model** · by Google (Health AI Developer Foundations) · n/a (ViT-based; size not confirmed) params · memory need unknown · runs on cpu, nvidia · licence: Gated; Health AI Developer Foundations terms of use (not an OSI licence) · released 2024-12 · maintained
+**neural-model** · by Google (Health AI Developer Foundations) · n/a (ViT-based; size not confirmed) params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia · licence: Gated; Health AI Developer Foundations terms of use (not an OSI licence) · released 2024-12 · maintained
 
 - **What it does:** Embedding model trained on more than 300 million 2-second clips of coughs, breathing, throat clearing, laughs and speech, meant for classifiers on small labelled sets such as TB, COPD or cough detection.
 - **Good at:** Starting point for health-sound classifiers when you have little labelled data; Google lists event detection (coughs, wheezes, snores) and respiratory severity as intended uses.
@@ -101,17 +100,6 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/adnanhf/Lung-Sounds-Classification-SAE-SVM)
 - **Popularity:** 6 GitHub stars · licence on record: Unlicense
-
-### Community cough and COVID classifiers on COUGHVID-style data
-
-**neural-model** · by community · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: Varies by repo · released 2021 · stale
-
-- **What it does:** GitHub projects that classify cough recordings (COVID versus healthy, or cough types) with CRNNs or EfficientNet on log-mel images, trained on the public COUGHVID set and similar data.
-- **Good at:** Teaching examples of the spectrogram-plus-CNN recipe.
-- **Weak at:** Labels come partly from crowd experts; one repo preparing the data warns the class labels need manual checking because the experts' opinions are sometimes wrong.
-- **Research note (no link, unverified):** Repo descriptions repeat that this is screening-style research, not diagnosis.
-- **Links:** [Repo](https://github.com/toborobot/CoughDataset)
-- **Popularity:** 5 GitHub stars
 
 ### PhysioNet 2016 heart sound segmentation and classifier (Springer HSMM)
 

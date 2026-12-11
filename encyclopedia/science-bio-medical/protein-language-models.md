@@ -20,7 +20,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 |---|---|---|---|---|---|---|
 | [AMPLIFY (120M, 350M)](#amplify-120m-350m) | neural-model | 0.8 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [Ankh, Ankh2 and Ankh3](#ankh-ankh2-and-ankh3) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
-| [Boltz-1 and Boltz-2 (structure prediction)](#boltz-1-and-boltz-2-structure-prediction) | neural-model | ? | ? | nvidia, apple, cpu | MIT (code and weights) | active |
+| [Boltz-1 and Boltz-2 (structure prediction)](#boltz-1-and-boltz-2-structure-prediction) | neural-model | 5.2 GB | ≤16 GB | nvidia, apple, cpu | MIT (code and weights) | active |
 | [Chai-1](#chai-1) | neural-model | 16 GB | ≤16 GB | nvidia | Apache-2.0 (code and weights) | maintained |
 | [ColabFold (local)](#colabfold-local) | library | ? | ? | nvidia, cpu | MIT code; AlphaFold2 weights CC-BY-4.0 | active |
 | [Dayhoff (170M)](#dayhoff-170m) | neural-model | 0.5 GB | ≤16 GB | nvidia, cpu | MIT | active |
@@ -36,7 +36,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 | [HMMER (profile hidden Markov models)](#hmmer-profile-hidden-markov-models) | classical-method | 2 GB | ≤16 GB | cpu | BSD-3-Clause | maintained |
 | [LigandMPNN](#ligandmpnn) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [MMseqs2](#mmseqs2) | classical-method | 4 GB | ≤16 GB | cpu | MIT | active |
-| [OpenFold3](#openfold3) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
+| [OpenFold3](#openfold3) | neural-model | 14.5 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Profluent E1 (150M, 300M, 600M)](#profluent-e1-150m-300m-600m) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Code Apache-2.0; weights under a Profluent click-through licence with attribution requirements (permissive for research and commercial use per the makers) | active |
 | [ProGen3 (112M to 3B)](#progen3-112m-to-3b) | neural-model | 1 GB | ≤16 GB | nvidia | Weights CC-BY-NC-SA-4.0 (non-commercial); code Apache-2.0 | maintained |
 | [ProSST](#prosst) | neural-model | 0.5 GB | ≤16 GB | nvidia, cpu | not stated on the Hub card | maintained |
@@ -46,10 +46,10 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 | [Protenix (and Protenix-Mini)](#protenix-and-protenix-mini) | neural-model | ? | ? | nvidia | Apache-2.0 for released weights; README says Protenix-v2 weights are proprietary and not released | active |
 | [ProTrek 650M (community encoder conversion)](#protrek-650m-community-encoder-conversion) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | unknown; check the repo | maintained |
 | [ProtT5-XL-U50 (ProtTrans)](#prott5-xl-u50-prottrans) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | MIT (the ProtTrans repository LICENSE file is MIT; the Hub card does not state it) | maintained |
-| [RFD4-Proteina](#rfd4-proteina) | neural-model | ? | ? | nvidia | BSD-3-Clause | active |
+| [RFD4-Proteina](#rfd4-proteina) | neural-model | 2.1 GB | ≤16 GB | nvidia | BSD-3-Clause | active |
 | [RFdiffusion and RFdiffusion2](#rfdiffusion-and-rfdiffusion2) | neural-model | ? | ? | nvidia | RFdiffusion: BSD-style licence file in repo (GitHub does not detect it); RFdiffusion2: BSD-3-Clause | maintained |
 | [SaProt 650M (structure-aware)](#saprot-650m-structure-aware) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
-| [BioEmu](#bioemu) | neural-model | ? | ? | nvidia | MIT | stale |
+| [BioEmu](#bioemu) | neural-model | 0.2 GB | ≤16 GB | nvidia | MIT | stale |
 | [ESMFold v1](#esmfold-v1) | neural-model | 10 GB | ≤16 GB | nvidia, cpu | MIT | superseded |
 | [ProGen2 (small, Hub port)](#progen2-small-hub-port) | neural-model | 0.5 GB | ≤16 GB | nvidia, cpu | BSD-3-Clause | stale |
 | [ProtGPT2](#protgpt2) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | stale |
@@ -78,7 +78,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 
 ### Boltz-1 and Boltz-2 (structure prediction)
 
-**neural-model** · by Boltz (MIT and others) · not stated params · memory need unknown · runs on nvidia, apple, cpu · licence: MIT (code and weights) · released 2024-11 · active
+**neural-model** · by Boltz (MIT and others) · not stated params · needs about 5.2 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: MIT (code and weights) · released 2024-11 · active
 
 - **What it does:** Open biomolecular structure predictors for proteins, nucleic acids and ligands; Boltz-2 adds a binding-affinity head (see the molecular category).
 - **Good at:** Fully permissive licence including weights; runs on CPU or Apple GPU at low speed.
@@ -244,6 +244,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **Good at:** Sensitive family detection with well understood statistics; runs in tiny memory.
 - **Weak at:** Slower than MMseqs2 for huge searches; no learned embeddings.
 - **Research note (no link, unverified):** Still the reference method that new protein language models are compared against in papers.
+- **Links:** [Home](http://hmmer.org/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49921025) · [2](https://news.ycombinator.com/item?id=6596521) · [3](https://news.ycombinator.com/item?id=5880759)
 
 ### LigandMPNN
@@ -272,7 +273,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 
 ### OpenFold3
 
-**neural-model** · by OpenFold consortium (AlQuraishi Lab) · not stated params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-10 · active
+**neural-model** · by OpenFold consortium (AlQuraishi Lab) · not stated params · needs about 14.5 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-10 · active
 
 - **What it does:** Open reproduction of AlphaFold3 trained and released by the OpenFold consortium; current default weights are the OpenBind-0 set.
 - **Good at:** Fully open and Apache-2.0; has a low-memory inference mode and ongoing pull requests that cut peak memory.
@@ -387,7 +388,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 
 ### RFD4-Proteina
 
-**neural-model** · by Baker Lab with NVIDIA · 436M params · memory need unknown · runs on nvidia · licence: BSD-3-Clause · released 2026-10 · active
+**neural-model** · by Baker Lab with NVIDIA · 436M params · needs about 2.1 GB of memory (estimate) · runs on nvidia · licence: BSD-3-Clause · released 2026-10 · active
 
 - **What it does:** Flow-matching model that designs protein sequence and all-atom structure together, conditioned on a binding target, enzyme motif, ligand or other context (including nucleic-acid and glycan targets).
 - **Good at:** Joint sequence and structure design with rich conditioning; permissive licence.
@@ -423,7 +424,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 
 ### BioEmu
 
-**neural-model** · by Microsoft Research · not stated params · memory need unknown · runs on nvidia · licence: MIT · released 2025-02 · stale
+**neural-model** · by Microsoft Research · not stated params · needs about 0.2 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-02 · stale
 
 - **What it does:** Generative model that samples the ensemble of shapes a protein takes at equilibrium, a cheap stand-in for long molecular dynamics runs.
 - **Good at:** Thousands of structures per hour per GPU, according to the repo.

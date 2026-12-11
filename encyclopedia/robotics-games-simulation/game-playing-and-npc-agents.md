@@ -1,6 +1,6 @@
 # Game-playing and NPC agents
 
-*Family: [Robotics, games & simulation](README.md) · 23 entries · maturity: mature · researched 2026-12-02*
+*Family: [Robotics, games & simulation](README.md) · 24 entries · maturity: mature · researched 2026-12-10*
 
 Software that plays games or drives non-player characters, from search-based engines to reinforcement-learning policies and models trained on gameplay video.
 
@@ -19,6 +19,7 @@ No open generalist agent runs a game you did not train it on with mouse and keyb
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [Behavior trees, utility AI and GOAP](#behavior-trees-utility-ai-and-goap) | classical-method | 0.1 GB | ≤16 GB | cpu, mcu, phone, browser | MIT (BehaviorTree.CPP and Beehave) | active |
+| [ChessFly (FlyWire connectome chess player)](#chessfly-flywire-connectome-chess-player) | neural-model | 0.1 GB | ≤16 GB | cpu | other (FlyWire non-commercial terms apply to derived material) | active |
 | [DreamerV3](#dreamerv3) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [GameScaling and GameDojo (THUSI-Lab)](#gamescaling-and-gamedojo-thusi-lab) | neural-model | 3 GB | ≤16 GB | nvidia, apple | Apache-2.0 (GameScaling checkpoints) | active |
 | [Godot RL Agents](#godot-rl-agents) | library | 1 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
@@ -56,6 +57,16 @@ No open generalist agent runs a game you did not train it on with mouse and keyb
 - **Discussion:** [1](https://news.ycombinator.com/item?id=34802287)
 - **Popularity:** 4,325 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=38927639) · [2](https://github.com/BehaviorTree/BehaviorTree.CPP/issues/563) · [3](https://github.com/BehaviorTree/BehaviorTree.CPP/issues/106)
+
+### ChessFly (FlyWire connectome chess player)
+
+**neural-model** · by mlabonne (Maxime Labonne) · n/a (about 0.1 GB of weights) params · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: other (FlyWire non-commercial terms apply to derived material) · released 2026-09 · active
+
+- **What it does:** A chess move and value network whose wiring is the complete FlyWire connectome of an adult fruit fly. The connectome is kept fixed and only per-connection gains, neuron gains and thresholds are learned, and legal moves are chosen from the policy output.
+- **Good at:** Small, fully specified research model for studying how a fixed biological wiring diagram can be trained for a board game.
+- **Weak at:** A research artefact rather than a playing engine; the repository does not redistribute the connectome, which must be rebuilt from the FlyWire release.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/mlabonne/chessfly) · [Home](https://hf.co/spaces/mlabonne/chessfly)
 
 ### DreamerV3
 
@@ -180,9 +191,10 @@ No open generalist agent runs a game you did not train it on with mouse and keyb
 - **What it does:** A Gymnasium environment around NetHack for long-horizon, procedurally generated RL research.
 - **Good at:** A hard benchmark where scripted bots still beat most learned agents.
 - **Weak at:** Research-only; no strong open learned agent.
+- **What people say:** One commenter suggests the machine-learning community has mostly quietly given up on the NetHack Learning Environment challenge. Another says its appeal lies largely in the large human play dataset, including expert demonstrations.
 - **Links:** [Repo](https://github.com/facebookresearch/nle)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44111501) · [2](https://news.ycombinator.com/item?id=33574756)
 - **Popularity:** 984 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44111501) · [2](https://news.ycombinator.com/item?id=33574756)
 
 ### NitroGen
 

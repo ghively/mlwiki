@@ -1,6 +1,6 @@
 # Subtitle generation
 
-*Family: [Long-tail domains](README.md) · 17 entries · maturity: mature · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 18 entries · maturity: mature · researched 2026-12-10*
 
 Transcribes the speech in a video into timed subtitle files (SRT/VTT) with local speech-recognition models, plus the tools that plug that into a media server.
 
@@ -23,6 +23,7 @@ Whisper hallucination on silence and music is still handled with filters rather 
 | [distil-large-v3.5](#distil-large-v35) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | MIT | maintained |
 | [faster-whisper](#faster-whisper) | library | 1 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Moonshine (base/tiny)](#moonshine-basetiny) | neural-model | 0.2 GB | ≤16 GB | cpu, phone, browser, mcu, npu | MIT | active |
+| [Nemotron 3.5 ASR Streaming 0.6B](#nemotron-35-asr-streaming-06b) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | OpenMDW-1.1 | active |
 | [Parakeet-TDT 0.6B v3](#parakeet-tdt-06b-v3) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | CC-BY-4.0 | active |
 | [Qwen3-ASR (1.7B and 0.6B)](#qwen3-asr-17b-and-06b) | neural-model | 5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [Qwen3-ForcedAligner-0.6B](#qwen3-forcedaligner-06b) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
@@ -100,6 +101,18 @@ Whisper hallucination on silence and music is still handled with filters rather 
 - **Popularity:** 49 Hugging Face likes · 6,581 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Moonshine models are trained for the speech recognition task, capable of transcribing English speech audio into English text.” [source](https://huggingface.co/moonshine-ai/moonshine-base)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “In particular, we caution against using Moonshine models to transcribe recordings of individuals taken without their consent or purporting to use these models for any kind of subjective classification.” “We recommend against use in high-risk domains like decision-making contexts, where flaws in accuracy can lead to pronounced flaws in outcomes.” [source](https://huggingface.co/moonshine-ai/moonshine-base)
+
+### Nemotron 3.5 ASR Streaming 0.6B
+
+**neural-model** · by NVIDIA · 0.6B params · needs about 1.5 GB of memory (estimate) · runs on nvidia, cpu · licence: OpenMDW-1.1 · released 2026-05 · active
+
+- **What it does:** Cache-aware streaming speech recognition model that transcribes audio in many languages with automatic language identification, so it can produce a subtitle track from a video or live feed.
+- **Good at:** Streaming transcription with low latency across a wide set of languages, using a small footprint.
+- **Weak at:** The model card reports word error rates per language and frame size; accuracy varies by language and by audio quality, so check against your own material.
+- **What people say:** One commenter used the streaming model locally as the speech engine for a closed-caption overlay on Linux, built with AI help.
+- **Links:** [Hugging Face](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50532784)
+- **Popularity:** 1,285 Hugging Face likes · 392,012 recent downloads · licence on record: other
 
 ### Parakeet-TDT 0.6B v3
 

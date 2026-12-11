@@ -169,9 +169,10 @@ No open next-edit model with a released training set; nothing between 1.5B and 7
 - **What it does:** Edit-prediction model fine-tuned from Seed-Coder-8B-Base with an SPM-style FIM prompt and numbered region markers. Bartowski GGUFs run it in llama.cpp (Q4_K_M about 5.2 GB).
 - **Good at:** Handles multi-region edits in one pass.
 - **Weak at:** Superseded by Zeta 2.1 two months later.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe Zeta 2 as a conservative autocomplete model that usually suggests only a few obvious lines. One who uses it finds it useful, while another thinks it is of limited value beyond reducing strain. One commenter calls it one of two very good autocomplete models, and another notes the open weights can be run locally.
 - **Links:** [Hugging Face](https://huggingface.co/zed-industries/zeta-2)
 - **Family** (as declared on Hugging Face): fine-tuned from [Seed-Coder-8B-Base](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#seed-coder-8b-base)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49109764) · [2](https://news.ycombinator.com/item?id=47866911) · [3](https://news.ycombinator.com/item?id=48077411)
 - **Popularity:** 203 Hugging Face likes · 657 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Zeta 2 is a code edit prediction (also known as next-edit suggestion) model finetuned from ByteDance-Seed/Seed-Coder-8B-Base.” [source](https://huggingface.co/zed-industries/zeta-2)
 

@@ -457,7 +457,7 @@
       "cpu"
      ],
      "licence": "LGPL-2.1 (GitHub does not auto-detect; check the repo)",
-     "released": "unknown",
+     "released": "2011",
      "status": "maintained",
      "does": "Fast, memory-efficient n-gram language model library that many ASR decoders (including CTC beam-search decoders) use to bias output towards likely word sequences.",
      "good_at": "Compact binary n-gram models that load quickly and query fast; the standard way to add a domain language model to an acoustic model.",
@@ -556,52 +556,6 @@
       "https://github.com/wenet-e2e/wenet/pull/1982"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "Mozilla DeepSpeech",
-     "org": "Mozilla",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "phone"
-     ],
-     "licence": "MPL-2.0",
-     "released": "2017",
-     "status": "superseded",
-     "does": "Offline TensorFlow-based end-to-end speech-to-text engine based on Baidu's Deep Speech paper, once pitched as running in real time from a Raspberry Pi 4 up to GPU servers.",
-     "good_at": "Historically a simple offline engine with a Raspberry Pi path.",
-     "weak_at": "Discontinued: the repo was archived on 19 June 2025 and is read-only.",
-     "people_say": "Its fall-off is the reason people moved to Vosk, then to Whisper-class models.",
-     "links": {
-      "repo": "https://github.com/mozilla/DeepSpeech"
-     },
-     "community_links": []
-    },
-    {
-     "name": "Coqui STT",
-     "org": "Coqui",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "phone"
-     ],
-     "licence": "MPL-2.0",
-     "released": "2021",
-     "status": "stale",
-     "does": "DeepSpeech continuation with a training pipeline, streaming inference, multiple transcript candidates with confidences, a small-footprint acoustic model and multi-language bindings.",
-     "good_at": "Small streaming models and models still downloadable from the coqui-ai/STT-models releases.",
-     "weak_at": "The repo says it is no longer actively maintained and the hosted model zoo was shut down; the maintainers point people to Whisper.",
-     "people_say": "Mentioned mostly as a cautionary tale after the company wound down.",
-     "links": {
-      "repo": "https://github.com/coqui-ai/STT"
-     },
-     "community_links": []
     },
     {
      "name": "Talon Voice",
@@ -1203,31 +1157,15 @@
      "does": "The classic free Go program using hand-written pattern databases and reading, speaking GTP. Listed from prior knowledge; the project page could not be fetched this session.",
      "good_at": "Instant on any hardware; good baseline for beginners and bot testing.",
      "weak_at": "Far weaker than neural engines; no major release for many years.",
-     "people_say": "Not researched this session.",
+     "people_say": "Commenters see it as good enough for beginners to learn the rules, though one warns that playing it many games teaches bad habits. Another prefers CrazyStone as a mobile alternative, and one describes playing against it through the GoGui app on a Mac.",
      "links": {},
-     "community_links": []
-    },
-    {
-     "name": "Minigo",
-     "org": "Google/community",
-     "kind": "neural-model",
-     "params": "configurable",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9170278",
+      "https://news.ycombinator.com/item?id=9169705",
+      "https://news.ycombinator.com/item?id=9170674",
+      "https://news.ycombinator.com/item?id=9173015"
      ],
-     "licence": "Apache-2.0",
-     "released": "2018",
-     "status": "stale",
-     "does": "Open-source implementation of AlphaGo Zero on TensorFlow; the repo was archived and last pushed in March 2021.",
-     "good_at": "Readable reference for self-play training pipelines.",
-     "weak_at": "Archived; superseded by KataGo for practical play.",
-     "people_say": "Not researched this session.",
-     "links": {
-      "repo": "https://github.com/tensorflow/minigo"
-     },
-     "community_links": []
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Edax",
@@ -1344,7 +1282,9 @@
      "good_at": "Exact endgame results with tiny RAM use because files are memory-mapped.",
      "weak_at": "Disk space is the cost: the 6-piece sets are around 150 GB and 7-piece sets are far larger, so only 3-5 piece sets are casual-friendly (sizes from prior knowledge).",
      "people_say": "Practitioners note the tables respect the 50-move rule but do not always give the fewest moves to mate, and that they ignore threefold repetition. One suggested a fast drive array to serve the 7-piece set.",
-     "links": {},
+     "links": {
+      "home": "https://syzygy-tables.info/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=46792454",
       "https://news.ycombinator.com/item?id=20779186"
@@ -2480,9 +2420,16 @@
      "does": "A collection of small single-player puzzle games with built-in solvers and generators for each puzzle, in C with ports to desktop, Android and the web. Listed from prior knowledge.",
      "good_at": "Reference implementations of puzzle generators and solvers in compact C code.",
      "weak_at": "Not verified in this session; not a general-purpose solver.",
-     "people_say": "Not researched this session.",
-     "links": {},
-     "community_links": []
+     "people_say": "Commenters praise it as a fantastic set of logic games, ported to nearly every platform and containing a large number of puzzles, though one notes its interface is less polished than some alternatives. One points out that its mines game is always solvable, unlike Windows Minesweeper.",
+     "links": {
+      "home": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
+     },
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44920288",
+      "https://news.ycombinator.com/item?id=9041257",
+      "https://news.ycombinator.com/item?id=50032063"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SWI-Prolog (CLP(FD))",

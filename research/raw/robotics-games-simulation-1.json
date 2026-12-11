@@ -744,7 +744,7 @@
      ],
      "licence": "MIT",
      "released": "2026-06",
-     "status": "early",
+     "status": "active",
      "does": "A VLA base model aimed at laboratory automation (pipetting, bench tasks), with a public demo Space.",
      "good_at": "A niche domain, wet-lab robotics, with an MIT licence.",
      "weak_at": "Very new; no independent reports found.",
@@ -783,13 +783,13 @@
      "org": "exla-ai",
      "kind": "neural-model",
      "params": "unknown (pi0-style)",
-     "footprint_gb": null,
+     "footprint_gb": 18.5,
      "runs_on": [
       "nvidia"
      ],
      "licence": "Apache-2.0",
      "released": "2026-01",
-     "status": "early",
+     "status": "active",
      "does": "A community pi0-style policy with RL-from-experience (RECAP) training, shown on the ALOHA sim transfer-cube task.",
      "good_at": "An example of applying reinforcement learning on top of a VLA.",
      "weak_at": "Sim-only evidence from the model card tags; size not stated in Hub metadata.",
@@ -804,7 +804,7 @@
      "org": "Unitree Robotics",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 22.8,
      "runs_on": [
       "nvidia"
      ],
@@ -1321,11 +1321,15 @@
      "does": "A Gymnasium environment around NetHack for long-horizon, procedurally generated RL research.",
      "good_at": "A hard benchmark where scripted bots still beat most learned agents.",
      "weak_at": "Research-only; no strong open learned agent.",
-     "people_say": "No threads read.",
+     "people_say": "One commenter suggests the machine-learning community has mostly quietly given up on the NetHack Learning Environment challenge. Another says its appeal lies largely in the large human play dataset, including expert demonstrations.",
      "links": {
       "repo": "https://github.com/facebookresearch/nle"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44111501",
+      "https://news.ycombinator.com/item?id=33574756"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GameScaling and GameDojo (THUSI-Lab)",
@@ -2434,49 +2438,6 @@
       "https://github.com/tsoj/Chess_diagram_to_FEN/pull/3"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "LiveChess2FEN",
-     "org": "David Mallasen",
-     "kind": "neural-model",
-     "params": "small CNN (several variants)",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "AGPL-3.0",
-     "released": "2020",
-     "status": "stale",
-     "does": "A framework that digitises a live game from camera frames: LAPS board detection, then CNN piece classification, with a documented runtime-versus-accuracy trade-off for embedded boards.",
-     "good_at": "Fast piece classifiers chosen for small embedded computers.",
-     "weak_at": "Dated and AGPL-3.0 copyleft.",
-     "people_say": "No forum threads read.",
-     "links": {
-      "repo": "https://github.com/davidmallasen/LiveChess2FEN"
-     },
-     "community_links": []
-    },
-    {
-     "name": "tensorflow_chessbot",
-     "org": "Sameer Ansari (Elucidation)",
-     "kind": "neural-model",
-     "params": "tiny TensorFlow CNN",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2016",
-     "status": "superseded",
-     "does": "An early Reddit chess bot that predicted FEN from screenshots of 2D digital boards.",
-     "good_at": "Historical reference for screenshot-only recognition.",
-     "weak_at": "Cannot read real photos and uses old TensorFlow.",
-     "people_say": "No recent discussion.",
-     "links": {
-      "repo": "https://github.com/Elucidation/tensorflow_chessbot"
-     },
-     "community_links": []
     },
     {
      "name": "Community YOLO chess-piece detectors",

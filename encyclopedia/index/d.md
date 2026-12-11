@@ -1,12 +1,13 @@
 # D
 
-532 entries. [All letters](../INDEX.md) · [families](../README.md)
+554 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [D-FINE (N, S, M, L, X) and D-FINE-seg](../vision/object-detection.md#d-fine-n-s-m-l-x-and-d-fine-seg) — Object detection
 - [D-FINE (nano / small)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#d-fine-nano--small) — Tiny object detection (CPU/NPU)
 - [D-Fire dataset and baseline detectors](../vision/fire-and-smoke-detection.md#d-fire-dataset-and-baseline-detectors) — Fire and smoke detection
 - [D-LinkNet](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#d-linknet) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [D-LinkNet (DeepGlobe road extraction)](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#d-linknet-deepglobe-road-extraction) — Aerial building and feature segmentation
+- [D-Tale](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#d-tale) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [d1 and d1-omni (Liquid AI decision models)](../ecosystems-hubs-catalogs/ollama-library.md#d1-and-d1-omni-liquid-ai-decision-models) — Ollama library
 - [d1-3B CLI command risk (v1, v1.5)](../agents-safety/shell-command-risk-classification.md#d1-3b-cli-command-risk-v1-v15) — Shell-command risk classification
 - [d1-3B Code Review Decisions](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#d1-3b-code-review-decisions) — Commit message and PR review models
@@ -24,10 +25,12 @@
 - [Dafny GRPO fine-tunes of Qwen2.5-Coder (0.5B, 1.5B)](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#dafny-grpo-fine-tunes-of-qwen25-coder-05b-15b) — Formal verification of code (Dafny, Verus, Lean program proofs)
 - [dafny-annotator](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#dafny-annotator) — Formal verification of code (Dafny, Verus, Lean program proofs)
 - [DAGMA](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#dagma) — Causal discovery: learning cause-and-effect graphs from data
+- [Dagster](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#dagster) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [DALEX](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#dalex) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
-- [DAMO-YOLO](../vision/object-detection.md#damo-yolo) — Object detection
 - [DamoFD face detection and BSHM matting](../ecosystems-hubs-catalogs/modelscope.md#damofd-face-detection-and-bshm-matting) — ModelScope
+- [Dapr and Dapr Agents](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#dapr-and-dapr-agents) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Dara](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#dara) — Spectroscopy and mass-spec machine learning
+- [DARE (Drop And REscale)](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#dare-drop-and-rescale) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [Darkest-muse-v1](../mid-size-single-job-llms/creative-writing-and-roleplay.md#darkest-muse-v1) — Creative writing and roleplay
 - [DarkIR](../long-tail-domains/image-denoise-and-low-light-enhancement.md#darkir) — Image denoise and low-light enhancement
 - [Darknet / YOLO (Hank.ai fork)](../vision/object-detection.md#darknet--yolo-hankai-fork) — Object detection
@@ -38,6 +41,8 @@
 - [DartControl (DART)](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#dartcontrol-dart) — Text-to-motion (3D character animation)
 - [Darts](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#darts) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [DAS (Deep Audio Segmenter)](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#das-deep-audio-segmenter) — Laboratory ultrasonic vocalisation analysis
+- [Dash](../runtimes-tooling-serving/self-hosted-dashboards-and-business-intelligence-grafana-apache-supers.md#dash) — Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)
+- [Dash](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#dash) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Dashboard warning-light detectors](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#dashboard-warning-light-detectors) — Car damage and vehicle diagnostics
 - [Dasheng (base / 0.6B / 1.2B)](../speech-audio/sound-event-tagging.md#dasheng-base--06b--12b) — Sound-event tagging
 - [Dasheng-AudioGen](../generation-video-music-sound/sound-effects-generation.md#dasheng-audiogen) — Sound effects generation
@@ -59,7 +64,9 @@
 - [DaVinci-Prover-8B-midtrain](../mid-size-single-job-llms/theorem-proving-lean-4.md#davinci-prover-8b-midtrain) — Theorem proving (Lean 4)
 - [Daydream Scope](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#daydream-scope) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
 - [Dayhoff (170M)](../science-bio-medical/protein-language-models.md#dayhoff-170m) — Protein language models
+- [Daytona](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#daytona) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [DBNet / DBNet++](../vision/scene-text-detection-and-recognition.md#dbnet--dbnet) — Scene text detection and recognition
+- [DBOS Transact](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#dbos-transact) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [DBoW2 / DBoW3 / FBoW](../vision/visual-place-recognition-and-loop-closure.md#dbow2--dbow3--fbow) — Visual place recognition and loop closure
 - [DBpedia Spotlight](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#dbpedia-spotlight) — Entity linking and knowledge-graph triple extraction
 - [DBS-TIGER and DBS-BSRNN (Dynamic Band Splitting, DnR v2)](../speech-audio/cinematic-dialogue-music-effects-separation.md#dbs-tiger-and-dbs-bsrnn-dynamic-band-splitting-dnr-v2) — Cinematic dialogue / music / effects separation
@@ -91,12 +98,12 @@
 - [Decision-model routers (GLiNER2.5-Decide, Kev, d1, Jeff)](../agents-safety/model-routers.md#decision-model-routers-gliner25-decide-kev-d1-jeff) — Model routers
 - [Decision-tree and random-forest classics (CART, ExtraTrees)](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#decision-tree-and-random-forest-classics-cart-extratrees) — Gradient-boosted trees for tables
 - [Decision-WAF (0.1B and 0.8B)](../security-ops/web-attack-and-waf-request-classification-coraza-plus-owasp-crs-crowds.md#decision-waf-01b-and-08b) — Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)
-- [DECODE (Fractal ResUNet)](../geospatial-earth-observation/field-boundary-and-agricultural-parcel-delineation-delineate-anything-.md#decode-fractal-resunet) — Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)
 - [Decontextualizer (T5-3B)](../documents-text/claim-extraction.md#decontextualizer-t5-3b) — Claim extraction
 - [DECtalk](../speech-audio/classic-speech-synthesis.md#dectalk) — Classic speech synthesis
 - [DeDoDe (detect, do not describe)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#dedode-detect-do-not-describe) — Classic feature detection and image processing (OpenCV)
 - [DeDoDe v2](../vision/feature-matching.md#dedode-v2) — Feature matching
 - [dedupe](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#dedupe) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
+- [Deep Agents (deepagents)](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#deep-agents-deepagents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [Deep change-point detectors (TIRE and KL-CPD)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#deep-change-point-detectors-tire-and-kl-cpd) — Change-point detection (ruptures, BOCPD)
 - [Deep Graph Library (DGL)](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#deep-graph-library-dgl) — Graph ML and graph foundation models
 - [Deep OC-SORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#deep-oc-sort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
@@ -111,10 +118,10 @@
 - [deep-soli (Google Soli gesture dataset and model)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#deep-soli-google-soli-gesture-dataset-and-model) — Radar gesture and presence sensing
 - [DeepAR (GluonTS)](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#deepar-gluonts) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [DeepBump](../generation-image-3d-animation/pbr-texture-and-material-generation.md#deepbump) — PBR texture and material generation
-- [DeepCalib](../vision/single-image-camera-calibration.md#deepcalib) — Single-image camera calibration
 - [DeepCell and Mesmer](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#deepcell-and-mesmer) — Microscopy cell segmentation and restoration
-- [Deepchecks](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#deepchecks) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [Deepchecks](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#deepchecks) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
+- [Deepchecks](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#deepchecks) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
+- [Deepchecks](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#deepchecks) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [DeepChem](../science-bio-medical/cheminformatics-toolkits.md#deepchem) — Cheminformatics toolkits
 - [DeepChem](../science-bio-medical/molecular-property-prediction.md#deepchem) — Molecular property prediction
 - [DeepCoder-1.5B-Preview](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#deepcoder-15b-preview) — Competitive-programming reasoners (14B and under, RL-trained)
@@ -124,6 +131,7 @@
 - [DeepDanbooru](../vision/image-tagging-multi-label.md#deepdanbooru) — Image tagging (multi-label)
 - [DeepDISC](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#deepdisc) — Astronomy source detection and light-curve classification
 - [DeepEthogram](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#deepethogram) — Lab animal pose and behaviour tracking
+- [DeepEval](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#deepeval) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [DeepFace](../vision/face-recognition-and-clustering.md#deepface) — Face recognition and clustering
 - [DeepFace anti-spoofing](../security-ops/face-liveness-anti-spoofing.md#deepface-anti-spoofing) — Face liveness / anti-spoofing
 - [DeepFaceLab](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#deepfacelab) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
@@ -155,7 +163,6 @@
 - [DeepOD](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#deepod) — Classic anomaly detection (isolation forest, LOF)
 - [Deepparse](../documents-text/address-parsing-and-toponym-normalisation.md#deepparse) — Address parsing and toponym normalisation
 - [deepparse](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#deepparse) — Geocoding and routing (non-ML infrastructure)
-- [DeepPhonemizer](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#deepphonemizer) — Grapheme-to-phoneme and phonemizers
 - [DeepScaleR-1.5B-Preview](../mid-size-single-job-llms/small-math-reasoners.md#deepscaler-15b-preview) — Small math reasoners
 - [DeepSecrets](../security-ops/secret-detection-in-code-and-logs.md#deepsecrets) — Secret detection in code and logs
 - [DeepSeek-Coder 1.3B base](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#deepseek-coder-13b-base) — Fill-in-the-middle code completion
@@ -164,17 +171,21 @@
 - [deepseek-ocr](../ecosystems-hubs-catalogs/ollama-library.md#deepseek-ocr) — Ollama library
 - [DeepSeek-OCR](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#deepseek-ocr) — Document-management AI (paperless pipelines)
 - [DeepSeek-OCR-2](../documents-text/document-ocr-and-parsing-small-vlms.md#deepseek-ocr-2) — Document OCR and parsing (small VLMs)
+- [DeepSeek-OCR-2](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#deepseek-ocr-2) — Document-management AI (paperless pipelines)
 - [DeepSeek-Prover-V1.5-RL (7B)](../mid-size-single-job-llms/theorem-proving-lean-4.md#deepseek-prover-v15-rl-7b) — Theorem proving (Lean 4)
 - [DeepSeek-Prover-V2 7B](../mid-size-single-job-llms/theorem-proving-lean-4.md#deepseek-prover-v2-7b) — Theorem proving (Lean 4)
 - [DeepSeek-Prover-V2-7B](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#deepseek-prover-v2-7b) — Formal verification of code (Dafny, Verus, Lean program proofs)
 - [DeepSeek-Prover-V2-7B](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#deepseek-prover-v2-7b) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [DeepSeek-R1-0528-Qwen3-8B](../mid-size-single-job-llms/small-math-reasoners.md#deepseek-r1-0528-qwen3-8b) — Small math reasoners
+- [DeepSeek-R1-Distill-Qwen-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-14b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [DeepSeek-R1-Distill-Qwen-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#deepseek-r1-distill-qwen-32b-q4_k_m) — Small math reasoners
+- [DeepSeek-R1-Distill-Qwen-7B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-7b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic](../mid-size-single-job-llms/abliterated-uncensored-builds.md#deepseek-v4-pro-qwen35-9b-uncensored-heretic) — Abliterated / uncensored builds
 - [DeepSeek-VL2-Tiny](../vision/small-vision-language-models-image-chat.md#deepseek-vl2-tiny) — Small vision-language models (image chat)
 - [DeepSingleImageCalibration](../vision/single-image-camera-calibration.md#deepsingleimagecalibration) — Single-image camera calibration
 - [DeepSORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#deepsort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [DeepSORT](../vision/person-re-identification-and-tracking.md#deepsort) — Person re-identification and tracking
+- [DeepSpeed](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#deepspeed) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [DeepSqueak](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#deepsqueak) — Laboratory ultrasonic vocalisation analysis
 - [DeepSqueak](../speech-audio/bioacoustics-birds-bats-wildlife.md#deepsqueak) — Bioacoustics (birds, bats, wildlife)
 - [DeepSurv (original code)](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#deepsurv-original-code) — Survival analysis and time-to-event models (lifelines, scikit-survival)
@@ -228,6 +239,7 @@
 - [Depth Pro 2 focal-length estimator](../vision/single-image-camera-calibration.md#depth-pro-2-focal-length-estimator) — Single-image camera calibration
 - [depth-anything.cpp](../vision/relative-depth-estimation.md#depth-anythingcpp) — Relative depth estimation
 - [Depth-image-based rendering (DIBR) with disparity warp and hole filling](../generation-video-music-sound/2d-to-stereo-3d-video.md#depth-image-based-rendering-dibr-with-disparity-warp-and-hole-filling) — 2D-to-stereo 3D video
+- [DepthAI Python library](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#depthai-python-library) — Luxonis OAK and Coral Edge TPU model zoos
 - [depthai-model-zoo (legacy)](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#depthai-model-zoo-legacy) — Luxonis OAK and Coral Edge TPU model zoos
 - [depthai-model-zoo (legacy)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#depthai-model-zoo-legacy) — Other hardware-vendor edge model zoos
 - [DepthCrafter](../generation-video-music-sound/2d-to-stereo-3d-video.md#depthcrafter) — 2D-to-stereo 3D video
@@ -239,8 +251,10 @@
 - [Derm Foundation](../science-bio-medical/medical-imaging-zero-shot.md#derm-foundation) — Medical imaging zero-shot
 - [deskew (sbrunner)](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#deskew-sbrunner) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
 - [Desklib ai-text-detector-v1.01](../documents-text/ai-text-slop-detection.md#desklib-ai-text-detector-v101) — AI-text ("slop") detection
+- [Desktop Commander](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#desktop-commander) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [Desktop Postflop](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#desktop-postflop) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [Destructive Command Guard (dcg)](../agents-safety/shell-command-risk-classification.md#destructive-command-guard-dcg) — Shell-command risk classification
+- [Detect It Easy (DiE)](../security-ops/malware-and-file-scanning-static.md#detect-it-easy-die) — Malware and file scanning (static)
 - [Detect It Easy (DiE)](../security-ops/file-type-identification.md#detect-it-easy-die) — File type identification
 - [detect-secrets](../security-ops/secret-detection-in-code-and-logs.md#detect-secrets) — Secret detection in code and logs
 - [DetectGPT](../documents-text/ai-text-slop-detection.md#detectgpt) — AI-text ("slop") detection
@@ -267,16 +281,13 @@
 - [Devstral Small (24B) as a 16 GB coding model](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#devstral-small-24b-as-a-16-gb-coding-model) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [Devstral Small 2 (24B)](../mid-size-single-job-llms/small-coding-agents.md#devstral-small-2-24b) — Small coding agents
 - [Devstral-Small-2-24B-Instruct-2512 (Q8_0)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#devstral-small-2-24b-instruct-2512-q8_0) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
-- [DewarpNet](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#dewarpnet) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
 - [Dex-Net / GQ-CNN](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#dex-net--gq-cnn) — Robot grasp detection (GraspNet, Contact-GraspNet)
 - [dex-retargeting (hand retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#dex-retargeting-hand-retargeting) — Motion retargeting and skeleton mapping
 - [DF Arena detectors (1B, 500M, 100M)](../speech-audio/audio-deepfake-and-ai-music-detection.md#df-arena-detectors-1b-500m-100m) — Audio deepfake and AI-music detection
-- [DFDC challenge winner (selimsef)](../security-ops/image-and-video-deepfake-detection.md#dfdc-challenge-winner-selimsef) — Image and video deepfake detection
 - [DFlash 2 drafters (Qwen3-8B speculator and 27B-class family)](../agents-safety/speculative-decoding-drafters.md#dflash-2-drafters-qwen3-8b-speculator-and-27b-class-family) — Speculative-decoding drafters
 - [DFlash drafters (Qwen3.5-4B/9B, Qwen3-4B/8B, Llama-3.1-8B, Ornith-1.5-9B)](../agents-safety/speculative-decoding-drafters.md#dflash-drafters-qwen35-4b9b-qwen3-4b8b-llama-31-8b-ornith-15-9b) — Speculative-decoding drafters
 - [dflow 2B](../generation-image-3d-animation/text-to-image-general.md#dflow-2b) — Text-to-image (general)
 - [DGA Detective (dgad)](../security-ops/dga-and-malicious-domain-detection.md#dga-detective-dgad) — DGA and malicious-domain detection
-- [dgaNN](../security-ops/dga-and-malicious-domain-detection.md#dgann) — DGA and malicious-domain detection
 - [DGCNN / 3DETR / FCAF3D checkpoints (torch-pointcloud)](../retrieval-embeddings/3d-point-cloud-encoders.md#dgcnn--3detr--fcaf3d-checkpoints-torch-pointcloud) — 3D point-cloud encoders
 - [DGFraud](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#dgfraud) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
 - [DGL-KE](../retrieval-embeddings/knowledge-graph-embeddings-and-link-prediction.md#dgl-ke) — Knowledge-graph embeddings and link prediction
@@ -317,6 +328,7 @@
 - [DiffSynth-Studio](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#diffsynth-studio) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
 - [DiffuCoder-7B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#diffucoder-7b-instruct) — Diffusion language models
 - [DiffuEraser](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#diffueraser) — Video editing, inpainting and camera re-direction
+- [DiffuGen](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#diffugen) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [diffuser_layerdiffuse (diffusers port)](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#diffuser_layerdiffuse-diffusers-port) — Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)
 - [Diffusers offload and quantisation tools](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#diffusers-offload-and-quantisation-tools) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
 - [diffusers training examples / sd-class](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#diffusers-training-examples--sd-class) — Unconditional / class-conditional image generation
@@ -328,6 +340,7 @@
 - [DiffusionDrive](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#diffusiondrive) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
 - [DiffusionGemma 26B-A4B-it](../mid-size-single-job-llms/diffusion-language-models.md#diffusiongemma-26b-a4b-it) — Diffusion language models
 - [DiffVG](../generation-image-3d-animation/image-to-vector-svg.md#diffvg) — Image to vector (SVG)
+- [Dify](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#dify) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [digiKam face recognition](../vision/face-recognition-and-clustering.md#digikam-face-recognition) — Face recognition and clustering
 - [digiKam Image Quality Sorter](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#digikam-image-quality-sorter) — Photo culling (bursts, blinks, best shot)
 - [DiLightNet](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#dilightnet) — Image relighting (IC-Light and relighting models)
@@ -344,6 +357,7 @@
 - [DINOv3 satellite backbones (SAT-493M)](../geospatial-earth-observation/earth-observation-foundation-models.md#dinov3-satellite-backbones-sat-493m) — Earth-observation foundation models
 - [Direct3D-S2](../vision/image-to-3d-single-object.md#direct3d-s2) — Image-to-3D (single object)
 - [direct_visual_lidar_calibration](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#direct_visual_lidar_calibration) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
+- [DirectML](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#directml) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Disco (Fluxicon)](../time-series-tabular-classic-ml/process-mining-pm4py.md#disco-fluxicon) — Process mining (pm4py)
 - [Discounted CFR / CFR+ (classical method)](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#discounted-cfr--cfr-classical-method) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [DISK](../vision/feature-matching.md#disk) — Feature matching
@@ -371,6 +385,7 @@
 - [distilbert-base-multilingual-cased-sentiments-student](../documents-text/sentiment-and-emotion-classification.md#distilbert-base-multilingual-cased-sentiments-student) — Sentiment and emotion classification
 - [Distill-Any-Depth](../vision/relative-depth-estimation.md#distill-any-depth) — Relative depth estimation
 - [Distill-MOS](../speech-audio/audio-quality-aesthetics-scoring.md#distill-mos) — Audio quality / aesthetics scoring
+- [DistillKit (Arcee AI)](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#distillkit-arcee-ai) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [DiT-base fine-tuned on RVL-CDIP](../documents-text/document-and-page-type-classification.md#dit-base-fine-tuned-on-rvl-cdip) — Document and page-type classification
 - [DiT-large fine-tuned on RVL-CDIP](../documents-text/document-and-page-type-classification.md#dit-large-fine-tuned-on-rvl-cdip) — Document and page-type classification
 - [DiT-XL/2 (256 and 512)](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#dit-xl2-256-and-512) — Unconditional / class-conditional image generation
@@ -378,6 +393,7 @@
 - [Ditto](../generation-video-music-sound/talking-head-video.md#ditto) — Talking-head video
 - [Ditto](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#ditto) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
 - [dizione](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#dizione) — Grapheme-to-phoneme and phonemizers
+- [django-mcp-server](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#django-mcp-server) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [dlib](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#dlib) — Classic feature detection and image processing (OpenCV)
 - [dlib](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#dlib) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [dlib 68-point shape predictor](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#dlib-68-point-shape-predictor) — Facial landmarks, blendshapes, expression and blink detection
@@ -392,7 +408,6 @@
 - [dm_control](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#dm_control) — Reinforcement learning (agents that learn by trial and error)
 - [dm_control, Jumanji, Craftax, Kinetix and PettingZoo](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#dm_control-jumanji-craftax-kinetix-and-pettingzoo) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
 - [DMD2](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#dmd2) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
-- [DMimageDetection](../security-ops/image-and-video-deepfake-detection.md#dmimagedetection) — Image and video deepfake detection
 - [DNABERT (v1)](../science-bio-medical/dna-rna-and-genomic-language-models.md#dnabert-v1) — DNA, RNA and genomic language models
 - [DNABERT-2](../science-bio-medical/dna-rna-and-genomic-language-models.md#dnabert-2) — DNA, RNA and genomic language models
 - [DnR dataset utilities](../speech-audio/cinematic-dialogue-music-effects-separation.md#dnr-dataset-utilities) — Cinematic dialogue / music / effects separation
@@ -408,6 +423,11 @@
 - [doccano](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#doccano) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
 - [docext](../documents-text/receipt-and-invoice-extraction-to-json.md#docext) — Receipt and invoice extraction to JSON
 - [Docker Hub ai/ model catalog](../runtimes-tooling-serving/oci-and-container-model-registries-docker-model-runner-docker-hub-ai-r.md#docker-hub-ai-model-catalog) — OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)
+- [Docker MCP Catalog](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#docker-mcp-catalog) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
+- [Docker MCP Gateway](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#docker-mcp-gateway) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [Docker MCP Gateway](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#docker-mcp-gateway) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [Docker MCP Toolkit and Gateway (Dynamic MCP)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#docker-mcp-toolkit-and-gateway-dynamic-mcp) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
+- [Docker Model Runner](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#docker-model-runner) — Self-hosted model servers with built-in galleries
 - [Docker Model Runner (DMR)](../runtimes-tooling-serving/oci-and-container-model-registries-docker-model-runner-docker-hub-ai-r.md#docker-model-runner-dmr) — OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)
 - [DocLayout-YOLO](../documents-text/layout-and-table-structure-detection.md#doclayout-yolo) — Layout and table structure detection
 - [Docling](../documents-text/document-ocr-and-parsing-small-vlms.md#docling) — Document OCR and parsing (small VLMs)
@@ -433,9 +453,9 @@
 - [Dolma toolkit](../documents-text/text-corpus-deduplication-and-quality-filtering-pipelines-datatrove-te.md#dolma-toolkit) — Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)
 - [Dolphin (base and small, CN-Dialect)](../speech-audio/low-resource-and-dialect-speech-recognition.md#dolphin-base-and-small-cn-dialect) — Low-resource and dialect speech recognition
 - [Dolphin (DataoceanAI)](../speech-audio/speech-to-text-offline-transcription.md#dolphin-dataoceanai) — Speech-to-text (offline transcription)
+- [Dolphin-v2](../documents-text/document-ocr-and-parsing-small-vlms.md#dolphin-v2) — Document OCR and parsing (small VLMs)
 - [Donut (DocVQA fine-tune)](../documents-text/document-question-answering-legacy.md#donut-docvqa-fine-tune) — Document question answering (legacy)
 - [Donut fine-tuned on RVL-CDIP](../documents-text/document-and-page-type-classification.md#donut-fine-tuned-on-rvl-cdip) — Document and page-type classification
-- [Donut invoice and receipt fine-tunes](../documents-text/receipt-and-invoice-extraction-to-json.md#donut-invoice-and-receipt-fine-tunes) — Receipt and invoice extraction to JSON
 - [DOODS2](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#doods2) — Home Assistant add-ons and HACS
 - [Dopamine](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#dopamine) — Reinforcement learning (agents that learn by trial and error)
 - [DOPE (Deep Object Pose Estimation)](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#dope-deep-object-pose-estimation) — 6-DoF object pose estimation (FoundationPose and similar)
@@ -454,6 +474,7 @@
 - [DoubleML](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#doubleml) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
 - [DouZero](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#douzero) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [DoWhy](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#dowhy) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
+- [DoWhy graphical causal models: root-cause and anomaly attribution](../security-ops/ai-assisted-incident-triage-and-root-cause-analysis-holmesgpt-pyrca-do.md#dowhy-graphical-causal-models-root-cause-and-anomaly-attribution) — AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)
 - [DPDFNet](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#dpdfnet) — Speech enhancement, isolation and echo cancellation
 - [DPIR (DRUNet)](../vision/photo-and-footage-restoration-and-colourisation.md#dpir-drunet) — Photo and footage restoration and colourisation
 - [DPT (Dense Prediction Transformer)](../vision/relative-depth-estimation.md#dpt-dense-prediction-transformer) — Relative depth estimation
@@ -470,16 +491,17 @@
 - [Drake](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#drake) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [DRAKVUF Sandbox](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#drakvuf-sandbox) — Dynamic malware analysis and sandbox report classification
 - [Draw Things](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#draw-things) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [Draw Things](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#draw-things) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [draw-your-font](../generation-image-3d-animation/font-generation.md#draw-your-font) — Font generation
 - [DRBA (Distance Ratio Based Adjuster)](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#drba-distance-ratio-based-adjuster) — 2D in-betweening (cartoon frame interpolation)
 - [Dream Textures](../generation-image-3d-animation/scene-texturing-projection.md#dream-textures) — Scene texturing / projection
 - [Dream Textures (Seamless option)](../generation-image-3d-animation/seamless-texture-tiling.md#dream-textures-seamless-option) — Seamless texture tiling
 - [Dream-v0-Instruct-7B (and Dream-Coder)](../mid-size-single-job-llms/diffusion-language-models.md#dream-v0-instruct-7b-and-dream-coder) — Diffusion language models
 - [Dream-VLA-7B](../robotics-games-simulation/robot-vision-language-action-policies.md#dream-vla-7b) — Robot vision-language-action policies
-- [DreamerV3](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#dreamerv3) — Reinforcement learning (agents that learn by trial and error)
 - [DreamerV3](../robotics-games-simulation/game-playing-and-npc-agents.md#dreamerv3) — Game-playing and NPC agents
-- [DreamO](../generation-image-3d-animation/identity-preserving-portraits.md#dreamo) — Identity-preserving portraits
+- [DreamerV3](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#dreamerv3) — Reinforcement learning (agents that learn by trial and error)
 - [DreamO](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#dreamo) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [DreamO](../generation-image-3d-animation/identity-preserving-portraits.md#dreamo) — Identity-preserving portraits
 - [DreamO (on FLUX.1-dev bf16)](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#dreamo-on-flux1-dev-bf16) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [DreaMS](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#dreams) — Spectroscopy and mass-spec machine learning
 - [Drebin (reimplementation)](../security-ops/android-app-malware-analysis.md#drebin-reimplementation) — Android app malware analysis
@@ -505,9 +527,9 @@
 - [DSO and LSD-SLAM (direct methods)](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#dso-and-lsd-slam-direct-methods) — SLAM (live mapping and localisation)
 - [DSP.jl](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#dspjl) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
 - [DSpark drafters (MiniCPM5-2B, MiniCPM-V-4.7-1B and DeepSpec)](../agents-safety/speculative-decoding-drafters.md#dspark-drafters-minicpm5-2b-minicpm-v-47-1b-and-deepspec) — Speculative-decoding drafters
-- [DTLN (Dual-signal Transformation LSTM Network)](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#dtln-dual-signal-transformation-lstm-network) — Tiny audio event tagging and denoise
-- [DTLN and DTLN-aec](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#dtln-and-dtln-aec) — Speech enhancement, isolation and echo cancellation
+- [DSPy](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#dspy) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [DTW-based DNS exfiltration detection](../security-ops/dns-tunnelling-and-exfiltration-detection-rita-ndpi-dns-risk.md#dtw-based-dns-exfiltration-detection) — DNS tunnelling and exfiltration detection (RITA, nDPI DNS risk)
+- [DuckDB](../time-series-tabular-classic-ml/dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md#duckdb) — Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)
 - [DuckDB full-text search extension](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#duckdb-full-text-search-extension) — Classic keyword search ranking (BM25)
 - [DuckDB vss extension](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#duckdb-vss-extension) — Vector indexes and local vector databases
 - [DuckDB-NSQL-7B](../documents-text/table-question-answering-legacy.md#duckdb-nsql-7b) — Table question answering (legacy)

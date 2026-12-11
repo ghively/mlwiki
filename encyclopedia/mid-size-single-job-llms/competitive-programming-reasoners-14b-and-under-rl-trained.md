@@ -1,6 +1,6 @@
 # Competitive-programming reasoners (14B and under, RL-trained)
 
-*Family: [Mid-size single-job LLMs](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Mid-size single-job LLMs](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
 
 Reasoning models tuned with reinforcement learning on code problems with test cases, so they think at length before writing a solution to a contest-style algorithm problem.
 
@@ -34,7 +34,6 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 | [VibeThinker-1.5B](#vibethinker-15b) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, amd, phone | MIT | maintained |
 | [VibeThinker-3B](#vibethinker-3b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple, phone | MIT | active |
 | [AlphaCodium flow](#alphacodium-flow) | library | ? | ? | cpu | AGPL-3.0 | stale |
-| [CodeRL (CodeT5 770M)](#coderl-codet5-770m) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | BSD-3-Clause | superseded |
 | [Skywork-OR1-7B](#skywork-or1-7b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (repo; the HF card sets none) | stale |
 
 ## Entries
@@ -74,7 +73,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **Weak at:** Overthinks simple requests; one tester asked it to write a short regex script and watched it loop for minutes.
 - **What people say:** On Hacker News one user with 16 GB VRAM got a solid Delphi method in Q4 but not fully correct; another thought it far from useful after a simple regex task. HF users ask what sampling to use; the answer was temperature 0.6, top_p 0.95 and long max tokens.
 - **Links:** [Hugging Face](https://huggingface.co/agentica-org/DeepCoder-14B-Preview) · [Repo](https://github.com/agentica-project/rllm)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-14B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-14b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=43629058) · [2](https://huggingface.co/agentica-org/DeepCoder-14B-Preview/discussions/1)
 - **Popularity:** 419 GitHub stars · 683 Hugging Face likes · 1,054 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “DeepCoder-14B-Preview is a code reasoning LLM fine-tuned from DeepSeek-R1-Distilled-Qwen-14B using distributed reinforcement learning (RL) to scale up to long context lengths.” [source](https://huggingface.co/agentica-org/DeepCoder-14B-Preview)
@@ -87,9 +86,10 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** A Qwen3-8B based long-reasoning model trained with GPPO, which keeps gradients from clipped tokens, on about 30K maths and 15K code problems with open data.
 - **Good at:** Reproducible open RL recipe for maths and code.
 - **Weak at:** Little independent feedback.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether the reported scores assume a long inference budget with YaRN, since the config.json has no rope_scaling entry. The authors reply that RoPE is set at inference time and point to the repository's evaluation scripts.
 - **Links:** [Hugging Face](https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B) · [Paper](https://arxiv.org/pdf/2508.07629)
 - **Family** (as declared on Hugging Face): fine-tuned from [Kwai-Klear/Klear-Reasoner-8B-SFT](https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B-SFT)
+- **Discussion:** [1](https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B/discussions/2)
 - **Popularity:** 19 Hugging Face likes · 88 recent downloads · licence on record: apache-2.0
 
 ### MiMo-7B-RL (and RL-0530)
@@ -112,8 +112,9 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Qwen3 base models post-trained with sequential domain-wise RL (Cascade RL), including a code stage; the card notes RL for alignment boosts reasoning.
 - **Good at:** General reasoning plus contest code in a single model.
 - **Weak at:** Custom licence; a general model, not a pure contest specialist.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users question the benchmark chart on the model card, saying it compares against different models. One thread reports that its LiveCodeBench reproduction falls well short of the reported score and asks for the exact evaluation setup.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking) · [Paper](https://arxiv.org/abs/2512.13607)
+- **Discussion:** [1](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking/discussions/1) · [2](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking/discussions/2)
 - **Popularity:** 83 Hugging Face likes · 2,599 recent downloads · licence on record: other
 
 ### OlympicCoder-32B (Q4_K_M)
@@ -123,8 +124,10 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Qwen2.5-Coder-32B fine-tuned on CodeForces-CoTs; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Competitive programming with long reasoning.
 - **Weak at:** Narrow focus; verbose.
+- **What people say:** Users ask for recommended sampling parameters for code generation, and a reply points to the generation config file. A special-token question gets a reply that stop strings can be used instead. Earlier problems with an upload in float32 instead of bfloat16 and missing inference-endpoint tags were fixed by the maintainers.
 - **Links:** [Hugging Face](https://huggingface.co/open-r1/OlympicCoder-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder-32B (Q4_K_M)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-32b-q4_k_m)
+- **Discussion:** [1](https://huggingface.co/open-r1/OlympicCoder-32B/discussions/5) · [2](https://huggingface.co/open-r1/OlympicCoder-32B/discussions/9) · [3](https://huggingface.co/open-r1/OlympicCoder-32B/discussions/8) · [4](https://huggingface.co/open-r1/OlympicCoder-32B/discussions/2)
 - **Popularity:** 157 Hugging Face likes · 154 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43539711)
 
@@ -161,9 +164,10 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Distillation-only (SFT) reasoning coders on Qwen2.5 trained on a large open set of contest solutions; included as the non-RL contrast to the models above.
 - **Good at:** Clean Apache-2.0 contest-code reasoners with open data.
 - **Weak at:** Not RL-trained; Python and C++ contest style only.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter notes that it can be run through Ollama by pulling a community GGUF quantisation from Hugging Face.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-14B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44744963)
 - **Popularity:** 20 Hugging Face likes · 721 recent downloads · licence on record: apache-2.0
 
 ### OpenCodeReasoning-Nemotron-1.1-32B (Q4_K_M)
@@ -246,17 +250,6 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **Popularity:** 3,968 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40396880) · [2](https://news.ycombinator.com/item?id=41846067) · [3](https://news.ycombinator.com/item?id=42324214) · [4](https://news.ycombinator.com/item?id=39180181)
 
-### CodeRL (CodeT5 770M)
-
-**neural-model** · by Salesforce Research · 770M params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: BSD-3-Clause · released 2022-06 · superseded
-
-- **What it does:** The original deep-RL-for-code work: pretrained CodeT5 models improved with unit-test feedback and a critic, with a generate-repair-sample loop at inference.
-- **Good at:** Historical reference point for RL on code with test rewards.
-- **Weak at:** Far below current reasoners.
-- **Research note (no link, unverified):** Repo still has a long issue list; viewed as a research artefact.
-- **Links:** [Repo](https://github.com/salesforce/CodeRL)
-- **Popularity:** 578 GitHub stars · licence on record: BSD-3-Clause
-
 ### Skywork-OR1-7B
 
 **neural-model** · by Skywork AI · 7B params · needs about 5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 (repo; the HF card sets none) · released 2025-05 · stale
@@ -266,7 +259,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **Weak at:** Not updated since mid-2025.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-OR1-7B) · [Repo](https://github.com/SkyworkAI/Skywork-OR1) · [Paper](https://arxiv.org/abs/2505.22312)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-7B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-7b)
 - **Popularity:** 738 GitHub stars · 14 Hugging Face likes · 2,111 recent downloads · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Skywork-OR1 (Open Reasoner 1) model series consists of powerful math and code reasoning models trained using large-scale rule-based reinforcement learning with carefully designed datasets and training recipes.” [source](https://huggingface.co/Skywork/Skywork-OR1-7B)
 

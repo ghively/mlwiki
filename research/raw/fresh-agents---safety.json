@@ -1,0 +1,156 @@
+{
+ "chunk": "fresh-agents---safety",
+ "family": "Agents & safety",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Model routers",
+   "entries": [
+    {
+     "name": "LFM2.5-Encoder-350M-Prompt-Router",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "350M",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LFM 1.0 (Liquid AI custom licence, open weights)",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A bidirectional encoder fine-tuned from LFM2.5-Encoder-350M that scores one prompt against a list of user-defined routing lanes in a single pass, so a caller can pick a route without a generative model.",
+     "good_at": "Zero-shot routing with lane names written as free text, in one forward pass on a CPU.",
+     "weak_at": "Routing quality depends on how the lanes are worded; it is a router, not a general classifier, and its custom licence has terms to read before commercial use.",
+     "people_say": "One thread asks for a GGUF build of the model, and a second commenter agrees.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Prompt-Router",
+      "home": "https://docs.liquid.ai/lfm/getting-started/welcome"
+     },
+     "community_links": [
+      "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Prompt-Router/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)",
+   "entries": [
+    {
+     "name": "PII-Tracer",
+     "org": "Perplexity AI",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A bidirectional Qwen3-based encoder that marks personal-information spans in conversational text across nine categories, such as person names, emails, phone numbers, addresses and secrets, and masks them. It also has a conversation-level sensitivity output.",
+     "good_at": "Masking personal data in chat transcripts with token-level spans, and a single model that does both span detection and a document-level sensitivity score.",
+     "weak_at": "Only the nine listed categories are covered, and it is a detector that can miss or over-flag spans, so it does not guarantee that no personal data remains.",
+     "people_say": "One thread asks whether it can be served with vLLM or SGLang in production, and the authors say further versions will follow.",
+     "links": {
+      "hf": "https://huggingface.co/perplexity-ai/PII-Tracer",
+      "paper": "https://arxiv.org/abs/2609.22200"
+     },
+     "community_links": [
+      "https://huggingface.co/perplexity-ai/PII-Tracer/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "LFM2.5-Encoder-350M-PII-Detector",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "350M",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LFM 1.0 (Liquid AI custom licence, open weights)",
+     "released": "2026-06",
+     "status": "active",
+     "does": "A token-classification fine-tune of LFM2.5-Encoder-350M that finds personal information across 40 PII types and 16 languages, for spotting and removing such data in text.",
+     "good_at": "Covering many PII types and several languages in one small encoder that runs on a CPU.",
+     "weak_at": "Labels are fixed by its training set, so unusual identifiers may be missed, and its custom licence has terms to read before commercial use.",
+     "people_say": "One thread reports that the author's PII benchmark results could not be reproduced, and asks what the 18-locale filter and the source datasets are. The authors reply that the card does not say enough to reproduce them and promise details.",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector",
+      "home": "https://docs.liquid.ai/lfm/getting-started/welcome"
+     },
+     "community_links": [
+      "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Tool / function calling small LLMs",
+   "entries": [
+    {
+     "name": "Agents-A1-4B",
+     "org": "InternScience (Shanghai AI Lab)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 10.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A 4B-parameter agent model from the Agents-A1 family, released after the 35B-A3B version, for multi-step agentic tasks run on a local machine. Its maker also publishes quantized variants of the family.",
+     "good_at": "Long multi-step agent workflows at a size that fits a single consumer GPU or a Mac with unified memory.",
+     "weak_at": "Smaller than the 35B-A3B sibling, so it is expected to be less capable on long or complex tasks; the model card gives no independent evaluation here.",
+     "people_say": "One thread asks whether the reported retry@5 metric is the same as pass@5, arguing that it may not measure context management. The authors reply that the figure is a pass@5 sampling metric.",
+     "links": {
+      "hf": "https://huggingface.co/InternScience/Agents-A1-4B",
+      "paper": "https://arxiv.org/abs/2606.30616"
+     },
+     "community_links": [
+      "https://huggingface.co/InternScience/Agents-A1-4B/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
+    },
+    {
+     "name": "AgentCPM-Explore",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 9.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A 4B agent model, fine-tuned from Qwen3-4B-Thinking-2507, for long chains of tool and search calls over many rounds of environment interaction. The maker also published its training and sandbox tooling.",
+     "good_at": "Deep research style tasks that need dozens of sequential tool calls, sized for on-device use.",
+     "weak_at": "Built for search and browsing workflows; it is a reasoning model, so responses are long and slow on modest hardware.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/AgentCPM-Explore"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Audio question ("decision") models
 
-*Family: [Speech & audio](README.md) · 10 entries · maturity: early · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 14 entries · maturity: early · researched 2026-12-10*
 
 Models that answer questions about a recording or spoken question in one pass: either a calibrated label or extracted value (decision models) or a short text answer (audio question answering and captioning).
 
@@ -24,7 +24,11 @@ No small open model is validated for audio decisions beyond vendor material: the
 | [d1-omni-600M](#d1-omni-600m) | neural-model | 1 GB | ≤16 GB | nvidia, amd, apple, cpu, phone | LFM Open License v1.0 | active |
 | [LAION CLAP and CLAP2](#laion-clap-and-clap2) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, phone, browser | Apache-2.0 | maintained |
 | [MiDashengLM (0.6B and 7B)](#midashenglm-06b-and-7b) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 | active |
+| [MiMo-Audio-7B-Instruct](#mimo-audio-7b-instruct) | neural-model | 9.6 GB | ≤16 GB | nvidia | MIT | maintained |
 | [MOSS-Audio (4B and 8B, Instruct and Thinking)](#moss-audio-4b-and-8b-instruct-and-thinking) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
+| [Music Flamingo (2601 release)](#music-flamingo-2601-release) | neural-model | 9.9 GB | ≤16 GB | nvidia | NVIDIA OneWay Noncommercial License | active |
+| [Music Flamingo (2601)](#music-flamingo-2601) | neural-model | 19.8 GB | 32 GB class | nvidia | NVIDIA one-way non-commercial licence (research use only) | active |
+| [Qwen-Audio-3.1-Jev-Tiny](#qwen-audio-31-jev-tiny) | neural-model | 1.1 GB | ≤16 GB | cpu, nvidia | CC BY-NC-SA 4.0 (non-commercial) | active |
 | [SAMSONE (99M, 134M, 356M)](#samsone-99m-134m-356m) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, phone | no licence file published (repo); review before redistribution | active |
 | [Qwen2-Audio-7B-Instruct](#qwen2-audio-7b-instruct) | neural-model | 5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | superseded |
 | [Qwen2-Audio-7B-Instruct (bf16)](#qwen2-audio-7b-instruct-bf16) | neural-model | 17 GB | 32 GB class | nvidia, apple | Apache-2.0 | superseded |
@@ -38,8 +42,9 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** Audio-language model answering questions about speech, sound and music, including long audio.
 - **Good at:** Long-audio understanding and reasoning across speech, sound and music.
 - **Weak at:** Non-commercial licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the example code fails because the installed transformers release lacks the model class. A reply says support was merged and advises installing transformers from source.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/audio-flamingo-3-hf)
+- **Discussion:** [1](https://huggingface.co/nvidia/audio-flamingo-3-hf/discussions/2)
 - **Popularity:** 200 Hugging Face likes · 37,857 recent downloads · licence on record: other
 
 ### Audio Flamingo 3 and Audio Flamingo Next
@@ -105,6 +110,17 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **Popularity:** 452 GitHub stars · 5 Hugging Face likes · 2,357 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/xiaomi-research/dasheng-lm/issues/27) · [2](https://github.com/xiaomi-research/dasheng-lm/issues/17) · [3](https://github.com/xiaomi-research/dasheng-lm/issues/12) · [4](https://github.com/xiaomi-research/dasheng-lm/issues/23) · [5](https://github.com/xiaomi-research/dasheng-lm/issues/38)
 
+### MiMo-Audio-7B-Instruct
+
+**neural-model** · by Xiaomi (MiMo team) · 7B params · needs about 9.6 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-09 · maintained
+
+- **What it does:** Audio language model with an instruction-tuned variant. It takes speech, sound and music as input and answers text instructions about them. The maker describes its pretraining as covering more than one hundred million hours of audio.
+- **Good at:** Following written instructions across a range of audio tasks, according to the maker's model card and demo page.
+- **Weak at:** At 7B it is large for a laptop. The footprint is the bf16 weight estimate; no quantized build was checked.
+- **What people say:** Users ask whether training code is released, and a reply links a separate training repository. One thread reports that the Gradio web UI on Linux shows no microphone and keeps the record button disabled, and the suggested fix is an SSL setup for non-localhost access. Users also ask when vision support will arrive.
+- **Links:** [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct) · [Home](https://xiaomimimo.github.io/MiMo-Audio-Demo)
+- **Discussion:** [1](https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct/discussions/2) · [2](https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct/discussions/5) · [3](https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct/discussions/4)
+
 ### MOSS-Audio (4B and 8B, Instruct and Thinking)
 
 **neural-model** · by OpenMOSS / MOSI.AI · 4B / 8B (5.2B / 9B on disk) params · needs about 4 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 · released 2026-04 · active
@@ -118,6 +134,39 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **Popularity:** 721 GitHub stars · 91 Hugging Face likes · 2,329 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MOSS-Audio follows a modular design comprising three components: an audio encoder, a modality adapter, and a large language model.” “Raw audio is first encoded by MOSS-Audio-Encoder into continuous temporal representations at 12.5 Hz, which are then projected into the language model's embedding space through the adapter and finally consumed by the LLM for auto-regressive text generation.” [source](https://huggingface.co/OpenMOSS-Team/MOSS-Audio-4B-Instruct)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49251874) · [2](https://github.com/OpenMOSS/MOSS-Audio/issues/22) · [3](https://github.com/OpenMOSS/MOSS-Audio/issues/19)
+
+### Music Flamingo (2601 release)
+
+**neural-model** · by NVIDIA · n/a (8.3 GB of bf16 weights) params · needs about 9.9 GB of memory (estimate) · runs on nvidia · licence: NVIDIA OneWay Noncommercial License · released 2026-01 · active
+
+- **What it does:** Large audio-language model for music understanding. It answers questions about songs and instrumentals and writes captions that cover harmony, structure, timbre and lyrics.
+- **Good at:** Long-form songs and reasoning over music, according to the model card.
+- **Weak at:** Non-commercial research licence only. It is focused on music, so speech questions fall outside its scope.
+- **What people say:** Users ask whether the model still works after the transformers pull request was closed, and the reply says the install must use a specific branch while the changes sit in two open pull requests.
+- **Links:** [Hugging Face](https://huggingface.co/nvidia/music-flamingo-2601-hf) · [Paper](https://arxiv.org/abs/2511.10289) · [Home](https://research.nvidia.com/labs/adlr/MF/)
+- **Discussion:** [1](https://huggingface.co/nvidia/music-flamingo-2601-hf/discussions/1)
+
+### Music Flamingo (2601)
+
+**neural-model** · by NVIDIA · 8.3B params · needs about 19.8 GB of memory (estimate) · runs on nvidia · licence: NVIDIA one-way non-commercial licence (research use only) · released 2026-01 · active
+
+- **What it does:** An audio-language model for music understanding that answers questions and writes theory-aware captions about songs and instrumental tracks, including long full-length recordings. It is loaded through the transformers library.
+- **Good at:** Questions about harmony, structure, timbre, lyrics and cultural context in music, with reasoning-style answers.
+- **Weak at:** The licence allows research use only, so commercial use is excluded. The model card lists English as the language.
+- **What people say:** Users ask whether the model still works after the transformers pull request was closed, and the reply says the install must use a specific branch while the changes sit in two open pull requests.
+- **Links:** [Hugging Face](https://huggingface.co/nvidia/music-flamingo-2601-hf) · [Paper](https://arxiv.org/abs/2511.10289)
+- **Discussion:** [1](https://huggingface.co/nvidia/music-flamingo-2601-hf/discussions/1)
+
+### Qwen-Audio-3.1-Jev-Tiny
+
+**neural-model** · by FunAudioLLM and the Qwen Audio project · 0.8B language backbone plus audio encoder params · needs about 1.1 GB of memory (estimate) · runs on cpu, nvidia · licence: CC BY-NC-SA 4.0 (non-commercial) · released 2026-11 · active
+
+- **What it does:** Compact audio decision model. Given a recording and a question it returns probabilities: it picks a category from candidates, scores a proposition about the audio, or rates an ordered attribute such as audio quality. It does not generate text.
+- **Good at:** Choosing from a candidate list of sound or speech categories and supporting streaming decisions, according to the model card.
+- **Weak at:** No free-text answers. The non-commercial licence rules out commercial use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny) · [Paper](https://arxiv.org/abs/2610.21614) · [Home](https://qwenaudio.github.io/qwen-audio-jev/)
+- **Popularity:** 15 Hugging Face likes · 833 recent downloads · licence on record: cc-by-nc-sa-4.0
 
 ### SAMSONE (99M, 134M, 356M)
 
@@ -153,7 +202,9 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** Audio chat and analysis model for voice conversation and audio question answering.
 - **Good at:** Permissive licence; widely supported in transformers.
 - **Weak at:** Superseded by Qwen2.5-Omni and Qwen3-Omni.
+- **What people say:** Users ask whether the model can produce audio output, which a reply says it cannot, and request a step-by-step fine-tuning guide, with one commenter finding label construction unclear. Several ask about vLLM, and one thread reports an error running vLLM 0.6.4 in Docker on a cloud GPU.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/4) · [2](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/14) · [3](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/10)
 - **Popularity:** 569 Hugging Face likes · 126,055 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Qwen2-Audio is capable of accepting various audio signal inputs and performing audio analysis or direct textual responses with regard to speech instructions.” [source](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42413274)

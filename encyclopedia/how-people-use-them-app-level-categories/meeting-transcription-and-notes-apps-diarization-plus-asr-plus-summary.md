@@ -19,7 +19,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [anarlog (formerly Hyprnote)](#anarlog-formerly-hyprnote) | tool-app | ? | ? | apple, cpu, phone | MIT for the community app; enterprise folder under a commercial licence | active |
-| [DiarizationLM-Gemma-4 (12B and E4B)](#diarizationlm-gemma-4-12b-and-e4b) | neural-model | 8 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | early |
+| [DiarizationLM-Gemma-4 (12B and E4B)](#diarizationlm-gemma-4-12b-and-e4b) | neural-model | 8 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [DiariZen](#diarizen) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | Code MIT, weights CC-BY-NC-4.0 (non-commercial) | active |
 | [FluidAudio](#fluidaudio) | library | ? | ? | apple, npu, phone | Apache-2.0 (Sortformer model under NVIDIA's licence) | active |
 | [LFM2-2.6B-Transcript](#lfm2-26b-transcript) | neural-model | 2.7 GB | ≤16 GB | cpu, nvidia, amd, apple, npu | LFM Open License v1.0 (model card lists lfm1.0); not an OSI licence | active |
@@ -54,7 +54,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 
 ### DiarizationLM-Gemma-4 (12B and E4B)
 
-**neural-model** · by diarizers-community · 12B (E4B variant about 4B effective) params · needs about 8 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 · released 2026-11 · early
+**neural-model** · by diarizers-community · 12B (E4B variant about 4B effective) params · needs about 8 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 · released 2026-11 · active
 
 - **What it does:** Gemma 4 fine-tunes that repair speaker labels in a diarized transcript using language context (the DiarizationLM idea), so words at speaker boundaries land with the right speaker.
 - **Good at:** Cheap post-fix on top of any ASR plus diarizer pipeline; GGUF builds exist.

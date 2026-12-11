@@ -21,7 +21,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 | [ai4privacy / OpenPII models](#ai4privacy--openpii-models) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, browser | MIT (ai4privacy models); CC-BY-NC-4.0 for Isotonic DeBERTa/DistilBERT fine-tunes | maintained |
 | [bardsai EU PII anonymisation v3](#bardsai-eu-pii-anonymisation-v3) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [DataFog](#datafog) | library | 0.1 GB | ≤16 GB | cpu | MIT | active |
-| [fuseji-ja-pii-310m](#fuseji-ja-pii-310m) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | early |
+| [fuseji-ja-pii-310m](#fuseji-ja-pii-310m) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [gliner-stream-pii-v1.0](#gliner-stream-pii-v10) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [GLiNER2-Guardrails-PII-Multi](#gliner2-guardrails-pii-multi) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [GLiNER2-PII (privacy-filter-PII-multi)](#gliner2-pii-privacy-filter-pii-multi) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
@@ -78,7 +78,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 
 ### DataFog
 
-**library** · by DataFog · n/a (regex default; optional spaCy/GLiNER/OCR) params · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released unknown · active
+**library** · by DataFog · n/a (regex default; optional spaCy/GLiNER/OCR) params · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released 2023-06 · active
 
 - **What it does:** A lightweight Python SDK for PII detection and redaction with a regex-only base install that runs fully offline, plus optional NER and OCR extras.
 - **Good at:** Tiny install and fast on pattern-type data.
@@ -92,7 +92,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 
 ### fuseji-ja-pii-310m
 
-**neural-model** · by s-zaizen · ~310M params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-12 · early
+**neural-model** · by s-zaizen · ~310M params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-12 · active
 
 - **What it does:** A Japanese-focused PII token classifier published on 2026-12-01; the model card was not read, so labels and training data are unverified.
 - **Good at:** Fills the Japanese gap next to LFM2-350M-PII-Extract-JP, with a permissive licence.
@@ -304,7 +304,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **Weak at:** Uneven across languages, with Japanese, Korean and Chinese the stated bottlenecks; training data is largely synthetic; not a clinical PHI model; GGUF needs the separate privacy-filter.cpp runtime because llama.cpp, Ollama and LM Studio cannot load the architecture.
 - **What people say:** Adoption shows in download counts (the nemotron and multilingual variants are among the most downloaded PII repos on the Hub). The cards themselves warn about CJK weakness and synthetic training data.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMed/privacy-filter-multilingual-v2)
-- **Family** (as declared on Hugging Face): fine-tuned from [OpenAI Privacy Filter](../documents-text/pii-detection-and-scrubbing.md#openai-privacy-filter)
+- **Family** (as declared on Hugging Face): fine-tuned from [OpenAI Privacy Filter](../documents-text/named-entity-and-relation-extraction.md#openai-privacy-filter)
 - **Discussion:** [1](https://huggingface.co/LocalAI-io/privacy-filter-GGUF)
 - **Popularity:** 21 Hugging Face likes · 119,887 recent downloads · licence on record: apache-2.0
 
@@ -363,7 +363,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **Weak at:** Trained on only 1,500 examples for one epoch; output format depends on the prompt; model-id inconsistencies in the card.
 - **Research note (no link, unverified):** Appeared in a search for local redaction models.
 - **Links:** [Hugging Face](https://huggingface.co/cernis-intelligence/sentinel)
-- **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.0-h-micro](https://huggingface.co/ibm-granite/granite-4.0-h-micro)
+- **Family** (as declared on Hugging Face): fine-tuned from [Granite 4.0 H Micro](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#granite-40-h-micro)
 - **Popularity:** 19 recent downloads · licence on record: apache-2.0
 
 ### tabularisai eu-pii-safeguard
@@ -380,7 +380,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 
 ### LLM Guard Anonymize scanner
 
-**library** · by Protect AI · n/a (Presidio-style detection plus model-based NER) params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released unknown · stale
+**library** · by Protect AI · n/a (Presidio-style detection plus model-based NER) params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2023-08 · stale
 
 - **What it does:** An LLM-input scanner suite whose Anonymize scanner replaces PII with placeholders and can restore it after the response; the GitHub repo is archived.
 - **Good at:** Ready-made prompt/response guard pattern including de-anonymising replies.

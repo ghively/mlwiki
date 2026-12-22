@@ -91,7 +91,7 @@ jobs:
 
   publish:
     needs: work
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.work.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -110,13 +110,15 @@ jobs:
         with:
           ref: ${{ steps.base.outputs.sha }}
           fetch-depth: 0
-      - name: Refuse a commit that is not on main
+      - name: Refuse a commit that is not on main or has older checks
         # the first job is untrusted, so the commit it names must already be part of main
         env:
           SHA: ${{ steps.base.outputs.sha }}
         run: |
           git fetch -q origin main
           git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::commit $SHA is not on main"; exit 1; }
+          # an older commit would bring its own, older checks with it
+          git diff --quiet "$SHA" origin/main -- tools 'agent/*.py' || { echo "::error::the checks on main changed since $SHA: see docs/runbook.md"; exit 1; }
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: buildout-result

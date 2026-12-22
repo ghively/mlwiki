@@ -44,6 +44,7 @@ TRIAGE_MODEL = os.environ.get("TRIAGE_MODEL", "claude-haiku-5-5")  # judges and 
 BUDGET_USD = float(os.environ["BUDGET_USD"]) if os.environ.get("BUDGET_USD") else None
 BUDGET_DAYS = int(os.environ.get("BUDGET_DAYS", "30"))
 DRY_RUN_PLACEHOLDER = 10.0   # lets a dry run price a batch without the real figure
+MAX_DAY_SHARE = 0.1   # after a pause few or no days are left: one run must still not take everything that remains
 SAFETY = 1.5   # estimates are multiplied by this before they count against the day's cap
 
 
@@ -62,7 +63,7 @@ def todays_cap(s):
     start = dt.date.fromisoformat(s["started"])
     days_left = max(1, BUDGET_DAYS - (TODAY - start).days)
     left = 1 - s["spent_share"] - (s["pending"] or {}).get("estimate_share", 0)
-    return max(0.0, left * BUDGET_USD / days_left)
+    return max(0.0, min(left / days_left, MAX_DAY_SHARE) * BUDGET_USD)
 
 
 def book(s, run, spent):
@@ -427,6 +428,8 @@ def main():
         if not a.dry_run:
             ap.error("set BUDGET_USD (in CI: the BUDGET_USD repository secret)")
         BUDGET_USD = DRY_RUN_PLACEHOLDER
+    if not a.dry_run and not os.environ.get("ANTHROPIC_API_KEY"):
+        ap.error("set ANTHROPIC_API_KEY (in CI: the ANTHROPIC_API_KEY repository secret)")
     s = load_state()
     client = None
     if not a.dry_run:

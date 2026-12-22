@@ -1,5 +1,9 @@
 # Runbook
 
+## A run was skipped
+
+The `configured` job found no `ANTHROPIC_API_KEY` or `BUDGET_USD` secret; its notice says which. Add both, then start the workflow by hand. If the budget days have passed, set `started` in `agent/state.json` to today first.
+
 ## A run failed (an issue was opened)
 
 1. Open the run and find the failed job.
@@ -7,6 +11,8 @@
 3. **publish failed with "validation failed":** a pull request is open. Read the listed problems. Fix the data on that branch and merge, or close it.
 4. **publish could not push:** download the `research-result` artifact and commit its `agent/state.json` by hand, so the batch id is not lost.
    **publish failed with "the agent state failed its check":** nothing was pushed. Read the problems `tools/validate.py --state-only` listed, check the artifact's `agent/state.json` by hand, and commit it only if it is the agent's own (a batch id and spend shares, nothing else).
+
+   **publish failed with "the checks on main changed":** `tools/` or the agent's code was updated while the run was going. Nothing was pushed. Save the state as above, then start the workflow again.
 
 5. **publish was skipped or found no commit id:** GitHub drops a job output that contains a secret's text. The workflows pass the commit id in a dotted form to avoid this. Recover as in step 4.
 

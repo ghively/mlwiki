@@ -14,6 +14,8 @@ Each number is the average over all questions.
 
 ## Results with embeddings
 
+From an earlier run on a slightly older catalog, like the question-by-question table below.
+
 | Mode | First result fits | Any of top 5 fits | Share of top 5 that fits |
 |---|---|---|---|
 | keyword | 40% | 60% | 28% |
@@ -23,20 +25,20 @@ Each number is the average over all questions.
 
 ## Results without embeddings
 
-The index built with the standard library alone.
+The index built with the standard library alone, on the catalog of 22 December 2026.
 
 | Mode | First result fits | Any of top 5 fits | Share of top 5 that fits |
 |---|---|---|---|
-| keyword | 40% | 60% | 28% |
-| graph | 63% | 73% | 47% |
+| keyword | 40% | 57% | 27% |
+| graph | 63% | 73% | 46% |
 
-## A larger test: 3,069 questions nobody wrote for it
+## A larger test: 3,121 questions nobody wrote for it
 
 Each category's `uses` field (which is not indexed) lists jobs it is for. Read as questions whose answer is that one
-category, they make a "silver" set of 3,069 questions. Only the exact category counts, so a result from a close
+category, they make a "silver" set of 3,121 questions. Only the exact category counts, so a result from a close
 sibling ("Tiny rerankers" for "Rerankers") is a miss, and the numbers are lower than above.
 
-With embeddings:
+With embeddings (the earlier run, on the 3,069 questions the catalog gave then):
 
 | Mode | First result fits | Any of top 5 fits | Share of top 5 that fits | Category in top 3 of find_categories |
 |---|---|---|---|---|
@@ -45,12 +47,12 @@ With embeddings:
 | hybrid | 30% | 50% | 21% | 36% |
 | graph | 28% | 44% | 22% | 36% |
 
-Without embeddings:
+Without embeddings (all 3,121):
 
 | Mode | First result fits | Any of top 5 fits | Share of top 5 that fits | Category in top 3 of find_categories |
 |---|---|---|---|---|
-| keyword | 33% | 52% | 21% | 32% |
-| graph | 22% | 34% | 20% | 32% |
+| keyword | 33% | 53% | 21% | 33% |
+| graph | 23% | 35% | 21% | 33% |
 
 ## What this shows
 
@@ -59,7 +61,7 @@ Without embeddings:
   words as the entry descriptions, which favours word matching; the gold questions are worded the way a person asks.
 - The graph concentrates on a few categories, so when it picks the wrong ones, all its results suffer. The silver set
   showed this clearly at the old setting (category weight 2): the graph then did worse than keywords alone. The weight
-  was lowered to 0.5. The trade, graph mode, first fits / any of top 5 / share of top 5, old weight then new:
+  was lowered to 0.5. The trade as measured then, graph mode, first fits / any of top 5 / share of top 5, old weight then new:
 
   | Test | Weight 2 | Weight 0.5 |
   |---|---|---|

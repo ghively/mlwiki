@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.11,<3.14"
+# requires-python = ">=3.12,<3.14"
 # dependencies = ["mcp==2.3.0", "fastembed==0.9.1", "numpy==2.5.5"]
 # ///
 """Build a single-file SQLite index of the library: full text, a graph, and (optionally) embeddings.
@@ -36,7 +36,7 @@ VECTORS = ROOT / "lookup" / ".cache" / "vectors.db"   # embeddings kept by text,
 MODEL = "BAAI/bge-small-en-v1.5"
 BUILDING = threading.RLock()
 STALE = 3600   # seconds after which a temporary index is nobody's
-VERSION = "4"
+VERSION = "5"
 
 SCHEMA = """
 create table meta(k text primary key, v text);

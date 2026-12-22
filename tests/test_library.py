@@ -126,14 +126,24 @@ class Library(unittest.TestCase):
     def test_whats_new(self):
         got = server.whats_new("2025-06")
         self.assertEqual([e["name"] for e in got["entries"]], ["Chatty 1B GGUF", "Chatty 1B"])
+        self.assertEqual(got["same_year_month_unknown"], 0)
+        got = server.whats_new("2019-03")                      # Tagger is dated only "2019": counted, not silently left out
+        self.assertNotIn("Tagger", [e["name"] for e in got["entries"]])
+        self.assertEqual(got["same_year_month_unknown"], 1)
         with self.assertRaises(ToolError):
             server.whats_new("last week")
+
+    def test_unknown_hardware_is_an_error_not_an_empty_answer(self):
+        for call in (lambda: server.find_models("chat", runs_on="gpu"), lambda: server.fit_stack(["chat"], 8, runs_on="gpu")):
+            with self.assertRaisesRegex(ToolError, "unknown runs_on 'gpu'"):
+                call()
+        self.assertTrue(server.find_models("chat", runs_on="CPU")["results"])
 
     def test_licences(self):
         got = server.check_licences(["Chatty 1B", "Chatty 1B GGUF", "Tagger", "Basemodel 1B"])
         self.assertEqual({e["name"]: e["kind"] for e in got["entries"]},
                          {"Chatty 1B": "non-commercial", "Chatty 1B GGUF": "copyleft", "Tagger": "unknown", "Basemodel 1B": "permissive"})
-        self.assertEqual(set(got["check_before_shipping"]), {"Chatty 1B", "Tagger"})
+        self.assertEqual(set(got["check_before_shipping"]), {"Chatty 1B", "Chatty 1B GGUF", "Tagger"})
 
     def test_fit_stack_keeps_within_memory(self):
         got = server.fit_stack(["chat model", "tag text with labels"], 2.5)
@@ -179,7 +189,14 @@ class Pure(unittest.TestCase):
         cases = {"Apache-2.0": "permissive", "MIT": "permissive", "AGPL-3.0": "copyleft", "CC-BY-SA-4.0": "copyleft",
                  "CC-BY-NC-4.0 (non-commercial)": "non-commercial", "Gemma Terms of Use (gated)": "custom or gated",
                  "proprietary; SDK Apache-2.0": "custom or gated", "n/a (method)": "not applicable", "see model card": "unknown",
-                 "": "unknown"}
+                 "": "unknown",
+                 # the owner's own terms decide, whatever licence the code beside the weights has
+                 "Code Apache-2.0; weights NVIDIA Open Model License": "custom or gated",
+                 "LFM Open License v1.0 (commercial use only for entities under $10M annual revenue); dataset CC-BY-4.0": "custom or gated",
+                 "Code Apache-2.0; model under Datalab OpenRAIL-M style terms": "custom or gated",
+                 "Apache-2.0 for the ROS packages; weights come under NVIDIA's own model terms": "custom or gated",
+                 "code MIT; model weights under a custom model licence": "custom or gated",
+                 "MIT (as part of llama.cpp)": "permissive", "Apache-2.0 (Qwen3.5 and Gemma 4 on the Hub)": "permissive"}
         self.assertEqual({k: library.licence_kind(k) for k in cases}, cases)
 
     def test_memory_follows_the_cited_rules(self):
@@ -191,6 +208,9 @@ class Pure(unittest.TestCase):
         self.assertAlmostEqual(kv["parts_gb"]["KV cache (8192 tokens x 1)"], 1.07, places=2)
         with self.assertRaises(ValueError):
             library.estimate_memory(7, "magic")
+        for bad in ({"context_tokens": -1}, {"batch": 0}, {"layers": 0}, {"kv_heads": -8}, {"head_dim": 0}):
+            with self.assertRaisesRegex(ValueError, f"{next(iter(bad))} must be 1 or more"):
+                library.estimate_memory(7, **{"layers": 32, "kv_heads": 8, "head_dim": 128, **bad})
 
     def test_sections_ignore_headings_in_code(self):
         with tempfile.TemporaryDirectory() as d:
@@ -265,8 +285,23 @@ class Playbooks(Library):
         self.assertEqual([c["name"] for c in permissive["steps"][1]["candidates"]], ["Basemodel 1B"])
         with self.assertRaises(ToolError):
             server.recommend_stack("outlier rows", data_kind="weather")
+        with self.assertRaisesRegex(ToolError, "unknown runs_on"):
+            server.recommend_stack("outlier rows", runs_on="gpu")
         with self.assertRaises(ToolError):
             server.recommend_stack("zzz")
+
+    def test_an_unknown_size_or_hardware_does_not_count_as_a_fit(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "catalog.json"
+            src.write_text(json.dumps({"F": {"C": {"does": "d", "entries": [
+                {"name": "Sized", "footprint_gb": 1, "runs_on": ["cpu"]}, {"name": "Unsized", "footprint_gb": None, "runs_on": ["cpu"]},
+                {"name": "Anywhere", "footprint_gb": 1}]}}}))
+            db = index.connect(index.build(src, Path(d) / "i.db"))
+            self.addCleanup(db.close)
+            names = lambda **kw: {e["name"] for e in search.step_candidates(db, ["C"], "x", 5, **kw)[0]}
+            self.assertEqual(names(), {"Sized", "Unsized", "Anywhere"})
+            self.assertEqual(names(max_gb=2), {"Sized", "Anywhere"})
+            self.assertEqual(names(runs_on="cpu"), {"Sized", "Unsized"})
 
     def test_troubleshoot_puts_telling_steps_first(self):
         got = server.troubleshoot("it keeps crashing")

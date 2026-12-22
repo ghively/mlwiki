@@ -125,6 +125,10 @@ _CUSTOM = re.compile(r"proprietary|gemma|llama|openrail|rail-m|nvidia|lfm|commun
                      r"deepseek licen|falcon|custom|commercial licen|accesskey|gated|bigscience|eula", re.I)
 _PERMISSIVE = re.compile(r"apache|\bMIT\b|\bBSD|\bISC\b|zlib|unlicense|CC0|CC[- ]?BY[- ]?(4|3|2)|\bPSF|python software|"
                          r"BSL-1\.0|boost|public domain|openmdw|\bX11\b|\bwtfpl", re.I)
+# Terms of the owner's own, named as a licence. They decide even when the code beside the weights is Apache or MIT.
+_OWN_TERMS = re.compile(r"openrail|rail-m|commercial use only|community licen[cs]e|accesskey|us(?:e|age) restrictions|"
+                        r"\beula\b|terms of use|licen[cs]e agreement|custom[\w .'-]{0,25} licen[cs]e|commercial licen[cs]e|"
+                        r"(?:gemma|llama|nvidia|lfm|qwen|tongyi|deepseek|falcon)[\w .'-]{0,25}(?:licen[cs]e|terms|agreement)", re.I)
 _NA = re.compile(r"^n/?a\b|^method|published method|algorithm", re.I)
 
 
@@ -139,7 +143,7 @@ def licence_kind(text):
         return "not applicable"
     if _COPYLEFT.search(t):
         return "copyleft"
-    if re.search(r"proprietary|gated", t, re.I) or (_CUSTOM.search(t) and not _PERMISSIVE.search(t)):
+    if re.search(r"proprietary|gated", t, re.I) or _OWN_TERMS.search(t) or (_CUSTOM.search(t) and not _PERMISSIVE.search(t)):
         return "custom or gated"
     if _PERMISSIVE.search(t):
         return "permissive"
@@ -207,6 +211,10 @@ def estimate_memory(params_billion, mode="inference", bits=16, context_tokens=40
         raise ValueError("params_billion must be between 0 and 2000")
     if bits not in (2, 3, 4, 5, 6, 8, 16, 32):
         raise ValueError("bits must be 2, 3, 4, 5, 6, 8, 16 or 32")
+    shape = {"context_tokens": context_tokens, "batch": batch, "layers": layers, "kv_heads": kv_heads, "head_dim": head_dim}
+    bad = [k for k, v in shape.items() if v is not None and v < 1]
+    if bad:
+        raise ValueError(f"{', '.join(bad)} must be 1 or more")
     p, parts, notes = params_billion, {}, []
     if mode == "inference":
         parts["weights"] = p * bits / 8

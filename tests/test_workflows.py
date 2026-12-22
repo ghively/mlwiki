@@ -16,6 +16,38 @@ class HandOver(unittest.TestCase):
             self.assertIn("exit 1", text, name)
 
 
+class MissingSecrets(unittest.TestCase):
+    """Without the secrets a scheduled run is skipped, not failed, and nothing downstream runs or opens an issue."""
+    text = (WORKFLOWS / "daily-research.yml").read_text()
+
+    def test_the_check_never_holds_a_secret_value(self):
+        job = self.text.split("\n  configured:", 1)[1].split("\n  research:", 1)[0]
+        self.assertIn("permissions: {}", job)
+        for use in re.findall(r"\$\{\{ secrets\.[^}]*\}\}", job):
+            self.assertRegex(use, r"!= '' \}\}$")
+
+    def test_a_skipped_run_publishes_nothing(self):
+        self.assertIn("needs.configured.outputs.ready == 'true' || inputs.dry_run", self.text)
+        self.assertIn("needs.research.result != 'skipped'", self.text)
+        self.assertIn("needs.work.result != 'skipped'", (WORKFLOWS / "build-out.yml").read_text())
+
+
+class TheGateItself(unittest.TestCase):
+    def test_the_publish_job_refuses_a_commit_with_older_checks(self):
+        for name in ("daily-research.yml", "build-out.yml"):
+            self.assertIn("""git diff --quiet "$SHA" origin/main -- tools 'agent/*.py' ||""", (WORKFLOWS / name).read_text(), name)
+
+    def test_the_agents_changes_are_judged_as_the_agents(self):
+        self.assertIn("validate.py --agent ", (WORKFLOWS.parent.parent / "tools" / "publish.sh").read_text())
+
+
+class RealServer(unittest.TestCase):
+    def test_ci_installs_the_mcp_version_the_server_declares(self):
+        """Without it the tests fall back to a stand-in and the handshake is skipped."""
+        declared = re.search(r'"(mcp==[\d.]+)"', (WORKFLOWS.parent.parent / "lookup" / "server.py").read_text())[1]
+        self.assertIn(f"pip install coverage==7.10.7 {declared}\n", (WORKFLOWS / "ci.yml").read_text())
+
+
 class PythonVersion(unittest.TestCase):
     def test_dependabot_resolves_on_the_python_the_workflows_use(self):
         """Dependabot reads agent/.python-version; without it, it resolves on a Python onnxruntime has no build for."""

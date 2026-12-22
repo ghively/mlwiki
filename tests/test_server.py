@@ -1,5 +1,6 @@
-"""The MCP server reports a failed lookup as an error result, not as data. CI has no `mcp` package, so a stand-in is used."""
-import asyncio, importlib, sys, types, unittest
+"""The MCP server reports a failed lookup as an error result, not as data. CI installs the `mcp` package the server declares, so
+the real server is started there; without it, a stand-in is used."""
+import asyncio, importlib, re, sys, types, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -87,6 +88,27 @@ class ToolErrors(unittest.TestCase):
             result = asyncio.run(call())
         self.assertTrue(result.is_error)
         self.assertIn("no entry named", result.content[0].text)
+
+
+@unittest.skipUnless(real_mcp(), "needs the mcp package (uv run lookup/server.py installs it)")
+class Handshake(unittest.TestCase):
+    def test_a_client_can_start_the_server_and_use_it(self):
+        """The server as its own process over stdio, on the real catalog, as .mcp.json starts it."""
+        from mcp import Client, StdioServerParameters
+
+        async def talk():
+            command = StdioServerParameters(command=sys.executable, args=[str(LOOKUP / "server.py")])
+            async with Client(command) as client:
+                tools = (await client.list_tools()).tools
+                got = await client.call_tool("estimate_memory", {"params_billion": 7, "bits": 4})
+                return client.server_info, tools, got
+
+        info, tools, got = asyncio.run(asyncio.wait_for(talk(), 120))
+        self.assertEqual((info.name, info.version), ("mlwiki", server.VERSION))
+        readme = (LOOKUP.parent / "README.md").read_text()
+        self.assertEqual(len(tools), int(re.search(r"(\d+) read-only tools", readme)[1]))
+        self.assertTrue(all(t.annotations.read_only_hint for t in tools))
+        self.assertFalse(got.is_error)
 
 
 if __name__ == "__main__":

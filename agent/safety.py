@@ -10,8 +10,14 @@ _LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 _SCRIPT = re.compile(r"<(script|style)\b[^>]*>.*?</\1\s*>", re.I | re.S)
 _TAG = re.compile(r"<[!/]?[A-Za-z][^<>]*>")
 _URL = re.compile(r"(?:\b[a-z][a-z0-9+.-]*://|\bwww\.)\S+", re.I)
-_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069]")
-_FENCE = re.compile(r"<\s*/?\s*untrusted[^>]*>", re.I)
+_TARGET = re.compile(r"\]\([^)]*\)")   # what is left of a link whose label holds brackets of its own
+# GitHub turns a bare mail address into a link if its last part ends in a letter, so "mAP@0.5" and "pkg@1.2.3" are not addresses.
+_EMAIL = re.compile(r"(?<![\w.+-])(?:(?:mailto|xmpp):)?[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[\w-]*[a-z]", re.I)
+# Control and invisible characters, including the Unicode "tag" block, which can carry text a reader never sees.
+_CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff"
+                      "\U000e0000-\U000e0fff]")
+_FENCE = re.compile(r"<\s*/?\s*untrusted\b[^>\n]*>?", re.I)
+MAX_PASSES = 10
 
 # Category text written by the same research jobs as entries, so it gets the same checks.
 CATEGORY_TEXT = ("name", "family", "does", "maturity", "state_of_play", "gap")
@@ -24,7 +30,8 @@ MAX_FOOTPRINT_GB = 28
 EXPLAIN = (("how_it_works", "How it works"), ("use_cases", "Use cases"), ("how_to_use", "How to use it"),
            ("when_to_use", "When to use it"), ("when_not_to_use", "When not to use it"))
 SENSITIVE = re.compile(
-    r"sk-ant-[A-Za-z0-9_-]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}"
+    r"sk-ant-[A-Za-z0-9_-]{10,}|\bsk-(?:or|proj)-[A-Za-z0-9_-]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
+    r"|hf_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|\bxox[abeoprs]-[A-Za-z0-9-]{10,}|\bAIza[A-Za-z0-9_-]{30,}"
     r"|-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b"
     r"|(?<![\w/])/home/[a-z_][\w-]*/")
 # Commands we refuse to publish even when a project's own docs show them.
@@ -39,33 +46,50 @@ RUNTIMES = {
 
 def sanitize(text, limit=MAX_TEXT):
     """Plain prose only: no HTML, Markdown links or images, URLs or invisible characters."""
-    t = _CONTROL.sub("", str(text or ""))
-    t = _SCRIPT.sub("", t)
-    t = _IMAGE.sub("", t)
-    t = _LINK.sub(r"\1", t)
-    t = _TAG.sub("", t)
-    t = _URL.sub("", t)
-    t = re.sub(r"\s+", " ", t).strip()
+    t = str(text or "")
+    for _ in range(MAX_PASSES):   # again until nothing changes: removing one tag or link can put another together
+        before = t
+        t = _CONTROL.sub("", t)
+        t = _SCRIPT.sub("", t)
+        t = _IMAGE.sub("", t)
+        t = _LINK.sub(r"\1", t)
+        t = _TARGET.sub("]", t)
+        t = _TAG.sub("", t)
+        t = _URL.sub("", t)
+        t = _EMAIL.sub("", t)
+        t = re.sub(r"\s+", " ", t).strip()
+        if t == before:
+            break
+    else:
+        return ""   # nested this deep it is not prose
     return t if len(t) <= limit else t[:limit].rsplit(" ", 1)[0]
 
 
 def unlink(text):
     """Text from outside that is shown as it is, but can never become a link: Markdown links and images lose their target,
-    brackets are escaped, and a bare address is shown as code, which GitHub does not turn into a link."""
+    brackets are escaped, and a bare web or mail address is shown as code, which GitHub does not turn into a link."""
     t = _LINK.sub(r"\1", _IMAGE.sub("", str(text or ""))).replace("[", "\\[").replace("]", "\\]")
 
     def code(m):
         url = m[0].rstrip(").,;:!?'\"")
         return (f"`{url}`" if "`" not in url else "") + m[0][len(url):]
-    return _URL.sub(code, t)
+    return re.sub(f"{_URL.pattern}|{_EMAIL.pattern}", code, t, flags=re.I)
 
 
 def safe_url(url):
     """A plain http(s) URL that cannot break out of a Markdown link."""
-    if not isinstance(url, str) or not url or re.search(r"[\s<>\[\]\"'`\\]", url) or ")" in url and "(" not in url:
+    if not isinstance(url, str) or not url or re.search(r"[\s<>\[\]\"'`\\]", url):
         return False
-    p = urllib.parse.urlsplit(url)
-    return p.scheme in ("http", "https") and bool(p.netloc) and "@" not in p.netloc
+    depth = 0
+    for ch in url:   # a bracket that closes more than was opened would end the Markdown link early
+        depth += (ch == "(") - (ch == ")")
+        if depth < 0:
+            return False
+    try:
+        p = urllib.parse.urlsplit(url)
+    except ValueError:   # for example a host that turns into another one when it is normalised
+        return False
+    return depth == 0 and p.scheme in ("http", "https") and bool(p.netloc) and "@" not in p.netloc
 
 
 # Places where people talk about software; anything else is not a "discussion".
@@ -79,7 +103,10 @@ def is_discussion(url):
 
 def fence(text):
     """Wrap third-party content so the prompt can mark it as data. The content cannot close the fence."""
-    return f"<untrusted>\n{_FENCE.sub('', str(text))}\n</untrusted>"
+    t = _CONTROL.sub("", str(text))
+    while (cleaned := _FENCE.sub("", t)) != t:   # until none is left: removing one can put another together
+        t = cleaned
+    return f"<untrusted>\n{t}\n</untrusted>"
 
 
 def runtimes(values):

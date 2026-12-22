@@ -94,7 +94,7 @@
      "status": "active",
      "does": "Open agentic framework that runs in Docker, with the agent writing and running code, using tools and sub-agents.",
      "good_at": "Docker-first install that runs on a workstation or a small server; local models through Ollama are reported in third-party guides.",
-     "weak_at": "The licence and README could not be read from this session (GitHub is blocked), so the licence is unverified. Guides that describe Ollama also say an API key is still needed for some setups. Small local models need prompt tuning.",
+     "weak_at": "The licence and README could not be read, so the licence is unverified. Guides that describe Ollama also say an API key is still needed for some setups. Small local models need prompt tuning.",
      "people_say": "",
      "links": {
       "home": "https://agent-zero.ai/"

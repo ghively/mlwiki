@@ -30,10 +30,15 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.12"}
-      - run: pip install coverage==7.10.7
+      # mcp is the version lookup/server.py declares, so the tests start the real server instead of a stand-in
+      - run: pip install coverage==7.10.7 mcp==2.3.0
       - run: coverage run --source=agent,lookup,tools -m unittest discover -s tests -v
       - name: Coverage summary
         run: coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: The examples the guides call tested
+        run: |
+          python docs/examples/skill-mcp-server/test_server.py
+          python docs/examples/minimal-agent-loop/test_agent.py
 
   build:
     name: Generated pages match the data
@@ -69,4 +74,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
-      - run: pipx run pip-audit==2.9.0 --require-hashes --disable-pip -r agent/requirements.txt
+      # Ignored: GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940), a crash in Pillow's ImageMath on a crafted image. As of 2026-12-22 the newest
+      # release, 13.0.0, is affected and no fixed one exists. Pillow is only installed because fastembed needs it: the agent embeds
+      # text and opens no image. Remove --ignore-vuln as soon as a fixed Pillow is out and pinned in agent/requirements.txt.
+      - run: pipx run pip-audit==2.9.0 --require-hashes --disable-pip --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r agent/requirements.txt

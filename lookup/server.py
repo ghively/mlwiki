@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.11,<3.14"
+# requires-python = ">=3.12,<3.14"
 # dependencies = ["mcp==2.3.0", "fastembed==0.9.1", "numpy==2.5.5"]
 # ///
 """MCP server: lets any agent look up small local models, the guides and the bundled ML workflow skills in this repository.
@@ -42,12 +42,15 @@ DESIGN = (
     "Only if the asker explicitly asks for an exhaustive review: read every page of survey_library, give each category a "
     "verdict and call check_coverage until complete. That is slow and large.")
 
+# The catalog has no releases: this is the version of the tools, raised when their names, arguments or results change.
+VERSION = "1.0.0"
+
 SKILLS_NOTE = (
     "Bundled skills are step-by-step workflows for common ML and AI engineering jobs (choosing, sizing, fine-tuning, "
     "evaluating, serving, building RAG, agents and MCP servers, and more). For a whole job rather than one lookup, call "
     "list_skills, then get_skill for the one that fits and follow it: its links to categories and guides are resolved for you.")
 
-server = MCPServer("mlwiki", instructions=(
+server = MCPServer("mlwiki", version=VERSION, instructions=(
     "Catalog of small AI models and classic ML methods that run locally, with guides and workflow skills. Use find_models for a "
     "single job described in plain words, and search_library to search entries, categories, guide sections and skills at once. "
     "For a problem to diagnose (anomalies, data quality, a slow or failing computer, an incident, a metric change, a model "
@@ -89,6 +92,11 @@ def check_kinds(kinds):
         raise ToolError(f"unknown kinds {bad}; use any of {', '.join(ENTRY_KINDS)}")
 
 
+def check_runs_on(runs_on):
+    if runs_on and runs_on.lower() not in safety.RUNTIMES:
+        raise ToolError(f"unknown runs_on {runs_on!r}; use one of {', '.join(safety.RUNTIMES)}")
+
+
 def clean(value, limit=600):
     """Text from the catalog, made plain: no links, markup or control characters. Links stay in fields named links."""
     if isinstance(value, str):
@@ -107,6 +115,7 @@ def find_models(task: str, max_memory_gb: float | None = None, runs_on: str | No
                 licence_contains: str | None = None, limit: int = 8, kinds: list[str] | None = None) -> dict:
     """Find models or methods for one job described in plain words. To design a pipeline or combine tools, start with category_map. runs_on: cpu, nvidia, amd, apple, phone, browser, mcu or npu. kinds: any of neural-model, classical-method, library, tool-app."""
     check_kinds(kinds)
+    check_runs_on(runs_on)
     return meaning_note({"results": with_db(lambda db: [tidy(e) for e in search.search(
         db, task, k=max(1, min(limit, 25)), max_gb=max_memory_gb, runs_on=runs_on, licence=licence_contains, kinds=kinds)])})
 
@@ -222,6 +231,7 @@ def fit_stack(jobs: list[str], memory_gb: float, runs_on: str | None = None, lic
     """Pick one candidate per job (each job in plain words) so that all fit in memory_gb together, best search ranks first. licence_kinds limits licences, e.g. ["permissive"]. Uses the catalog's footprints, which are rough."""
     if not 1 <= len(jobs) <= 6:
         raise ToolError("give between 1 and 6 jobs")
+    check_runs_on(runs_on)
     bad = sorted(set(licence_kinds or []) - set(library.KINDS))
     if bad:
         raise ToolError(f"unknown licence kinds {bad}; use any of {', '.join(library.KINDS)}")
@@ -275,7 +285,7 @@ def check_licences(names: list[str], commercial: bool = True) -> dict:
         raise ToolError("give between 1 and 30 names")
     found, missing = with_db(lambda db: search.entries_for_licence(db, names, library.licence_kind))
     kinds = sorted({f["kind"] for f in found})
-    flagged = [f["name"] for f in found if f["kind"] in ("non-commercial", "unknown", "custom or gated")] if commercial else \
+    flagged = [f["name"] for f in found if f["kind"] in ("non-commercial", "unknown", "custom or gated", "copyleft")] if commercial else \
               [f["name"] for f in found if f["kind"] == "unknown"]
     return clean({"entries": found, "not_found": missing, "what_each_kind_means": {k: library.LICENCE_NOTES[k] for k in kinds},
                   "check_before_shipping": flagged})
@@ -410,6 +420,7 @@ def _stack(problem, data_kind, max_memory_gb, runs_on, licence_kinds, kinds, pla
     if data_kind and data_kind not in book["data_kinds"]:
         raise ToolError(f"unknown data_kind {data_kind!r}; use one of {', '.join(book['data_kinds'])}")
     check_kinds(kinds)
+    check_runs_on(runs_on)
     bad = sorted(set(licence_kinds or []) - set(library.KINDS))
     if bad:
         raise ToolError(f"unknown licence kinds {bad}; use any of {', '.join(library.KINDS)}")

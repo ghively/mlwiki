@@ -222,7 +222,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** A small diffusion-forcing video model that does T2V and I2V and can extend a clip from the last frames of the previous segment, so very long clips (up to a minute) are possible. Card quotes about 14.7 GB peak at 540P, less with a smaller base frame count.
 - **Good at:** The only small open model built for infinite-length extension; also has 1.3B I2V; async mode improves instruction following.
 - **Weak at:** Quality below Wan2.2; the 14B siblings need 40-50 GB; the prompt enhancer needs 64 GB+; long clips drift.
-- **Research note (no link, unverified):** Model card read directly: it recommends lowering base_num_frames to save VRAM and adding noise conditioning for smoother long clips. The SkyReels V2 14B variants are too large for 16 GB and are left out.
+- **Research note (no link, unverified):** The model card recommends lowering base_num_frames to save VRAM and adding noise conditioning for smoother long clips. The SkyReels V2 14B variants are too large for 16 GB and are left out.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/SkyReels-V2-DF-1.3B-540P) · [Paper](https://arxiv.org/abs/2504.13074)
 - **Popularity:** 63 Hugging Face likes · 646 recent downloads · licence on record: other
 
@@ -321,7 +321,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Open text-to-video model that makes 6 s, 15 fps, 720x1280 clips; with sequential CPU offload the card quotes about 9.3 GB in bf16 (about 27.5 GB without offload).
 - **Good at:** Apache licence and a small DiT; runs through Diffusers; output can be interpolated to 30 fps with EMA-VFI.
 - **Weak at:** Offload makes it very slow; 100 sampling steps by default; overtaken by Wan2.x and LTX in motion quality and ecosystem.
-- **Research note (no link, unverified):** Model card notes sequential offload saves memory but significantly increases inference time; Card read directly.
+- **Research note (no link, unverified):** Model card notes sequential offload saves memory but significantly increases inference time.
 - **Links:** [Hugging Face](https://huggingface.co/rhymes-ai/Allegro)
 - **Popularity:** 263 Hugging Face likes · 249 recent downloads · licence on record: apache-2.0
 
@@ -397,7 +397,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Autoregressive flow-matching video generator that does T2V and I2V, up to 10 s at 768p/24 fps (5 s at 384p); a miniFLUX variant gives 1024p images and 384p video.
 - **Good at:** Long clips from a training-efficient design; bf16 with VAE tiling and sequential CPU offload keeps memory low.
 - **Weak at:** fp16 is not supported; VRAM is not documented; the author moved the backbone from SD3 to mini FLUX to fix human structure problems; superseded by Wan and LTX.
-- **Research note (no link, unverified):** Card read directly; it carries a note that the SD3 variant had weak human structure, which is why miniFLUX was added.
+- **Research note (no link, unverified):** The model card notes that the SD3 variant had weak human structure, which is why miniFLUX was added.
 - **Links:** [Hugging Face](https://huggingface.co/rain1011/pyramid-flow-sd3)
 - **Family** (as declared on Hugging Face): fine-tuned from [stabilityai/stable-diffusion-3-medium](https://huggingface.co/stabilityai/stable-diffusion-3-medium)
 - **Popularity:** 838 Hugging Face likes · licence on record: other

@@ -1569,7 +1569,7 @@
      "does": "SigLIP image-text encoder tuned on radiology, dermatology, pathology and ophthalmology data for zero-shot classification and retrieval at 448 px.",
      "good_at": "One encoder across several modalities; the vision tower of MedGemma.",
      "weak_at": "Gated licence; not for diagnostic use per Google terms; no 3D.",
-     "people_say": "No thread read; the Hub shows hundreds of thousands of downloads despite gating. A developer who tried MedSigLIP for melanoma detection from phone-captured photos posted a lessons-learned write-up on Hacker News (the Medium article itself was not readable from here).",
+     "people_say": "No thread read; the Hub shows hundreds of thousands of downloads despite gating. A developer who tried MedSigLIP for melanoma detection from phone-captured photos posted a lessons-learned write-up on Hacker News (the article itself was not read).",
      "links": {
       "hf": "https://hf.co/google/medsiglip-448",
       "paper": "https://arxiv.org/abs/2507.05201"

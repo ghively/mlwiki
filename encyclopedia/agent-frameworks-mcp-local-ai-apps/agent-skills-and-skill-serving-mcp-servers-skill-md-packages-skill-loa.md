@@ -12,7 +12,7 @@ Agent Skills is an open format: a skill is a directory whose SKILL.md has a requ
 
 ## What's still missing
 
-Licence traps: the Claude Code npm package is proprietary (licence points to its README), so it is not listed as an entry; Cursor and similar hosted editors are excluded for the same reason. The anthropics/skills example repository and the ext-skills spec repository could not be opened from here (GitHub blocked), so their licences are unverified. Several PyPI packages state no licence at all. Nothing here measures how well skills work on small local models; treat that as untested. Skill registries such as skills.sh are discovery sites, and they install code from third parties, so each skill needs a review before it runs.
+Licence traps: the Claude Code npm package is proprietary (licence points to its README), so it is not listed as an entry; Cursor and similar hosted editors are excluded for the same reason. The anthropics/skills example repository and the ext-skills spec repository could not be opened, so their licences are unverified. Several PyPI packages state no licence at all. Nothing here measures how well skills work on small local models; treat that as untested. Skill registries such as skills.sh are discovery sites, and they install code from third parties, so each skill needs a review before it runs.
 
 ## At a glance
 

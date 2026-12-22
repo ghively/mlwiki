@@ -36,7 +36,7 @@ Few of these tools are tested end to end with small local models through Ollama,
 
 - **What it does:** Open agentic framework that runs in Docker, with the agent writing and running code, using tools and sub-agents.
 - **Good at:** Docker-first install that runs on a workstation or a small server; local models through Ollama are reported in third-party guides.
-- **Weak at:** The licence and README could not be read (GitHub is blocked), so the licence is unverified. Guides that describe Ollama also say an API key is still needed for some setups. Small local models need prompt tuning.
+- **Weak at:** The licence and README could not be read, so the licence is unverified. Guides that describe Ollama also say an API key is still needed for some setups. Small local models need prompt tuning.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://agent-zero.ai/)
 

@@ -204,7 +204,7 @@ def submit(path, spec):
     for n, (c, e, facts) in enumerate(wanted(path, spec)):
         if e["source"] in data["answers"]:
             continue
-        user = f"Name: {e['name']}\nCategory: {c['name']}\n<untrusted>\n{facts['text']}\n</untrusted>"
+        user = f"Name: {e['name']}\nCategory: {c['name']}\n{safety.fence(facts['text'])}"
         reqs.append(daily.request(f"s{n:04d}", MODEL, SYS, user, SCHEMA, 2000))
         jobs[f"s{n:04d}"] = e["source"]
         estimate += daily.est(MODEL, len(user) + len(SYS), 700)

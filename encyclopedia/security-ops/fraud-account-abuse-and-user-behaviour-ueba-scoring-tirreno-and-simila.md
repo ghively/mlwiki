@@ -12,7 +12,7 @@ Open self-hosted options are few. tirreno is the clearest in-house fraud and abu
 
 ## What's still missing
 
-No open, pre-trained behavioural fraud or UEBA model that transfers across products; the best open tool (tirreno) is rule-based. Web search was exhausted, so Elastic ML, Apache Metron and XGBoost/LightGBM pages were not verified.
+No open, pre-trained behavioural fraud or UEBA model that transfers across products; the best open tool (tirreno) is rule-based. Elastic ML, Apache Metron and XGBoost/LightGBM pages were not verified.
 
 ## At a glance
 

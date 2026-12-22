@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.11,<3.14"
+# requires-python = ">=3.12,<3.14"
 # dependencies = ["fastembed==0.9.1", "numpy==2.5.5"]
 # ///
 """Does the graph help? For plain-language questions, check whether the top results come from a fitting category.
@@ -93,7 +93,7 @@ Without embeddings:
   words as the entry descriptions, which favours word matching; the gold questions are worded the way a person asks.
 - The graph concentrates on a few categories, so when it picks the wrong ones, all its results suffer. The silver set
   showed this clearly at the old setting (category weight 2): the graph then did worse than keywords alone. The weight
-  was lowered to 0.5. The trade, graph mode, first fits / any of top 5 / share of top 5, old weight then new:
+  was lowered to 0.5. The trade as measured then, graph mode, first fits / any of top 5 / share of top 5, old weight then new:
 
   | Test | Weight 2 | Weight 0.5 |
   |---|---|---|

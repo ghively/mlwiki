@@ -12,7 +12,7 @@ JA3 (an MD5 over the TLS ClientHello) became the default but was weakened in 202
 
 ## What's still missing
 
-No fully open, community-curated JA4+ and DHCP fingerprint database under a permissive licence; JA4+ licence split blocks some open-source use. Web search was exhausted, so Wireshark, Suricata and ja4db details were not verified.
+No fully open, community-curated JA4+ and DHCP fingerprint database under a permissive licence; JA4+ licence split blocks some open-source use. Wireshark, Suricata and ja4db details were not verified.
 
 ## At a glance
 

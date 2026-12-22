@@ -6,7 +6,8 @@ This file is the operating manual for anyone, human or agent, who works in this 
 ## What this repo is
 
 **The Small Specialist Model Encyclopedia**: every kind of small AI model and classic ML method
-that runs locally. A GitHub Actions agent extends it once a day, and a maintainer can also start a run by hand.
+that runs locally. A GitHub Actions agent is scheduled to extend it once a day (it is waiting for its two secrets and has not
+completed a run here yet), and a maintainer can also start a run by hand.
 
 ### Scope rules (apply to every entry)
 
@@ -78,6 +79,7 @@ from the repo root. Commit the source and the generated output together.
 Publishing, validation and the job split are described in [docs/architecture.md](docs/architecture.md); threats in [SECURITY.md](SECURITY.md).
 
 It runs through `daily-research.yml` (08:17 UTC each day, or started by hand; to pause it, remove the schedule line in the workflow).
+Without the `ANTHROPIC_API_KEY` and `BUDGET_USD` secrets the run is skipped.
 Each run does four steps:
 
 1. **collect**: if `state.json.pending` holds a batch that has ended, it reads the results,
@@ -104,7 +106,7 @@ Each run does four steps:
 - There is a fixed budget. The amount is private: it is the `BUDGET_USD` repository secret, and
   the repo and logs only ever show shares of it. Never write the figure into a file, log or commit.
 - The daily run spreads what is left evenly over the days left in `BUDGET_DAYS`, and never submits
-  more than today's share. Cost estimates are padded. The build-out (`agent/buildout.py`) and
+  more than today's share, or a tenth of the whole budget, whichever is less. Cost estimates are padded. The build-out (`agent/buildout.py`) and
   `agent/seed.py` only check a batch against what is left of the whole budget.
 - The models are set by the `VOICE_MODEL` and `TRIAGE_MODEL` environment variables, and the
   batch prices by the `PRICE` table.

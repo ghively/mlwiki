@@ -293,19 +293,25 @@ def compare(db, names):
             "total_footprint_gb": round(sum(sizes), 2) if sizes else None}
 
 
+_MONTH = re.compile(r"\d{4}-(?:0[1-9]|1[0-2])(?!\d)")
+
+
 def whats_new(db, since, family=None, limit=30):
-    """Entries whose release month is on or after `since` (YYYY or YYYY-MM), newest first."""
-    rows = []
+    """Entries whose release month is on or after `since` (YYYY or YYYY-MM), newest first. Asked for a month, entries of that
+    year that record no month cannot be placed, so they are counted instead of listed."""
+    rows, year_only = [], 0
     for r in db.execute("select e.id, e.data, c.name category, c.family from entries e join categories c on c.id=e.category_id"):
         if family and family.lower() not in r["family"].lower():
             continue
         e = json.loads(r["data"])
         rel = str(e.get("released") or "")
-        if re.match(r"\d{4}", rel) and rel[:len(since)] >= since:
+        if len(since) == 7 and rel.startswith(since[:4]) and not _MONTH.match(rel):
+            year_only += 1
+        elif re.match(r"\d{4}", rel) and rel[:len(since)] >= since:
             rows.append((rel, e.get("name"), r["category"], r["family"], e.get("does", "")[:200]))
     rows.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return {"since": since, "total": len(rows), "entries": [dict(zip(("released", "name", "category", "family", "does"), x))
-                                                            for x in rows[:limit]]}
+    return {"since": since, "total": len(rows), "same_year_month_unknown": year_only,
+            "entries": [dict(zip(("released", "name", "category", "family", "does"), x)) for x in rows[:limit]]}
 
 
 def entries_for_licence(db, names, kind_of):
@@ -342,9 +348,10 @@ def step_candidates(db, categories, query, k=3, prefer_kinds=None, max_gb=None, 
     for position, i in enumerate(members):
         e = record(db, i)
         fp = e.get("footprint_gb")
-        if max_gb is not None and isinstance(fp, (int, float)) and fp > max_gb:
+        # as in search(): an unknown size or unknown hardware does not count as a fit
+        if max_gb is not None and not (isinstance(fp, (int, float)) and fp <= max_gb):
             continue
-        if runs_on and e.get("runs_on") and runs_on.lower() not in [str(r).lower() for r in e["runs_on"]]:
+        if runs_on and runs_on.lower() not in [str(r).lower() for r in e.get("runs_on") or []]:
             continue
         if licence_ok and not licence_ok(e.get("licence")):
             continue

@@ -83,7 +83,7 @@ No single open harness covers web, desktop, terminal and security tasks together
 
 - **What it does:** Framework that runs third-party agents such as Claude Code, OpenHands and Codex CLI inside sandboxed task environments and collects the results.
 - **Good at:** Listed as the official harness for Terminal-Bench 2.0, with local Docker runs and cloud sandbox providers selectable by a flag.
-- **Weak at:** Package listings differ between versions and the official docs site was not reached from here, so the current interface may differ from what the listings describe.
+- **Weak at:** Package listings differ between versions and the official docs site was not reached, so the current interface may differ from what the listings describe.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://pypi.org/project/harbor/0.1.12/)
 

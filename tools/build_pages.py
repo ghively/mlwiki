@@ -160,17 +160,17 @@ def entry_block(e, where=None):
     lk = " · ".join(f"[{n}]({u})" for n, u in (("Hugging Face", links.get("hf")), ("Repo", links.get("repo")),
                     ("Paper", links.get("paper")), ("Home", links.get("home"))) if safety.safe_url(u))
     lines = [f"### {md(e.get('name'))}", ""]
-    facts = [f"**{e.get('kind', '?')}**", f"by {md(e.get('org')) or '?'}"]
+    facts = [f"**{md(e.get('kind', '?'))}**", f"by {md(e.get('org')) or '?'}"]
     if e.get("params") and e.get("params") != "n/a":
         facts.append(f"{md(e['params'])} params")
     facts.append(f"needs about {size_str(e)} of memory (estimate)" if size_str(e) != "?" else "memory need unknown")
     if e.get("runs_on"):
-        facts.append("runs on " + ", ".join(e["runs_on"]))
+        facts.append("runs on " + md(", ".join(e["runs_on"])))
     facts.append(f"licence: {md(e.get('licence')) or '?'}")
     if e.get("released"):
-        facts.append(f"released {e['released']}")
+        facts.append(f"released {md(e['released'])}")
     if e.get("status"):
-        facts.append(e["status"])
+        facts.append(md(e["status"]))
     lines.append(" · ".join(facts))
     lines.append("")
     cited = any(safety.safe_url(u) for u in e.get("community_links") or [])
@@ -386,7 +386,8 @@ def main():
             ents = sorted(c["entries"].values(), key=lambda e: (e.get("status") in ("superseded", "stale"), str(e.get("name")).lower()))
             total_e += len(ents)
             cfile = fdir / f"{slug(cname)}.md"
-            p = [f"# {cname}", "", f"*Family: [{fam}](README.md) · {len(ents)} entries · maturity: {c['maturity'] or '?'} · researched {json.loads((RAW / (c['source'] + '.json')).read_text()).get('researched', '?')}*", ""]
+            when = json.loads((RAW / (c["source"] + ".json")).read_text()).get("researched", "?")
+            p = [f"# {md(cname)}", "", f"*Family: [{md(fam)}](README.md) · {len(ents)} entries · maturity: {md(c['maturity']) or '?'} · researched {md(when)}*", ""]
             if c["does"]:
                 p += [md(c["does"]), ""]
             if c["uses"]:
@@ -405,11 +406,11 @@ def main():
             if c["watch"]:
                 p += ["## Where to watch", "", *[f"- <{w}>" if safety.safe_url(w) else f"- {md(w)}" for w in c["watch"]], ""]
             cfile.write_text("\n".join(p))
-            frows.append(f"| [{cname}]({cfile.name}) | {len(ents)} | {c['maturity'] or '?'} | {md(c['does'])} |")
+            frows.append(f"| [{md(cname)}]({cfile.name}) | {len(ents)} | {md(c['maturity']) or '?'} | {md(c['does'])} |")
         nf = sum(len(c["entries"]) for c in cats.values())
-        (fdir / "README.md").write_text("\n".join([f"# {fam}", "", f"{len(cats)} categories · {nf} entries · [all families](../README.md)", "",
+        (fdir / "README.md").write_text("\n".join([f"# {md(fam)}", "", f"{len(cats)} categories · {nf} entries · [all families](../README.md)", "",
                                                     "| Category | Entries | Maturity | What it does |", "|---|---|---|---|", *frows, ""]))
-        fam_rows.append(f"| [{fam}]({slug(fam)}/README.md) | {len(cats)} | {nf} |")
+        fam_rows.append(f"| [{md(fam)}]({slug(fam)}/README.md) | {len(cats)} | {nf} |")
     top += [f"**{len(fams)} families · {sum(len(c) for c in fams.values())} categories · {total_e} entries** · [What's new](NEW.md) · [A–Z index of every entry](INDEX.md)", "",
             "| Family | Categories | Entries |", "|---|---|---|", *fam_rows, ""]
     (ENC / "README.md").write_text("\n".join(top))
@@ -417,7 +418,7 @@ def main():
     letters = collections.OrderedDict()
     for name, fam, cname, path, anc in sorted(index, key=lambda x: x[0].lower()):
         letter = name[:1].upper() if name[:1].isascii() and name[:1].isalpha() else "#"
-        letters.setdefault(letter, []).append(f"- [{md(name)}](../{path.replace(' ', '%20')}#{anc}) — {cname}")
+        letters.setdefault(letter, []).append(f"- [{md(name)}](../{path.replace(' ', '%20')}#{anc}) — {md(cname)}")
     (ENC / "index").mkdir(exist_ok=True)
     nav = []
     for letter in sorted(letters):   # one page per letter: GitHub will not render a single page this large

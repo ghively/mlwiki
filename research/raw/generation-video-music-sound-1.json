@@ -450,7 +450,7 @@
      "does": "Open text-to-video model that makes 6 s, 15 fps, 720x1280 clips; with sequential CPU offload the card quotes about 9.3 GB in bf16 (about 27.5 GB without offload).",
      "good_at": "Apache licence and a small DiT; runs through Diffusers; output can be interpolated to 30 fps with EMA-VFI.",
      "weak_at": "Offload makes it very slow; 100 sampling steps by default; overtaken by Wan2.x and LTX in motion quality and ecosystem.",
-     "people_say": "Model card notes sequential offload saves memory but significantly increases inference time; no recent forum threads were found, it has faded from community workflows. Card read directly.",
+     "people_say": "Model card notes sequential offload saves memory but significantly increases inference time; no recent forum threads were found, it has faded from community workflows.",
      "links": {
       "hf": "https://huggingface.co/rhymes-ai/Allegro"
      },
@@ -471,7 +471,7 @@
      "does": "Autoregressive flow-matching video generator that does T2V and I2V, up to 10 s at 768p/24 fps (5 s at 384p); a miniFLUX variant gives 1024p images and 384p video.",
      "good_at": "Long clips from a training-efficient design; bf16 with VAE tiling and sequential CPU offload keeps memory low.",
      "weak_at": "fp16 is not supported; VRAM is not documented; the author moved the backbone from SD3 to mini FLUX to fix human structure problems; superseded by Wan and LTX.",
-     "people_say": "Card read directly; it carries a note that the SD3 variant had weak human structure, which is why miniFLUX was added. No forum threads read.",
+     "people_say": "The model card notes that the SD3 variant had weak human structure, which is why miniFLUX was added. No forum threads read.",
      "links": {
       "hf": "https://huggingface.co/rain1011/pyramid-flow-sd3"
      },
@@ -492,7 +492,7 @@
      "does": "A small diffusion-forcing video model that does T2V and I2V and can extend a clip from the last frames of the previous segment, so very long clips (up to a minute) are possible. Card quotes about 14.7 GB peak at 540P, less with a smaller base frame count.",
      "good_at": "The only small open model built for infinite-length extension; also has 1.3B I2V; async mode improves instruction following.",
      "weak_at": "Quality below Wan2.2; the 14B siblings need 40-50 GB; the prompt enhancer needs 64 GB+; long clips drift.",
-     "people_say": "Model card read directly: it recommends lowering base_num_frames to save VRAM and adding noise conditioning for smoother long clips. The SkyReels V2 14B variants are too large for 16 GB and are left out.",
+     "people_say": "The model card recommends lowering base_num_frames to save VRAM and adding noise conditioning for smoother long clips. The SkyReels V2 14B variants are too large for 16 GB and are left out.",
      "links": {
       "hf": "https://huggingface.co/Skywork/SkyReels-V2-DF-1.3B-540P",
       "paper": "https://arxiv.org/abs/2504.13074"
@@ -1761,7 +1761,7 @@
      "does": "Open replacement for the closed 2K regenerate stage of MiniMax-H3: a three-step refiner that takes a 768p draft (1344x768, 121 frames) and regenerates it at 2560x1440.",
      "good_at": "Fills the gap that the open H3 release lacked a 2K stage; very high download count on the Hub; three Euler steps.",
      "weak_at": "Needs the base H3 transformer, so it is only practical on quantised or offloaded setups; the card only reports B200 timings; the bundle is not under one licence.",
-     "people_say": "Card read directly: it is a merged-LoRA add-on, not a standalone model. No forum threads read; VRAM floor on 16 GB is unverified.",
+     "people_say": "A merged-LoRA add-on, not a standalone model. No forum threads read; VRAM floor on 16 GB is unverified.",
      "links": {
       "hf": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K"
      },
@@ -1782,7 +1782,7 @@
      "does": "Instruction-guided video editor: give it a clip and a text prompt and it changes outfits, accessories, objects or style while keeping the original motion and composition; 81 frames at 480x832.",
      "good_at": "Clothing and accessory swaps; keeps motion and framing; small 5B backbone so it should fit 16 GB with offload.",
      "weak_at": "Non-commercial; colour changes and object additions are less reliable; global scene changes can alter the subject identity; VRAM not stated.",
-     "people_say": "Card read directly: the authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best. No forum threads read.",
+     "people_say": "The authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best. No forum threads read.",
      "links": {
       "hf": "https://huggingface.co/decart-ai/Lucy-Edit-Dev"
      },

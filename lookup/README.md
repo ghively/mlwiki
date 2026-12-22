@@ -113,7 +113,7 @@ A search returns only what the asker thought to ask for: on ten multi-step quest
 one search reached 11 of 33 needed steps. So for questions such as *"what should I combine to fact-check documents?"* the server tells
 the agent to read the map of all categories once, choose for each step, read those and verify picks on their official pages. The same
 steps are offered as the `design_pipeline` prompt. This is an instruction to the agent, not a guarantee. Reading every entry name
-(`survey_library`) is kept for when someone asks for it: it is about thirteen times larger than the map.
+(`survey_library`) is kept for when someone asks for it: it is about twelve times larger than the map.
 
 ## How it works, from broad to detailed
 

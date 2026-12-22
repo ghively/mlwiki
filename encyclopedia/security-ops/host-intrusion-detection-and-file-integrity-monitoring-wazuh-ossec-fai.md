@@ -12,7 +12,7 @@ The tools are rule engines, log regexes and hash databases, not neural models, a
 
 ## What's still missing
 
-Almost no learned, open host-intrusion models exist; the useful tools are rules and hashes. Local-LLM triage on top of Wazuh is only experimental. Web search was exhausted, so Samhain, auditd and rkhunter were not verified.
+Almost no learned, open host-intrusion models exist; the useful tools are rules and hashes. Local-LLM triage on top of Wazuh is only experimental. Samhain, auditd and rkhunter were not verified.
 
 ## At a glance
 

@@ -49,7 +49,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 
 ### DR-Tulu2-4B
 
-**neural-model** · by Allen Institute for AI (Ai2) · 4B params · needs about 9 GB of memory (estimate) · runs on apple, cpu · licence: Apache 2.0 · released December 2026 · active
+**neural-model** · by Allen Institute for AI (Ai2) · 4B params · needs about 9 GB of memory (estimate) · runs on apple, cpu · licence: Apache 2.0 · released 2026-12 · active
 
 - **What it does:** Acts as a Deep Research agent that answers questions over multiple turns by issuing search queries, reading documents and reasoning over results until it gives a short answer or long-form report.
 - **Good at:** Multi-turn research over search and web tools, trained in simulated local search environments for reproducible searching, including general web, science and finance domains.

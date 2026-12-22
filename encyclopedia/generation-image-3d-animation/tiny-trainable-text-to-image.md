@@ -163,7 +163,7 @@ No tiny (<1B) model competes on general prompts with 4-6B models; a reported ter
 - **What it does:** Anime-only 512 px latent diffusion model trained under a 60 W laptop budget; 333 MB fp16, about 1.4 GB VRAM, 1-1.5 s per image on a laptop GPU.
 - **Good at:** Runs in a second on entry laptops and on CPU.
 - **Weak at:** Non-commercial; below ~200M parameters the results are modest.
-- **Research note (no link, unverified):** An earlier community thread cited in the sweep answered with 'I dont see any value in this'
+- **Research note (no link, unverified):** An earlier community thread answered with 'I dont see any value in this'
 - **Links:** [Hugging Face](https://huggingface.co/OtakuTTI/Otaku-TTI-1.1)
 - **Popularity:** 4 Hugging Face likes
 

@@ -3808,7 +3808,7 @@
      "status": "active",
      "does": "n-gram speculative decoding mode in vLLM alongside suffix, EAGLE and DFlash methods.",
      "good_at": "Free speed-up for server workloads that repeat context.",
-     "weak_at": "I could not open the vLLM n-gram docs page (rate limited), so configuration details are unverified here.",
+     "weak_at": "I could not open the vLLM n-gram docs page, so configuration details are unverified here.",
      "people_say": "Not covered in a practitioner thread read this pass.",
      "links": {
       "repo": "https://github.com/vllm-project/vllm"

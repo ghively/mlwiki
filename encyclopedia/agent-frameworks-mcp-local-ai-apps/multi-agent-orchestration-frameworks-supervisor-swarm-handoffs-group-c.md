@@ -12,7 +12,7 @@ Coordination styles have settled into a few families: a supervisor that delegate
 
 ## What's still missing
 
-Few entries have verified local-model results: confirmed for Google ADK (model docs list Ollama and LiteLLM) and Strands (provider list lists Ollama and llama.cpp), and reported only from search results for Langroid, MetaGPT and AWS Agent Squad. Licences not stated in PyPI metadata: CrewAI (MIT taken from a repository badge in search results), PocketFlow (check its LICENSE file). ChatDev 2.0 licence is unconfirmed. Several official doc sites (CrewAI, CAMEL, Agno, Swarms, BeeAI, the GitHub repositories) refused curl from this environment, so their features are described from search results and package metadata only. No benchmark numbers or coordination latencies are recorded here.
+Few entries have verified local-model results: confirmed for Google ADK (model docs list Ollama and LiteLLM) and Strands (provider list lists Ollama and llama.cpp), and reported only from search results for Langroid, MetaGPT and AWS Agent Squad. Licences not stated in PyPI metadata: CrewAI (MIT taken from a repository badge in search results), PocketFlow (check its LICENSE file). ChatDev 2.0 licence is unconfirmed. Several official doc sites (CrewAI, CAMEL, Agno, Swarms, BeeAI, the GitHub repositories) could not be opened, so their features are described from search results and package metadata only. No benchmark numbers or coordination latencies are recorded here.
 
 ## At a glance
 

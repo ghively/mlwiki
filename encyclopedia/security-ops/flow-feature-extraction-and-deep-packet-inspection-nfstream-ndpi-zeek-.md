@@ -12,7 +12,7 @@ This layer is almost all classical software. Zeek gives rich protocol logs, nDPI
 
 ## What's still missing
 
-No single agreed feature definition across CICFlowMeter forks, NFStream and others, so ML results are not directly comparable. Web search was exhausted; Tranalyzer, Argus and YAF were not examined.
+No single agreed feature definition across CICFlowMeter forks, NFStream and others, so ML results are not directly comparable. Tranalyzer, Argus and YAF were not examined.
 
 ## At a glance
 

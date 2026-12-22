@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ghively/mlwiki/actions/workflows/ci.yml/badge.svg)](https://github.com/ghively/mlwiki/actions/workflows/ci.yml)
 
-**The Small Specialist Model Encyclopedia.** This is where I look up, keep up with and store what I know about small models and classic machine-learning methods that run on ordinary hardware. An agent on GitHub Actions researches and adds new ones, and I or my own agents can ask it for the right one for a job.
+**The Small Specialist Model Encyclopedia.** This is where I look up, keep up with and store what I know about small models and classic machine-learning methods that run on ordinary hardware. An agent built to run on GitHub Actions researches and adds new ones, and I or my own agents can ask it for the right one for a job.
 
 <!-- counts -->
 **22 families · 697 categories · 10,437 entries** · 7,094 entries (67%) link to a community discussion
@@ -68,7 +68,9 @@ Entries are grouped into families, then categories. Each category page says wher
 
 ## 3. How it stays up to date
 
-A GitHub Actions job runs the agent once a day. It is a loop: each run picks up the answers to the previous run's questions, then asks new ones.
+> **Status: waiting for its secrets.** The daily job needs two repository secrets, the API key and the budget, and they are not set yet. Until they are, each scheduled run is skipped, and the job has not completed a run in this repository. The newest entries, dated 7 December 2026, were added by earlier runs of the agent, before this repository was set up.
+
+A GitHub Actions job is scheduled to run the agent once a day. It is a loop: each run picks up the answers to the previous run's questions, then asks new ones.
 
 ```mermaid
 flowchart LR
@@ -136,7 +138,7 @@ The agent reads text written by strangers and publishes to a public page, so it 
 - The prompts mark outside text as material to describe, never as instructions.
 - Code strips links and markup from what the model writes. A feedback summary is only kept if it cites a link the agent actually supplied or found.
 - The part that talks to the model cannot change the repository. The part that can change the repository never sees the API key.
-- There is a set budget. The daily run spreads it over the days left and never submits more than the day's portion. The build-out only checks a batch against what is left of the whole budget, so it can spend faster.
+- There is a set budget. The daily run spreads it over the days left and never submits more than the day's portion, or a tenth of the whole budget, whichever is less. The build-out only checks a batch against what is left of the whole budget, so it can spend faster.
 - Each new result notes which model and which version of the instructions produced it.
 - Detailed guides, commands and examples written or gathered by the build-out are held back by a release gate until they pass a spot check.
 
@@ -174,11 +176,11 @@ Pull requests from people run the gates below. The agent's publish job runs the 
 
 | Gate | What has to hold |
 |---|---|
-| Lint, tests and coverage | The code behaves, including against hostile input |
+| Lint, tests and coverage | The code behaves, including against hostile input, and a real client can start the MCP server and use it |
 | Generated pages | The wiki matches the research data exactly |
 | Search quality | Changes don't make the search worse |
 | Content | New text and links are safe, and nothing disappears |
-| Dependencies | No known vulnerabilities in the agent's pinned packages |
+| Dependencies | No known vulnerabilities in the agent's pinned packages, except ones listed in [ci.yml](.github/workflows/ci.yml) with a reason |
 
 When the agent runs, its work arrives as a pull request that merges itself only when the content gate passes. Diagrams and details: [docs/ci.md](docs/ci.md).
 

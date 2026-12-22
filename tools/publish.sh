@@ -41,7 +41,7 @@ fi
 
 python3 tools/build_pages.py
 valid=yes
-python3 tools/validate.py --base HEAD --ledger-base "$ledger_base" >"$report" 2>&1 || valid=no
+python3 tools/validate.py --agent --base HEAD --ledger-base "$ledger_base" >"$report" 2>&1 || valid=no
 cat "$report"
 
 git add -A research encyclopedia data

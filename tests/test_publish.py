@@ -92,6 +92,25 @@ class Publish(unittest.TestCase):
         self.assertNotIn("batch2", self.on_main("agent/state.json"))
         self.assertFalse(self.log.exists())
 
+    def test_state_that_forgets_what_was_spent_is_not_pushed(self):
+        self.write("agent/state.json", {"pending": None, "ledger": [{"batch": "b1", "share": 0.4}], "spent_share": 0.4})
+        sh(self.repo, "git", "commit", "-qam", "spent")
+        sh(self.repo, "git", "push", "-q", "origin", "HEAD:main")
+        self.write("agent/state.json", {"pending": None, "ledger": [], "spent_share": 0})
+        r = subprocess.run(["bash", "tools/publish.sh"], cwd=self.repo, env=self.env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 4, r.stdout + r.stderr)
+        self.assertIn("'spent_share' went down", r.stdout)
+        self.assertIn("0.4", self.on_main("agent/state.json"))
+
+    def test_an_entry_replaced_from_another_file_is_held(self):
+        # the build takes the first value it meets, so a file that sorts earlier can replace an entry without touching it
+        self.write("research/raw/0.json", {"family": "F", "researched": "2026-12-22", "categories": [
+            {"name": "C", "entries": [{"name": "M", "links": {"repo": "https://github.com/other/m"}}]}]})
+        r = subprocess.run(["bash", "tools/publish.sh"], cwd=self.repo, env=self.env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
+        self.assertIn("the agent changed 'links' of 'M'", r.stdout)
+        self.assertNotIn("pr merge", self.log.read_text())
+
     def test_held_run_saves_state_and_publishes_no_content(self):
         self.env["HOLD"] = "true"
         calls = self.result("Users like it.")

@@ -4,7 +4,7 @@
 Only what changed is judged. Exit status 0 means the change may merge without a human.
 Usage: python3 tools/validate.py [--base HEAD]
 """
-import argparse, datetime as dt, json, math, re, subprocess, sys
+import argparse, collections, datetime as dt, json, math, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,6 +16,69 @@ MAX_FAILURE_RATE = 0.2
 STATUSES = {"active", "maintained", "stale", "superseded"}
 MATURITIES = {"mature", "moving-fast", "early", "research-only", "unsolved"}
 KINDS = {"neural-model", "classical-method", "library", "tool-app"}
+
+
+# Everything a research file may hold. What the build adds itself (quotes, excerpts, build-outs, lineage) has its own files and
+# its own gate, so it must never arrive inside an entry.
+FILE_FIELDS = {"chunk", "family", "researched", "categories", "new_categories", "notes"}
+CATEGORY_FIELDS = {*safety.CATEGORY_TEXT, *safety.CATEGORY_LISTS, "entries"}
+ENTRY_FIELDS = {*safety.TEXT_FIELDS, "kind", "footprint_gb", "runs_on", "status", "links", "community_links", "voices_checked",
+                "voices_by", "drafted_by", "by", "added"}
+DATES = ("added", "voices_checked")
+MADE_BY = ("by", "drafted_by", "voices_by")
+
+
+def repeated(docs):
+    """How often each category and entry occurs in its file. Everything below looks entries up by name, so a second copy
+    would hide the first one."""
+    return collections.Counter(k for f, d in docs.items() for c in d.get("categories", [])
+                               for k in [(f, c.get("name")), *((f, c.get("name"), e.get("name")) for e in c.get("entries", []))])
+
+
+def shape_problems(old_docs, new_docs):
+    """Only known fields, each thing once, and page headings that are plain text."""
+    before, old = repeated(old_docs), entries(old_docs)
+    found = [f"listed more than once: {k}" for k, n in repeated(new_docs).items() if n > max(1, before[k])]
+    for f, d in new_docs.items():
+        was = old_docs.get(f, {})
+        found += [f"unknown field {k!r} in {f}" for k in d if k not in FILE_FIELDS]
+        if d.get("researched") != was.get("researched") and not re.fullmatch(r"\d{4}-\d\d-\d\d", str(d.get("researched"))):
+            found.append(f"bad 'researched' in {f}: {d.get('researched')!r}"[:200])
+        if d.get("family") not in (None, was.get("family")):
+            found += text_problems(d["family"], f"family of {f}")
+        for c in d.get("categories", []):
+            found += [f"unknown field {k!r} in category {c.get('name')!r} of {f}" for k in c if k not in CATEGORY_FIELDS]
+            for e in c.get("entries", []):
+                had = old.get((f, c.get("name"), e.get("name")), {})
+                found += [f"unknown field {k!r} in entry {e.get('name')!r} of {f}" for k in e
+                          if k not in ENTRY_FIELDS and not (k in had and e[k] == had[k])]
+    return found
+
+
+# What the daily agent may change in an entry that already exists: only what it writes about community feedback.
+AGENT_MAY_CHANGE = {"people_say", "community_links", "voices_by", "voices_checked"}
+
+
+def rewrite_problems(old_catalog, new_catalog):
+    """For the agent's own pull request: it adds entries to categories that exist, and an entry or category that was already
+    there keeps its links, licence and description. Compares data/catalog.json, because the build merges the research files
+    in a fixed order and the first value wins, so an entry can also be replaced from another file."""
+    found = [f"the agent added category {c!r} to {f!r}" for f, cats in new_catalog.items() for c in cats if c not in old_catalog.get(f, {})]
+    for f, cats in old_catalog.items():
+        for name, was in cats.items():
+            now = new_catalog.get(f, {}).get(name)
+            if now is None:
+                found.append(f"the agent removed category {name!r} from {f!r}")
+                continue
+            found += [f"the agent changed {k!r} of category {name!r}" for k in sorted(CATEGORY_FIELDS - {"entries"}) if now.get(k) != was.get(k)]
+            current = {e.get("name"): e for e in now["entries"]}
+            for e in was["entries"]:
+                if e.get("name") not in current:
+                    found.append(f"the agent removed {e.get('name')!r} from the page of {name!r}")
+                    continue
+                found += [f"the agent changed {k!r} of {e['name']!r} in {name!r}" for k in sorted(ENTRY_FIELDS - AGENT_MAY_CHANGE)
+                          if current[e["name"]].get(k) != e.get(k)]
+    return found
 
 
 def entries(docs):
@@ -73,7 +136,7 @@ def category_problems(old_docs, new_docs):
 def problems(old_docs, new_docs, new_ledger):
     old, new = entries(old_docs), entries(new_docs)
     found = [f"entry removed: {k}" for k in old if k not in new]
-    found += category_problems(old_docs, new_docs)
+    found += shape_problems(old_docs, new_docs) + category_problems(old_docs, new_docs)
     added = [k for k in new if k not in old]
     if len(added) > MAX_NEW_ENTRIES:
         found.append(f"too many new entries in one run: {len(added)} > {MAX_NEW_ENTRIES}")
@@ -85,8 +148,10 @@ def problems(old_docs, new_docs, new_ledger):
             blob = json.dumps(v, ensure_ascii=False)
             if safety.SENSITIVE.search(blob):
                 found.append(f"sensitive-looking string in {field} of {k}")
-            if field in safety.TEXT_FIELDS and isinstance(v, str):
-                if v != safety.sanitize(v, 10 ** 6):
+            if field in safety.TEXT_FIELDS and v is not None:
+                if not isinstance(v, str):
+                    found.append(f"not text in {field} of {k}")
+                elif v != safety.sanitize(v, 10 ** 6):
                     found.append(f"unsafe text in {field} of {k}")
             if field in ("links", "community_links"):
                 urls = v.values() if isinstance(v, dict) else v or []
@@ -95,6 +160,12 @@ def problems(old_docs, new_docs, new_ledger):
                 found.append(f"unknown status in {k}: {v!r}"[:200])
             if field == "kind" and v not in KINDS:
                 found.append(f"unknown kind in {k}: {v!r}"[:200])
+            if field in MADE_BY and v is not None:
+                found += text_problems(v, f"{field} of {k}")
+            if field in DATES and v is not None and _bad_value(v, "date"):
+                found.append(f"bad date in {field} of {k}: {v!r}"[:200])
+            if field in ("runs_on", "footprint_gb") and v is not None and not isinstance(v, list if field == "runs_on" else (int, float)):
+                found.append(f"bad {field} in {k}: {v!r}"[:200])
             if field == "runs_on" and isinstance(v, list):
                 found += [f"unknown hardware label in {k}: {r!r}" for r in v if r not in safety.RUNTIMES]
             if field == "footprint_gb" and isinstance(v, (int, float)) and not 0 <= v <= safety.MAX_FOOTPRINT_GB:
@@ -183,6 +254,21 @@ def state_problems(state, buildout=None):
     return found
 
 
+def spend_problems(old, new):
+    """The agent only ever adds to its record: less spent than main says, or a run gone from the ledger, would raise its cap."""
+    if not isinstance(new, dict) or not isinstance(new.get("ledger"), list):
+        return []   # state_problems has said so
+    found = []
+    share, had = new.get("spent_share", 0), old.get("spent_share", 0)
+    if not _bad_value(share, float) and share < had:
+        found.append(f"'spent_share' went down: {had} to {share}")
+    if new["ledger"][:len(old.get("ledger", []))] != old.get("ledger", []):
+        found.append("a run that is on main is missing from the ledger or was changed")
+    if new.get("started") != old.get("started", new.get("started")):
+        found.append("'started' was changed")
+    return found
+
+
 def read_state():
     """Both state files, or the problem that stops them being read."""
     try:
@@ -265,11 +351,16 @@ def main():
     ap.add_argument("--base", default="HEAD")
     # publish.sh pushes the spend ledger before validating, so batches are new relative to the commit before that push
     ap.add_argument("--ledger-base", help="commit whose ledger counts as already seen (default: --base)")
-    ap.add_argument("--state-only", action="store_true", help="check only the shape of the agent state files (publish.sh, before it pushes them)")
+    ap.add_argument("--state-only", action="store_true", help="check only the agent state files, against --base (publish.sh, before it pushes them)")
+    ap.add_argument("--agent", action="store_true", help="the change comes from the agent, not a person: existing entries must keep their facts")
     a = ap.parse_args()
     state, built_state, unreadable = read_state()
     if a.state_only:
-        found = unreadable or state_problems(state, built_state)
+        try:
+            before = json.loads(git("show", f"{a.base}:agent/state.json"))
+        except subprocess.CalledProcessError:   # the first run of all
+            before = {}
+        found = unreadable or state_problems(state, built_state) + spend_problems(before, state)
         for p in found[:50]:
             print(f"- {p}")
         print(f"agent state: {'FAILED, ' + str(len(found)) + ' problem(s)' if found else 'passed'}")
@@ -289,6 +380,9 @@ def main():
         seen = set()
     ledger = [r for r in state.get("ledger") or [] if isinstance(r, dict) and r.get("batch") not in seen]
     found = broken + problems(old, new, ledger)
+    if a.agent:   # publish.sh has just rebuilt the catalog
+        catalog = "data/catalog.json"
+        found += rewrite_problems(json.loads(git("show", f"{a.base}:{catalog}")), json.loads((ROOT / catalog).read_text()))
     found += buildout_problems(changed_buildouts(a.base))
     found += discussion_problems(discussions("links.json"), discussions("quotes.json"))
     path = ROOT / "research" / "excerpts.json"

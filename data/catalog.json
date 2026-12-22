@@ -8504,7 +8504,7 @@
      "org": "Allen Institute for AI (Ai2)",
      "params": "4B",
      "licence": "Apache 2.0",
-     "released": "December 2026",
+     "released": "2026-12",
      "does": "Acts as a Deep Research agent that answers questions over multiple turns by issuing search queries, reading documents and reasoning over results until it gives a short answer or long-form report.",
      "good_at": "Multi-turn research over search and web tools, trained in simulated local search environments for reproducible searching, including general web, science and finance domains.",
      "weak_at": "Not meant for open-ended coding or answering from its own knowledge alone; outputs need checking for citation accuracy and unsupported claims.",
@@ -16138,7 +16138,7 @@
      "org": "Continuity Research (migtissera)",
      "params": "26.4B total, 3.4B active (MoE)",
      "licence": "Apache 2.0",
-     "released": "November 2026",
+     "released": "2026-11",
      "does": "Agentic coding model that reads the working directory, uses the tools it is given, reasons before acting, keeps reasoning across agent-loop turns, and answers plainly when no tools are needed. Built as a looped mixture-of-experts with a million-token context window.",
      "good_at": "Multi-step software engineering tasks, tool calling in agent loops, and very long context reading.",
      "weak_at": "Its own card reports weaker results on some sandboxed multi-turn CLI and agent packs than on core tool-calling tests. Independent testing is not yet available.",
@@ -17065,7 +17065,7 @@
      "released": "2025-10",
      "status": "active",
      "does": "Research architecture for combining several small models without having them exchange text: independent answers are combined, with a search step to pick complementary models and a test-time scaling variant. The authors claim a pair of small models can match or beat a much larger single model on some reasoning tasks (their claim, not checked here).",
-     "good_at": "A concrete non-chatty way to team small models; it is the only item in this chunk whose authors claim a stack of small models beats a larger one.",
+     "good_at": "A concrete non-chatty way to team small models; it is the only item in this group whose authors claim a stack of small models beats a larger one.",
      "weak_at": "Only the authors' own results, no code link found on the abstract page; reasoning benchmarks, not agent workloads.",
      "people_say": "",
      "links": {
@@ -22738,7 +22738,7 @@
    ],
    "maturity": "mature",
    "state_of_play": "The practical centre of gravity is Vosk, which packages Kaldi-trained models behind a small API with a ~50 MB small model per language and bigger server models; PocketSphinx and Julius are the older, even smaller engines. Kaldi itself is still the toolkit behind most of this ecosystem (Vosk, Montreal Forced Aligner, Gentle, Speech-to-Phrase v1, kaldi-active-grammar) but its repository is in slow maintenance: recent traffic is build fixes for new compilers, CUDA and ROCm rather than new recipes. The research energy moved to next-gen Kaldi (k2, icefall, sherpa-onnx), which trains small Zipformer transducers that run on Cortex-A7-class boards, and to compact end-to-end models. The classic stack survives where you need a closed vocabulary or a runtime-editable grammar: Home Assistant moved its Speech-to-Phrase from Kaldi to a constrained CTC decoder in late 2026, which is a signal that even the niche is migrating. Mozilla DeepSpeech and Coqui STT, the first open end-to-end attempts, are discontinued. Open problems: no one maintains modern open Kaldi-style recipes for many languages, model licences vary wildly (Vosk lists Apache, AGPL, GPL, LGPL and non-commercial models side by side), and accuracy on noisy, accented or far-field audio is clearly below current Whisper-class models.",
-   "gap": "No maintained, permissively licensed, modern Kaldi-style recipes for most languages; Vosk's best models are server-sized or restrictively licensed; keyword spotting and constrained-grammar recognisers with a friendly toolchain are mostly archived (voice2json). Second pass: web search quota was also exhausted, so only GitHub primary data (licences, dates, issues) was checked.",
+   "gap": "No maintained, permissively licensed, modern Kaldi-style recipes for most languages; Vosk's best models are server-sized or restrictively licensed; keyword spotting and constrained-grammar recognisers with a friendly toolchain are mostly archived (voice2json). Only GitHub data (licences, dates, issues) was checked.",
    "watch": [
     "github.com/alphacep/vosk-api and alphacephei.com/vosk/models (new models and licences)",
     "github.com/k2-fsa (icefall, k2, sherpa-onnx)",
@@ -43502,7 +43502,7 @@
      "status": "maintained",
      "does": "An open European multilingual LLM covering all official EU languages plus Catalan, Galician, Chinese, Russian, Korean, Japanese, Arabic, Hindi and others, used for translation and chat.",
      "good_at": "Broad European language coverage under Apache-2.0; usable at Q4 on a 8 GB card.",
-     "weak_at": "General chat model, not translation-specialised; older than Hy-MT and TranslateGemma. Card not read (fetch blocked), details from Hub metadata.",
+     "weak_at": "General chat model, not translation-specialised; older than Hy-MT and TranslateGemma. Card not read, details from Hub metadata.",
      "people_say": "Hub shows about 500k downloads and 230 likes; widely used as a European-language baseline.",
      "links": {
       "hf": "https://huggingface.co/utter-project/EuroLLM-9B-Instruct"
@@ -101193,7 +101193,7 @@
    ],
    "maturity": "moving-fast",
    "state_of_play": "The research line runs from hand-built flow statistics with random forests, through image-style inputs (FlowPic) and CNNs (Deep Packet), to self-supervised transformers and state-space models pre-trained on raw packet bytes (ET-BERT, YaTC, netFound, NetMamba and its January 2026 follow-up NetMamba+). Pre-trained checkpoints are small enough for one consumer GPU, but most repos ship only research scripts, pin old PyTorch versions and host weights on Google Drive. Several 2026 papers argue that published accuracy is inflated by shortcuts such as shared source IPs across train and test splits, mismatched preprocessing and sensitivity to model size, so practitioners treat headline numbers with suspicion. For production, rule-based DPI (nDPI) and plain gradient boosting on flow statistics remain the practical baselines, and large labelled datasets are mostly gated behind academic tooling such as CESNET DataZoo and tcbench. There is no drop-in, maintained, packaged classifier for a home network.",
-   "gap": "No maintained, packaged, licence-clear pre-trained classifier that a home user can drop in; no standard cross-network evaluation that the community trusts; web search was exhausted so FlowPic's original repository, TrafficFormer and FS-Net were not verified.",
+   "gap": "No maintained, packaged, licence-clear pre-trained classifier that a home user can drop in; no standard cross-network evaluation that the community trusts; FlowPic's original repository, TrafficFormer and FS-Net were not verified.",
    "watch": [
     "arXiv cs.NI and cs.CR for traffic foundation models",
     "github.com/linwhitehat, wangtz19, SNL-UCSB, CESNET",
@@ -101567,7 +101567,7 @@
    ],
    "maturity": "mature",
    "state_of_play": "JA3 (an MD5 over the TLS ClientHello) became the default but was weakened in 2023 when Chromium began randomising extension order; Salesforce archived the repo in May 2025. JA4 from FoxIO fixes that by sorting extensions and ciphers, and the base JA4 is BSD-3 licensed while the wider JA4+ family (JA4S, JA4H, JA4T, JA4X and others) is under the FoxIO License 1.1, which permits internal and academic use but needs an OEM licence to monetise. Cisco's Mercury carries the maintained lineage of the older Joy project. Passive OS fingerprinting still leans on p0f, which is old and in beta, and DHCP fingerprint knowledge is held mostly in Akamai's Fingerbank database. The adversary side is active, with Chrome-impersonating HTTP clients that copy JA3, JA4 and JA4_R.",
-   "gap": "No fully open, community-curated JA4+ and DHCP fingerprint database under a permissive licence; JA4+ licence split blocks some open-source use. Web search was exhausted, so Wireshark, Suricata and ja4db details were not verified.",
+   "gap": "No fully open, community-curated JA4+ and DHCP fingerprint database under a permissive licence; JA4+ licence split blocks some open-source use. Wireshark, Suricata and ja4db details were not verified.",
    "watch": [
     "github.com/FoxIO-LLC/ja4",
     "Cloudflare and bunny.net blogs on JA4",
@@ -101888,7 +101888,7 @@
    ],
    "maturity": "mature",
    "state_of_play": "This layer is almost all classical software. Zeek gives rich protocol logs, nDPI gives rule-based protocol and risk labels, NFStream wraps nDPI in a Python flow-feature framework, and CICFlowMeter is the Java extractor behind the CIC datasets. Mercury and Joy cover fingerprinting-oriented extraction, nfdump handles NetFlow and sFlow collection, ntopng and Arkime provide UIs and full-packet search. Many ML papers rely on CICFlowMeter-derived CSVs, and results depend heavily on which extractor made the features. Silent loss of flows on unusual link layers is a recurring complaint.",
-   "gap": "No single agreed feature definition across CICFlowMeter forks, NFStream and others, so ML results are not directly comparable. Web search was exhausted; Tranalyzer, Argus and YAF were not examined.",
+   "gap": "No single agreed feature definition across CICFlowMeter forks, NFStream and others, so ML results are not directly comparable. Tranalyzer, Argus and YAF were not examined.",
    "watch": [
     "github.com/ntop",
     "github.com/nfstream",
@@ -102278,7 +102278,7 @@
    ],
    "maturity": "mature",
    "state_of_play": "The tools are rule engines, log regexes and hash databases, not neural models, and they run in well under a gigabyte on the host. Wazuh (a fork of OSSEC) is the dominant open platform with FIM, rootcheck, configuration assessment, vulnerability detection and active response, and has a large manager and indexer stack; OSSEC itself is still maintained at v4.5. fail2ban remains the standard log-driven blocker, with CrowdSec as a Go competitor that shares a community blocklist. OpenSnitch brings Little-Snitch-style outbound prompts to Linux with eBPF process tracking. Small local LLMs for alert triage are beginning to appear on top of Wazuh but are experimental.",
-   "gap": "Almost no learned, open host-intrusion models exist; the useful tools are rules and hashes. Local-LLM triage on top of Wazuh is only experimental. Web search was exhausted, so Samhain, auditd and rkhunter were not verified.",
+   "gap": "Almost no learned, open host-intrusion models exist; the useful tools are rules and hashes. Local-LLM triage on top of Wazuh is only experimental. Samhain, auditd and rkhunter were not verified.",
    "watch": [
     "github.com/wazuh",
     "r/Wazuh, r/homelab, r/selfhosted",
@@ -102722,7 +102722,7 @@
    ],
    "maturity": "mature",
    "state_of_play": "In practice detection is statistical or heuristic: count distinct subdomains per parent domain, look for long or high-entropy labels, odd record types, large or fragmented UDP replies and regular polling. RITA v5 (now built around a new codebase, with the older MongoDB-based version archived) is the best known open analytic, and nDPI raises flow risks for suspicious DNS traffic. Academic papers add small CNNs, xLSTM and sequence models, but few come with packaged code. Most GitHub projects tagged for DNS tunnelling detection are small student or thesis repos.",
-   "gap": "No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub search for dns and tunnel returned nothing relevant. Web search was exhausted, so Zeek DNS packages and Suricata DNS rules were not verified.",
+   "gap": "No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub search for dns and tunnel returned nothing relevant. Zeek DNS packages and Suricata DNS rules were not verified.",
    "watch": [
     "github.com/activecm",
     "Zeek dns.log packages",
@@ -103086,7 +103086,7 @@
    ],
    "maturity": "mature",
    "state_of_play": "The workhorse is rules: ModSecurity-compatible engines (libmodsecurity, Coraza) running the OWASP Core Rule Set with paranoia levels and anomaly scoring. Coraza, a Go library with Caddy, Envoy and other connectors, is the main living engine since Trustwave ended ModSecurity sponsorship in July 2024, and CrowdSec's AppSec component runs on Coraza with the CRS unchanged plus its own rules. ML-flavoured open options include open-appsec (supervised plus unsupervised models, advanced model under a separate licence) and a wave of small Hugging Face classifiers from individuals that are mostly untested. Tuning false positives is the main labour cost; CRS docs say higher paranoia levels can take weeks of exclusions.",
-   "gap": "No well-validated open learned WAF model; the Hub classifiers are individual projects with self-reported results. Web search was exhausted, so WAF-A-MoLE (the URL I tried returned 404) and Naxsi were not verified.",
+   "gap": "No well-validated open learned WAF model; the Hub classifiers are individual projects with self-reported results. WAF-A-MoLE (its link returned 404) and Naxsi were not verified.",
    "watch": [
     "github.com/corazawaf",
     "github.com/coreruleset",
@@ -103541,7 +103541,7 @@
    ],
    "maturity": "early",
    "state_of_play": "Open self-hosted options are few. tirreno is the clearest in-house fraud and abuse tool and is rule-based with review queues, not machine learning. OpenUBA is an open UEBA framework that is still labelled beta, and Kassandra is an early research system using Extended Isolation Forests on HTTP logs. Most real work uses general libraries: PyOD for tabular anomaly detection, PyGOD for graph outliers, River for streaming detectors, gradient boosting for supervised fraud models, and the free Fraud Detection Handbook for method guidance. Most Hub 'fraud' models are text classifiers or LLM fine-tunes on case texts, not behaviour scorers. Labelled real data is scarce, so progress is hard to verify.",
-   "gap": "No open, pre-trained behavioural fraud or UEBA model that transfers across products; the best open tool (tirreno) is rule-based. Web search was exhausted, so Elastic ML, Apache Metron and XGBoost/LightGBM pages were not verified.",
+   "gap": "No open, pre-trained behavioural fraud or UEBA model that transfers across products; the best open tool (tirreno) is rule-based. Elastic ML, Apache Metron and XGBoost/LightGBM pages were not verified.",
    "watch": [
     "github.com/topics/fraud-detection and /ueba",
     "safe-graph graph-fraud-detection-papers",
@@ -103975,7 +103975,7 @@
    ],
    "maturity": "moving-fast",
    "state_of_play": "A large academic literature trains small CNN, LSTM and transformer models on the RadioML datasets (2016.10a and 10b, 2018.01a, RML22, HisarMod). Most repos are paper code with MIT licences, old PyTorch pins and no pre-trained weights beyond Google Drive links. The datasets themselves are CC BY-NC-SA 4.0 and DeepSig says it does not support them and recommends building your own. TorchSig (MIT) generates synthetic wideband signals with 60-plus types and impairments. Research has moved into very small models running on microcontrollers (a 6,699-parameter network on a Cortex-M7) and into the sim-to-real gap, which remains the main open problem.",
-   "gap": "No pretrained, widely adopted open modulation classifier that works on real over-the-air captures; most use the synthetic RadioML data and cannot be shipped commercially because of the dataset licence. Web search was exhausted, so GNU Radio out-of-tree modules, SigMF tooling and classical cumulant-based methods were not verified.",
+   "gap": "No pretrained, widely adopted open modulation classifier that works on real over-the-air captures; most use the synthetic RadioML data and cannot be shipped commercially because of the dataset licence. GNU Radio out-of-tree modules, SigMF tooling and classical cumulant-based methods were not verified.",
    "watch": [
     "arXiv eess.SP and cs.LG",
     "github.com/TorchDSP",
@@ -134604,7 +134604,7 @@
      "status": "active",
      "does": "Open agentic framework that runs in Docker, with the agent writing and running code, using tools and sub-agents.",
      "good_at": "Docker-first install that runs on a workstation or a small server; local models through Ollama are reported in third-party guides.",
-     "weak_at": "The licence and README could not be read (GitHub is blocked), so the licence is unverified. Guides that describe Ollama also say an API key is still needed for some setups. Small local models need prompt tuning.",
+     "weak_at": "The licence and README could not be read, so the licence is unverified. Guides that describe Ollama also say an API key is still needed for some setups. Small local models need prompt tuning.",
      "people_say": "",
      "links": {
       "home": "https://agent-zero.ai/"
@@ -135808,7 +135808,7 @@
      "status": "active",
      "does": "Framework that runs third-party agents such as Claude Code, OpenHands and Codex CLI inside sandboxed task environments and collects the results.",
      "good_at": "Listed as the official harness for Terminal-Bench 2.0, with local Docker runs and cloud sandbox providers selectable by a flag.",
-     "weak_at": "Package listings differ between versions and the official docs site was not reached from here, so the current interface may differ from what the listings describe.",
+     "weak_at": "Package listings differ between versions and the official docs site was not reached, so the current interface may differ from what the listings describe.",
      "people_say": "",
      "links": {
       "home": "https://pypi.org/project/harbor/0.1.12/"
@@ -137064,7 +137064,7 @@
    ],
    "maturity": "moving-fast",
    "state_of_play": "Agent Skills is an open format: a skill is a directory whose SKILL.md has a required name and description, and the agentskills.io specification sets limits on name and description length and on folder layout. Clients load only name and description at start, and the full body when a task matches, so the format is built around progressive disclosure. Anthropic's Claude Code and Claude Platform docs describe the same model, and the Codex, Gemini CLI, OpenCode and VS Code docs all read SKILL.md folders. Over MCP, the official Skills extension (io.modelcontextprotocol/skills, SEP-2640 marked Final) defines skills/list, skills/get and skill:// resources, and the MCP client matrix lists it as Partial or unset for most hosts. Several independent Python and Rust servers expose skills as MCP tools, resources or prompts, but their APIs differ, so a server that works with one client may not work with another. For small local models, the spec's guidance to keep SKILL.md short (under 500 lines) matters most; a 2026 arXiv study on small language models in industrial settings reports that routing to the right skill is sensitive to model size. The research did not find evidence that Ollama or llama.cpp load SKILL.md natively; a llama.cpp-based Rust SDK does.",
-   "gap": "Licence traps: the Claude Code npm package is proprietary (licence points to its README), so it is not listed as an entry; Cursor and similar hosted editors are excluded for the same reason. The anthropics/skills example repository and the ext-skills spec repository could not be opened from here (GitHub blocked), so their licences are unverified. Several PyPI packages state no licence at all. Nothing here measures how well skills work on small local models; treat that as untested. Skill registries such as skills.sh are discovery sites, and they install code from third parties, so each skill needs a review before it runs.",
+   "gap": "Licence traps: the Claude Code npm package is proprietary (licence points to its README), so it is not listed as an entry; Cursor and similar hosted editors are excluded for the same reason. The anthropics/skills example repository and the ext-skills spec repository could not be opened, so their licences are unverified. Several PyPI packages state no licence at all. Nothing here measures how well skills work on small local models; treat that as untested. Skill registries such as skills.sh are discovery sites, and they install code from third parties, so each skill needs a review before it runs.",
    "watch": [
     "https://agentskills.io/specification",
     "https://modelcontextprotocol.io/extensions/skills/overview",
@@ -142466,7 +142466,7 @@
    ],
    "maturity": "moving-fast",
    "state_of_play": "Coordination styles have settled into a few families: a supervisor that delegates, handoffs where one agent passes control to another, group chat with a speaker selector, role-played standard procedures, and small graphs of nodes. The biggest recent change is that Microsoft has put AutoGen into maintenance mode and named Microsoft Agent Framework as its successor, so the AutoGen entry is now superseded and AG2 is the community continuation. OpenAI's Agents SDK, Google ADK, AWS Strands and Agno each ship their own team modes, and most of them reach local servers through LiteLLM or an Ollama provider, though the Ollama route was confirmed in the docs for only some of them when checked. Several frameworks are thin wrappers over one or two LLM calls per step, so the choice of coordination style matters more for cost and latency than the framework itself. ChatDev, a software-company simulation related to MetaGPT, was not researched because its current licence could not be confirmed. Most packages in this area are permissive (MIT or Apache-2.0), but several do not state a licence in PyPI metadata.",
-   "gap": "Few entries have verified local-model results: confirmed for Google ADK (model docs list Ollama and LiteLLM) and Strands (provider list lists Ollama and llama.cpp), and reported only from search results for Langroid, MetaGPT and AWS Agent Squad. Licences not stated in PyPI metadata: CrewAI (MIT taken from a repository badge in search results), PocketFlow (check its LICENSE file). ChatDev 2.0 licence is unconfirmed. Several official doc sites (CrewAI, CAMEL, Agno, Swarms, BeeAI, the GitHub repositories) refused curl from this environment, so their features are described from search results and package metadata only. No benchmark numbers or coordination latencies are recorded here.",
+   "gap": "Few entries have verified local-model results: confirmed for Google ADK (model docs list Ollama and LiteLLM) and Strands (provider list lists Ollama and llama.cpp), and reported only from search results for Langroid, MetaGPT and AWS Agent Squad. Licences not stated in PyPI metadata: CrewAI (MIT taken from a repository badge in search results), PocketFlow (check its LICENSE file). ChatDev 2.0 licence is unconfirmed. Several official doc sites (CrewAI, CAMEL, Agno, Swarms, BeeAI, the GitHub repositories) could not be opened, so their features are described from search results and package metadata only. No benchmark numbers or coordination latencies are recorded here.",
    "watch": [
     "https://aka.ms/agent-framework",
     "https://docs.langchain.com/oss/python/multi-agent",
@@ -162073,7 +162073,7 @@
      "does": "Anime-only 512 px latent diffusion model trained under a 60 W laptop budget; 333 MB fp16, about 1.4 GB VRAM, 1-1.5 s per image on a laptop GPU.",
      "good_at": "Runs in a second on entry laptops and on CPU.",
      "weak_at": "Non-commercial; below ~200M parameters the results are modest.",
-     "people_say": "An earlier community thread cited in the sweep answered with 'I dont see any value in this'",
+     "people_say": "An earlier community thread answered with 'I dont see any value in this'",
      "links": {
       "hf": "https://huggingface.co/OtakuTTI/Otaku-TTI-1.1"
      },
@@ -186312,7 +186312,7 @@
      "does": "Open replacement for the closed 2K regenerate stage of MiniMax-H3: a three-step refiner that takes a 768p draft (1344x768, 121 frames) and regenerates it at 2560x1440.",
      "good_at": "Fills the gap that the open H3 release lacked a 2K stage; very high download count on the Hub; three Euler steps.",
      "weak_at": "Needs the base H3 transformer, so it is only practical on quantised or offloaded setups; the card only reports B200 timings; the bundle is not under one licence.",
-     "people_say": "Card read directly: it is a merged-LoRA add-on, not a standalone model. VRAM floor on 16 GB is unverified.",
+     "people_say": "A merged-LoRA add-on, not a standalone model. VRAM floor on 16 GB is unverified.",
      "links": {
       "hf": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K"
      },
@@ -186351,7 +186351,7 @@
      "does": "Instruction-guided video editor: give it a clip and a text prompt and it changes outfits, accessories, objects or style while keeping the original motion and composition; 81 frames at 480x832.",
      "good_at": "Clothing and accessory swaps; keeps motion and framing; small 5B backbone so it should fit 16 GB with offload.",
      "weak_at": "Non-commercial; colour changes and object additions are less reliable; global scene changes can alter the subject identity; VRAM not stated.",
-     "people_say": "Card read directly: the authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best.",
+     "people_say": "The authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best.",
      "links": {
       "hf": "https://huggingface.co/decart-ai/Lucy-Edit-Dev"
      },
@@ -187124,7 +187124,7 @@
      "does": "Open text-to-video model that makes 6 s, 15 fps, 720x1280 clips; with sequential CPU offload the card quotes about 9.3 GB in bf16 (about 27.5 GB without offload).",
      "good_at": "Apache licence and a small DiT; runs through Diffusers; output can be interpolated to 30 fps with EMA-VFI.",
      "weak_at": "Offload makes it very slow; 100 sampling steps by default; overtaken by Wan2.x and LTX in motion quality and ecosystem.",
-     "people_say": "Model card notes sequential offload saves memory but significantly increases inference time; Card read directly.",
+     "people_say": "Model card notes sequential offload saves memory but significantly increases inference time.",
      "links": {
       "hf": "https://huggingface.co/rhymes-ai/Allegro"
      },
@@ -187151,7 +187151,7 @@
      "does": "Autoregressive flow-matching video generator that does T2V and I2V, up to 10 s at 768p/24 fps (5 s at 384p); a miniFLUX variant gives 1024p images and 384p video.",
      "good_at": "Long clips from a training-efficient design; bf16 with VAE tiling and sequential CPU offload keeps memory low.",
      "weak_at": "fp16 is not supported; VRAM is not documented; the author moved the backbone from SD3 to mini FLUX to fix human structure problems; superseded by Wan and LTX.",
-     "people_say": "Card read directly; it carries a note that the SD3 variant had weak human structure, which is why miniFLUX was added.",
+     "people_say": "The model card notes that the SD3 variant had weak human structure, which is why miniFLUX was added.",
      "links": {
       "hf": "https://huggingface.co/rain1011/pyramid-flow-sd3"
      },
@@ -187183,7 +187183,7 @@
      "does": "A small diffusion-forcing video model that does T2V and I2V and can extend a clip from the last frames of the previous segment, so very long clips (up to a minute) are possible. Card quotes about 14.7 GB peak at 540P, less with a smaller base frame count.",
      "good_at": "The only small open model built for infinite-length extension; also has 1.3B I2V; async mode improves instruction following.",
      "weak_at": "Quality below Wan2.2; the 14B siblings need 40-50 GB; the prompt enhancer needs 64 GB+; long clips drift.",
-     "people_say": "Model card read directly: it recommends lowering base_num_frames to save VRAM and adding noise conditioning for smoother long clips. The SkyReels V2 14B variants are too large for 16 GB and are left out.",
+     "people_say": "The model card recommends lowering base_num_frames to save VRAM and adding noise conditioning for smoother long clips. The SkyReels V2 14B variants are too large for 16 GB and are left out.",
      "links": {
       "hf": "https://huggingface.co/Skywork/SkyReels-V2-DF-1.3B-540P",
       "paper": "https://arxiv.org/abs/2504.13074"
@@ -219672,7 +219672,7 @@
      "status": "active",
      "does": "n-gram speculative decoding mode in vLLM alongside suffix, EAGLE and DFlash methods.",
      "good_at": "Free speed-up for server workloads that repeat context.",
-     "weak_at": "The research could not open the vLLM n-gram docs page (rate limited), so configuration details are unverified here.",
+     "weak_at": "The research could not open the vLLM n-gram docs page, so configuration details are unverified here.",
      "people_say": "",
      "links": {
       "repo": "https://github.com/vllm-project/vllm"
@@ -287791,7 +287791,7 @@
      "does": "SigLIP image-text encoder tuned on radiology, dermatology, pathology and ophthalmology data for zero-shot classification and retrieval at 448 px.",
      "good_at": "One encoder across several modalities; the vision tower of MedGemma.",
      "weak_at": "Gated licence; not for diagnostic use per Google terms; no 3D.",
-     "people_say": "The Hub shows hundreds of thousands of downloads despite gating. A developer who tried MedSigLIP for melanoma detection from phone-captured photos posted a lessons-learned write-up on Hacker News (the Medium article itself was not readable from here).",
+     "people_say": "The Hub shows hundreds of thousands of downloads despite gating. A developer who tried MedSigLIP for melanoma detection from phone-captured photos posted a lessons-learned write-up on Hacker News (the article itself was not read).",
      "links": {
       "hf": "https://hf.co/google/medsiglip-448",
       "paper": "https://arxiv.org/abs/2507.05201"
@@ -357472,7 +357472,7 @@
      "does": "Large-v3 with the decoder cut from 32 layers to 4, giving near-large accuracy at a fraction of the compute; runs through whisper.cpp, faster-whisper, MLX and transformers.js.",
      "good_at": "The robust multilingual default on a laptop or 8 GB GPU; copes with accents and noise better than the tiny/small checkpoints and than most newer fast models.",
      "weak_at": "Not tiny (about 1.6 GB at 16-bit, about 0.8 GB quantised); same hallucination and chunking behaviour as all Whisper; not streaming.",
-     "people_say": "Dictation-app builders in the Hacker News threads already cited for this chunk keep returning to large-v3-turbo as the accuracy reference and go back to it when faster models feel subtly worse on accents; the Hub shows over 4M downloads.",
+     "people_say": "Dictation-app builders in Hacker News threads keep returning to large-v3-turbo as the accuracy reference and go back to it when faster models feel subtly worse on accents; the Hub shows over 4M downloads.",
      "links": {
       "hf": "https://huggingface.co/openai/whisper-large-v3-turbo"
      },

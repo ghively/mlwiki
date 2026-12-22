@@ -161,7 +161,7 @@ No simple model-free method that handles JSON-escaped or tokenizer-shifted repea
 
 - **What it does:** n-gram speculative decoding mode in vLLM alongside suffix, EAGLE and DFlash methods.
 - **Good at:** Free speed-up for server workloads that repeat context.
-- **Weak at:** The research could not open the vLLM n-gram docs page (rate limited), so configuration details are unverified here.
+- **Weak at:** The research could not open the vLLM n-gram docs page, so configuration details are unverified here.
 - **Links:** [Repo](https://github.com/vllm-project/vllm)
 - **Popularity:** 98,121 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44023533)

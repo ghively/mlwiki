@@ -225,7 +225,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** SigLIP image-text encoder tuned on radiology, dermatology, pathology and ophthalmology data for zero-shot classification and retrieval at 448 px.
 - **Good at:** One encoder across several modalities; the vision tower of MedGemma.
 - **Weak at:** Gated licence; not for diagnostic use per Google terms; no 3D.
-- **What people say:** The Hub shows hundreds of thousands of downloads despite gating. A developer who tried MedSigLIP for melanoma detection from phone-captured photos posted a lessons-learned write-up on Hacker News (the Medium article itself was not readable from here).
+- **What people say:** The Hub shows hundreds of thousands of downloads despite gating. A developer who tried MedSigLIP for melanoma detection from phone-captured photos posted a lessons-learned write-up on Hacker News (the article itself was not read).
 - **Links:** [Hugging Face](https://hf.co/google/medsiglip-448) · [Paper](https://arxiv.org/abs/2507.05201)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47322140)
 

@@ -12,7 +12,7 @@ In practice detection is statistical or heuristic: count distinct subdomains per
 
 ## What's still missing
 
-No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub search for dns and tunnel returned nothing relevant. Web search was exhausted, so Zeek DNS packages and Suricata DNS rules were not verified.
+No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub search for dns and tunnel returned nothing relevant. Zeek DNS packages and Suricata DNS rules were not verified.
 
 ## At a glance
 

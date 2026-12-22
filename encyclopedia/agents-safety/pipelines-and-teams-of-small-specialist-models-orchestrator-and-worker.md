@@ -98,7 +98,7 @@ Independent evidence that stacks of small models beat one larger model: none fou
 **classical-method** · by Harvard and collaborators (Chenyu Wang, Yilun Du and others) · several small models (sizes not given on the abstract page) params · memory need unknown · runs on nvidia · licence: unknown · released 2025-10 · active
 
 - **What it does:** Research architecture for combining several small models without having them exchange text: independent answers are combined, with a search step to pick complementary models and a test-time scaling variant. The authors claim a pair of small models can match or beat a much larger single model on some reasoning tasks (their claim, not checked here).
-- **Good at:** A concrete non-chatty way to team small models; it is the only item in this chunk whose authors claim a stack of small models beats a larger one.
+- **Good at:** A concrete non-chatty way to team small models; it is the only item in this group whose authors claim a stack of small models beats a larger one.
 - **Weak at:** Only the authors' own results, no code link found on the abstract page; reasoning benchmarks, not agent workloads.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/2510.05077) · [Home](https://slm-mux.github.io/)

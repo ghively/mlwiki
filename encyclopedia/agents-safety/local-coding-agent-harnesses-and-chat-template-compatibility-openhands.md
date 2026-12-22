@@ -231,7 +231,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 
 ### Tess-4.5-26B-A3B
 
-**neural-model** · by Continuity Research (migtissera) · 26.4B total, 3.4B active (MoE) params · needs about 17.6 GB of memory (estimate) · runs on apple, nvidia · licence: Apache 2.0 · released November 2026 · active
+**neural-model** · by Continuity Research (migtissera) · 26.4B total, 3.4B active (MoE) params · needs about 17.6 GB of memory (estimate) · runs on apple, nvidia · licence: Apache 2.0 · released 2026-11 · active
 
 - **What it does:** Agentic coding model that reads the working directory, uses the tools it is given, reasons before acting, keeps reasoning across agent-loop turns, and answers plainly when no tools are needed. Built as a looped mixture-of-experts with a million-token context window.
 - **Good at:** Multi-step software engineering tasks, tool calling in agent loops, and very long context reading.

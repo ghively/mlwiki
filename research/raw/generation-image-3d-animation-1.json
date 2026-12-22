@@ -1651,7 +1651,7 @@
      "does": "Anime-only 512 px latent diffusion model trained under a 60 W laptop budget; 333 MB fp16, about 1.4 GB VRAM, 1-1.5 s per image on a laptop GPU.",
      "good_at": "Runs in a second on entry laptops and on CPU.",
      "weak_at": "Non-commercial; below ~200M parameters the results are modest.",
-     "people_say": "An earlier community thread cited in the sweep answered with 'I dont see any value in this'; no first-hand thread read this pass.",
+     "people_say": "An earlier community thread answered with 'I dont see any value in this'; no first-hand thread read this pass.",
      "links": {
       "hf": "https://huggingface.co/OtakuTTI/Otaku-TTI-1.1"
      },

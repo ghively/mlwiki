@@ -706,7 +706,7 @@
     "r/speechtech and the Home Assistant voice forum",
     "github.com/dictation-toolbox"
    ],
-   "gap": "No maintained, permissively licensed, modern Kaldi-style recipes for most languages; Vosk's best models are server-sized or restrictively licensed; keyword spotting and constrained-grammar recognisers with a friendly toolchain are mostly archived (voice2json). Community discussion (Reddit, Hacker News) was not searched this session because the web-search quota ran out. Second pass: web search quota was also exhausted, so only GitHub primary data (licences, dates, issues) was checked."
+   "gap": "No maintained, permissively licensed, modern Kaldi-style recipes for most languages; Vosk's best models are server-sized or restrictively licensed; keyword spotting and constrained-grammar recognisers with a friendly toolchain are mostly archived (voice2json). Community discussion (Reddit, Hacker News) was not searched this session because the web-search quota ran out. Only GitHub data (licences, dates, issues) was checked."
   },
   {
    "name": "Game-tree search engines (chess, Go)",

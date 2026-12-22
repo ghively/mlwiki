@@ -237,7 +237,7 @@
     "tcbench documentation",
     "r/networking and r/netsec"
    ],
-   "gap": "No maintained, packaged, licence-clear pre-trained classifier that a home user can drop in; no standard cross-network evaluation that the community trusts; web search was exhausted during this sweep so FlowPic's original repository, TrafficFormer and FS-Net were not verified."
+   "gap": "No maintained, packaged, licence-clear pre-trained classifier that a home user can drop in; no standard cross-network evaluation that the community trusts; FlowPic's original repository, TrafficFormer and FS-Net were not verified."
   },
   {
    "name": "Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)",
@@ -438,7 +438,7 @@
     "r/netsec",
     "tlsinfo.me for checking your own fingerprint"
    ],
-   "gap": "No fully open, community-curated JA4+ and DHCP fingerprint database under a permissive licence; JA4+ licence split blocks some open-source use. Web search was exhausted, so Wireshark, Suricata and ja4db details were not verified."
+   "gap": "No fully open, community-curated JA4+ and DHCP fingerprint database under a permissive licence; JA4+ licence split blocks some open-source use. Wireshark, Suricata and ja4db details were not verified."
   },
   {
    "name": "Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)",
@@ -667,7 +667,7 @@
     "r/networking",
     "r/netsec"
    ],
-   "gap": "No single agreed feature definition across CICFlowMeter forks, NFStream and others, so ML results are not directly comparable. Web search was exhausted; Tranalyzer, Argus and YAF were not examined."
+   "gap": "No single agreed feature definition across CICFlowMeter forks, NFStream and others, so ML results are not directly comparable. Tranalyzer, Argus and YAF were not examined."
   },
   {
    "name": "Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)",
@@ -918,7 +918,7 @@
     "github.com/evilsocket/opensnitch",
     "crowdsec hub"
    ],
-   "gap": "Almost no learned, open host-intrusion models exist; the useful tools are rules and hashes. Local-LLM triage on top of Wazuh is only experimental. Web search was exhausted, so Samhain, auditd and rkhunter were not verified."
+   "gap": "Almost no learned, open host-intrusion models exist; the useful tools are rules and hashes. Local-LLM triage on top of Wazuh is only experimental. Samhain, auditd and rkhunter were not verified."
   },
   {
    "name": "DNS tunnelling and exfiltration detection (RITA, nDPI DNS risk)",
@@ -1152,7 +1152,7 @@
     "arXiv cs.CR DNS tunnelling",
     "r/netsec"
    ],
-   "gap": "No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub search for dns and tunnel returned nothing relevant. Web search was exhausted, so Zeek DNS packages and Suricata DNS rules were not verified."
+   "gap": "No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub search for dns and tunnel returned nothing relevant. Zeek DNS packages and Suricata DNS rules were not verified."
   },
   {
    "name": "Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)",
@@ -1416,7 +1416,7 @@
     "Hugging Face search 'waf'",
     "r/selfhosted, r/netsec"
    ],
-   "gap": "No well-validated open learned WAF model; the Hub classifiers are individual projects with self-reported results. Web search was exhausted, so WAF-A-MoLE (the URL I tried returned 404) and Naxsi were not verified."
+   "gap": "No well-validated open learned WAF model; the Hub classifiers are individual projects with self-reported results. WAF-A-MoLE (its link returned 404) and Naxsi were not verified."
   },
   {
    "name": "Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)",
@@ -1674,7 +1674,7 @@
     "tirreno blog",
     "r/MachineLearning"
    ],
-   "gap": "No open, pre-trained behavioural fraud or UEBA model that transfers across products; the best open tool (tirreno) is rule-based. Web search was exhausted, so Elastic ML, Apache Metron and XGBoost/LightGBM pages were not verified."
+   "gap": "No open, pre-trained behavioural fraud or UEBA model that transfers across products; the best open tool (tirreno) is rule-based. Elastic ML, Apache Metron and XGBoost/LightGBM pages were not verified."
   },
   {
    "name": "Radio-frequency signal classification for SDR (modulation recognition)",
@@ -1962,7 +1962,7 @@
     "r/RTLSDR and r/amateurradio",
     "GNU Radio community"
    ],
-   "gap": "No pretrained, widely adopted open modulation classifier that works on real over-the-air captures; most use the synthetic RadioML data and cannot be shipped commercially because of the dataset licence. Web search was exhausted, so GNU Radio out-of-tree modules, SigMF tooling and classical cumulant-based methods were not verified."
+   "gap": "No pretrained, widely adopted open modulation classifier that works on real over-the-air captures; most use the synthetic RadioML data and cannot be shipped commercially because of the dataset licence. GNU Radio out-of-tree modules, SigMF tooling and classical cumulant-based methods were not verified."
   }
  ],
  "new_categories": [

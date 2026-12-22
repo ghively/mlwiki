@@ -12,7 +12,7 @@ A large academic literature trains small CNN, LSTM and transformer models on the
 
 ## What's still missing
 
-No pretrained, widely adopted open modulation classifier that works on real over-the-air captures; most use the synthetic RadioML data and cannot be shipped commercially because of the dataset licence. Web search was exhausted, so GNU Radio out-of-tree modules, SigMF tooling and classical cumulant-based methods were not verified.
+No pretrained, widely adopted open modulation classifier that works on real over-the-air captures; most use the synthetic RadioML data and cannot be shipped commercially because of the dataset licence. GNU Radio out-of-tree modules, SigMF tooling and classical cumulant-based methods were not verified.
 
 ## At a glance
 

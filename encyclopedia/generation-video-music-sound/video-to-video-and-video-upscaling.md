@@ -106,7 +106,7 @@ No open model yet restores very long footage without large system RAM or flicker
 - **What it does:** Instruction-guided video editor: give it a clip and a text prompt and it changes outfits, accessories, objects or style while keeping the original motion and composition; 81 frames at 480x832.
 - **Good at:** Clothing and accessory swaps; keeps motion and framing; small 5B backbone so it should fit 16 GB with offload.
 - **Weak at:** Non-commercial; colour changes and object additions are less reliable; global scene changes can alter the subject identity; VRAM not stated.
-- **Research note (no link, unverified):** Card read directly: the authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best.
+- **Research note (no link, unverified):** The authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best.
 - **Links:** [Hugging Face](https://huggingface.co/decart-ai/Lucy-Edit-Dev)
 - **Popularity:** 371 Hugging Face likes · 186 recent downloads · licence on record: other
 
@@ -128,7 +128,7 @@ No open model yet restores very long footage without large system RAM or flicker
 - **What it does:** Open replacement for the closed 2K regenerate stage of MiniMax-H3: a three-step refiner that takes a 768p draft (1344x768, 121 frames) and regenerates it at 2560x1440.
 - **Good at:** Fills the gap that the open H3 release lacked a 2K stage; very high download count on the Hub; three Euler steps.
 - **Weak at:** Needs the base H3 transformer, so it is only practical on quantised or offloaded setups; the card only reports B200 timings; the bundle is not under one licence.
-- **Research note (no link, unverified):** Card read directly: it is a merged-LoRA add-on, not a standalone model. VRAM floor on 16 GB is unverified.
+- **Research note (no link, unverified):** A merged-LoRA add-on, not a standalone model. VRAM floor on 16 GB is unverified.
 - **Links:** [Hugging Face](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K)
 - **Family** (as declared on Hugging Face): adapter on [MiniMax-H3 (pruned, quantised)](../generation-video-music-sound/text-to-video.md#minimax-h3-pruned-quantised)
 - **Popularity:** 244 Hugging Face likes · 3,277,377 recent downloads · licence on record: other

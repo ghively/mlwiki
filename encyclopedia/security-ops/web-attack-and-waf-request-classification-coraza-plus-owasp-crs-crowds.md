@@ -12,7 +12,7 @@ The workhorse is rules: ModSecurity-compatible engines (libmodsecurity, Coraza) 
 
 ## What's still missing
 
-No well-validated open learned WAF model; the Hub classifiers are individual projects with self-reported results. Web search was exhausted, so WAF-A-MoLE (the URL I tried returned 404) and Naxsi were not verified.
+No well-validated open learned WAF model; the Hub classifiers are individual projects with self-reported results. WAF-A-MoLE (its link returned 404) and Naxsi were not verified.
 
 ## At a glance
 

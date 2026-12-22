@@ -203,7 +203,7 @@
      "released": "2025-10",
      "status": "active",
      "does": "Research architecture for combining several small models without having them exchange text: independent answers are combined, with a search step to pick complementary models and a test-time scaling variant. The authors claim a pair of small models can match or beat a much larger single model on some reasoning tasks (their claim, not checked here).",
-     "good_at": "A concrete non-chatty way to team small models; it is the only item in this chunk whose authors claim a stack of small models beats a larger one.",
+     "good_at": "A concrete non-chatty way to team small models; it is the only item in this group whose authors claim a stack of small models beats a larger one.",
      "weak_at": "Only the authors' own results, no code link found on the abstract page; reasoning benchmarks, not agent workloads.",
      "people_say": "No practitioner reports found.",
      "links": {

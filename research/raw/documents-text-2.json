@@ -2735,7 +2735,7 @@
      "status": "maintained",
      "does": "An open European multilingual LLM covering all official EU languages plus Catalan, Galician, Chinese, Russian, Korean, Japanese, Arabic, Hindi and others, used for translation and chat.",
      "good_at": "Broad European language coverage under Apache-2.0; usable at Q4 on a 8 GB card.",
-     "weak_at": "General chat model, not translation-specialised; older than Hy-MT and TranslateGemma. Card not read in this pass (fetch blocked), details from Hub metadata.",
+     "weak_at": "General chat model, not translation-specialised; older than Hy-MT and TranslateGemma. Card not read, details from Hub metadata.",
      "people_say": "No community thread read in this pass; Hub shows about 500k downloads and 230 likes; widely used as a European-language baseline.",
      "links": {
       "hf": "https://huggingface.co/utter-project/EuroLLM-9B-Instruct"

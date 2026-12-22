@@ -12,7 +12,7 @@ The practical centre of gravity is Vosk, which packages Kaldi-trained models beh
 
 ## What's still missing
 
-No maintained, permissively licensed, modern Kaldi-style recipes for most languages; Vosk's best models are server-sized or restrictively licensed; keyword spotting and constrained-grammar recognisers with a friendly toolchain are mostly archived (voice2json). Second pass: web search quota was also exhausted, so only GitHub primary data (licences, dates, issues) was checked.
+No maintained, permissively licensed, modern Kaldi-style recipes for most languages; Vosk's best models are server-sized or restrictively licensed; keyword spotting and constrained-grammar recognisers with a friendly toolchain are mostly archived (voice2json). Only GitHub data (licences, dates, issues) was checked.
 
 ## At a glance
 
